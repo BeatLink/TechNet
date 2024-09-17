@@ -13,10 +13,10 @@
                     container_name = "calibre";
                     restart = "unless-stopped";
                     environment = {
-                        "PUID" = "1000"
-                        "PGID" = "1000"
-                        "TZ" = "America/Jamaica"
-                    }
+                        "PUID" = "1000";
+                        "PGID" = "1000";
+                        "TZ" = "America/Jamaica";
+                    };
                     volumes = [ 
                         "/Storage/Services/Calibre/Config:/config"
                         "/Storage/Services/Calibre/Uploads:/uploads"
