@@ -1,8 +1,7 @@
 { config, lib, pkgs, modulesPath, ... }: 
 {
-    sops.age.sshKeyPaths = [ "/persistent/etc/ssh/ssh_host_ed25519_key" ];
     sops.secrets.esphome_password = {
-        sopsFile = ../secrets/secrets.yaml;
+        sopsFile = ../../secrets.yaml;
     };
     virtualisation.arion.projects.esphome = {
         serviceName = "esphome";
@@ -18,10 +17,11 @@
                         "/etc/localtime:/etc/localtime:ro"
                     ];
                     environment = {
-                        "USERNAME" = "beatlink"
+                        "USERNAME" = "beatlink";
                         # The ESPHome Docker doesnt have an option for loading the password from a file. 
                         # This method wont keep the password outside of the store but at least it should be safe for github
-                        "PASSWORD" = $(cat config.sops.secrets.esphome_password.path) 
+                        #"PASSWORD" = (builtins.readFile config.sops.secrets.esphome_password.path);
+                        "ESPHOME_DASHBOARD_USE_PING" = "true";
                     };
                     expose = [
                         "80" 
