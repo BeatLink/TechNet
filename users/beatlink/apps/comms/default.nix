@@ -2,5 +2,6 @@
 {
     imports = [
         ./thunderbird.nix
+        ./element.nix
     ];
 }
