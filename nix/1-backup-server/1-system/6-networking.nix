@@ -98,7 +98,7 @@
                         # Server
                         PublicKey = "SLW2DFKk+Cf5K5KZl0OLYrEGyqTCqYHBKV2mTA3W2hQ=";
                         AllowedIPs = [ "10.100.100.0/24" ];
-                        Endpoint = "203.0.113.1:51820";
+                        Endpoint = "dynamic-dns.example.com:51820";
                         PersistentKeepalive = 25;
                     }
                 ];
