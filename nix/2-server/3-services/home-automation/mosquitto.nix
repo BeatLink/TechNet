@@ -5,30 +5,17 @@
             {
                 address = "127.0.0.1";
                 port = 1883;
-                #acl = [ "pattern readwrite #" ];
                 users = {
                     homeassistant = {
-                        acl = [
-                            "readwrite #"
-                        ];
+                        acl = [ "readwrite frigate" ];
                         hashedPassword = "$7$removed";
                     };
                     frigate = {
-                        acl = [
-                            "readwrite #"
-                        ];
+                        acl = [ "readwrite frigate" ];
                         hashedPassword = "$7$removed";
                     };
                 };
-                #omitPasswordAuth = true;
-                #settings.allow_anonymous = true;
-
             }
         ];
-    };
-
-    networking.firewall = {
-        enable = true;
-        allowedTCPPorts = [ 1883 ];
     };
 }
