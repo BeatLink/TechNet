@@ -7,11 +7,11 @@
                 port = 1883;
                 users = {
                     homeassistant = {
-                        acl = [ "readwrite frigate" ];
+                        acl = [ "readwrite #" ];
                         hashedPassword = "$7$removed";
                     };
                     frigate = {
-                        acl = [ "readwrite frigate" ];
+                        acl = [ "readwrite #" ];
                         hashedPassword = "$7$removed";
                     };
                 };
