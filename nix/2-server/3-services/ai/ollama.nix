@@ -5,7 +5,6 @@
         user = "ollama";
         group = "ollama";
         loadModels = [
-            "gemma3:1b"
             "gemma4:e2b"
         ];
         syncModels = true;
