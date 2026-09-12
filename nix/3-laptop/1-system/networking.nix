@@ -4,7 +4,7 @@
 # connect to the internet via a secure relay through Heimdall. Every NetworkManager profile Odin uses is written out in full below.
 #
 
-{ config, lib, ... }:
+{ lib, ... }:
 {
 
     config = lib.mkMerge [
@@ -29,12 +29,12 @@
                     };
                 };
                 "TechNet WireGuard (Split Tunnel)" = {
-                    ipv4 = {
-                        addresses = "10.100.100.2/24";
-                    };
+                    ipv4.addresses = "10.100.100.2/24";
+                };
+                "TechNet WireGuard (Full Tunnel)" = {
+                    ipv4.addresses = "10.100.100.2/24";
                 };
             };
         }
     ];
-
 }
