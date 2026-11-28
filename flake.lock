@@ -1458,6 +1458,21 @@
         "type": "github"
       }
     },
+    "x-app_3": {
+      "locked": {
+        "lastModified": 1795896391,
+        "narHash": "sha256-DZBOwpAhgLFjEn3npJGC5geQEtYygHmrNkdhtldxa8M=",
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "rev": "5fbe493489afd7fb07f9a648219aa8583cb83c96",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "type": "github"
+      }
+    },
     "x-backups": {
       "inputs": {
         "flake-utils": "flake-utils_7",
@@ -1508,17 +1523,20 @@
         "flake-utils": "flake-utils_9",
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "x-app": "x-app_3"
       },
       "locked": {
-        "lastModified": 1795860204,
-        "narHash": "sha256-STyK0JQiDAstcA/cU9+IgcaNQNUzXNmCWVKS3ivw0B0=",
+        "dir": "nix",
+        "lastModified": 1795898016,
+        "narHash": "sha256-rRuY4HPfffwACt6s5xtFILjIqNcF3v95aB0VsVFmFSA=",
         "owner": "x-tech-laboratories",
         "repo": "X-Fitness",
-        "rev": "f0cfca684f40f4700c329e67a80a4bc8ed52abb4",
+        "rev": "279eeb5ce20189504629d600c40a628e9338b383",
         "type": "github"
       },
       "original": {
+        "dir": "nix",
         "owner": "x-tech-laboratories",
         "repo": "X-Fitness",
         "type": "github"
