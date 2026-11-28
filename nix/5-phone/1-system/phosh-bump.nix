@@ -104,9 +104,12 @@ in
                 ];
             });
 
-            stevia = prev.stevia.overrideAttrs (_: {
+            # nixpkgs' expression is for 0.59, which added a govarnam option that 0.56's meson.build rejects as unknown; the flag only
+            # disables it, so dropping it changes nothing in the build.
+            stevia = prev.stevia.overrideAttrs (old: {
                 inherit version;
                 src = phoshSrc final "stevia" "sha256-Ptlmh6T5VNnP7Atq2lhseop9qEgM7eNcYf/UbA0zbFM=";
+                mesonFlags = builtins.filter (flag: !final.lib.hasPrefix "-Dgovarnam" flag) (old.mesonFlags or [ ]);
             });
 
             # Was the one straggler: nixpkgs still had 0.54.0 while the shell,
