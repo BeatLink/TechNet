@@ -13,10 +13,10 @@
 
     sops.secrets.x_tasks_password_hash.sopsFile = "${config.technet.secrets.path}/x-tasks.yaml";
 
-    services.x-tasks-server = {
+    services.x-tasks = {
         enable = true;
         port = 9002;
-        passwordHashFile = config.sops.secrets.x_tasks_password_hash.path;
+        adminsFile = config.sops.secrets.x_tasks_password_hash.path;
         # Where paired devices reach this server's sync, through nginx below.
         syncAddress = "https://tasks.heimdall.technet/api/";
     };
@@ -26,7 +26,7 @@
     ];
 
     # Impermanence leaves the persisted copy world-readable, exposing the task database to every local account
-    systemd.services.x-tasks-server.serviceConfig.ExecStartPre = [
+    systemd.services.x-tasks.serviceConfig.ExecStartPre = [
         "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Tasks"
     ];
 

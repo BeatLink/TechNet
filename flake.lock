@@ -1473,6 +1473,21 @@
         "type": "github"
       }
     },
+    "x-app_4": {
+      "locked": {
+        "lastModified": 1795902993,
+        "narHash": "sha256-wC8RfCAyEam/78yQarpo1SCXoEDKfrHvaG7/cn/ZYuY=",
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "rev": "223f16085a2379804be5fd8d6a32336767466a31",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "type": "github"
+      }
+    },
     "x-backups": {
       "inputs": {
         "flake-utils": "flake-utils_7",
@@ -1647,17 +1662,20 @@
         "nixpkgs": [
           "nixpkgs"
         ],
+        "x-app": "x-app_4",
         "x-webview": "x-webview"
       },
       "locked": {
-        "lastModified": 1795897076,
-        "narHash": "sha256-qkYvMHwaABFpxfx/DNjTXpab6BSgH/7sReX/DtDTZ2w=",
+        "dir": "nix",
+        "lastModified": 1795903631,
+        "narHash": "sha256-0dRGqCaWdzopolnXUq3Uy2XA9akTfLvovOa8CWaEKeA=",
         "owner": "x-tech-laboratories",
         "repo": "X-Tasks",
-        "rev": "b31a55657e0c93f42467620ba3ee6a236d2b131f",
+        "rev": "ac71bd2211c2ee64dc8fc2b0e2e71a8f8cf02c87",
         "type": "github"
       },
       "original": {
+        "dir": "nix",
         "owner": "x-tech-laboratories",
         "repo": "X-Tasks",
         "type": "github"
