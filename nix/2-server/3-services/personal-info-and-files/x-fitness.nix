@@ -16,7 +16,7 @@
     services.x-fitness = {
         enable = true;
         port = 9003;
-        passwordHashFile = config.sops.secrets.x_fitness_password_hash.path;
+        adminsFile = config.sops.secrets.x_fitness_password_hash.path;
         # Where paired devices reach this server's sync, through nginx below.
         syncAddress = "https://fitness.heimdall.technet/api/";
     };

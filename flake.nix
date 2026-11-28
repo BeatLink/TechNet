@@ -70,7 +70,7 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-fitness = {
-            url = "github:x-tech-laboratories/X-Fitness";
+            url = "github:x-tech-laboratories/X-Fitness?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-media-tracker = {
