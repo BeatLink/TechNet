@@ -66,7 +66,7 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-tasks = {
-            url = "github:x-tech-laboratories/X-Tasks";
+            url = "github:x-tech-laboratories/X-Tasks?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-fitness = {
