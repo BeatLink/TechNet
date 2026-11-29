@@ -1526,11 +1526,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795860168,
-        "narHash": "sha256-g1fVz6j1Hc5d/GHR89bIC0mdwsF/eJfRlJzSUyOnukQ=",
+        "lastModified": 1795966005,
+        "narHash": "sha256-ihDPbykjQ03aM6CQqUcFgtzjVDukyvHOvxuHTPKLKts=",
         "owner": "x-tech-laboratories",
         "repo": "X-Backups",
-        "rev": "8e3a4e98310d8189e34337e4dd555200765002fb",
+        "rev": "84ec360d0d2ac926fb525a0e12d3cdc0583cd546",
         "type": "github"
       },
       "original": {
