@@ -1,26 +1,12 @@
-{
-    config,
-    inputs,
-    pkgs,
-    ...
-}:
+{ inputs, pkgs, ... }:
 let
-    # LMMS is set to its JACK backend, so it needs PipeWire's libjack the way pw-jack provides it.
-    lmms = pkgs.symlinkJoin {
-        name = "lmms-pw-jack";
-        paths = [ pkgs.lmms ];
-        nativeBuildInputs = [ pkgs.makeWrapper ];
-        postBuild = ''
-            wrapProgram $out/bin/lmms --prefix LD_LIBRARY_PATH : ${config.services.pipewire.package.jack}/lib
-        '';
-    };
     halon = inputs.halon.packages.${pkgs.stdenv.hostPlatform.system};
     halonLmms = halon.halon-lmms-theme;
     theme = "${halonLmms}/share/lmms/themes/Halon-Light";
 in
 {
     environment = {
-        systemPackages = [ lmms ];
+        systemPackages = [ pkgs.lmms ];
 
         # LMMS_THEME_PATH only reaches the style sheet; the artwork resolves against the theme
         # directory recorded in .lmmsrc.xml, which is why the theme also lives at a stable path
