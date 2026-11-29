@@ -1618,11 +1618,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1795959241,
-        "narHash": "sha256-B28dY6Rhe2JA0R99gCQGLkK+ajNns0wiJdiw8vzkWvU=",
+        "lastModified": 1795965397,
+        "narHash": "sha256-6sFQKwEopDorKg7N7wgOrcVgfcq+hFVemyodKexNjX0=",
         "owner": "x-tech-laboratories",
         "repo": "X-Monitor",
-        "rev": "a3ec9f7b280ad1f855df1598859fa7f890945d90",
+        "rev": "7a6f399207712d6be64749c979cf1ee1cd1c4a13",
         "type": "github"
       },
       "original": {
