@@ -4,7 +4,10 @@
 # disks sit on the internal SATA ports.
 #
 
-{ lib, ... }:
+{ lib, pkgs, ... }:
+let
+    smartctl = lib.getExe' pkgs.smartmontools "smartctl";
+in
 {
     config = lib.mkMerge [
 
@@ -50,6 +53,14 @@
 
                 # Do not use the drive's timing as a source of randomness
                 ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ENV{ID_SERIAL_SHORT}=="WCJ9HXR9", ATTR{queue/add_random}="0"
+            '';
+        }
+
+        # Disk Write Cache ###########################################################################################################################
+        # Spinning disks run with their write cache off, so a power cut cannot drop writes they have acknowledged
+        {
+            services.udev.extraRules = ''
+                ACTION=="add", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", RUN+="${smartctl} -d sat -s wcache,off /dev/%k"
             '';
         }
 
