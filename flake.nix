@@ -134,7 +134,7 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-monitor = {
-            url = "github:x-tech-laboratories/X-Monitor";
+            url = "github:x-tech-laboratories/X-Monitor?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-backups = {
