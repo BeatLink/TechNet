@@ -24,7 +24,7 @@ let
 
             if [ -n "''${DISPLAY:-}" ]; then
                 export DISPLAY XAUTHORITY
-                ${pkgs.xorg.xset}/bin/xset q >/dev/null 2>&1 && exit 0
+                ${pkgs.xset}/bin/xset q >/dev/null 2>&1 && exit 0
             fi
 
             ${pkgs.coreutils}/bin/sleep 0.25
