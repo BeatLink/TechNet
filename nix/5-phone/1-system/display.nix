@@ -10,30 +10,28 @@
     # Compositor #####################################################################################################################################
 
     services = {
-        xserver = {
-            desktopManager.phosh = {
-                enable = true;
-                user = "beatlink";
-                group = "beatlink";
-                # Written out by hand because the module's output options have no drm-panel-orientation, which is what starts phoc sideways
-                # when the firmware saw the keyboard case at power-on and marked the panel so.
-                phocConfig = ''
-                    [core]
-                    xwayland = false
+        desktopManager.phosh = {
+            enable = true;
+            user = "beatlink";
+            group = "beatlink";
+            # Written out by hand because the module's output options have no drm-panel-orientation, which is what starts phoc sideways
+            # when the firmware saw the keyboard case at power-on and marked the panel so.
+            phocConfig = ''
+                [core]
+                xwayland = false
 
-                    [output:DSI-1]
-                    mode = 720x1440
-                    scale = 1.5
-                    drm-panel-orientation = true
+                [output:DSI-1]
+                mode = 720x1440
+                scale = 1.5
+                drm-panel-orientation = true
 
-                    [output:HDMI-A-1]
-                    mode = 1920x1080
-                    scale = 1
+                [output:HDMI-A-1]
+                mode = 1920x1080
+                scale = 1
 
-                    [cursor]
-                    theme = default
-                '';
-            };
+                [cursor]
+                theme = default
+            '';
         };
 
         avahi.enable = false;
