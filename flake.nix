@@ -142,7 +142,8 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-nix = {
-            url = "github:x-tech-laboratories/X-Nix";
+            # X-Nix's flake lives in nix/ since it runs on X-App's base app.
+            url = "github:x-tech-laboratories/X-Nix?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         context = {
