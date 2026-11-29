@@ -245,13 +245,6 @@ in
                 key_path = config.sops.secrets.x_monitor_ssh_key.path;
             };
 
-            theme = {
-                status_online = "lime";
-                status_warning = "gold";
-                status_failed = "red";
-                status_unavailable = "lightgray";
-            };
-
             # Two roots over the same monitors: "By host" defines each one, and "By domain" links to them regrouped, so none is defined twice.
             plugins =
                 let
