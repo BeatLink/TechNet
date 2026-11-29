@@ -1628,11 +1628,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795860266,
-        "narHash": "sha256-TRkJoYgIq09fDAdGgcipCq4Yf7Ew5r/V81NBjP9W5WI=",
+        "lastModified": 1795928737,
+        "narHash": "sha256-ZYZaB2eRPt5WbiUs+hgex46f24C8TRA0w2rKd+8lVDU=",
         "owner": "x-tech-laboratories",
         "repo": "X-Nix",
-        "rev": "c0aa779b38bd168b02f92207c97505f0459af2f8",
+        "rev": "8a4cb9a476e1b578a90b9e34ecd14354beb99fd6",
         "type": "github"
       },
       "original": {
