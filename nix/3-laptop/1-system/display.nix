@@ -31,6 +31,8 @@
                                 patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $bin/bin/$program
                             fi
                         done
+                        # Drop once nixpkgs gives nvidia_drv.so a runpath: without it Xorg cannot find libnvidia-allocator.so.1 and crashes on start.
+                        patchelf --set-rpath $out/lib $bin/lib/xorg/modules/drivers/nvidia_drv.so
                     '';
                 });
             };
