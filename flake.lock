@@ -1663,11 +1663,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1795963189,
-        "narHash": "sha256-4RU5Z7K46nAN1hOkUaFYnwJD0g1/9bMBfy/chgad5ZA=",
+        "lastModified": 1795963590,
+        "narHash": "sha256-VCcCxWyUHKzG54gonzgwBr29gkHQ62cqODtTO1iXtF8=",
         "owner": "x-tech-laboratories",
         "repo": "X-Nix",
-        "rev": "6b16384e2bcdc25bcdf3575f98d0cfa754e7ef89",
+        "rev": "b6c9bf4511a6887474eb28aab924435fda992a56",
         "type": "github"
       },
       "original": {
