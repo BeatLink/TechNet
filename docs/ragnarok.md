@@ -35,7 +35,11 @@ are gone; smartd's autodetect from the shared module finds both disks.
 
 [`hardware-configuration.nix`](../nix/1-backup-server/1-system/hardware-configuration.nix)
 matches the backup drive by serial and gives it a three-minute command timeout,
-because the shingled drive pauses for long stretches while rewriting.
+because the shingled drive pauses for long stretches while rewriting. It also
+turns the write cache off on every spinning disk as it appears, so a power cut
+cannot lose writes the drive has acknowledged. Drives turn the cache back on at
+each power-up, which is why this is a udev rule rather than a one-off setting.
+Writes are slower without the cache.
 
 | Part     | Device                        | Driver  |
 | -------- | ----------------------------- | ------- |
