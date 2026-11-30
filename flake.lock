@@ -198,11 +198,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1796076654,
-        "narHash": "sha256-e7C8hFQVMMCFH2dY1Q5pZhxJRKFKUFwnCV3CtBqdELY=",
+        "lastModified": 1796078122,
+        "narHash": "sha256-nakRggbQCxb4Yo1KGOpVWkrjtfeIDmHZEzLuAhprHo0=",
         "owner": "x-tech-laboratories",
         "repo": "CODEX",
-        "rev": "f411303eead37b054b988c4fa15d9af3c7604f16",
+        "rev": "4234ea3a3f82306310cf93c0aebca83f015c1678",
         "type": "github"
       },
       "original": {
