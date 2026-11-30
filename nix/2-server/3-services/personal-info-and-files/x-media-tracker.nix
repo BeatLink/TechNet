@@ -17,7 +17,7 @@
     services.x-media-tracker = {
         enable = true;
         port = 9004;
-        passwordHashFile = config.sops.secrets.x_media_tracker_password_hash.path;
+        adminsFile = config.sops.secrets.x_media_tracker_password_hash.path;
         # Where paired devices reach this server's sync, through nginx below.
         syncAddress = "https://media-tracker.heimdall.technet/api/";
     };
