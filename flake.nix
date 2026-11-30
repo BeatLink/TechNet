@@ -138,7 +138,7 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-backups = {
-            url = "github:x-tech-laboratories/X-Backups";
+            url = "github:x-tech-laboratories/X-Backups?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-nix = {
