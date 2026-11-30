@@ -74,7 +74,7 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-media-tracker = {
-            url = "github:x-tech-laboratories/X-Media-Tracker";
+            url = "github:x-tech-laboratories/X-Media-Tracker?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-budget = {
