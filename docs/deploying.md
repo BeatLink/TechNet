@@ -19,6 +19,29 @@ no `nixos-rebuild`, `nixtool` or `switch-to-configuration` from a shell.
   revisions. To check what a host runs, compare against the deployed drv's `outputs.out.path`, not a fresh
   `nix eval`, which may include later commits.
 
+## Driving X-Nix from a session
+
+A Claude Code session reaches X-Nix through the `x-nix` MCP server ([odin](odin.md#claude-code)). Its token is an
+admin token, so a switch, rollback or reboot asked for there happens for real.
+
+- The flake is `technet-config`; the deployments are `heimdall`, `odin`, `ragnarok` and `thor`.
+- `run_deployment_action` takes `dry-activate`, `switch` or `boot` and answers with a job id at once. Follow it
+  with `get_job`. Check the deployment's `running_job` first and never start a second action on it: with
+  `auto_switch` on, a drift switch may already be running, and a second action ends the one waiting.
+- A switch can run from the deployment's last evaluated revision rather than the head `refresh_flake` just
+  reported; on 2026-11-25 an Odin switch ran one merge behind that way. Read the `rev=` in the job's command, and
+  if it is older than the merge, wait until `list_deployments` shows `evaluation.flake_revision` at the merge and
+  switch again. Then check the change is on the host.
+- Never evaluate or build `nixosConfigurations` on Odin, `--dry-run` included. CI evaluates and X-Nix builds; to
+  see what a change would build, ask X-Nix (`diff_deployment`, `get_closure`). An emulated build of Thor on Odin
+  froze the laptop within minutes on 2026-11-29 and forced a reboot. An app's own flake packages are fine to
+  build there.
+- A fix to X-Nix itself cannot be deployed through X-Nix, which would run the old code. Land the bump, run
+  `refresh_flake`, stop X-Nix's queued build so its switch cannot collide, then switch by hand as below.
+- A switch by hand is for when X-Nix itself is the problem, and only on the user's explicit order:
+  `ssh <host> 'sudo -n nixos-rebuild switch --flake github:BeatLink/TechNet#<Host> --refresh'`. First check no
+  X-Nix switch is running (`pgrep -af switch-to-configuration`) and whether its last one already landed.
+
 ## Before landing
 
 - Make sure nothing a switch would stop or remove is mid-run: backups, checks, long jobs. A switch once removed
@@ -66,7 +89,8 @@ job reads the flake's `checks` output to fill the matrix, so a new host joins wi
 
 ## Cross-architecture builds
 
-Odin and Heimdall build aarch64 under binfmt emulation. qemu-user cannot emulate user namespaces, so a check phase
+Odin and Heimdall can both build aarch64 under binfmt emulation, but hosts are built on Heimdall only
+([above](#driving-x-nix-from-a-session)). qemu-user cannot emulate user namespaces, so a check phase
 that runs `bwrap` fails whatever the sandbox setting; turn the check off (as in
 [`calls.nix`](../nix/5-phone/1-system/calls.nix)). Emulation also cannot run foreign tools that talk to the host
 kernel, such as `zpool`; see [installing](installing.md#disko-for-an-aarch64-host).
