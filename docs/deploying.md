@@ -55,16 +55,14 @@ from the journal (`journalctl -u nix-gc -o short-unix -g 'store paths deleted' -
 
 ## CI
 
-[`ci.yml`](../.github/workflows/ci.yml) builds every host in `nixosConfigurations` on a runner of its own platform.
-Its first job reads the flake's `checks` output to fill the matrix, so a new host joins with no workflow edit.
+[`ci.yml`](../.github/workflows/ci.yml) only evaluates: for every host in `nixosConfigurations` it computes the
+system's derivation, the sanity check `nixos-rebuild` runs before a build or switch, and builds nothing. Building
+is X-Nix's job on Heimdall, so a change that evaluates but fails to build shows up in X-Nix, not in CI. Its first
+job reads the flake's `checks` output to fill the matrix, so a new host joins with no workflow edit.
 
 - Thor is evaluated on an arm64 runner, because [`gnss.nix`](../nix/5-phone/1-system/gnss.nix) reads a file out
   of an aarch64 source at evaluation time.
-- `cancel-in-progress` is on for pull requests only: X-Nix pushes input updates to `main` faster than Odin's
-  hour-long build, so cancelling there meant no run ever finished.
-- Odin's CI build stubs Packet Tracer (`ciModules` in `flake.nix`), since its installer is added by hand.
-- A red Heimdall job on a calibre test is a new flaky test; extend the exclusions in
-  [`calibre-web-nextgen.nix`](../nix/2-server/3-services/fun-and-media/calibre-web-nextgen.nix).
+- Odin's check stubs Packet Tracer (`ciModules` in `flake.nix`), since its installer is added by hand.
 
 ## Cross-architecture builds
 

@@ -305,7 +305,7 @@
                 };
             };
 
-            # What CI builds: every host's system, grouped by the platform it runs on, so a host joins CI as soon as it is added
+            # What CI evaluates: every host's system, grouped by the platform it runs on, so a host joins CI as soon as it is added
             checks =
                 let
                     inherit (nixpkgs) lib;
