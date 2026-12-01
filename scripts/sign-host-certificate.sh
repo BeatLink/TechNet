@@ -7,7 +7,7 @@
 set -euo pipefail
 
 request=${1:?usage: scripts/sign-host-certificate.sh <request.csr>}
-ca=${TECHNET_CA_CERTIFICATE:-secrets/0-common/technet-root-ca.crt}
+ca=secrets/0-common/technet-root-ca.crt
 ca_key=secrets/admin/ca.yaml
 certificate=${request%.csr}.crt
 
@@ -19,28 +19,20 @@ if ! command -v openssl > /dev/null; then
     exec nix shell nixpkgs#openssl -c "$0" "$@"
 fi
 
-# Writes the CA's private key to stdout, for the pipe into openssl only.
-ca_private_key() {
-    if [ -n "${TECHNET_CA_KEY_FILE:-}" ]; then
-        cat "$TECHNET_CA_KEY_FILE"
-    else
-        sops decrypt --extract '["root_ca_key"]' "$ca_key"
-    fi
-}
-
 umask 022
 trap 'rm -f "$certificate.new"' EXIT
 
-ca_private_key | openssl x509 -req -in "$request" -CA "$ca" -CAkey /dev/stdin \
-    -set_serial "0x$(openssl rand -hex 16)" -days 365 -sha256 -copy_extensions copy \
-    -extfile <(printf '%s\n' \
-        'basicConstraints=critical,CA:FALSE' \
-        'keyUsage=critical,digitalSignature,keyEncipherment' \
-        'extendedKeyUsage=serverAuth' \
-        'subjectKeyIdentifier=hash' \
-        'authorityKeyIdentifier=keyid') \
-    -out "$certificate.new"
+sops decrypt --extract '["root_ca_key"]' "$ca_key" \
+    | openssl x509 -req -in "$request" -CA "$ca" -CAkey /dev/stdin \
+        -set_serial "0x$(openssl rand -hex 16)" -days 365 -sha384 -copy_extensions copy \
+        -extfile <(printf '%s\n' \
+            'basicConstraints=critical,CA:FALSE' \
+            'keyUsage=critical,digitalSignature,keyEncipherment' \
+            'extendedKeyUsage=serverAuth' \
+            'subjectKeyIdentifier=hash' \
+            'authorityKeyIdentifier=keyid') \
+        -out "$certificate.new"
 
-openssl verify -CAfile "$ca" "$certificate.new"
+openssl verify -x509_strict -CAfile "$ca" "$certificate.new"
 mv "$certificate.new" "$certificate"
 openssl x509 -in "$certificate" -noout -subject -enddate -ext subjectAltName
