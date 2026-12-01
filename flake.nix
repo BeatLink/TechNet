@@ -81,6 +81,10 @@
             url = "github:x-tech-laboratories/X-Budget?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        x-stream = {
+            url = "github:x-tech-laboratories/X-Stream?dir=nix";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
         codex = {
             url = "github:x-tech-laboratories/CODEX?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
@@ -305,7 +309,7 @@
                 };
             };
 
-            # What CI builds: every host's system, grouped by the platform it runs on, so a host joins CI as soon as it is added
+            # What CI evaluates: every host's system, grouped by the platform it runs on, so a host joins CI as soon as it is added
             checks =
                 let
                     inherit (nixpkgs) lib;
