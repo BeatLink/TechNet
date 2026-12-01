@@ -81,6 +81,10 @@
             url = "github:x-tech-laboratories/X-Budget?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        x-stream = {
+            url = "github:x-tech-laboratories/X-Stream?dir=nix";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
         codex = {
             url = "github:x-tech-laboratories/CODEX?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";

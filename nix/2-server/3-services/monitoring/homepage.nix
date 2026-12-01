@@ -19,6 +19,7 @@ let
                 "x-nix"
                 "x-backups"
                 "x-monitor"
+                "x-stream"
             ]
     );
 in
@@ -183,6 +184,15 @@ in
                             description = "Budgets and Monthly Transactions, and Sync Server";
                             href = "https://budget.heimdall.technet";
                             siteMonitor = "https://budget.heimdall.technet";
+                            statusStyle = "dot";
+                        };
+                    }
+                    {
+                        "X-Stream" = {
+                            icon = "/x-app-icons/x-stream.svg";
+                            description = "Private YouTube Client and Sync Server";
+                            href = "https://stream.heimdall.technet";
+                            siteMonitor = "https://stream.heimdall.technet";
                             statusStyle = "dot";
                         };
                     }
