@@ -9,5 +9,6 @@
         ./firewall.nix
         ./initrd-wireguard.nix
         ./network-manager.nix
+        ./vhosts.nix
     ];
 }

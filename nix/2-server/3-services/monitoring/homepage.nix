@@ -449,18 +449,18 @@ in
                     {
                         "Syncthing (Odin)" = {
                             icon = "syncthing.png";
-                            href = "https://syncthing-odin.heimdall.technet";
+                            href = "https://syncthing.odin.technet";
                             description = "File Synchronization on Odin";
-                            siteMonitor = "https://syncthing-odin.heimdall.technet";
+                            siteMonitor = "https://syncthing.odin.technet";
                             statusStyle = "dot";
                         };
                     }
                     {
                         "Syncthing (Ragnarok)" = {
                             icon = "syncthing.png";
-                            href = "https://syncthing-ragnarok.heimdall.technet";
+                            href = "https://syncthing.ragnarok.technet";
                             description = "File Synchronization on Ragnarok";
-                            siteMonitor = "https://syncthing-ragnarok.heimdall.technet";
+                            siteMonitor = "https://syncthing.ragnarok.technet";
                             statusStyle = "dot";
                         };
                     }

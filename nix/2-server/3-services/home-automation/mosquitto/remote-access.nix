@@ -19,7 +19,7 @@
     services.nginx.streamConfig = ''
         server {
             listen 8883 ssl;
-            ssl_certificate ${config.sops.secrets.https_certificate.path};
+            ssl_certificate ${config.technet.vhosts.certificate};
             ssl_certificate_key ${config.sops.secrets.https_certificate_key.path};
             proxy_pass 127.0.0.1:1883;
         }

@@ -77,6 +77,14 @@ banners off 150 columns, so check them afterwards.
   copy has a v4 UUID, while ensureProfiles derives a v3 one.
 - At home, Pi-hole answers `.technet` names with Heimdall's LAN address, so a Heimdall service reached by name
   from home needs its port open on the LAN interface as well as `wireguard0`. Test both addresses.
+- A web service on Odin or Ragnarok is named `<name>.<host>.technet` by `technet.vhosts.ports`
+  ([`vhosts.nix`](../nix/0-common/1-system/networking/vhosts.nix)): the host's own nginx serves it over HTTPS, and
+  Pi-hole needs a `cnameRecords` entry pointing the name at `<host>.technet`. The host's certificate covers
+  `*.<host>.technet` and is signed by the TechNet root CA, whose key is `root_ca_key` in `secrets/admin/ca.yaml`.
+- Everything about certificates lives under `secrets/`, public or not: each host's `https-certificate.crt` and its
+  request `https-certificate.csr` in the host's directory, with the key in `nginx.yaml` there, and the root
+  certificate in `0-common/technet-root-ca.crt`. To renew a host's certificate, run
+  [`sign-host-certificate.sh`](../scripts/sign-host-certificate.sh) on its `.csr`; the key stays as it is.
 
 ## Secrets
 
