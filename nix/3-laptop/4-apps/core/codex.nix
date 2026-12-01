@@ -110,13 +110,14 @@ in
         ];
     };
 
-    technet.desktop.apps.codex = {
-        description = "CODEX";
-        command = "${codex}/bin/codex-desktop";
-        args = [ "--hidden" ];
-        desktopFile = "${codex}/share/applications/codex.desktop";
-        socket = "$HOME/.config/codex/SingletonSocket";
-    };
+    # Off while CODEX is being rebuilt: nothing starts it with the display, and the menu entry runs it directly.
+    # technet.desktop.apps.codex = {
+    #     description = "CODEX";
+    #     command = "${codex}/bin/codex-desktop";
+    #     args = [ "--hidden" ];
+    #     desktopFile = "${codex}/share/applications/codex.desktop";
+    #     socket = "$HOME/.config/codex/SingletonSocket";
+    # };
 
     home-manager.users.beatlink.home = {
         packages = [ codex ];
