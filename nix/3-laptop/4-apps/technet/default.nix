@@ -9,6 +9,5 @@
         ./rotate-passphrase
         ./syncthing.nix
         ./valent
-        ./xca.nix
     ];
 }

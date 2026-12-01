@@ -46,6 +46,8 @@ accessories.
 - [Deploying](docs/deploying.md) — how X-Nix deploys, what to check before
   landing and after a switch, and CI
 - [Installing](docs/installing.md) — install traps common to every host
+- [Certificates](docs/certificates.md) — the fleet's own certificate authority and
+  the scripts that make its root and host certificates
 - [Home automation](docs/home-automation.md) — Home Assistant, ESPHome and
   Frigate
 - [Backups](docs/backups.md) — borg locking and Vorta traps
