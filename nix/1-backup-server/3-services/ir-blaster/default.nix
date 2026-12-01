@@ -17,6 +17,11 @@ in
 {
     technet.irLearn.enable = true;
 
+    technet.vhosts.ports = {
+        ir-blaster = port;
+        ir-learn = 9621;
+    };
+
     users.users.ir-blaster = {
         isSystemUser = true;
         group = "ir-blaster";
