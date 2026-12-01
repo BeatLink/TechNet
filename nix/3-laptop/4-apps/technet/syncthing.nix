@@ -39,8 +39,10 @@
 
     syncthing-mesh.self = "Odin";
 
-    # The GUI is reached at syncthing-odin.heimdall.technet, proxied by Heimdall's nginx over WireGuard.
-    networking.firewall.interfaces."wireguard0".allowedTCPPorts = [ 8384 ];
+    technet.vhosts = {
+        certificate = ./odin.technet.crt;
+        ports.syncthing = 8384;
+    };
 
     home-manager.users.beatlink =
         { lib, pkgs, ... }:
@@ -109,7 +111,6 @@
                 enable = true;
                 cert = config.sops.secrets.syncthing_cert.path;
                 key = config.sops.secrets.syncthing_key.path;
-                guiAddress = "0.0.0.0:8384";
                 guiCredentials = {
                     username = "beatlink";
                     passwordFile = config.sops.secrets.syncthing_gui_password.path;

@@ -4,7 +4,7 @@
 # also acts as a first line backup mechanism
 #
 # The device IDs, folder set and the settings that have to agree across peers come from the shared mesh module in 0-common; what is left
-# here is Heimdall-specific -- where the data lives, the web UI, the API key X-Monitor reads, and the GUI proxies for the other peers.
+# here is Heimdall-specific -- where the data lives, the web UI, the API key X-Monitor reads, and the DNS names of the other peers' GUIs.
 #
 {
     config,
@@ -72,29 +72,15 @@
         UMask = "0002"; # Files it pulls into eBooks must stay writable by the other ebooks-group services (see 1-system/directories.nix); this applies to every folder it writes
     };
 
-    nginx-vhosts = {
-        syncthing = {
-            domain = "syncthing.heimdall.technet";
-            port = 8384;
-        };
-        syncthing-odin = {
-            domain = "syncthing-odin.heimdall.technet";
-            host = "10.100.100.2";
-            port = 8384;
-        };
-        syncthing-ragnarok = {
-            domain = "syncthing-ragnarok.heimdall.technet";
-            host = "10.100.100.6";
-            port = 8384;
-        };
+    nginx-vhosts.syncthing = {
+        domain = "syncthing.heimdall.technet";
+        port = 8384;
     };
 
-    # Each peer's GUI also answers at syncthing.<host>.technet; the TLS certificate covers only *.heimdall.technet, so HTTPS on these names warns.
-    services.nginx.virtualHosts.syncthing-odin.serverAliases = [ "syncthing.odin.technet" ];
-    services.nginx.virtualHosts.syncthing-ragnarok.serverAliases = [ "syncthing.ragnarok.technet" ];
+    # Odin and Ragnarok serve their own GUIs (technet.vhosts); only the names live here, since Pi-hole is the fleet's resolver.
     services.pihole-ftl.settings.dns.cnameRecords = [
-        "syncthing.odin.technet,heimdall.technet"
-        "syncthing.ragnarok.technet,heimdall.technet"
+        "syncthing.odin.technet,odin.technet"
+        "syncthing.ragnarok.technet,ragnarok.technet"
     ];
 
     systemd.services.syncthing-api-key = {
