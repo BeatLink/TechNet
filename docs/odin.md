@@ -143,11 +143,21 @@ renewing.
 `SSH_PASSWORD` is not stored. It is whatever the target's live installer was
 given that boot, so `install-nixos` prompts for it.
 
+## SSH keys
+
+Odin has no private key on disk. [`keepassxc.nix`](../nix/3-laptop/4-apps/core/keepassxc.nix)
+has KeePassXC add the keys in its database to gcr-ssh-agent at
+`/run/user/1000/gcr/ssh`, and it takes them out again when the database locks,
+which it does with the desktop session. So `Permission denied (publickey)` from
+every host at once means an empty agent, not a fault on the hosts: check
+`ssh-add -l`, and expect any SSH-driven job to fail once the screen locks.
+
 ## Cross-architecture builds
 
 `boot.binfmt.emulatedSystems` includes `aarch64-linux`, and `nix.settings.extra-platforms`
-lists it too, so Odin can build Thor's closure. This is qemu emulation and
-therefore slow.
+lists it too, so Odin can build aarch64 packages. This is qemu emulation and
+therefore slow, and building Thor's whole closure this way has frozen Odin: hosts
+are built on Heimdall ([deploying](deploying.md#driving-x-nix-from-a-session)).
 
 Note the limits of emulation: it works for *building*, but not for running
 foreign-architecture tools that talk to the host kernel. See the disko
