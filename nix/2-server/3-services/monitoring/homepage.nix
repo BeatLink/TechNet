@@ -20,6 +20,7 @@ let
                 "x-backups"
                 "x-monitor"
                 "x-stream"
+                "x-music"
             ]
     );
 in
@@ -193,6 +194,15 @@ in
                             description = "Private YouTube Client and Sync Server";
                             href = "https://stream.heimdall.technet";
                             siteMonitor = "https://stream.heimdall.technet";
+                            statusStyle = "dot";
+                        };
+                    }
+                    {
+                        "X-Music" = {
+                            icon = "/x-app-icons/x-music.svg";
+                            description = "Music Library, Player and Sync Server";
+                            href = "https://music.heimdall.technet";
+                            siteMonitor = "https://music.heimdall.technet";
                             statusStyle = "dot";
                         };
                     }
