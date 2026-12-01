@@ -57,9 +57,8 @@
         { platform = "web_server"; }
         {
             platform = "esphome";
-            # Migration only: drop the password and allow_plaintext_upload once every device runs firmware that offers encryption.
-            password = "!secret ota_password";
-            encryption.allow_plaintext_upload = true;
+            # An empty block is load-bearing: it inherits the API encryption key.
+            encryption = { };
         }
     ];
     # Logging and metrics ----------------------------------------------------------------------------------------------------------------------------
