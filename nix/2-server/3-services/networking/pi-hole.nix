@@ -168,8 +168,14 @@
 
                         "162.159.200.1 time.cloudflare.com" # Static IP to break the DNS/NTP circular dependency
                     ];
-                    # Every other name is generated from nginx-vhosts, which emits its own cname per service.
+                    # Services Odin and Ragnarok serve themselves (technet.vhosts); every Heimdall name is generated from nginx-vhosts.
                     cnameRecords = [
+                        "activitywatch.odin.technet,odin.technet"
+                        "syncthing.odin.technet,odin.technet"
+                        "trilium.odin.technet,odin.technet"
+                        "ir-blaster.ragnarok.technet,ragnarok.technet"
+                        "ir-learn.ragnarok.technet,ragnarok.technet"
+                        "syncthing.ragnarok.technet,ragnarok.technet"
                     ];
                     domain = {
                         name = "technet";

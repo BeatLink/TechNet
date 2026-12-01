@@ -1,8 +1,10 @@
 # ActivityWatch ######################################################################################################################################
 #
-# A launcher for Heimdall's ActivityWatch web UI, which shows every monitored host rather than this one alone.
+# A launcher for Heimdall's ActivityWatch web UI, which shows every monitored host rather than this one alone; Odin's own is activitywatch.odin.technet.
 #
 {
+    technet.vhosts.ports.activitywatch = 5600;
+
     home-manager.users.beatlink = {
         home.file = {
             ".local/share/icons/activitywatch.png".source = ./activitywatch.png;
