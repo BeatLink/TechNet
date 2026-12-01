@@ -29,6 +29,8 @@ On the network, but not configured from here:
   and Odin reaches it over adb on a fixed port.
 - **[Loki](docs/smartwatch.md)** — PineTime smart watch, bio-monitor and TechNet
   remote control. Pairs over Bluetooth rather than joining the tunnel.
+- **[Google Glass](docs/glass.md)** — Explorer Edition, rooted on XE24, linked
+  to the phone by GlassLink.
 - **Home automation** — ESPHome lights, sensors, an IR bridge and two smart
   sockets, defined under
   [`esphome/devices`](nix/2-server/3-services/home-automation/esphome/devices)
