@@ -80,9 +80,9 @@ banners off 150 columns, so check them afterwards.
 - A web service on Odin or Ragnarok is named `<name>.<host>.technet` by `technet.vhosts.ports`
   ([`vhosts.nix`](../nix/0-common/1-system/networking/vhosts.nix)): the host's own nginx serves it over HTTPS, and
   Pi-hole needs a `cnameRecords` entry pointing the name at `<host>.technet`. The host's certificate covers
-  `*.<host>.technet` and is signed by the TechNet root CA in XCA. To renew it, sign the `.csr` beside the `.crt`
-  again with "copy extensions from the request" ticked, and export the result as PEM over the `.crt`; the key in
-  the host's `nginx.yaml` stays as it is.
+  `*.<host>.technet` and is signed by the TechNet root CA, whose key is `root_ca_key` in `secrets/admin/ca.yaml`. To
+  renew it, run [`sign-host-certificate.sh`](../scripts/sign-host-certificate.sh) on the `.csr` beside the `.crt`;
+  the key in the host's `nginx.yaml` stays as it is.
 
 ## Secrets
 
