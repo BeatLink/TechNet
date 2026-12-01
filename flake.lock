@@ -1751,11 +1751,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1796117048,
-        "narHash": "sha256-7GpoXpm9HxlYIE15UcMT9el333wQR4A6eGACOKKdkjY=",
+        "lastModified": 1796132404,
+        "narHash": "sha256-WjpWnoe8OYnqePYZ7asRt6uDqxn9O+ekI3WzuKWzXvs=",
         "owner": "x-tech-laboratories",
         "repo": "X-Nix",
-        "rev": "614efc488215789f74ee6bde1da09355f070074a",
+        "rev": "4588abf787b825c8ba1f4523d3aad0b1bc475415",
         "type": "github"
       },
       "original": {
