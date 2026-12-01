@@ -77,12 +77,6 @@
         port = 8384;
     };
 
-    # Odin and Ragnarok serve their own GUIs (technet.vhosts); only the names live here, since Pi-hole is the fleet's resolver.
-    services.pihole-ftl.settings.dns.cnameRecords = [
-        "syncthing.odin.technet,odin.technet"
-        "syncthing.ragnarok.technet,ragnarok.technet"
-    ];
-
     systemd.services.syncthing-api-key = {
         description = "Apply Syncthing's API key from sops";
         after = [ "syncthing-init.service" ];
