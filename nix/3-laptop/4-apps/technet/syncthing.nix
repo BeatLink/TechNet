@@ -39,10 +39,7 @@
 
     syncthing-mesh.self = "Odin";
 
-    technet.vhosts = {
-        certificate = ./odin.technet.crt;
-        ports.syncthing = 8384;
-    };
+    technet.vhosts.ports.syncthing = 8384;
 
     home-manager.users.beatlink =
         { lib, pkgs, ... }:

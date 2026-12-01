@@ -90,10 +90,7 @@
 
         # Web Interface ##############################################################################################################################
         {
-            technet.vhosts = {
-                certificate = ./ragnarok.technet.crt;
-                ports.syncthing = 8384;
-            };
+            technet.vhosts.ports.syncthing = 8384;
 
             services.syncthing.settings.gui.user = "beatlink";
         }

@@ -22,7 +22,6 @@
             443 # Nginx Services (HTTPS)
         ];
     };
-    technet.vhosts.certificate = ./heimdall.technet.crt;
     sops.secrets.https_certificate_key = {
         sopsFile = "${config.technet.secrets.path}/nginx.yaml";
         owner = "nginx";
