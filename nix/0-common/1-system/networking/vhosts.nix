@@ -1,7 +1,7 @@
 # Host Vhosts ########################################################################################################################################
 #
 # Names the web services a host runs itself as <name>.<host>.technet, served over HTTPS by a local nginx and proxied to loopback.
-# The certificate must cover *.<host>.technet; its key is `https_certificate_key` in the host's nginx.yaml.
+# The certificate is https-certificate.crt in the host's secrets directory and must cover *.<host>.technet; its key is in nginx.yaml there.
 #
 
 {
@@ -17,6 +17,8 @@ in
     options.technet.vhosts = {
         certificate = lib.mkOption {
             type = lib.types.path;
+            default = "${config.technet.secrets.path}/https-certificate.crt";
+            defaultText = lib.literalExpression ''"''${config.technet.secrets.path}/https-certificate.crt"'';
             description = "PEM certificate for *.<host>.technet, signed by the TechNet root CA.";
         };
 

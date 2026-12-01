@@ -2,12 +2,12 @@
 # Signs a certificate request with the TechNet root CA and writes the certificate beside it, as <request>.crt for a
 # year. The CA key is piped from secrets/admin/ca.yaml straight into openssl and is never printed or written to disk.
 #
-# Usage, from the repository's root: scripts/sign-host-certificate.sh <request.csr>
+# Usage, from the repository's root: scripts/sign-host-certificate.sh <request.csr>, such as secrets/3-laptop/https-certificate.csr
 
 set -euo pipefail
 
 request=${1:?usage: scripts/sign-host-certificate.sh <request.csr>}
-ca=${TECHNET_CA_CERTIFICATE:-nix/0-common/1-system/security/technet-root-ca.crt}
+ca=${TECHNET_CA_CERTIFICATE:-secrets/0-common/technet-root-ca.crt}
 ca_key=secrets/admin/ca.yaml
 certificate=${request%.csr}.crt
 
