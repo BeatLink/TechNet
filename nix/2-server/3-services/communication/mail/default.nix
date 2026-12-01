@@ -267,14 +267,14 @@ in
             services.nginx.streamConfig = ''
                 server {
                     listen 993 ssl;
-                    ssl_certificate ${config.sops.secrets.https_certificate.path};
+                    ssl_certificate ${config.technet.vhosts.certificate};
                     ssl_certificate_key ${config.sops.secrets.https_certificate_key.path};
                     proxy_pass 127.0.0.1:${toString imap_port};
                 }
 
                 server {
                     listen 465 ssl;
-                    ssl_certificate ${config.sops.secrets.https_certificate.path};
+                    ssl_certificate ${config.technet.vhosts.certificate};
                     ssl_certificate_key ${config.sops.secrets.https_certificate_key.path};
                     proxy_pass 127.0.0.1:${toString submission_port};
                 }
@@ -302,7 +302,7 @@ in
                 forceSSL = false;
                 enableACME = false;
                 addSSL = true;
-                sslCertificate = config.sops.secrets.https_certificate.path;
+                sslCertificate = config.technet.vhosts.certificate;
                 sslCertificateKey = config.sops.secrets.https_certificate_key.path;
                 # The Roundcube module's Cache-Control here would otherwise drop the HSTS header nginx.nix sets for the whole http block
                 locations."/".extraConfig = "add_header_inherit merge;";

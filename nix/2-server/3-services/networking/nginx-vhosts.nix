@@ -48,7 +48,7 @@ in
             {
                 serverName = svc.domain;
                 addSSL = true;
-                sslCertificate = config.sops.secrets."https_certificate".path;
+                sslCertificate = config.technet.vhosts.certificate;
                 sslCertificateKey = config.sops.secrets."https_certificate_key".path;
                 locations."/" = {
                     proxyPass = "http://${svc.host}:${toString svc.port}";
