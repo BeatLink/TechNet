@@ -48,7 +48,10 @@ in
                     forceSSL = true;
                     sslCertificate = cfg.certificate;
                     sslCertificateKey = config.sops.secrets.https_certificate_key.path;
-                    locations."/".proxyPass = "http://127.0.0.1:${toString port}";
+                    locations."/" = {
+                        proxyPass = "http://127.0.0.1:${toString port}";
+                        proxyWebsockets = true;
+                    };
                 }
             ) cfg.ports;
         };

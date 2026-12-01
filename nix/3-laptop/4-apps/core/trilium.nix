@@ -19,6 +19,8 @@ in
         socket = "$HOME/.config/trilium-37840/SingletonSocket";
     };
 
+    technet.vhosts.ports.trilium = 37840;
+
     home-manager.users.beatlink.home = {
         packages = [ trilium-desktop ];
         persistence."/Storage/Apps/Core/Trilium" = {
