@@ -72,7 +72,7 @@ and the whole `/Storage/PhoneApps` tree has no `.config` in its paths at all.
   drop `/Storage/Files/Music` (14G), `Videos` (15G) and `Sounds` (30G) — 59G that exists nowhere
   else.
 - **`vm-container-files` was turned off everywhere,** including on Ragnarok where it had been on.
-  `/Storage/System/LibVirt` holds 72K, so there are no VM disks for it to catch; what it actually
+  `/Storage/Apps/System/LibVirt` holds 72K, so there are no VM disks for it to catch; what it actually
   excluded was the 11G of ISOs, and any other `.iso` on the pool. Ragnarok had been silently
   skipping those.
 - **`/Storage/Files/Projects/3ptech/Sysadmin Knowledgebase`** (59G) is not regenerable and is kept.

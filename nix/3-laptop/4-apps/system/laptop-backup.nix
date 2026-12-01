@@ -21,7 +21,7 @@
         # Restore Canary #############################################################################################################################
         {
             # X-Backups restores this file from the newest archive and compares it with the live one, so its content must never change.
-            systemd.tmpfiles.settings."Vigil-Canary"."/Storage/System/.vigil-canary".f = {
+            systemd.tmpfiles.settings."Vigil-Canary"."/Storage/Apps/.vigil-canary".f = {
                 user = "root";
                 group = "root";
                 mode = "0644";

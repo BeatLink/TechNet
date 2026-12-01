@@ -1,7 +1,7 @@
 {
     virtualisation.libvirtd.enable = true;
     programs.virt-manager.enable = true;
-    environment.persistence."/Storage/System/LibVirt" = {
+    environment.persistence."/Storage/Apps/System/LibVirt" = {
         directories = [
 
             {

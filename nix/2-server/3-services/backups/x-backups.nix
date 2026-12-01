@@ -94,7 +94,7 @@ let
         host = "odin.technet";
         # All of /Storage, which Vorta used to back up.
         source_paths = [ "/Storage" ];
-        canary_path = "/Storage/System/.vigil-canary";
+        canary_path = "/Storage/Apps/.vigil-canary";
         keep_hourly = 24;
         keep_daily = 7;
         keep_weekly = 4;
