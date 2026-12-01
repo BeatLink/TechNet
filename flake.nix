@@ -62,7 +62,7 @@
             flake = false;
         };
         x-music = {
-            url = "github:x-tech-laboratories/X-Music";
+            url = "github:x-tech-laboratories/X-Music?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         x-tasks = {
