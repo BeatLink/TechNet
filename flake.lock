@@ -374,11 +374,11 @@
         "systems": "systems_13"
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
         "type": "github"
       },
       "original": {
@@ -1225,11 +1225,11 @@
     },
     "systems_13": {
       "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
         "owner": "nix-systems",
         "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
         "type": "github"
       },
       "original": {
@@ -1477,6 +1477,21 @@
         "type": "github"
       }
     },
+    "x-app_10": {
+      "locked": {
+        "lastModified": 1796111174,
+        "narHash": "sha256-ZvwRlt6qz9JogcvDfdfTf1MxEeyzGt8OxFgT7FE/z4k=",
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "rev": "01405fed1824d8e45096c5d8f3823bdf259666c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "type": "github"
+      }
+    },
     "x-app_2": {
       "locked": {
         "lastModified": 1796132945,
@@ -1554,6 +1569,21 @@
     },
     "x-app_7": {
       "locked": {
+        "lastModified": 1796113047,
+        "narHash": "sha256-tbjRXIsAKCmhHpmkmPus4hMMprgIhgBwmTGMRyZkvk0=",
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "rev": "4b931a241b5e51fe1da2650128b84a7a543a9671",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "type": "github"
+      }
+    },
+    "x-app_8": {
+      "locked": {
         "lastModified": 1795959003,
         "narHash": "sha256-SVfuUPXeCwpB7bfp0a3qtgZ//M6HPPG+EJZqvpHLtUs=",
         "owner": "x-tech-laboratories",
@@ -1567,28 +1597,13 @@
         "type": "github"
       }
     },
-    "x-app_8": {
+    "x-app_9": {
       "locked": {
         "lastModified": 1795902993,
         "narHash": "sha256-wC8RfCAyEam/78yQarpo1SCXoEDKfrHvaG7/cn/ZYuY=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
         "rev": "223f16085a2379804be5fd8d6a32336767466a31",
-        "type": "github"
-      },
-      "original": {
-        "owner": "x-tech-laboratories",
-        "repo": "X-App",
-        "type": "github"
-      }
-    },
-    "x-app_9": {
-      "locked": {
-        "lastModified": 1796111174,
-        "narHash": "sha256-ZvwRlt6qz9JogcvDfdfTf1MxEeyzGt8OxFgT7FE/z4k=",
-        "owner": "x-tech-laboratories",
-        "repo": "X-App",
-        "rev": "01405fed1824d8e45096c5d8f3823bdf259666c8",
         "type": "github"
       },
       "original": {
@@ -1725,17 +1740,20 @@
         "flake-utils": "flake-utils_12",
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "x-app": "x-app_7"
       },
       "locked": {
-        "lastModified": 1795860254,
-        "narHash": "sha256-PSJU0Au4t+BpE+Hb4MA2wHVv14aCgKMbQHVZ6pQGcNI=",
+        "dir": "nix",
+        "lastModified": 1796149114,
+        "narHash": "sha256-7KpL6eGSsAnvt/Upyl/hvDecnB7aupVyr1jT18rIK6o=",
         "owner": "x-tech-laboratories",
         "repo": "X-Music",
-        "rev": "181f075804bc0284e33300f5d3f3b5d2ee113ba6",
+        "rev": "c140abc3b8ae302022d05c06b0b5b3ba9cced9d0",
         "type": "github"
       },
       "original": {
+        "dir": "nix",
         "owner": "x-tech-laboratories",
         "repo": "X-Music",
         "type": "github"
@@ -1747,7 +1765,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "x-app": "x-app_7"
+        "x-app": "x-app_8"
       },
       "locked": {
         "dir": "nix",
@@ -1786,7 +1804,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "x-app": "x-app_8"
+        "x-app": "x-app_9"
       },
       "locked": {
         "dir": "nix",
@@ -1810,7 +1828,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "x-app": "x-app_9",
+        "x-app": "x-app_10",
         "x-webview": "x-webview_4"
       },
       "locked": {
