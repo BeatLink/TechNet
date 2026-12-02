@@ -167,10 +167,13 @@ architecture note in [thor.md](thor.md#3-run-the-install).
 
 Every MCP server Claude Code uses is declared in
 [`claude-mcp`](../nix/3-laptop/4-apps/programming/claude-mcp/default.nix). Tokens
-live in `secrets/3-laptop/claude-mcp.yaml`, and a sops template linked to
-`/etc/claude-code/managed-mcp.json` fills them in; Claude Code treats that file
-as the only server list, so `claude mcp add` has no effect. Add a token with
-`set-mcp-token <server>` after adding the server to its `APPS`. Trilium's servers
+live in `secrets/3-laptop/claude-mcp.yaml`, and the `claude-mcp-servers` unit
+writes the rendered list over `mcpServers` in `~/.claude/.claude.json` at boot
+and whenever it changes, so a server added with `claude mcp add` is dropped.
+The list is user scope, not `/etc/claude-code/managed-mcp.json`: a managed MCP
+file makes Claude Code refuse `--strict-mcp-config` and `--mcp-config`, which
+every Agent SDK app (Trilium's Claude Agent chat, claude-chat-manager) passes.
+Add a token with `set-mcp-token <server>` after adding the server to its `APPS`. Trilium's servers
 take the raw ETAPI token as `Authorization`, the X-apps `Bearer <token>`.
 
 [`app-slices.nix`](../nix/3-laptop/1-system/app-slices.nix) places desktop apps
