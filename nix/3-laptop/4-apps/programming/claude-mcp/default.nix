@@ -1,9 +1,9 @@
 # Claude MCP #########################################################################################################################################
 #
-# Every MCP server Claude Code connects to, with the API tokens it sends them, rendered from sops into Claude Code's managed MCP file.
+# Every MCP server Claude Code connects to, with the API tokens it sends them, rendered from sops into the user scope of ~/.claude/.claude.json.
 #
-# The managed file is the only server list Claude Code reads, the VS Code extension's bundled CLI included, so a server added with `claude mcp add`
-# is ignored; add it here instead. set-mcp-token stores a token pasted from an app's page in sops and lands it.
+# Hazard: a managed /etc/claude-code/managed-mcp.json makes Claude Code refuse --strict-mcp-config and --mcp-config, which breaks every Agent SDK app.
+# claude-mcp-servers rewrites mcpServers at boot and on every change, so a server added with `claude mcp add` is dropped; add it here instead.
 #
 { config, pkgs, ... }:
 let
@@ -108,8 +108,9 @@ in
             x_tasks_mcp_token.sopsFile = "${config.technet.secrets.path}/codex.yaml";
         };
 
-    sops.templates."claude-managed-mcp.json" = {
+    sops.templates."claude-mcp-servers.json" = {
         owner = "beatlink";
+        restartUnits = [ "claude-mcp-servers.service" ];
         content = builtins.toJSON {
             mcpServers = builtins.mapAttrs (_: server: { type = "http"; } // server) servers;
         };
@@ -136,9 +137,30 @@ in
         install_url = "https://addons.mozilla.org/firefox/downloads/latest/foxmcp/latest.xpi";
     };
 
-    # sops-nix makes no parent folders for a template path, so /etc/claude-code comes from here, linked to the rendered file.
-    environment.etc."claude-code/managed-mcp.json".source =
-        config.sops.templates."claude-managed-mcp.json".path;
+    # Writes the rendered server list over mcpServers in Claude Code's user config, leaving the rest of the file alone.
+    systemd.services.claude-mcp-servers = {
+        wantedBy = [ "multi-user.target" ];
+        unitConfig.RequiresMountsFor = [ "/home/beatlink/.claude" ];
+        serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+            User = "beatlink";
+            UMask = "0077";
+        };
+        path = [
+            pkgs.coreutils
+            pkgs.jq
+        ];
+        script = ''
+            config=/home/beatlink/.claude/.claude.json
+            [ -s "$config" ] || echo '{}' > "$config"
+            next=$(mktemp /home/beatlink/.claude/.claude.json.XXXXXX)
+            jq --slurpfile servers ${
+                config.sops.templates."claude-mcp-servers.json".path
+            } '.mcpServers = $servers[0].mcpServers' "$config" > "$next"
+            mv "$next" "$config"
+        '';
+    };
 
     # npm's tools act on the registry with the token in ~/.npmrc, so every call waits for approval; managed rules outrank any user allow.
     environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
