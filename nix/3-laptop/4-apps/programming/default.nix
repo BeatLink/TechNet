@@ -1,5 +1,6 @@
 {
     imports = [
+        ./antigravity.nix
         ./claude-chat-manager.nix
         ./claude-mcp
         ./claude-desktop.nix
