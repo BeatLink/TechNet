@@ -13,7 +13,8 @@
                 persistence."/Storage/Apps/Programming/Antigravity" = {
                     directories = [
                         ".antigravity-ide"
-                        ".config/Antigravity"
+                        ".config/Antigravity IDE"
+                        ".config/antigravity"
                         ".gemini"
                     ];
                 };
