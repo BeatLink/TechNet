@@ -150,41 +150,7 @@ in
                     owner = "beatlink";
                     restartUnits = [ "${name}-mcp-servers.service" ];
                     content = builtins.toJSON {
-                        mcpServers = builtins.mapAttrs (
-                            _: server:
-                            if client.stripType then builtins.removeAttrs server [ "type" ] else { type = "http"; } // server
-                        ) servers;
-                    };
-                }
-            ) config.technet.mcp.clients
-            // {
-                "mediawiki-mcp.json" = {
-                    owner = "beatlink";
-                    content = builtins.toJSON {
-                        defaultWiki = "www.wikidata.org";
-                        allowWikiManagement = false;
-                        wikis."www.wikidata.org" = {
-                            sitename = "Wikidata";
-                            server = "https://www.wikidata.org";
-                            articlepath = "/wiki";
-                            scriptpath = "/w";
-                            token = config.sops.placeholder.wikidata_mcp_token;
-                        };
-                    };
-                };
-            };
-
-        sops.templates =
-            lib.mapAttrs' (
-                name: client:
-                lib.nameValuePair "${name}-mcp-servers.json" {
-                    owner = "beatlink";
-                    restartUnits = [ "${name}-mcp-servers.service" ];
-                    content = builtins.toJSON {
-                        mcpServers = builtins.mapAttrs (
-                            _: server:
-                            if client.stripType then builtins.removeAttrs server [ "type" ] else { type = "http"; } // server
-                        ) servers;
+                        mcpServers = builtins.mapAttrs (_: server: if client.stripType then builtins.removeAttrs server [ "type" ] else { type = "http"; } // server) servers;
                     };
                 }
             ) config.technet.mcp.clients
@@ -209,75 +175,61 @@ in
         programs.firefox.policies.ExtensionSettings."foxmcp@codemud.org" = {
             installation_mode = "normal_installed";
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/foxmcp/latest.xpi";
+        };
 
-            # Writes the rendered server list over mcpServers in each client's user config, leaving the rest of the file alone.
-            systemd.services = lib.mapAttrs' (
-                name: client:
-                lib.nameValuePair "${name}-mcp-servers" {
-                    wantedBy = [ "multi-user.target" ];
-                    unitConfig.RequiresMountsFor = [ client.mount ];
-                    serviceConfig = {
-                        Type = "oneshot";
-                        RemainAfterExit = true;
-                        User = "beatlink";
-                        UMask = "0077";
-                    };
-                    path = [
-                        pkgs.coreutils
-                        pkgs.jq
-                    ];
-                    script = ''
-                        config=${lib.escapeShellArg client.configPath}
-                        mkdir -p "$(dirname "$config")"
-                        [ -s "$config" ] || echo '{}' > "$config"
-                        next=$(mktemp "$config.XXXXXX")
-                        jq --slurpfile servers ${
-                            config.sops.templates."${name}-mcp-servers.json".path
-                        } '.mcpServers = $servers[0].mcpServers' "$config" > "$next"
-                        mv "$next" "$config"
-                    '';
-                }
-            ) config.technet.mcp.clients;
+        # Writes the rendered server list over mcpServers in each client's user config, leaving the rest of the file alone.
+        systemd.services = lib.mapAttrs' (
+            name: client:
+            lib.nameValuePair "${name}-mcp-servers" {
+                wantedBy = [ "multi-user.target" ];
+                unitConfig.RequiresMountsFor = [ client.mount ];
+                serviceConfig = {
+                    Type = "oneshot";
+                    RemainAfterExit = true;
+                    User = "beatlink";
+                    UMask = "0077";
+                };
+                path = [
+                    pkgs.coreutils
+                    pkgs.jq
+                ];
+                script = ''
+                    config=${lib.escapeShellArg client.configPath}
+                    mkdir -p "$(dirname "$config")"
+                    [ -s "$config" ] || echo '{}' > "$config"
+                    next=$(mktemp "$config.XXXXXX")
+                    jq --slurpfile servers ${config.sops.templates."${name}-mcp-servers.json".path} '.mcpServers = $servers[0].mcpServers' "$config" > "$next"
+                    mv "$next" "$config"
+                '';
+            }
+        ) config.technet.mcp.clients;
 
-            # Writes the rendered server list over mcpServers in each client's user config, leaving the rest of the file alone.
-            systemd.services = lib.mapAttrs' (
-                name: client:
-                lib.nameValuePair "${name}-mcp-servers" {
-                    wantedBy = [ "multi-user.target" ];
-                    unitConfig.RequiresMountsFor = [ client.mount ];
-                    serviceConfig = {
-                        Type = "oneshot";
-                        RemainAfterExit = true;
-                        User = "beatlink";
-                        UMask = "0077";
-                    };
-                    path = [
-                        pkgs.coreutils
-                        pkgs.jq
-                    ];
-                    script = ''
-                        config=${lib.escapeShellArg client.configPath}
-                        mkdir -p "$(dirname "$config")"
-                        [ -s "$config" ] || echo '{}' > "$config"
-                        next=$(mktemp "$config.XXXXXX")
-                        jq --slurpfile servers ${
-                            config.sops.templates."${name}-mcp-servers.json".path
-                        } '.mcpServers = $servers[0].mcpServers' "$config" > "$next"
-                        mv "$next" "$config"
-                    '';
-                }
-            ) config.technet.mcp.clients;
-
-            environment.systemPackages = [
-                (pkgs.writeShellApplication {
-                    name = "set-mcp-token";
-                    runtimeInputs = [
-                        pkgs.git
-                        pkgs.python3
-                        pkgs.sops
-                    ];
-                    text = ''exec python3 ${./set-mcp-token.py} "$@"'';
-                })
+        # npm's tools act on the registry with the token in ~/.npmrc, so every call waits for approval; managed rules outrank any user allow.
+        environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
+            permissions.ask = [
+                "mcp__npm"
+            ]
+            # MediaWiki's reads run freely, but every tool it does not mark read-only waits, so each wiki edit is approved after reading it.
+            ++ map (tool: "mcp__mediawiki__${tool}") [
+                "add-wiki"
+                "create-page"
+                "delete-page"
+                "move-page"
+                "neowiki-create-subject"
+                "neowiki-delete-subject"
+                "neowiki-set-main-subject"
+                "neowiki-update-subject"
+                "oauth-logout"
+                "protect-page"
+                "remove-wiki"
+                "undelete-page"
+                "update-file"
+                "update-file-from-url"
+                "update-page"
+                "upload-file"
+                "upload-file-from-url"
+                "wikibase-add-statement"
+                "wikibase-edit-entity"
             ];
         };
         # A symlink makes Claude Code watch /nix/store and balloon to gigabytes on every store change (anthropics/claude-code#98701).
