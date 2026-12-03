@@ -1,4 +1,10 @@
 {
+    technet.mcp.clients.antigravity = {
+        mount = "/home/beatlink/.gemini";
+        configPath = "/home/beatlink/.gemini/config/mcp_config.json";
+        stripType = true;
+    };
+
     home-manager.users.beatlink =
         { pkgs, ... }:
         {
