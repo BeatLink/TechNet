@@ -5,7 +5,12 @@
 # Hazard: a managed /etc/claude-code/managed-mcp.json makes Claude Code refuse --strict-mcp-config and --mcp-config, which breaks every Agent SDK app.
 # claude-mcp-servers rewrites mcpServers at boot and on every change, so a server added with `claude mcp add` is dropped; add it here instead.
 #
-{ config, pkgs, ... }:
+{
+    config,
+    lib,
+    pkgs,
+    ...
+}:
 let
     tokens = [
         "x_nix_mcp_token"
@@ -96,112 +101,155 @@ let
     };
 in
 {
-    sops.secrets =
-        builtins.listToAttrs (
-            map (token: {
-                name = token;
-                value.sopsFile = "${config.technet.secrets.path}/claude-mcp.yaml";
-            }) tokens
-        )
-        // {
-            # Saved by scripts/set-codex-api-key.sh beside CODEX's keys; Claude Code's own, not CODEX's
-            x_tasks_mcp_token.sopsFile = "${config.technet.secrets.path}/codex.yaml";
-        };
-
-    sops.templates."claude-mcp-servers.json" = {
-        owner = "beatlink";
-        restartUnits = [ "claude-mcp-servers.service" ];
-        content = builtins.toJSON {
-            mcpServers = builtins.mapAttrs (_: server: { type = "http"; } // server) servers;
-        };
+    options.technet.mcp.clients = lib.mkOption {
+        type = lib.types.attrsOf (
+            lib.types.submodule {
+                options = {
+                    mount = lib.mkOption {
+                        type = lib.types.str;
+                        description = "Persisted mount path required before writing the MCP config.";
+                    };
+                    configPath = lib.mkOption {
+                        type = lib.types.str;
+                        description = "Target JSON file whose mcpServers key is managed.";
+                    };
+                    stripType = lib.mkOption {
+                        type = lib.types.bool;
+                        default = false;
+                        description = "Whether to drop the transport type field instead of defaulting HTTP servers to http.";
+                    };
+                };
+            }
+        );
+        default = { };
+        description = "MCP client configs whose mcpServers key is populated from the shared server list.";
     };
 
-    sops.templates."mediawiki-mcp.json" = {
-        owner = "beatlink";
-        content = builtins.toJSON {
-            defaultWiki = "www.wikidata.org";
-            allowWikiManagement = false;
-            wikis."www.wikidata.org" = {
-                sitename = "Wikidata";
-                server = "https://www.wikidata.org";
-                articlepath = "/wiki";
-                scriptpath = "/w";
-                token = config.sops.placeholder.wikidata_mcp_token;
+    config = {
+        technet.mcp.clients.claude = {
+            mount = "/home/beatlink/.claude";
+            configPath = "/home/beatlink/.claude/.claude.json";
+        };
+
+        sops.secrets =
+            builtins.listToAttrs (
+                map (token: {
+                    name = token;
+                    value.sopsFile = "${config.technet.secrets.path}/claude-mcp.yaml";
+                }) tokens
+            )
+            // {
+                # Saved by scripts/set-codex-api-key.sh beside CODEX's keys; Claude Code's own, not CODEX's
+                x_tasks_mcp_token.sopsFile = "${config.technet.secrets.path}/codex.yaml";
             };
+
+        sops.templates =
+            lib.mapAttrs' (
+                name: client:
+                lib.nameValuePair "${name}-mcp-servers.json" {
+                    owner = "beatlink";
+                    restartUnits = [ "${name}-mcp-servers.service" ];
+                    content = builtins.toJSON {
+                        mcpServers = builtins.mapAttrs (
+                            _: server:
+                            if client.stripType then builtins.removeAttrs server [ "type" ] else { type = "http"; } // server
+                        ) servers;
+                    };
+                }
+            ) config.technet.mcp.clients
+            // {
+                "mediawiki-mcp.json" = {
+                    owner = "beatlink";
+                    content = builtins.toJSON {
+                        defaultWiki = "www.wikidata.org";
+                        allowWikiManagement = false;
+                        wikis."www.wikidata.org" = {
+                            sitename = "Wikidata";
+                            server = "https://www.wikidata.org";
+                            articlepath = "/wiki";
+                            scriptpath = "/w";
+                            token = config.sops.placeholder.wikidata_mcp_token;
+                        };
+                    };
+                };
+            };
+
+        # The add-on half of FoxMCP. Firefox updates it from AMO; keep the server pin above on a version whose protocol matches.
+        programs.firefox.policies.ExtensionSettings."foxmcp@codemud.org" = {
+            installation_mode = "normal_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/foxmcp/latest.xpi";
         };
-    };
 
-    # The add-on half of FoxMCP. Firefox updates it from AMO; keep the server pin above on a version whose protocol matches.
-    programs.firefox.policies.ExtensionSettings."foxmcp@codemud.org" = {
-        installation_mode = "normal_installed";
-        install_url = "https://addons.mozilla.org/firefox/downloads/latest/foxmcp/latest.xpi";
-    };
+        # Writes the rendered server list over mcpServers in each client's user config, leaving the rest of the file alone.
+        systemd.services = lib.mapAttrs' (
+            name: client:
+            lib.nameValuePair "${name}-mcp-servers" {
+                wantedBy = [ "multi-user.target" ];
+                unitConfig.RequiresMountsFor = [ client.mount ];
+                serviceConfig = {
+                    Type = "oneshot";
+                    RemainAfterExit = true;
+                    User = "beatlink";
+                    UMask = "0077";
+                };
+                path = [
+                    pkgs.coreutils
+                    pkgs.jq
+                ];
+                script = ''
+                    config=${lib.escapeShellArg client.configPath}
+                    mkdir -p "$(dirname "$config")"
+                    [ -s "$config" ] || echo '{}' > "$config"
+                    next=$(mktemp "$config.XXXXXX")
+                    jq --slurpfile servers ${
+                        config.sops.templates."${name}-mcp-servers.json".path
+                    } '.mcpServers = $servers[0].mcpServers' "$config" > "$next"
+                    mv "$next" "$config"
+                '';
+            }
+        ) config.technet.mcp.clients;
 
-    # Writes the rendered server list over mcpServers in Claude Code's user config, leaving the rest of the file alone.
-    systemd.services.claude-mcp-servers = {
-        wantedBy = [ "multi-user.target" ];
-        unitConfig.RequiresMountsFor = [ "/home/beatlink/.claude" ];
-        serviceConfig = {
-            Type = "oneshot";
-            RemainAfterExit = true;
-            User = "beatlink";
-            UMask = "0077";
-        };
-        path = [
-            pkgs.coreutils
-            pkgs.jq
-        ];
-        script = ''
-            config=/home/beatlink/.claude/.claude.json
-            [ -s "$config" ] || echo '{}' > "$config"
-            next=$(mktemp /home/beatlink/.claude/.claude.json.XXXXXX)
-            jq --slurpfile servers ${
-                config.sops.templates."claude-mcp-servers.json".path
-            } '.mcpServers = $servers[0].mcpServers' "$config" > "$next"
-            mv "$next" "$config"
-        '';
-    };
-
-    # npm's tools act on the registry with the token in ~/.npmrc, so every call waits for approval; managed rules outrank any user allow.
-    environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
-        permissions.ask = [
-            "mcp__npm"
-        ]
-        # MediaWiki's reads run freely, but every tool it does not mark read-only waits, so each wiki edit is approved after reading it.
-        ++ map (tool: "mcp__mediawiki__${tool}") [
-            "add-wiki"
-            "create-page"
-            "delete-page"
-            "move-page"
-            "neowiki-create-subject"
-            "neowiki-delete-subject"
-            "neowiki-set-main-subject"
-            "neowiki-update-subject"
-            "oauth-logout"
-            "protect-page"
-            "remove-wiki"
-            "undelete-page"
-            "update-file"
-            "update-file-from-url"
-            "update-page"
-            "upload-file"
-            "upload-file-from-url"
-            "wikibase-add-statement"
-            "wikibase-edit-entity"
-        ];
-    };
-    # A symlink makes Claude Code watch /nix/store and balloon to gigabytes on every store change (anthropics/claude-code#98701).
-    environment.etc."claude-code/managed-settings.json".mode = "0444";
-
-    environment.systemPackages = [
-        (pkgs.writeShellApplication {
-            name = "set-mcp-token";
-            runtimeInputs = [
-                pkgs.git
-                pkgs.python3
-                pkgs.sops
+        # npm's tools act on the registry with the token in ~/.npmrc, so every call waits for approval; managed rules outrank any user allow.
+        environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
+            permissions.ask = [
+                "mcp__npm"
+            ]
+            # MediaWiki's reads run freely, but every tool it does not mark read-only waits, so each wiki edit is approved after reading it.
+            ++ map (tool: "mcp__mediawiki__${tool}") [
+                "add-wiki"
+                "create-page"
+                "delete-page"
+                "move-page"
+                "neowiki-create-subject"
+                "neowiki-delete-subject"
+                "neowiki-set-main-subject"
+                "neowiki-update-subject"
+                "oauth-logout"
+                "protect-page"
+                "remove-wiki"
+                "undelete-page"
+                "update-file"
+                "update-file-from-url"
+                "update-page"
+                "upload-file"
+                "upload-file-from-url"
+                "wikibase-add-statement"
+                "wikibase-edit-entity"
             ];
-            text = ''exec python3 ${./set-mcp-token.py} "$@"'';
-        })
-    ];
+        };
+        # A symlink makes Claude Code watch /nix/store and balloon to gigabytes on every store change (anthropics/claude-code#98701).
+        environment.etc."claude-code/managed-settings.json".mode = "0444";
+
+        environment.systemPackages = [
+            (pkgs.writeShellApplication {
+                name = "set-mcp-token";
+                runtimeInputs = [
+                    pkgs.git
+                    pkgs.python3
+                    pkgs.sops
+                ];
+                text = ''exec python3 ${./set-mcp-token.py} "$@"'';
+            })
+        ];
+    };
 }

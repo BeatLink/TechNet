@@ -170,6 +170,9 @@ Every MCP server Claude Code uses is declared in
 live in `secrets/3-laptop/claude-mcp.yaml`, and the `claude-mcp-servers` unit
 writes the rendered list over `mcpServers` in `~/.claude/.claude.json` at boot
 and whenever it changes, so a server added with `claude mcp add` is dropped.
+[`antigravity.nix`](../nix/3-laptop/4-apps/programming/antigravity.nix) registers
+Antigravity as a second `technet.mcp.clients` target so `antigravity-mcp-servers`
+writes the same servers (with `type` stripped) into `~/.gemini/config/mcp_config.json`.
 The list is user scope, not `/etc/claude-code/managed-mcp.json`: a managed MCP
 file makes Claude Code refuse `--strict-mcp-config` and `--mcp-config`, which
 every Agent SDK app (Trilium's Claude Agent chat, claude-chat-manager) passes.
