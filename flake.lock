@@ -198,11 +198,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1796156212,
-        "narHash": "sha256-0IS4gxCEJdBs3s/Cm7W+1PLkwXupT4aGzCxJkgldweU=",
+        "lastModified": 1796275832,
+        "narHash": "sha256-t6JEk2SyINDk/0dApoTRCRoTX7KI66ei2CPjW7gPkOI=",
         "owner": "x-tech-laboratories",
         "repo": "CODEX",
-        "rev": "1ffd4e4d36e131c6407e1e187a287bd1affc4310",
+        "rev": "36d5c63b3c33c4ddbb0a19d2e50371636e5df510",
         "type": "github"
       },
       "original": {
@@ -649,11 +649,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796230872,
-        "narHash": "sha256-9a7gXi6n3D0sDrTLAxe7nPuGnORAJLEUD5RdYAnQaIs=",
+        "lastModified": 1796271879,
+        "narHash": "sha256-6Z1TGu7XPMSZEXnRZM9VyoWw6y3qiJp6RNUXbZVXj48=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "143473a3f5ea6e53c3b3160ea2fa1bf0d57c2440",
+        "rev": "2804134ce5809d705ea299e4f98ad4552b065788",
         "type": "github"
       },
       "original": {
