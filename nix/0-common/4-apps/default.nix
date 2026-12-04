@@ -1,7 +1,6 @@
 {
     imports = [
         ./tools
-        ./system
         ./technet
     ];
 }

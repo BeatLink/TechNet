@@ -4,7 +4,7 @@
 # service status and backup health from the TechNet hosts.
 #
 # Heimdall, Odin, Ragnarok and Thor are reached through the X-Monitor agent: each
-# runs `x-monitor-agent` (nix/0-common/3-services/x-monitor-agent.nix), which dials out
+# runs `x-monitor-agent` (nix/5-modules/services/x-monitor.nix), which dials out
 # to this host and holds one WebSocket open. Monitors name their host with
 # `agent = "<id>"`. Nothing about a monitor's commands changes — the agent runs
 # the same shell the SSH transport carried — but there is no per-host session

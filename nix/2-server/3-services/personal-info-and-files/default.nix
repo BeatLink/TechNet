@@ -3,7 +3,6 @@
         ./activitywatch.nix
         ./blockurl.nix
         ./radicale.nix
-        ./syncthing.nix
         ./trilium.nix
         ./x-budget.nix
         ./x-fitness.nix

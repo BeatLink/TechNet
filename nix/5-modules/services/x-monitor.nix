@@ -21,17 +21,7 @@
     ...
 }:
 let
-    agentHosts = [
-        "Heimdall"
-        "Odin"
-        "Ragnarok"
-        "Thor"
-    ];
-    host = config.networking.hostName;
-    agentId = lib.toLower host;
-
-    # Heimdall runs the X-Monitor server itself, so its own agent takes the short way round rather than depending on WireGuard being up to monitor itself.
-    server = if host == "Heimdall" then "127.0.0.1" else "heimdall.technet";
+    cfg = config.technet.services.xMonitor;
 
     # A borg poll carries its deadline inside the sudo, so sudo matches `timeout` rather than `borg` and the plain borg rule below never fires. One spec
     # per digit count, because a `*` in place of the seconds would span the space after them and let any command follow.
@@ -55,12 +45,28 @@ in
 {
     imports = [ inputs.x-monitor.nixosModules.agent ];
 
+    options.technet.services.xMonitor = {
+        agent = {
+            enable = lib.mkEnableOption "the X-Monitor agent, which runs X-Monitor's monitors on this host";
+
+            url = lib.mkOption {
+                type = lib.types.str;
+                default = "ws://heimdall.technet:9611/api/agent/ws";
+                description = "WebSocket URL of the X-Monitor server's agent endpoint.";
+            };
+
+            desktop.enable = lib.mkEnableOption "the desktop agent, which shows X-Monitor's notifications on this host's desktop";
+        };
+
+        access.enable = lib.mkEnableOption "the x-monitor-access SSH fallback login and the sudo rules both X-Monitor transports run under";
+    };
+
     config = lib.mkMerge [
 
         # Agent ######################################################################################################################################
-        (lib.mkIf (builtins.elem host agentHosts) {
+        (lib.mkIf cfg.agent.enable {
 
-            # The agent's private signing key, held only by this host; Heimdall checks it against the public key listed in x-monitor.nix.
+            # The agent's private signing key, held only by this host; the X-Monitor server checks it against the public key it lists.
             sops.secrets.x_monitor_agent_key = {
                 sopsFile = "${config.technet.secrets.path}/x-monitor-agent.yaml";
                 owner = "x-monitor-agent";
@@ -68,8 +74,8 @@ in
 
             services.x-monitor-agent = {
                 enable = true;
-                url = "ws://${server}:9611/api/agent/ws";
-                id = agentId;
+                inherit (cfg.agent) url;
+                id = lib.toLower config.networking.hostName;
                 keyFile = config.sops.secrets.x_monitor_agent_key.path;
 
                 # Same memberships `x-monitor-access` holds, since the monitors run the same commands: borg repo reads for backup health, and the journal for
@@ -91,14 +97,14 @@ in
             };
 
             # Desktop Notifications ##################################################################################################################
-            sops.secrets.x_monitor_agent_desktop_key = lib.mkIf (host == "Odin") {
+            sops.secrets.x_monitor_agent_desktop_key = lib.mkIf cfg.agent.desktop.enable {
                 sopsFile = "${config.technet.secrets.path}/x-monitor-agent.yaml";
                 owner = "beatlink";
             };
 
-            services.x-monitor-agent.desktop = lib.mkIf (host == "Odin") {
+            services.x-monitor-agent.desktop = lib.mkIf cfg.agent.desktop.enable {
                 enable = true;
-                id = "odin-desktop";
+                id = "${lib.toLower config.networking.hostName}-desktop";
                 keyFile = config.sops.secrets.x_monitor_agent_desktop_key.path;
             };
 
@@ -119,7 +125,7 @@ in
         })
 
         # Sleep Inhibitor ############################################################################################################################
-        (lib.mkIf (builtins.elem host agentHosts) {
+        (lib.mkIf cfg.agent.enable {
             security.polkit.extraConfig = ''
                 polkit.addRule(function (action, subject) {
                     if ((action.id == "org.freedesktop.login1.inhibit-block-sleep" ||
@@ -132,7 +138,7 @@ in
         })
 
         # SSH Fallback Login #########################################################################################################################
-        {
+        (lib.mkIf cfg.access.enable {
             users = {
                 groups."x-monitor-access" = { };
 
@@ -154,10 +160,10 @@ in
                     ];
                 };
             };
-        }
+        })
 
         # Sudo Scope #################################################################################################################################
-        {
+        (lib.mkIf cfg.access.enable {
             security.sudo.extraRules = [
                 {
                     users = [
@@ -222,6 +228,6 @@ in
                     ++ borgDeadlineRules;
                 }
             ];
-        }
+        })
     ];
 }

@@ -1,0 +1,71 @@
+# Ragnarok's Syncthing: where the data lives, versioning, and scan scheduling for the shingled backup drive.
+# Versioning is the reason this host runs Syncthing at all: it is a second backup tier that catches a delete or overwrite as a peer propagates it,
+# where borg would only have the previous scheduled snapshot.
+
+{ ... }:
+{
+    technet.services.syncthing = {
+        enable = true;
+
+        # This host is a backup tier, not a source: receiveonly keeps a local deletion, such as clearing a file the scrub found corrupt, off the mesh
+        defaultType = "receiveonly";
+
+        folderOptions = {
+            versioning = {
+                type = "staggered";
+                params = {
+                    cleanInterval = "3600";
+                    maxAge = "0"; # Never expire a version by age; watch btrfs filesystem usage /Storage rather than assuming it stays small
+                };
+            };
+
+            # Parallel hashers and copiers on the shingled backup drive turn into seeks, so scanning is scheduled and each pool kept to one.
+            rescanIntervalS = 86400;
+            fsWatcherEnabled = true;
+            fsWatcherDelayS = 60;
+            hashers = 1;
+            copiers = 1;
+            copyRangeMethod = "copy_file_range"; # btrfs clones the extents instead of copying the data
+            caseSensitiveFS = true; # btrfs has no case-insensitive mode, so Syncthing's case-conflict checks are skipped
+        };
+    };
+
+    services.syncthing.settings.options = {
+        maxConcurrentIncomingRequestKiB = 32768;
+        progressUpdateIntervalS = 30;
+    };
+
+    # Syncthing creates these directories itself but not their parents, so without the tmpfiles rules the first start dies on mkdir
+    services.syncthing = {
+        databaseDir = "/var/lib/syncthing-database";
+        dataDir = "/Storage/Services/Syncthing/Data";
+        configDir = "/Storage/Services/Syncthing/Config";
+    };
+
+    # The index is SQLite rewriting scattered 4K pages, which the backup drive's dup profile writes twice and its shingled bands turn into
+    # band rewrites; on the root SSD each page is one small write. Derived data, but rebuilding it means rehashing every folder, so it is
+    # persisted rather than left on the wiped root.
+    environment.persistence."/persistent".directories = [
+        {
+            directory = "/var/lib/syncthing-database";
+            user = "beatlink";
+            group = "beatlink";
+            mode = "0700";
+        }
+    ];
+
+    systemd.tmpfiles.settings."Syncthing" = {
+        "/Storage/Services".d = {
+            user = "beatlink";
+            group = "beatlink";
+            mode = "0755";
+        };
+        "/Storage/Services/Syncthing".d = {
+            user = "beatlink";
+            group = "beatlink";
+            mode = "0755";
+        };
+    };
+
+    technet.vhosts.ports.syncthing = 8384;
+}

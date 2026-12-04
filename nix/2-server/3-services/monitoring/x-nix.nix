@@ -2,7 +2,7 @@
 #
 # The NixOS deployment portal at nix.heimdall.technet, which runs the whole fleet's NixOS upkeep: it updates the flake, and the TechNet cache evaluates
 # and builds every host's closure nightly on Heimdall, and pushes it to Attic, and each host switches once it drifts.
-# Every host, Heimdall included, is switched by its own X-Nix agent (x-nix-agent.nix), fetching what Heimdall built and pushed to the cache;
+# Every host, Heimdall included, is switched by its own X-Nix agent (nix/5-modules/services/x-nix.nix), fetching what Heimdall built and pushed to the cache;
 # Heimdall's agent dials X-Nix on the same machine, so the server answering the web runs nothing as root. The agent module carries the sudo rules.
 #
 {
@@ -68,7 +68,7 @@ in
 
     sops.secrets.x_nix_password_hash.sopsFile = "${config.technet.secrets.path}/x-nix.yaml";
 
-    # The key X-Nix signs its login challenge and every message to the agents with, whose public half the agents list in x-nix-agent.nix.
+    # The key X-Nix signs its login challenge and every message to the agents with, whose public half the agents list in nix/5-modules/services/x-nix.nix.
     sops.secrets.x_nix_server_key.sopsFile = "${config.technet.secrets.path}/x-nix-server-key.yaml";
 
     # Write deploy key on the TechNet repo that Update Flake pushes the new lock with, as Heimdall's agent runs it.

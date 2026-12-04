@@ -121,14 +121,14 @@ in
             let
                 # The same settings as Odin's instance, plus the in-window file picker, because there is no portal on this host to draw a dialog with
                 thorSettings = (pkgs.formats.json { }).generate "vscode-user-settings-thor" (
-                    config.technet.vscodium.userSettings
+                    config.technet.apps.programming.vscodium.userSettings
                     // {
                         "files.simpleDialog.enable" = true;
                     }
                 );
             in
             {
-                technet.vscodium.enable = true; # Extensions and this host's own settings, from the module Odin shares
+                technet.apps.programming.vscodium.enable = true; # Extensions and this host's own settings, from the module Odin shares
                 environment.systemPackages = [ pkgs.vscodium ];
 
                 systemd.tmpfiles.settings.PhoneApps =

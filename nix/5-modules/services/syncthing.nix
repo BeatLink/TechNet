@@ -6,8 +6,8 @@
 # The folder set and the tuning that has to agree on every peer live here rather than in each host's own syncthing module, because they
 # are one shared contract: a folder id, a sync type or a set of ignore patterns that differs between two peers does not fail at build
 # time, it fails at runtime as a folder that will not settle. Peers and their folders come from each host's identity (syncthing.id,
-# syncthing.folders), so the peer list and every folder's device list are derived. Each host sets `technet.services.syncthing.self` to
-# its own device name and reads `technet.services.syncthing.settings` into `services.syncthing.settings`.
+# syncthing.folders), so the peer list and every folder's device list are derived. `enable` runs Syncthing as beatlink's system service
+# with its keys from sops and this mesh's settings; a Home Manager host reads `technet.services.syncthing.settings` into its user unit.
 #
 # ThorX is the Android phone, at thorx.technet / 10.100.100.5. Its Syncthing is configured on the device rather than through Nix, so it
 # has only an identity (nix/1-hosts/ThorX/identity.nix) and no system.
@@ -132,9 +132,19 @@ let
 in
 {
     options.technet.services.syncthing = {
+        enable = lib.mkEnableOption "Syncthing as a system service in the mesh, with its keys from sops";
+
         self = lib.mkOption {
             type = lib.types.enum allPeers;
+            default = config.networking.hostName;
+            defaultText = lib.literalExpression "config.networking.hostName";
             description = "This host's device name within the mesh.";
+        };
+
+        apiKeyOnChange = lib.mkOption {
+            type = lib.types.lines;
+            default = "";
+            description = "Shell run once the API key from sops has replaced the one Syncthing generated.";
         };
 
         defaultType = lib.mkOption {
@@ -219,14 +229,69 @@ in
         };
     };
 
-    config.systemd.services = lib.mkIf config.services.syncthing.enable {
-        syncthing = {
-            environment = cfg.environment;
-            serviceConfig = cfg.serviceConfig // {
-                Slice = "sync.slice";
-            };
+    config.sops.secrets = lib.mkIf cfg.enable {
+        syncthing_cert = {
+            sopsFile = "${config.technet.secrets.path}/syncthing.yaml";
+            owner = "beatlink";
+        };
+        syncthing_key = {
+            sopsFile = "${config.technet.secrets.path}/syncthing.yaml";
+            owner = "beatlink";
+        };
+        syncthing_gui_password = {
+            sopsFile = "${config.technet.secrets.commonPath}/syncthing.yaml";
+            owner = "beatlink";
+        };
+        syncthing_api_key = {
+            sopsFile = "${config.technet.secrets.path}/syncthing.yaml";
+            restartUnits = [ "syncthing-api-key.service" ];
         };
     };
+
+    config.services.syncthing = lib.mkIf cfg.enable {
+        enable = true;
+        openDefaultPorts = true;
+        user = "beatlink";
+        group = "beatlink";
+        cert = config.sops.secrets.syncthing_cert.path;
+        key = config.sops.secrets.syncthing_key.path;
+        guiPasswordFile = config.sops.secrets.syncthing_gui_password.path;
+        overrideDevices = true;
+        overrideFolders = true;
+        settings = cfg.settings // {
+            gui.user = "beatlink";
+        };
+    };
+
+    config.systemd.services = lib.mkMerge [
+        (lib.mkIf config.services.syncthing.enable {
+            syncthing = {
+                environment = cfg.environment;
+                serviceConfig = cfg.serviceConfig // {
+                    Slice = "sync.slice";
+                };
+            };
+        })
+
+        (lib.mkIf cfg.enable {
+            syncthing-api-key = {
+                description = "Apply Syncthing's API key from sops";
+                after = [ "syncthing-init.service" ];
+                wants = [ "syncthing-init.service" ];
+                wantedBy = [ "multi-user.target" ];
+                serviceConfig = {
+                    Type = "oneshot";
+                    RuntimeDirectory = "syncthing-api-key";
+                    RuntimeDirectoryMode = "0700";
+                };
+                script = cfg.applyApiKeyScript {
+                    config_file = "${config.services.syncthing.configDir}/config.xml";
+                    key_file = config.sops.secrets.syncthing_api_key.path;
+                    on_change = cfg.apiKeyOnChange;
+                };
+            };
+        })
+    ];
 
     # Syncthing generates its own API key, so this swaps in the one from sops through the REST API whenever the two differ.
     # Keys travel through files in $RUNTIME_DIRECTORY, never argv, so no process listing can show them.

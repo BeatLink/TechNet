@@ -17,10 +17,10 @@
     ...
 }:
 let
-    cfg = config.technet.vscodium;
+    cfg = config.technet.apps.programming.vscodium;
 in
 {
-    options.technet.vscodium = {
+    options.technet.apps.programming.vscodium = {
         enable = lib.mkEnableOption "the shared VSCodium configuration";
 
         userSettings = lib.mkOption {
@@ -32,7 +32,7 @@ in
     config = lib.mkMerge [
         # Settings -----------------------------------------------------------------------------------------------------------------------------------
         {
-            technet.vscodium.userSettings = {
+            technet.apps.programming.vscodium.userSettings = {
                 # Appearance -------------------------------------------------------------------------------------------------------------------------
                 # With autoDetectColorScheme on, workbench.colorTheme
                 # is ignored entirely -- the preferred* pair is what
@@ -278,7 +278,9 @@ in
                                     jackiotyu.git-worktree-manager
                                     # Also reports non-editor tabs such as Claude chats, and keeps time running while the window has focus.
                                     (activitywatch.aw-watcher-vscode.overrideAttrs (old: {
-                                        patches = (old.patches or [ ]) ++ [ ./patches/aw-watcher-vscode-track-tabs.patch ];
+                                        patches = (old.patches or [ ]) ++ [
+                                            ../../services/activitywatch/aw-watcher-vscode-track-tabs.patch
+                                        ];
                                     }))
                                 ]
                                 ++ (with pkgs.nix-vscode-extensions.vscode-marketplace; [

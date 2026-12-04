@@ -45,7 +45,9 @@ let
     ];
 in
 {
-    technet.vscodium.userSettings."claudeCode.claudeProcessWrapper" = "${claude_scope}";
+    technet.apps.programming.vscodium.userSettings."claudeCode.claudeProcessWrapper" = "${
+        claude_scope
+    }";
 
     # Cinnamon starts the browser inside the desktop session's own group, so the command on the path moves it out first.
     environment.systemPackages = [ (lib.hiPrio firefox_scope) ];

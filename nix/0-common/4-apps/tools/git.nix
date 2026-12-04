@@ -15,7 +15,7 @@
             core = {
                 autocrlf = "input";
             };
-            gpg.ssh.allowedSignersFile = "${../../3-services/allowed-signers}";
+            gpg.ssh.allowedSignersFile = "${../../../6-lib/allowed-signers}";
         };
         signing.format = lib.mkDefault null;
         package = pkgs.gitFull;

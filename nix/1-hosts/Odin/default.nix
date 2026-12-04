@@ -22,6 +22,25 @@
     technet.networking.bluetooth.enable = true;
 
     technet.services.xBackups.source.enable = true;
+    technet.services.xNix.agent.enable = true;
+    # Deploys from GitHub by itself once Heimdall has been gone half a day; only the laptop can evaluate the flake in reasonable time.
+    services.x-nix-agent.pull = {
+        enable = true;
+        remotes = [
+            {
+                url = "https://github.com/BeatLink/TechNet.git";
+                branch = "main";
+            }
+        ];
+        after = "12h";
+        configuration = config.networking.hostName;
+        rebuildArgs = [ "--no-write-lock-file" ];
+        allowedSignersFile = ../../6-lib/allowed-signers;
+    };
+    technet.services.xMonitor.agent = {
+        enable = true;
+        desktop.enable = true;
+    };
     technet.services.xBackups.agent = {
         enable = true;
         url = "wss://backups.heimdall.technet/api/agent";
