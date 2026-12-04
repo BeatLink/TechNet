@@ -176,7 +176,7 @@ Both halves are now fixed; see *Work done*.
 | 3a | Thor and Ragnarok now push what they build | `nix/5-phone/1-system/software.nix`, `nix/1-backup-server/1-system/software.nix` |
 | 3b | Heimdall emulates aarch64 and preseeds all four hosts nightly | `nix/2-server/3-services/technet/cache-preseed.nix` |
 | 4 | Overlay no-op warning, raised during every rebuild | `nix/0-common/1-system/software/overlay-lint.nix` |
-| 5 | `claude-code` no longer follows nixpkgs, and is taken from its own flake | `flake.nix`, `nix/0-common/4-apps/tools/claude-code.nix` |
+| 5 | `claude-code` no longer follows nixpkgs, and is taken from its own flake | `flake.nix`, `nix/5-modules/apps/programming/claude.nix` |
 | 6 | Dropped `apps.lint`, whose script `0faafb6b` deleted, so the flake's outputs evaluate again | `flake.nix` |
 
 ### The overlay no-op warning

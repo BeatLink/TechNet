@@ -37,8 +37,6 @@
         owner = "beatlink";
     };
 
-    technet.services.syncthing.self = "Odin";
-
     technet.vhosts.ports.syncthing = 8384;
 
     home-manager.users.beatlink =

@@ -6,7 +6,5 @@
 {
     imports = [
         ./ir-learn
-        ./x-monitor-agent.nix
-        ./x-nix-agent.nix
     ];
 }

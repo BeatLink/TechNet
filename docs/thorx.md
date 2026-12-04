@@ -7,7 +7,7 @@
 | Configured | On the device; nothing here is built by Nix |
 
 ThorX's Syncthing is set up on the phone itself; see
-[`syncthing.nix`](../nix/0-common/3-services/syncthing.nix).
+[`syncthing.nix`](../nix/5-modules/services/syncthing.nix).
 
 ## adb from Odin
 

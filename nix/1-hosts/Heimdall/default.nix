@@ -4,6 +4,7 @@
 {
     imports = [
         ./identity.nix
+        ./syncthing.nix
         inputs.arion.nixosModules.arion
         inputs.blockurl.nixosModules.blockurl
         inputs.gmusicbrowser.nixosModules.default
@@ -31,6 +32,21 @@
     # Heimdall runs the X-Backups server itself, so its agent takes the short way round rather than depending on WireGuard being up
     technet.services.piHole.enable = true;
     technet.services.esphome.enable = true;
+    technet.services.xNix.agent = {
+        enable = true;
+        url = "ws://127.0.0.1:7720/api/agent";
+    };
+    services.x-nix-agent.switchCommands = {
+        preSwitchChecks.boot-space = "test \"$(df --output=pcent /boot | tail -1 | tr -dc 0-9)\" -lt 90";
+        healthCommands = {
+            nginx = "systemctl is-active --quiet nginx.service";
+            atticd = "systemctl is-active --quiet atticd.service";
+        };
+    };
+    technet.services.xMonitor.agent = {
+        enable = true;
+        url = "ws://127.0.0.1:9611/api/agent/ws"; # Heimdall runs the X-Monitor server itself, so its agent doesn't depend on WireGuard being up
+    };
     nginx-vhosts.esphome = {
         domain = "esphome.heimdall.technet";
         inherit (config.technet.services.esphome) port;

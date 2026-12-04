@@ -1,11 +1,11 @@
 # VSCodium
 #
-# The editor's own configuration lives in nix/0-common/4-apps/tools/vscodium.nix, shared with the instance Heimdall runs for Thor. What is here is
+# The editor's own configuration lives in nix/5-modules/apps/programming/vscodium.nix, shared with the instance Heimdall runs for Thor. What is here is
 # what belongs to this machine alone: Claude Code, the toolchains the settings point at, and the state to persist.
 #
 { ... }:
 {
-    technet.vscodium.enable = true;
+    technet.apps.programming.vscodium.enable = true;
 
     home-manager.users.beatlink =
         {
