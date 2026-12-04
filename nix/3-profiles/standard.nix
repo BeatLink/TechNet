@@ -20,8 +20,12 @@
         technet.core.bootRecovery.enable = lib.mkDefault true;
         technet.core.resourceProtection.enable = lib.mkDefault true;
         technet.hardware.fwupd.enable = lib.mkDefault true;
+        technet.hardware.smartd.enable = lib.mkDefault true;
         technet.apps.system.sops.enable = lib.mkDefault true;
         technet.apps.programming.claude.enable = lib.mkDefault true;
+        technet.apps.programming.git.enable = lib.mkDefault true;
         technet.services.xMonitor.access.enable = lib.mkDefault true;
+        technet.security.fail2ban.enable = lib.mkDefault true;
+        technet.security.certs.enable = lib.mkDefault true;
     };
 }

@@ -28,7 +28,7 @@ in
         # Debug Bridge Key ###########################################################################################################################
         {
             sops.secrets.adb_private_key = {
-                sopsFile = "${config.technet.secrets.path}/android-debug-bridge.yaml";
+                sopsFile = "${config.technet.security.sops.path}/android-debug-bridge.yaml";
                 owner = "beatlink";
             };
 

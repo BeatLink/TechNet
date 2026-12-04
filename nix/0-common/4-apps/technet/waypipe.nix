@@ -64,7 +64,7 @@ in
         # Reaching the far side ----------------------------------------------------------------------------------------------------------------------
         (lib.mkIf cfg.enable {
             sops.secrets.waypipe_key = {
-                sopsFile = "${config.technet.secrets.path}/waypipe.yaml";
+                sopsFile = "${config.technet.security.sops.path}/waypipe.yaml";
                 owner = "beatlink";
             };
 

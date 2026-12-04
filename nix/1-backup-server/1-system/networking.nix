@@ -16,7 +16,7 @@
         {
             technet.initrdWireguard = {
                 enable = true;
-                sopsFile = "${config.technet.secrets.path}/wireguard.yaml";
+                sopsFile = "${config.technet.security.sops.path}/wireguard.yaml";
                 probe = {
                     address = "10.100.100.1";
                     interface = "wg0"; # Pinned, so recovery tests the tunnel itself rather than whatever route happens to be up

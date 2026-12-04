@@ -16,7 +16,7 @@ let
     synapse_address = "http://127.0.0.1:${toString synapse_port}";
     data_directory = "/var/lib/matrix-synapse";
     registration_secret_file = "${data_directory}/registration_shared_secret";
-    secrets_file = "${config.technet.secrets.path}/matrix.yaml";
+    secrets_file = "${config.technet.security.sops.path}/matrix.yaml";
     double_puppet_registration = "${data_directory}/double-puppet-registration.yaml";
     double_puppet_environment = "${data_directory}/double-puppet.env";
     double_puppet_secret = "as_token:$DOUBLE_PUPPET_AS_TOKEN";

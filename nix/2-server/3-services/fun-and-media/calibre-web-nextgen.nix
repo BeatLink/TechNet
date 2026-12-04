@@ -21,7 +21,7 @@
     # one-time-manual-step pattern as Traccar's x-monitor account (see
     # traccar.nix).
     sops.secrets.calibre_web_x_monitor_password = {
-        sopsFile = "${config.technet.secrets.path}/calibre-web.yaml";
+        sopsFile = "${config.technet.security.sops.path}/calibre-web.yaml";
         group = "x-monitor-credentials"; # Read by whichever X-Monitor transport runs the `cat` — the agent today, x-monitor-access as fallback
         mode = "0440";
     };

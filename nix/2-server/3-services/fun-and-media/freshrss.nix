@@ -11,7 +11,7 @@
     #           ),
 
     sops.secrets.freshrss_password = {
-        sopsFile = "${config.technet.secrets.path}/freshrss.yaml";
+        sopsFile = "${config.technet.security.sops.path}/freshrss.yaml";
         owner = "freshrss";
         group = "freshrss";
     };
@@ -23,7 +23,7 @@
     # stored here to match, the same one-time-manual-step pattern as
     # Traccar's x-monitor account (see traccar.nix).
     sops.secrets.freshrss_api_password = {
-        sopsFile = "${config.technet.secrets.path}/freshrss.yaml";
+        sopsFile = "${config.technet.security.sops.path}/freshrss.yaml";
         group = "x-monitor-credentials"; # Read by the `cat` the freshrss plugin runs on the X-Monitor host as the `x-monitor` user
         mode = "0440";
     };

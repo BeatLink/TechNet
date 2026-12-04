@@ -15,7 +15,7 @@
     config = lib.mkIf config.technet.users.beatlink.enable {
         # Setup Linux User Account
         sops.secrets.beatlink_hashed_password = {
-            sopsFile = "${config.technet.secrets.commonPath}/users.yaml";
+            sopsFile = "${config.technet.security.sops.commonPath}/users.yaml";
             neededForUsers = true;
         };
         users = {

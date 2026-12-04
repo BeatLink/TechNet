@@ -231,19 +231,19 @@ in
 
     config.sops.secrets = lib.mkIf cfg.enable {
         syncthing_cert = {
-            sopsFile = "${config.technet.secrets.path}/syncthing.yaml";
+            sopsFile = "${config.technet.security.sops.path}/syncthing.yaml";
             owner = "beatlink";
         };
         syncthing_key = {
-            sopsFile = "${config.technet.secrets.path}/syncthing.yaml";
+            sopsFile = "${config.technet.security.sops.path}/syncthing.yaml";
             owner = "beatlink";
         };
         syncthing_gui_password = {
-            sopsFile = "${config.technet.secrets.commonPath}/syncthing.yaml";
+            sopsFile = "${config.technet.security.sops.commonPath}/syncthing.yaml";
             owner = "beatlink";
         };
         syncthing_api_key = {
-            sopsFile = "${config.technet.secrets.path}/syncthing.yaml";
+            sopsFile = "${config.technet.security.sops.path}/syncthing.yaml";
             restartUnits = [ "syncthing-api-key.service" ];
         };
     };

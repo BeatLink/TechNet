@@ -19,6 +19,7 @@
     technet.profiles.desktop.enable = true;
     technet.networking.networkManager.enable = true;
     technet.hardware.systemdBoot.enable = true;
+    technet.hardware.smartd.enable = false; # The eMMC and SD card expose no SMART, and smartd exits rather than start with zero devices registered
     nixpkgs.hostPlatform = "aarch64-linux";
 
 }

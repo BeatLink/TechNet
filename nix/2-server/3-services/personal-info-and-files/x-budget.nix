@@ -11,7 +11,7 @@
 {
     imports = [ inputs.x-budget.nixosModules.default ];
 
-    sops.secrets.x_budget_password_hash.sopsFile = "${config.technet.secrets.path}/x-budget.yaml";
+    sops.secrets.x_budget_password_hash.sopsFile = "${config.technet.security.sops.path}/x-budget.yaml";
 
     services.x-budget = {
         enable = true;

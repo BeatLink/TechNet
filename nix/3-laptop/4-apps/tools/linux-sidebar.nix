@@ -23,7 +23,7 @@ in
 
     # The X-Tasks server's token, which the sidebar's X-Tasks section reads through its token command
     sops.secrets.x_tasks_access_token = {
-        sopsFile = "${config.technet.secrets.path}/x-tasks.yaml";
+        sopsFile = "${config.technet.security.sops.path}/x-tasks.yaml";
         owner = "beatlink";
     };
 

@@ -16,7 +16,7 @@
     # Same password as the lnxlink-odin account in Heimdall's mosquitto/broker.nix.
     # Owned by beatlink because the unit is a user service.
     sops.secrets.lnxlink_mqtt_password = {
-        sopsFile = "${config.technet.secrets.path}/lnxlink.yaml";
+        sopsFile = "${config.technet.security.sops.path}/lnxlink.yaml";
         key = "odin_password";
         owner = "beatlink";
     };

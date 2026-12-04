@@ -15,7 +15,7 @@ let
     secret = name: config.sops.secrets.${name}.path;
 
     # scripts/set-codex-api-key.sh writes the engine keys here; a key is declared only once the file names it, since sops-nix fails on a missing one
-    keysFile = "${config.technet.secrets.path}/codex.yaml";
+    keysFile = "${config.technet.security.sops.path}/codex.yaml";
     hasKey =
         name:
         builtins.pathExists keysFile

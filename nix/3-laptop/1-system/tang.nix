@@ -1,7 +1,7 @@
 { config, ... }:
 {
-    technet.tang.server = {
+    technet.security.tang.server = {
         enable = true;
-        sopsFile = "${config.technet.secrets.path}/tang.yaml";
+        sopsFile = "${config.technet.security.sops.path}/tang.yaml";
     };
 }

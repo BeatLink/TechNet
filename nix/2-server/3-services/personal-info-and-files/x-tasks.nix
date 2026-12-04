@@ -11,7 +11,7 @@
 {
     imports = [ inputs.x-tasks.nixosModules.default ];
 
-    sops.secrets.x_tasks_password_hash.sopsFile = "${config.technet.secrets.path}/x-tasks.yaml";
+    sops.secrets.x_tasks_password_hash.sopsFile = "${config.technet.security.sops.path}/x-tasks.yaml";
 
     services.x-tasks = {
         enable = true;

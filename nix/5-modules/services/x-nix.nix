@@ -29,7 +29,7 @@ in
 
     config = lib.mkIf cfg.enable {
         sops.secrets.x_nix_agent_key = {
-            sopsFile = "${config.technet.secrets.path}/x-nix-agent.yaml";
+            sopsFile = "${config.technet.security.sops.path}/x-nix-agent.yaml";
             owner = "x-nix-agent";
         };
 

@@ -140,7 +140,7 @@ in
             # gallery-dl's own client key; BlockURL on Heimdall holds only its hash.
             sops.secrets.blockurl_api_key = {
                 key = "blockurl_gallery_dl_api_key";
-                sopsFile = "${config.technet.secrets.path}/blockurl.yaml";
+                sopsFile = "${config.technet.security.sops.path}/blockurl.yaml";
                 owner = "beatlink";
             };
         }

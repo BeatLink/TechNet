@@ -120,7 +120,7 @@ in
     # into the monitored hosts. Owned by the `x-monitor` service user that runs the
     # daemon here; no other host needs a copy.
     sops.secrets.x_monitor_ssh_key = {
-        sopsFile = "${config.technet.secrets.path}/x-monitor.yaml";
+        sopsFile = "${config.technet.security.sops.path}/x-monitor.yaml";
         owner = "x-monitor";
     };
 
@@ -129,20 +129,20 @@ in
     # WireGuard mesh — auth is defense-in-depth against anyone else on that
     # mesh, not the internet at large.
     sops.secrets.x_monitor_dashboard_password = {
-        sopsFile = "${config.technet.secrets.path}/x-monitor.yaml";
+        sopsFile = "${config.technet.security.sops.path}/x-monitor.yaml";
         owner = "x-monitor";
     };
 
     # Signs the dashboard session cookies, so a X-Monitor restart or redeploy does not sign every browser out.
     sops.secrets.x_monitor_session_secret = {
-        sopsFile = "${config.technet.secrets.path}/x-monitor.yaml";
+        sopsFile = "${config.technet.security.sops.path}/x-monitor.yaml";
         owner = "x-monitor";
     };
 
     # The record's own update URL — a secret, account-specific URL that points it at the caller's apparent IP on GET. It sits beside the hostname in
     # ddns.yaml because the two are reissued together whenever the record is rotated.
     sops.secrets.ddns_sync_url = {
-        sopsFile = "${config.technet.secrets.commonPath}/ddns.yaml";
+        sopsFile = "${config.technet.security.sops.commonPath}/ddns.yaml";
         key = "sync_url";
         owner = "x-monitor";
     };
@@ -2078,7 +2078,7 @@ in
                                             name = "Storage";
                                             id = "thor-storage";
                                             type = "group";
-                                            # No SMART pair here: the eMMC and the SD card expose none, which is why 5-phone/1-system/hardware-configuration.nix disables smartd outright.
+                                            # No SMART pair here: the eMMC and the SD card expose none, which is why Thor turns technet.hardware.smartd off.
                                             children = [
                                                 {
                                                     # Pinned like the other hosts; the id stays on the eMMC because that is the one auto-detect had been charting. mmcblk1 is absent:

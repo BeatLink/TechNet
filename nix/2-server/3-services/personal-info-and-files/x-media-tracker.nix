@@ -12,7 +12,7 @@
 {
     imports = [ inputs.x-media-tracker.nixosModules.default ];
 
-    sops.secrets.x_media_tracker_password_hash.sopsFile = "${config.technet.secrets.path}/x-media-tracker.yaml";
+    sops.secrets.x_media_tracker_password_hash.sopsFile = "${config.technet.security.sops.path}/x-media-tracker.yaml";
 
     services.x-media-tracker = {
         enable = true;

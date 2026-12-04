@@ -13,7 +13,7 @@
 {
     imports = [ inputs.x-stream.nixosModules.default ];
 
-    sops.secrets.x_stream_password_hash.sopsFile = "${config.technet.secrets.path}/x-stream.yaml";
+    sops.secrets.x_stream_password_hash.sopsFile = "${config.technet.security.sops.path}/x-stream.yaml";
 
     services.x-stream = {
         enable = true;

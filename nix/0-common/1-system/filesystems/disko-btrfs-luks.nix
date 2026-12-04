@@ -32,7 +32,7 @@
                         size = "100%";
                         content = {
                             type = "luks";
-                            name = "cryptroot"; # Names /dev/mapper/cryptroot, which the rollback service and technet.clevis.luksDevices both spell out
+                            name = "cryptroot"; # Names /dev/mapper/cryptroot, which the rollback service and technet.security.clevis.luksDevices both spell out
                             passwordFile = "/tmp/encryption.key"; # Written by the installer; disko feeds it through $(cat), which strips the trailing newline the same way rebind-clevis does
                             settings = {
                                 allowDiscards = true; # Lets fstrim reach the eMMC through dm-crypt, at the cost of revealing which blocks are unused

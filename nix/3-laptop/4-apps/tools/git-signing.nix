@@ -6,7 +6,7 @@
 { config, ... }:
 {
     sops.secrets.git_signing_key = {
-        sopsFile = "${config.technet.secrets.path}/git-signing.yaml";
+        sopsFile = "${config.technet.security.sops.path}/git-signing.yaml";
         owner = "beatlink";
     };
 

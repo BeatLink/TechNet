@@ -68,7 +68,7 @@ in
 
             # The agent's private signing key, held only by this host; the X-Monitor server checks it against the public key it lists.
             sops.secrets.x_monitor_agent_key = {
-                sopsFile = "${config.technet.secrets.path}/x-monitor-agent.yaml";
+                sopsFile = "${config.technet.security.sops.path}/x-monitor-agent.yaml";
                 owner = "x-monitor-agent";
             };
 
@@ -98,7 +98,7 @@ in
 
             # Desktop Notifications ##################################################################################################################
             sops.secrets.x_monitor_agent_desktop_key = lib.mkIf cfg.agent.desktop.enable {
-                sopsFile = "${config.technet.secrets.path}/x-monitor-agent.yaml";
+                sopsFile = "${config.technet.security.sops.path}/x-monitor-agent.yaml";
                 owner = "beatlink";
             };
 

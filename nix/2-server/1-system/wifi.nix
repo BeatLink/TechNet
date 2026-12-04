@@ -7,7 +7,7 @@
 
 { config, pkgs, ... }:
 let
-    commonSecrets = "${config.technet.secrets.commonPath}/networkmanager.yaml";
+    commonSecrets = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
 
     # Runs wpa_cli against whichever interface is the Wi-Fi card.
     wifiCli = pkgs.writeShellScript "wifi-cli" ''

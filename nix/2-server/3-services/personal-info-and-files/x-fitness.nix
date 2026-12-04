@@ -11,7 +11,7 @@
 {
     imports = [ inputs.x-fitness.nixosModules.default ];
 
-    sops.secrets.x_fitness_password_hash.sopsFile = "${config.technet.secrets.path}/x-fitness.yaml";
+    sops.secrets.x_fitness_password_hash.sopsFile = "${config.technet.security.sops.path}/x-fitness.yaml";
 
     services.x-fitness = {
         enable = true;

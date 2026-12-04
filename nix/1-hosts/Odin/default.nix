@@ -22,6 +22,7 @@
     technet.networking.bluetooth.enable = true;
 
     technet.services.xBackups.source.enable = true;
+    technet.apps.firefox.enable = true;
     technet.services.xNix.agent.enable = true;
     # Deploys from GitHub by itself once Heimdall has been gone half a day; only the laptop can evaluate the flake in reasonable time.
     services.x-nix-agent.pull = {

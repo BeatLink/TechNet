@@ -132,7 +132,7 @@ in
             ];
 
             sops.secrets.activitywatch_sync_key = {
-                sopsFile = "${config.technet.secrets.path}/activitywatch.yaml";
+                sopsFile = "${config.technet.security.sops.path}/activitywatch.yaml";
                 owner = "beatlink";
             };
 

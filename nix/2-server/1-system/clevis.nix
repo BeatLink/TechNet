@@ -1,4 +1,4 @@
 { ... }:
 {
-    technet.clevis.enable = true;
+    technet.security.clevis.enable = true;
 }

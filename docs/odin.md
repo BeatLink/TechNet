@@ -111,7 +111,7 @@ The consequence is network-wide — a host that reboots while Odin is locked or
 away will sit at its passphrase prompt rather than unlocking. That is
 deliberate, but it makes Odin a dependency of every other host's boot.
 
-Addresses served are set by `technet.tang.addresses`, defaulting to the
+Addresses served are set by `technet.security.tang.addresses`, defaulting to the
 WireGuard address then the LAN one. Thor overrides this to its USB link address.
 
 ## nixtool

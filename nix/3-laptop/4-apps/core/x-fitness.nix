@@ -14,7 +14,7 @@ in
 {
     # The API token Claude Code sends to the X-Fitness server's MCP endpoint, made on the server's Your account page.
     sops.secrets.x_fitness_mcp_token = {
-        sopsFile = "${config.technet.secrets.path}/x-fitness.yaml";
+        sopsFile = "${config.technet.security.sops.path}/x-fitness.yaml";
         owner = "beatlink";
     };
 
