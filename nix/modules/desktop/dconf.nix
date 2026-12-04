@@ -3,7 +3,12 @@
 # Loads the .dconf files that `nixtool run maintenance/export-dconf` writes next to each app's dconf-settings.json.
 #
 
-{ config, inputs, ... }:
+{
+    config,
+    inputs,
+    lib,
+    ...
+}:
 let
     flakeRoot = inputs.self.outPath;
 
@@ -102,23 +107,28 @@ let
         };
 in
 {
-    programs.dconf.enable = true;
+    options.technet.desktop.dconf.enable =
+        lib.mkEnableOption "loading the .dconf exports beside each app's module";
 
-    home-manager.users.beatlink =
-        { pkgs, ... }:
-        {
-            imports = [ dconfImportsModule ];
+    config = lib.mkIf config.technet.desktop.dconf.enable {
+        programs.dconf.enable = true;
 
-            home.packages = [ pkgs.dconf ];
-            dconf.enable = true;
+        home-manager.users.beatlink =
+            { pkgs, ... }:
+            {
+                imports = [ dconfImportsModule ];
 
-            dconfImports = {
-                enable = true;
-                roots = [
-                    # Narrower than the flake root because the importer walks the filesystem and would otherwise load every host's exports onto every host
-                    "${flakeRoot}/nix/0-common"
-                    "${flakeRoot}/nix/${config.technet.secrets.directory}"
-                ];
+                home.packages = [ pkgs.dconf ];
+                dconf.enable = true;
+
+                dconfImports = {
+                    enable = true;
+                    roots = [
+                        # Narrower than the flake root because the importer walks the filesystem and would otherwise load every host's exports onto every host
+                        "${flakeRoot}/nix/0-common"
+                        "${flakeRoot}/nix/${config.technet.secrets.directory}"
+                    ];
+                };
             };
-        };
+    };
 }

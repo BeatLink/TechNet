@@ -48,7 +48,8 @@ kind, keep it.
   - [`nix/hosts`](../nix/hosts) holds the leaves, one folder per host named as its `nixosConfigurations` entry. Its
     `default.nix` sets `networking.hostName`, imports a platform, and enables profiles and flips `technet.*`
     switches. Until their parts move out, hosts also import `0-common` and their numbered folder, and set
-    `nixpkgs.hostPlatform` themselves while `nix/platforms` is empty.
+    `nixpkgs.hostPlatform` themselves. Heimdall, Ragnarok and Odin are on
+    [`baremetal-uefi`](../nix/platforms/baremetal-uefi); Thor and Rock64 have no platform yet.
   - [`nix/lib`](../nix/lib) has `mkHost`, which adds the shared modules (`nix/modules`, `nix/profiles`, sops, disko,
     impermanence, Home Manager, nix-index) and `specialArgs`, and `mkHosts`, which builds every folder in
     `nix/hosts`. A new host needs no `flake.nix` edit, and CI picks it up from `checks`.
@@ -126,7 +127,7 @@ so the next X-Nix update commit on top is what Odin takes.
 ## Desktop settings
 
 - An app with a `.dconf` export beside its module gets its keys from that file: the `dconf-load-*` user units from
-  [`dconf.nix`](../nix/0-common/1-system/desktop/dconf.nix) run after Home Manager and win. Edit the export, and use
+  [`dconf.nix`](../nix/modules/desktop/dconf.nix) run after Home Manager and win. Edit the export, and use
   `dconf.settings` only where no export covers the path.
 - `dconf load` only writes, so a key removed from an export stays live on every host that loaded it. Reset it by
   hand after the switch (the outgoing loader fires once more during activation), one key at a time.

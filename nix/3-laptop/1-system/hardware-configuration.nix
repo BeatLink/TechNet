@@ -24,7 +24,7 @@
 
         # Boot Loader ################################################################################################################################
         {
-            boot.loader.efi.canTouchEfiVariables = lib.mkForce true; # Forced over 0-common's false, which otherwise wins
+            boot.loader.efi.canTouchEfiVariables = true;
         }
 
         # CPU and Firmware ###########################################################################################################################
