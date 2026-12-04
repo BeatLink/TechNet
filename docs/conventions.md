@@ -33,6 +33,23 @@ kind, keep it.
   under it (`1-system`, `2-users`, `3-services`, `4-apps`). Deeper folders and every `.nix` file have plain names.
   A category with one file is that file (`5-phone/2-users.nix`). A group of related modules gets a folder with a
   `default.nix`; the import order there is the only sequencing signal, so order it by how things apply.
+- The composable layout below sits beside the numbered host folders, which move into it over time. Its folders are
+  not hosts, so they take no numeric prefix.
+  - [`nix/modules`](../nix/modules) is the option registry, imported by every host so every option always exists.
+    Each module declares `options.technet.<category>.<feature>` and sets nothing unless its `enable` is on
+    (`config = lib.mkIf cfg.enable`). Its `default.nix` imports every `.nix` file beneath it, so a new module needs
+    no import line, and no subfolder may have its own `default.nix` or hold a `.nix` file that is not a module.
+  - [`nix/platforms`](../nix/platforms) is how a machine boots and runs: `nixpkgs.hostPlatform`, kernel,
+    bootloader, disko layout, guest agents. One module per platform, and a host imports exactly one.
+  - [`nix/profiles`](../nix/profiles) are roles (server, workstation) that set `technet.*` flags with
+    `lib.mkDefault`, so a host can still override any of them. A host imports a profile or none.
+  - [`nix/hosts`](../nix/hosts) holds the leaves, one folder per host named as its `nixosConfigurations` entry. Its
+    `default.nix` sets `networking.hostName`, imports a platform and optionally a profile, and flips `technet.*`
+    switches.
+  - [`nix/lib`](../nix/lib) has `mkHost`, which adds the shared modules (`nix/modules`, sops, disko, impermanence,
+    Home Manager, nix-index) and `specialArgs`, and `mkHosts`, which builds every folder in `nix/hosts`. A new host
+    needs no `flake.nix` edit, and CI picks it up from `checks`. A host there replaces a hand-written `flake.nix`
+    entry of the same name, so remove that entry when moving a host in.
 - A module holding more than one domain is `config = lib.mkMerge [ … ]`, one `{ }` per domain under a banner. A
   single-domain module stays a plain attrset. Name a domain for its contents ("Silent Boot", not "Boot"), split a
   shared option path across domains when purpose demands, and keep settings that must agree in one block.

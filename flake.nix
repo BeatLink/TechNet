@@ -216,7 +216,11 @@
             nixos-hardware,
             ...
         }:
+        let
+            technet = import ./nix/lib { inherit inputs; };
+        in
         {
+            # A host under nix/hosts replaces the hand-written entry of the same name, so drop that entry when moving one
             nixosConfigurations = {
                 Ragnarok = nixpkgs.lib.nixosSystem {
                     specialArgs = { inherit inputs; };
@@ -228,6 +232,7 @@
                         impermanence.nixosModules.impermanence
                         sops-nix.nixosModules.sops
                         home-manager.nixosModules.home-manager
+                        ./nix/modules
                         ./nix/0-common
                         ./nix/1-backup-server
                     ];
@@ -242,6 +247,7 @@
                         impermanence.nixosModules.impermanence
                         sops-nix.nixosModules.sops
                         home-manager.nixosModules.home-manager
+                        ./nix/modules
                         ./nix/0-common
                         ./nix/6-rock64
                     ];
@@ -261,6 +267,7 @@
                         gmusicbrowser.nixosModules.default
                         calibre-web-nextgen.nixosModules.default
                         lnxlink.nixosModules.default
+                        ./nix/modules
                         ./nix/0-common
                         ./nix/2-server
                     ];
@@ -289,6 +296,7 @@
                         home-manager.nixosModules.home-manager
                         halon.nixosModules.halon
                         nixos-hardware.nixosModules.lenovo-ideapad-15ach6
+                        ./nix/modules
                         ./nix/0-common
                         ./nix/3-laptop
                     ];
@@ -303,11 +311,13 @@
                         impermanence.nixosModules.impermanence
                         sops-nix.nixosModules.sops
                         home-manager.nixosModules.home-manager
+                        ./nix/modules
                         ./nix/0-common
                         ./nix/5-phone
                     ];
                 };
-            };
+            }
+            // technet.mkHosts ./nix/hosts;
 
             # What CI evaluates: every host's system, grouped by the platform it runs on, so a host joins CI as soon as it is added
             checks =
