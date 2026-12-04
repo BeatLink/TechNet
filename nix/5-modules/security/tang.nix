@@ -10,11 +10,11 @@
     ...
 }:
 let
-    tangCfg = config.technet.tang;
+    tangCfg = config.technet.security.tang;
 in
 {
     # Options ########################################################################################################################################
-    options.technet.tang = {
+    options.technet.security.tang = {
         port = lib.mkOption {
             type = lib.types.port;
             default = 7654;
@@ -90,7 +90,9 @@ in
         # URLs #######################################################################################################################################
         # Derived on every host, not just the server, because the clevis JWEs on the others are bound to these addresses.
         {
-            technet.tang.urls = map (addr: "http://${addr}:${toString tangCfg.port}") tangCfg.addresses;
+            technet.security.tang.urls = map (
+                addr: "http://${addr}:${toString tangCfg.port}"
+            ) tangCfg.addresses;
         }
 
         # Server #####################################################################################################################################

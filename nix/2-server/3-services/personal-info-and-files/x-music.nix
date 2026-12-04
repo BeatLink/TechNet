@@ -13,7 +13,7 @@
 {
     imports = [ inputs.x-music.nixosModules.default ];
 
-    sops.secrets.x_music_password_hash.sopsFile = "${config.technet.secrets.path}/x-music.yaml";
+    sops.secrets.x_music_password_hash.sopsFile = "${config.technet.security.sops.path}/x-music.yaml";
 
     services.x-music = {
         enable = true;

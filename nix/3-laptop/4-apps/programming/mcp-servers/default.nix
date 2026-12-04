@@ -135,12 +135,12 @@ in
             builtins.listToAttrs (
                 map (token: {
                     name = token;
-                    value.sopsFile = "${config.technet.secrets.path}/claude-mcp.yaml";
+                    value.sopsFile = "${config.technet.security.sops.path}/claude-mcp.yaml";
                 }) tokens
             )
             // {
                 # Saved by scripts/set-codex-api-key.sh beside CODEX's keys; Claude Code's own, not CODEX's
-                x_tasks_mcp_token.sopsFile = "${config.technet.secrets.path}/codex.yaml";
+                x_tasks_mcp_token.sopsFile = "${config.technet.security.sops.path}/codex.yaml";
             };
 
         sops.templates =

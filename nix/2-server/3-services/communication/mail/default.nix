@@ -20,7 +20,7 @@ let
     imap_port = 143;
     submission_port = 587;
     relay_maps_directory = "/run/mail-relay";
-    secrets_file = "${config.technet.secrets.path}/mail.yaml";
+    secrets_file = "${config.technet.security.sops.path}/mail.yaml";
     path_of = name: config.sops.secrets.${name}.path;
 
     # Every message is deleted from its account once it has been copied here

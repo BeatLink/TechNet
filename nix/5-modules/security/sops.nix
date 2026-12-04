@@ -7,10 +7,10 @@
     ...
 }:
 let
-    cfg = config.technet.secrets;
+    cfg = config.technet.security.sops;
 in
 {
-    options.technet.secrets = {
+    options.technet.security.sops = {
         # Renaming one means updating the matching path_regex in .sops.yaml
         directory = lib.mkOption {
             type = lib.types.str;
@@ -37,7 +37,7 @@ in
         };
     };
 
-    config.technet.secrets = {
+    config.technet.security.sops = {
         root = "${inputs.self}/secrets";
         path = "${cfg.root}/${cfg.directory}";
         commonPath = "${cfg.root}/0-common";

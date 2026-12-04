@@ -21,19 +21,19 @@
     };
 
     sops.secrets.syncthing_cert = {
-        sopsFile = "${config.technet.secrets.path}/syncthing.yaml";
+        sopsFile = "${config.technet.security.sops.path}/syncthing.yaml";
         owner = "beatlink";
     };
     sops.secrets.syncthing_key = {
-        sopsFile = "${config.technet.secrets.path}/syncthing.yaml";
+        sopsFile = "${config.technet.security.sops.path}/syncthing.yaml";
         owner = "beatlink";
     };
     sops.secrets.syncthing_gui_password = {
-        sopsFile = "${config.technet.secrets.commonPath}/syncthing.yaml";
+        sopsFile = "${config.technet.security.sops.commonPath}/syncthing.yaml";
         owner = "beatlink";
     };
     sops.secrets.syncthing_api_key = {
-        sopsFile = "${config.technet.secrets.path}/syncthing.yaml";
+        sopsFile = "${config.technet.security.sops.path}/syncthing.yaml";
         owner = "beatlink";
     };
 
@@ -58,7 +58,7 @@
                     After = [ "syncthing-init.service" ];
                     Wants = [ "syncthing-init.service" ];
                     X-Restart-Triggers = [
-                        (builtins.hashFile "sha256" "${config.technet.secrets.path}/syncthing.yaml")
+                        (builtins.hashFile "sha256" "${config.technet.security.sops.path}/syncthing.yaml")
                     ];
                 };
                 Service = {

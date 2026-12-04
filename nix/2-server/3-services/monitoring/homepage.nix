@@ -26,7 +26,7 @@ let
 in
 {
     sops.secrets.homepage_env = {
-        sopsFile = "${config.technet.secrets.path}/homepage.yaml";
+        sopsFile = "${config.technet.security.sops.path}/homepage.yaml";
     };
 
     # Widget credentials that already exist as their own secrets, rendered into Homepage's variable names instead of being copied into homepage.yaml.

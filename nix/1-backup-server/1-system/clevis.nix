@@ -8,7 +8,7 @@
 
 { ... }:
 {
-    technet.clevis = {
+    technet.security.clevis = {
         enable = true;
 
         datasets = [ ]; # Nothing on this host is ZFS any more: the root drive and the backup drive are both LUKS

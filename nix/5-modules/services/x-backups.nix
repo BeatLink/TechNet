@@ -160,7 +160,7 @@ in
         # Server #####################################################################################################################################
         (lib.mkIf cfg.server.enable {
             # The login's password hash is its own, in the host's x-backups.yaml, written by X-Backups' `npm run hash-password`.
-            sops.secrets.x_backups_password_hash.sopsFile = "${config.technet.secrets.path}/x-backups.yaml";
+            sops.secrets.x_backups_password_hash.sopsFile = "${config.technet.security.sops.path}/x-backups.yaml";
 
             services.x-backups = {
                 enable = true;
@@ -190,8 +190,8 @@ in
 
         # Source #####################################################################################################################################
         (lib.mkIf cfg.source.enable {
-            sops.secrets.borg_repo_encryption_key.sopsFile = "${config.technet.secrets.path}/borg.yaml";
-            sops.secrets.borg_repo_ssh_key.sopsFile = "${config.technet.secrets.path}/borg.yaml";
+            sops.secrets.borg_repo_encryption_key.sopsFile = "${config.technet.security.sops.path}/borg.yaml";
+            sops.secrets.borg_repo_ssh_key.sopsFile = "${config.technet.security.sops.path}/borg.yaml";
 
             # X-Backups restores this file from the newest archive and compares it with the live one, so its content must never change.
             systemd.tmpfiles.settings."Vigil-Canary".${self.xBackups.settings.canary_path}.f = {
@@ -232,7 +232,7 @@ in
         # Agent ######################################################################################################################################
         (lib.mkIf cfg.agent.enable {
             sops.secrets.x_backups_agent_key = {
-                sopsFile = "${config.technet.secrets.path}/x-backups-agent.yaml";
+                sopsFile = "${config.technet.security.sops.path}/x-backups-agent.yaml";
                 owner = "x-backups-agent";
             };
 

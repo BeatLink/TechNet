@@ -126,7 +126,7 @@ in
                     roots = [
                         # Narrower than the flake root because the importer walks the filesystem and would otherwise load every host's exports onto every host
                         "${flakeRoot}/nix/0-common"
-                        "${flakeRoot}/nix/${config.technet.secrets.directory}"
+                        "${flakeRoot}/nix/${config.technet.security.sops.directory}"
                     ];
                 };
             };

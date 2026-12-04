@@ -5,10 +5,10 @@
     sops.secrets.blockurl_x_monitor_api_key = {
         group = "x-monitor-credentials"; # Read by the `cat` the blockurl plugin runs on the X-Monitor host as the `x-monitor` user
         mode = "0440";
-        sopsFile = "${config.technet.secrets.path}/blockurl.yaml";
+        sopsFile = "${config.technet.security.sops.path}/blockurl.yaml";
     };
 
-    sops.secrets.blockurl_storage_secret.sopsFile = "${config.technet.secrets.path}/blockurl.yaml";
+    sops.secrets.blockurl_storage_secret.sopsFile = "${config.technet.security.sops.path}/blockurl.yaml";
 
     services.blockurl = {
         enable = true;

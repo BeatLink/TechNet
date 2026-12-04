@@ -2,7 +2,7 @@
 {
     # Odin's own ETAPI token, made once by hand under Options > ETAPI, separate from the one X-Monitor uses on Heimdall.
     sops.secrets.trilium_etapi_token = {
-        sopsFile = "${config.technet.secrets.path}/trilium.yaml";
+        sopsFile = "${config.technet.security.sops.path}/trilium.yaml";
         owner = "beatlink";
     };
 

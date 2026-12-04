@@ -9,7 +9,7 @@
 { config, pkgs, ... }:
 {
     # RS256 key atticd signs its JWTs with; replacing it invalidates every token already handed out.
-    sops.secrets.attic_env.sopsFile = "${config.technet.secrets.path}/attic.yaml";
+    sops.secrets.attic_env.sopsFile = "${config.technet.security.sops.path}/attic.yaml";
 
     # The module installs only the atticadm wrapper; creating caches and reading keys is the client's job.
     environment.systemPackages = [ pkgs.attic-client ];

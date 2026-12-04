@@ -37,7 +37,7 @@
 #
 { config, pkgs, ... }:
 {
-    sops.secrets.thor_sim_pin.sopsFile = "${config.technet.secrets.path}/networkmanager.yaml";
+    sops.secrets.thor_sim_pin.sopsFile = "${config.technet.security.sops.path}/networkmanager.yaml";
 
     # The profile below carries the PIN as $THOR_SIM_PIN, which ensureProfiles substitutes with envsubst from this file.
     sops.templates."networkmanager-sim-pin.env".content = ''

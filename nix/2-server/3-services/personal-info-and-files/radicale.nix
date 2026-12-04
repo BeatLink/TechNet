@@ -27,7 +27,7 @@
     # resolves as root before dropping to the radicale user, so that side is
     # unaffected by the owner.
     sops.secrets.radicale_x_monitor_password = {
-        sopsFile = "${config.technet.secrets.path}/radicale.yaml";
+        sopsFile = "${config.technet.security.sops.path}/radicale.yaml";
         owner = "x-monitor";
     };
 

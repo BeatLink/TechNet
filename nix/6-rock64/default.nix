@@ -5,7 +5,7 @@
 #
 
 {
-    technet.secrets.directory = "6-rock64";
+    technet.security.sops.directory = "6-rock64";
 
     imports = [
         ./1-system

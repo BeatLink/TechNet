@@ -84,7 +84,7 @@ in
 
         # Web login ----------------------------------------------------------------------------------------------------------------------------------
         sops.secrets.pihole_web_password = {
-            sopsFile = "${config.technet.secrets.path}/pi-hole.yaml";
+            sopsFile = "${config.technet.security.sops.path}/pi-hole.yaml";
             group = "x-monitor-credentials"; # Read by the `cat` X-Monitor's pihole plugin runs as the `x-monitor` user
             mode = "0440";
         };

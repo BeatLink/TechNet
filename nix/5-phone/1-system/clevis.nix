@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-    technet.clevis = {
+    technet.security.clevis = {
         enable = true;
 
         # Nothing on this host is ZFS any more: the root drive and the SD card are both LUKS

@@ -1,7 +1,7 @@
 # Certificates
 
 The fleet runs its own certificate authority. One root CA signs one HTTPS certificate per host, and every host
-trusts the root through [`certificates.nix`](../nix/0-common/1-system/security/certificates.nix). Everything is
+trusts the root through [`certs.nix`](../nix/5-modules/security/certs.nix). Everything is
 made by three scripts, run from the repository's root; no certificate tool is installed.
 
 ## Where things are

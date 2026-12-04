@@ -38,7 +38,7 @@
         ];
 
         sops.secrets.https_certificate_key = {
-            sopsFile = "${config.technet.secrets.path}/nginx.yaml";
+            sopsFile = "${config.technet.security.sops.path}/nginx.yaml";
             owner = "nginx";
             group = "nginx";
         };

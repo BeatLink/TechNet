@@ -13,8 +13,8 @@
     ...
 }:
 let
-    tangCfg = config.technet.tang;
-    clevisCfg = config.technet.clevis;
+    tangCfg = config.technet.security.tang;
+    clevisCfg = config.technet.security.clevis;
 
     # Helpers ----------------------------------------------------------------------------------------------------------------------------------------
     clevisPackage = config.boot.initrd.clevis.package;
@@ -238,7 +238,7 @@ let
 in
 {
     # Options ########################################################################################################################################
-    options.technet.clevis = {
+    options.technet.security.clevis = {
         enable = lib.mkEnableOption "clevis/tang unlocking of ZFS datasets and LUKS devices at boot";
 
         rebindTool = {
@@ -335,7 +335,7 @@ in
             assertions = [
                 {
                     assertion = lib.all (name: lib.hasAttr name config.boot.initrd.luks.devices) clevisCfg.luksDevices;
-                    message = "technet.clevis.luksDevices on ${config.networking.hostName} names a device that boot.initrd.luks.devices does not declare.";
+                    message = "technet.security.clevis.luksDevices on ${config.networking.hostName} names a device that boot.initrd.luks.devices does not declare.";
                 }
             ];
         }

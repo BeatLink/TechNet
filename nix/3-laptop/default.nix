@@ -2,7 +2,7 @@
 #
 
 {
-    technet.secrets.directory = "3-laptop";
+    technet.security.sops.directory = "3-laptop";
     technet.codecs.enable = true;
     technet.services.activitywatch = {
         monitor = true;

@@ -6,7 +6,6 @@
         ./filesystems
         ./software
         ./networking
-        ./security
         ./graphics
     ];
 }

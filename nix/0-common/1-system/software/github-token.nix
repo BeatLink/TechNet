@@ -6,7 +6,7 @@
 { config, lib, ... }:
 {
     sops.secrets.github_access_token_conf = {
-        sopsFile = "${config.technet.secrets.commonPath}/github.yaml";
+        sopsFile = "${config.technet.security.sops.commonPath}/github.yaml";
         owner = "beatlink"; # Owned, not root-only, because flake fetching runs as the user and `!include` swallows the permission error
     };
 

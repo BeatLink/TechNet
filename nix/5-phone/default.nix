@@ -4,7 +4,7 @@
 #
 
 {
-    technet.secrets.directory = "5-phone";
+    technet.security.sops.directory = "5-phone";
     technet.waypipe.enable = true;
     technet.services.activitywatch = {
         monitor = true;

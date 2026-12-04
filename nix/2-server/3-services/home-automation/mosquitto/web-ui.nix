@@ -21,7 +21,7 @@ in
     # password and not a hash -- `sops secrets/2-server/mosquitto.yaml` to read
     # it back.
     sops.secrets.mosquitto_webui_password = {
-        sopsFile = "${config.technet.secrets.path}/mosquitto.yaml";
+        sopsFile = "${config.technet.security.sops.path}/mosquitto.yaml";
         key = "webui_password";
     };
 

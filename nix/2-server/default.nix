@@ -1,5 +1,5 @@
 {
-    technet.secrets.directory = "2-server";
+    technet.security.sops.directory = "2-server";
     technet.waypipe.serve = true;
 
     imports = [

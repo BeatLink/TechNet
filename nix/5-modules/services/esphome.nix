@@ -99,7 +99,7 @@ let
           )
     '';
 
-    deviceSecretsFile = "${config.technet.secrets.path}/esphome-secrets.yaml";
+    deviceSecretsFile = "${config.technet.security.sops.path}/esphome-secrets.yaml";
 
     # The `!secret` names the device configs refer to, read off the encrypted
     # file itself so adding a secret needs no change here. Only the top-level
@@ -138,7 +138,7 @@ in
         # Configure authentiation --------------------------------------------------------------------------------------------------------------------
         # The dashboard's own HTTP credentials, plus the per-device secrets below.
         sops.secrets = {
-            esphome_env.sopsFile = "${config.technet.secrets.path}/esphome.yaml";
+            esphome_env.sopsFile = "${config.technet.security.sops.path}/esphome.yaml";
         }
         // lib.genAttrs deviceSecretKeys (_: {
             sopsFile = deviceSecretsFile;

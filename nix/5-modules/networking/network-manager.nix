@@ -22,10 +22,10 @@
             # Load Wi-Fi Credentials #################################################################################################################
             {
                 sops.secrets = {
-                    technet_wifi_password.sopsFile = "${config.technet.secrets.commonPath}/networkmanager.yaml";
-                    family_home_wifi_password.sopsFile = "${config.technet.secrets.commonPath}/networkmanager.yaml";
-                    thor_wifi_password.sopsFile = "${config.technet.secrets.commonPath}/networkmanager.yaml";
-                    wireguard_private_key.sopsFile = "${config.technet.secrets.path}/networkmanager.yaml";
+                    technet_wifi_password.sopsFile = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
+                    family_home_wifi_password.sopsFile = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
+                    thor_wifi_password.sopsFile = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
+                    wireguard_private_key.sopsFile = "${config.technet.security.sops.path}/networkmanager.yaml";
                 };
 
                 # The profiles carry these as $VARIABLES that ensureProfiles substitutes with envsubst, so no credential lands in the nix store.

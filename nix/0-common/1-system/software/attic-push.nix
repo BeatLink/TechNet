@@ -36,6 +36,6 @@ in
         technet.atticPush.configDir = atticConfig;
 
         # Each pusher has its own token, made with `atticadm make-token --sub <host>`, so Attic records which host uploaded each path.
-        sops.secrets.attic_push_token.sopsFile = "${config.technet.secrets.path}/attic-push.yaml";
+        sops.secrets.attic_push_token.sopsFile = "${config.technet.security.sops.path}/attic-push.yaml";
     };
 }

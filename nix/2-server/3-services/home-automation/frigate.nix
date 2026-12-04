@@ -5,7 +5,7 @@
 }:
 {
     sops.secrets."frigate_env" = {
-        sopsFile = "${config.technet.secrets.path}/frigate.yaml";
+        sopsFile = "${config.technet.security.sops.path}/frigate.yaml";
         owner = "frigate";
         group = "frigate";
     };

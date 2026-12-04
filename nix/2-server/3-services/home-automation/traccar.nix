@@ -13,7 +13,7 @@
 {
     # Read by whichever X-Monitor transport runs the `cat` -- the agent today, x-monitor-access as fallback
     sops.secrets.traccar_x_monitor_password = {
-        sopsFile = "${config.technet.secrets.path}/traccar.yaml";
+        sopsFile = "${config.technet.security.sops.path}/traccar.yaml";
         group = "x-monitor-credentials";
         mode = "0440";
     };

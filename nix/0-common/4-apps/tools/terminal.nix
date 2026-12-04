@@ -121,7 +121,7 @@ in
             ];
 
             sops.secrets.atuin_login = {
-                sopsFile = "${config.technet.secrets.commonPath}/atuin.yaml";
+                sopsFile = "${config.technet.security.sops.commonPath}/atuin.yaml";
                 owner = "beatlink";
             };
 

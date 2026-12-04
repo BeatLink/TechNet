@@ -4,7 +4,7 @@
 #
 
 {
-    technet.secrets.directory = "1-backup-server";
+    technet.security.sops.directory = "1-backup-server";
 
     imports = [
         ./1-system

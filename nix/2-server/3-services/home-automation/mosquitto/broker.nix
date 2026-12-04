@@ -6,27 +6,27 @@
     # them into the generated password file at startup. Home Assistant and
     # Frigate hold their own copies, so only the hash is needed here.
     sops.secrets.mosquitto_x_monitor_password = {
-        sopsFile = "${config.technet.secrets.path}/mosquitto.yaml";
+        sopsFile = "${config.technet.security.sops.path}/mosquitto.yaml";
         group = "x-monitor-credentials"; # Read by whichever X-Monitor transport runs the `cat` — the agent today, x-monitor-access as fallback
         mode = "0440";
     };
 
     sops.secrets.mosquitto_homeassistant_password_hash = {
-        sopsFile = "${config.technet.secrets.path}/mosquitto.yaml";
+        sopsFile = "${config.technet.security.sops.path}/mosquitto.yaml";
         key = "homeassistant_password_hash";
     };
     sops.secrets.mosquitto_frigate_password_hash = {
-        sopsFile = "${config.technet.secrets.path}/mosquitto.yaml";
+        sopsFile = "${config.technet.security.sops.path}/mosquitto.yaml";
         key = "frigate_password_hash";
     };
 
     # The two LNXlink instances -- see lnxlink.nix here and on Odin.
     sops.secrets.mosquitto_lnxlink_heimdall_password = {
-        sopsFile = "${config.technet.secrets.path}/lnxlink.yaml";
+        sopsFile = "${config.technet.security.sops.path}/lnxlink.yaml";
         key = "heimdall_password";
     };
     sops.secrets.mosquitto_lnxlink_odin_password = {
-        sopsFile = "${config.technet.secrets.path}/lnxlink.yaml";
+        sopsFile = "${config.technet.security.sops.path}/lnxlink.yaml";
         key = "odin_password";
     };
 

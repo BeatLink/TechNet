@@ -9,5 +9,5 @@
 
 { config, ... }:
 {
-    sops.secrets.ddns_hostname.sopsFile = "${config.technet.secrets.commonPath}/ddns.yaml";
+    sops.secrets.ddns_hostname.sopsFile = "${config.technet.security.sops.commonPath}/ddns.yaml";
 }
