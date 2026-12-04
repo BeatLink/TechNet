@@ -9,6 +9,5 @@
         ./networking
         ./security
         ./graphics
-        ./desktop
     ];
 }

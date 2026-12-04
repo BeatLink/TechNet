@@ -5,11 +5,13 @@
     imports = [
         inputs.halon.nixosModules.halon
         inputs.nixos-hardware.nixosModules.lenovo-ideapad-15ach6
+        ../../platforms/baremetal-uefi
         ../../0-common
         ../../3-laptop
     ];
 
     technet.profiles.standard.enable = true;
+    technet.profiles.desktop.enable = true;
     nixpkgs.hostPlatform = "x86_64-linux";
 
     home-manager.sharedModules = [

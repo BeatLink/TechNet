@@ -15,7 +15,7 @@
         }
 
         # Login Path #################################################################################################################################
-        # logind and dbus are what turn an accepted connection into a session, so protecting sshd alone gets no further than a banner
+        # logind and dbus (in the dbus module) turn an accepted connection into a session, so protecting sshd alone gets no further than a banner
         {
             # No OOMScoreAdjust here: sshd restores its saved value into every child, so the boost would follow each command run over SSH
             systemd.services.sshd.serviceConfig = {
@@ -25,12 +25,6 @@
             };
 
             systemd.services.systemd-logind.serviceConfig = {
-                MemoryMin = "16M";
-                CPUWeight = 500;
-                OOMScoreAdjust = -900;
-            };
-
-            systemd.services.dbus.serviceConfig = {
                 MemoryMin = "16M";
                 CPUWeight = 500;
                 OOMScoreAdjust = -900;
