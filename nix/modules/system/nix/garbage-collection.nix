@@ -6,10 +6,10 @@
 
 { config, lib, ... }:
 {
-    options.technet.software.nix.garbageCollection.enable =
+    options.technet.system.nix.garbageCollection.enable =
         lib.mkEnableOption "the store garbage-collection policy X-Nix collects with";
 
-    config = lib.mkIf config.technet.software.nix.garbageCollection.enable {
+    config = lib.mkIf config.technet.system.nix.garbageCollection.enable {
         nix.gc = {
             automatic = false;
             options = "--delete-older-than 7d";

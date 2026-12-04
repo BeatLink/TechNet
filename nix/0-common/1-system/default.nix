@@ -5,7 +5,6 @@
         ./hardware
         ./filesystems
         ./software
-        ./core
         ./networking
         ./security
         ./graphics

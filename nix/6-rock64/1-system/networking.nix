@@ -1,12 +1,11 @@
 # Networking #########################################################################################################################################
 #
-# The board's identity and its wired address by DHCP. It is not a WireGuard peer: it has no key and no address in the tunnel.
+# The board's wired address by DHCP. It is not a WireGuard peer: it has no key and no address in the tunnel.
 #
 
 {
     config = {
         networking = {
-            hostName = "Rock64";
             useNetworkd = true;
         };
 

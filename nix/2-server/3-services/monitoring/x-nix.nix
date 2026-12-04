@@ -129,7 +129,7 @@ in
         };
         flakes.technet-config = {
             name = "TechNet";
-            url = config.technet.software.nix.flake;
+            url = config.technet.system.nix.flake;
             update_at = "02:00";
             push_ssh_key = config.sops.secrets.x_monitor_flake_deploy_key.path; # Lives on Heimdall alone, which updates the flake for the whole fleet
             commit_signing_key = config.sops.secrets.x_nix_commit_signing_key.path;

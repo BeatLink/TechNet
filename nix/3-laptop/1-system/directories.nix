@@ -33,7 +33,7 @@ in
         # Sidebar ####################################################################################################################################
 
         {
-            technet.desktop.fileManager.bookmarks = lib.mkAfter (
+            technet.apps.nemo.bookmarks = lib.mkAfter (
                 lib.concatMapStringsSep "\n" (place: "file:///Storage/Files/${place} ${place}") places
             );
         }

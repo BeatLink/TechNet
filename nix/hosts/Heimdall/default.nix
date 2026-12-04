@@ -8,14 +8,23 @@
         inputs.gmusicbrowser.nixosModules.default
         inputs.calibre-web-nextgen.nixosModules.default
         inputs.lnxlink.nixosModules.default
-        ../../platforms/baremetal-uefi
         ../../0-common
         ../../2-server
     ];
 
+    networking = {
+        hostName = "Heimdall";
+        hostId = "e5aa3553"; # ZFS records pool ownership by host ID; the pools refuse to import if it changes
+    };
+    disko.devices.disk.root-drive.device =
+        "/dev/disk/by-id/nvme-SAMSUNG_MZALQ256HAJD-000L2_S4ULNF0NB92732";
+
+    technet.platforms = {
+        architecture.x86_64.enable = true;
+        boot.uefi.enable = true;
+    };
     technet.profiles.standard.enable = true;
     technet.profiles.desktop.enable = true;
-    nixpkgs.hostPlatform = "x86_64-linux";
 
     technet.host = {
         lanAddress = "192.168.0.2";

@@ -28,7 +28,6 @@
                     hashedPasswordFile = lib.mkDefault config.sops.secrets.beatlink_hashed_password.path; # Sets my password using sops
                     group = "beatlink"; # Adds me to my group
                     extraGroups = [
-                        "networkmanager"
                         "wheel"
                         "libvirtd"
                         "borg"
@@ -38,7 +37,7 @@
                         "i2c"
                         "dialout"
                         # "video"
-                    ]; # Allows management of the network, using sudo, virt-manager, accessing borg repos, and serial consoles
+                    ]; # Allows using sudo, virt-manager, accessing borg repos, and serial consoles
                     openssh.authorizedKeys.keys = [
                         # Sets the SSH key for the user
                         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM4GfJHxZu55mhQPpL1MqLCrS4ws/1ZUodC/QicApyGF beatlink@technet"

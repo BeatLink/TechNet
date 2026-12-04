@@ -52,7 +52,6 @@
     };
 
     networking = {
-        hostName = "Heimdall"; # Sets hostname
         nameservers = [
             "10.100.100.1"
         ];

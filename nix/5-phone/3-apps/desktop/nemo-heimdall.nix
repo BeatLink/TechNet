@@ -3,7 +3,7 @@
 # Nothing here separates it from a second instance, because Heimdall runs no copy of its own: each waypipe session gets its own dbus-daemon, so the
 # GtkApplication id this registers is held by nothing else.
 #
-# The sidebar is the shared list from 0-common/4-apps/system/file-manager.nix, which on Heimdall reaches the other hosts over sftp -- this phone
+# The sidebar is the shared list from nix/modules/apps/nemo.nix, which on Heimdall reaches the other hosts over sftp -- this phone
 # included, so the phone's own card is one bookmark away.
 #
 {

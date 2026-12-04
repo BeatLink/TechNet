@@ -8,11 +8,9 @@
         ./app-slices.nix
         ./sops.nix
         ./software.nix
-        ./networking.nix
         ./display.nix
         ./ideapad.nix
         ./sound.nix
-        ./bluetooth.nix
         ./fuse.nix
         ./tang.nix
         ./desktop-environment

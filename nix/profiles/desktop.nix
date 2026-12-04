@@ -7,5 +7,6 @@
     config = lib.mkIf config.technet.profiles.desktop.enable {
         technet.desktop.fonts.enable = lib.mkDefault true;
         technet.desktop.dconf.enable = lib.mkDefault true;
+        technet.apps.nemo.enable = lib.mkDefault true;
     };
 }

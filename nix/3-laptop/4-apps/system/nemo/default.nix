@@ -14,7 +14,7 @@
 #
 # The bookmarks are not here either. Both file managers read
 # ~/.config/gtk-3.0/bookmarks, and that list is shared in
-# 0-common/4-apps/system/file-manager.nix. Odin's own Projects, VMs and Backups
+# nix/modules/apps/nemo.nix. Odin's own Projects, VMs and Backups
 # are appended to it by 3-laptop/1-system/directories.nix.
 #
 # Settings are stored in dconf and exported into this folder by
