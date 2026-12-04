@@ -142,7 +142,7 @@ two lacked, including `fm:*/Cache`, `fm:*/Crashpad`, `fm:*/.stversions`, `pf:/St
 and more Steam paths. The rewrites of all three repositories used the rows alone.
 
 The flake now holds one set for every backup in the fleet, in
-[`backup-excludes.nix`](../nix/0-common/3-services/backup-excludes.nix): the union of both sources,
+[`borg.nix`](../nix/5-modules/services/borg.nix): the union of both sources,
 with duplicates and patterns covered by broader ones removed, 220 in all. Borgmatic on Heimdall and
 Odin reads it directly. The `vorta-excludes` user unit in
 [`vorta.nix`](../nix/3-laptop/4-apps/system/vorta.nix) writes it into every Vorta profile as custom

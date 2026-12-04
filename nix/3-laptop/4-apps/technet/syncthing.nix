@@ -37,7 +37,7 @@
         owner = "beatlink";
     };
 
-    syncthing-mesh.self = "Odin";
+    technet.services.syncthing.self = "Odin";
 
     technet.vhosts.ports.syncthing = 8384;
 
@@ -68,7 +68,7 @@
                     RuntimeDirectory = "syncthing-api-key";
                     RuntimeDirectoryMode = "0700";
                     ExecStart = "${pkgs.writeShellScript "syncthing-api-key" (
-                        config.syncthing-mesh.applyApiKeyScript {
+                        config.technet.services.syncthing.applyApiKeyScript {
                             config_file = "/home/beatlink/.local/state/syncthing/config.xml";
                             key_file = config.sops.secrets.syncthing_api_key.path;
                         }
@@ -114,12 +114,12 @@
                 };
                 overrideDevices = true;
                 overrideFolders = true;
-                settings = config.syncthing-mesh.settings;
+                settings = config.technet.services.syncthing.settings;
             };
-            systemd.user.services.syncthing.Service = config.syncthing-mesh.serviceConfig // {
+            systemd.user.services.syncthing.Service = config.technet.services.syncthing.serviceConfig // {
                 Environment = lib.mapAttrsToList (
                     name: value: "${name}=${value}"
-                ) config.syncthing-mesh.environment;
+                ) config.technet.services.syncthing.environment;
             };
             home = {
                 persistence."/Storage/Apps/TechNet/SyncThing" = {

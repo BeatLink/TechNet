@@ -34,29 +34,34 @@ kind, keep it.
   A category with one file is that file (`5-phone/2-users.nix`). A group of related modules gets a folder with a
   `default.nix`; the import order there is the only sequencing signal, so order it by how things apply.
 - The composable layout below sits beside the numbered host folders, which move into it over time. Its folders are
-  not hosts, so they take no numeric prefix.
-  - [`nix/modules`](../nix/modules) is the option registry, imported by every host so every option always exists.
+  numbered in reading order, `1-hosts`, `2-users`, `3-profiles`, `4-platforms`, `5-modules`, `6-lib`; the old host
+  folders keep their own numbers until they are emptied, so the two sets interleave in a listing.
+  - [`nix/5-modules`](../nix/5-modules) is the option registry, imported by every host so every option always exists.
     Each module declares `options.technet.<category>.<feature>` and sets nothing unless its `enable` is on
     (`config = lib.mkIf cfg.enable`). Its `default.nix` imports every `.nix` file beneath it, so a new module needs
     no import line, and no subfolder may have its own `default.nix` or hold a `.nix` file that is not a module.
-  - [`nix/platforms`](../nix/platforms) is how a machine boots and runs, one folder per concern
+  - [`nix/4-platforms`](../nix/4-platforms) is how a machine boots and runs, one folder per concern
     (`architecture`, `boot`, `storage`). It is imported for every host under the same auto-import rules, and each
     platform sets nothing unless `technet.platforms.<category>.<name>.enable` is on; a host enables at most one per
     category.
-  - [`nix/profiles`](../nix/profiles) are roles (server, workstation) that set `technet.*` flags with
-    `lib.mkDefault`, so a host can still override any of them. They are imported for every host like `nix/modules`,
+  - [`nix/3-profiles`](../nix/3-profiles) are roles (server, workstation) that set `technet.*` flags with
+    `lib.mkDefault`, so a host can still override any of them. They are imported for every host like `nix/5-modules`,
     under the same auto-import rules, and each sets nothing unless `technet.profiles.<name>.enable` is on;
-    [`standard`](../nix/profiles/standard.nix) is the baseline every current host enables.
-  - [`nix/users`](../nix/users) holds one module per account, imported for every host under the same auto-import
+    [`standard`](../nix/3-profiles/standard.nix) is the baseline every current host enables.
+  - [`nix/2-users`](../nix/2-users) holds one module per account, imported for every host under the same auto-import
     rules and gated by `technet.users.<name>.enable`.
-  - [`nix/hosts`](../nix/hosts) holds the leaves, one folder per host named as its `nixosConfigurations` entry. Its
-    `default.nix` sets `networking.hostName` and its `technet.host` identity, enables its platforms and profiles,
-    and flips `technet.*` switches. Until their parts move out, hosts also import `0-common` and their numbered
-    folder. Heimdall, Ragnarok and Odin are on `architecture.x86_64` and `boot.uefi`; Thor and Rock64 have no
-    platform yet and set `nixpkgs.hostPlatform` themselves.
-  - [`nix/lib`](../nix/lib) has `mkHost`, which adds the shared modules (`nix/modules`, `nix/profiles`,
-    `nix/platforms`, `nix/users`, sops, disko, impermanence, Home Manager, nix-index) and `specialArgs`, and `mkHosts`, which builds every folder in
-    `nix/hosts`. A new host needs no `flake.nix` edit, and CI picks it up from `checks`.
+  - [`nix/1-hosts`](../nix/1-hosts) holds one folder per host or device. `identity.nix` holds its `technet.host` values
+    (addresses, SSH host keys, Syncthing ID) that other hosts read; `default.nix`, if present, makes it a NixOS
+    system named after the folder: it imports `identity.nix`, sets `networking.hostName`, enables its platforms
+    and profiles, and flips `technet.*` switches. A device with only `identity.nix` (ThorX, the Android phone) gets
+    no system. Until their parts move out, hosts also import `0-common` and their numbered folder. Heimdall,
+    Ragnarok and Odin are on `architecture.x86_64` and `boot.uefi`; Thor and Rock64 have no platform yet and set
+    `nixpkgs.hostPlatform` themselves.
+  - [`nix/6-lib`](../nix/6-lib) has `mkHost`, which adds the shared modules (`nix/5-modules`, `nix/3-profiles`,
+    `nix/4-platforms`, `nix/2-users`, sops, disko, impermanence, Home Manager, nix-index) and `specialArgs`, including
+    `technetHosts`, every folder's identity read by `hostIdentities` without evaluating any system. `mkHosts` builds
+    every folder in `nix/1-hosts` that has a `default.nix`. A new host needs no `flake.nix` edit, and CI picks it up
+    from `checks`.
 - A module holding more than one domain is `config = lib.mkMerge [ … ]`, one `{ }` per domain under a banner. A
   single-domain module stays a plain attrset. Name a domain for its contents ("Silent Boot", not "Boot"), split a
   shared option path across domains when purpose demands, and keep settings that must agree in one block.
@@ -74,10 +79,9 @@ banners off 150 columns, so check them afterwards.
 
 - The root drive, `/persistent` included, holds only what can be rebuilt. Before moving anything there, sort its
   files into rebuildable and not, and keep the rest under `/Storage`.
-- A `.nobackup` marker (`backup-excludes.markers` in
-  [`backup-excludes.nix`](../nix/0-common/3-services/backup-excludes.nix)) drops its whole directory from every
-  backup with no log line. A new service's persistence directory must not reuse one that holds another unit's
-  data: `ls /Storage/Services/` and grep the tree for the path first.
+- A `.nobackup` marker (`technet.services.borg.excludes.markers` in [`borg.nix`](../nix/5-modules/services/borg.nix))
+  drops its whole directory from every backup with no log line. A new service's persistence directory must not reuse
+  one that holds another unit's data: `ls /Storage/Services/` and grep the tree for the path first.
 - `home.persistence."<root>".files = [ "<path>" ]` stores the file at `<root>/home/beatlink/<path>`. If that source
   is missing at switch time the home file is replaced by a dangling symlink, so seed it there before deploying.
 - A file persisted on its own is a bind mount: `sed -i` and other rename-over writes fail with "Device or resource
@@ -131,7 +135,7 @@ so the next X-Nix update commit on top is what Odin takes.
 ## Desktop settings
 
 - An app with a `.dconf` export beside its module gets its keys from that file: the `dconf-load-*` user units from
-  [`dconf.nix`](../nix/modules/desktop/dconf.nix) run after Home Manager and win. Edit the export, and use
+  [`dconf.nix`](../nix/5-modules/desktop/dconf.nix) run after Home Manager and win. Edit the export, and use
   `dconf.settings` only where no export covers the path.
 - `dconf load` only writes, so a key removed from an export stays live on every host that loaded it. Reset it by
   hand after the switch (the outgoing loader fires once more during activation), one key at a time.

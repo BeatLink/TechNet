@@ -6,9 +6,10 @@
 {
     technet.secrets.directory = "5-phone";
     technet.waypipe.enable = true;
-    technet.activitywatch = {
+    technet.services.activitywatch = {
         monitor = true;
         transport = "rsync"; # Thor is not a Syncthing peer
+        serverAddress = "heimdall.technet";
     };
 
     imports = [

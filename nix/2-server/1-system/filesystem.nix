@@ -1,7 +1,7 @@
 # Filesystem
 #
 # Tunes the ZFS queue depths for this host's data pool. The mount itself comes from the shared module in 0-common; the root drive and host ID
-# are set in nix/hosts/Heimdall.
+# are set in nix/1-hosts/Heimdall.
 #
 
 {

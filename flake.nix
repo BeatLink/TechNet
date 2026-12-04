@@ -195,10 +195,10 @@
     outputs =
         inputs@{ self, nixpkgs, ... }:
         let
-            technet = import ./nix/lib { inherit inputs; };
+            technet = import ./nix/6-lib { inherit inputs; };
         in
         {
-            nixosConfigurations = technet.mkHosts ./nix/hosts;
+            nixosConfigurations = technet.mkHosts ./nix/1-hosts;
 
             # What CI evaluates: every host's system, grouped by the platform it runs on, so a host joins CI as soon as it is added
             checks =

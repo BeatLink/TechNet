@@ -4,7 +4,7 @@
 {
     technet.secrets.directory = "3-laptop";
     technet.codecs.enable = true;
-    technet.activitywatch = {
+    technet.services.activitywatch = {
         monitor = true;
         sessionTarget = "display.target"; # Cinnamon hands the user manager its display only after graphical-session.target
     };

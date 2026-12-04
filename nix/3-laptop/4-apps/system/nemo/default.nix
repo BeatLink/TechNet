@@ -8,13 +8,13 @@
 # Still under 3-laptop rather than 0-common, because the hosts share only the
 # package name. Odin's is the full Cinnamon-shaped install with the thumbnailer
 # stack behind it; Heimdall's is deliberately lean. Keeping them apart also
-# scopes the dconf export in this directory: nix/modules/desktop/dconf.nix walks
+# scopes the dconf export in this directory: nix/5-modules/desktop/dconf.nix walks
 # 0-common plus the host's own directory, so an export here is loaded on Odin and
 # nowhere else.
 #
 # The bookmarks are not here either. Both file managers read
 # ~/.config/gtk-3.0/bookmarks, and that list is shared in
-# nix/modules/apps/nemo.nix. Odin's own Projects, VMs and Backups
+# nix/5-modules/apps/nemo.nix. Odin's own Projects, VMs and Backups
 # are appended to it by 3-laptop/1-system/directories.nix.
 #
 # Settings are stored in dconf and exported into this folder by

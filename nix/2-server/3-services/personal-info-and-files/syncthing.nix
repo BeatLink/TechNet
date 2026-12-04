@@ -48,7 +48,7 @@
         overrideFolders = true;
     };
 
-    syncthing-mesh = {
+    technet.services.syncthing = {
         self = "Heimdall";
         folderOptions = {
             rescanIntervalS = 86400;
@@ -57,7 +57,7 @@
         };
     };
 
-    services.syncthing.settings = lib.recursiveUpdate config.syncthing-mesh.settings {
+    services.syncthing.settings = lib.recursiveUpdate config.technet.services.syncthing.settings {
         options = {
             maxConcurrentIncomingRequestKiB = 32768;
             progressUpdateIntervalS = 30;
@@ -87,7 +87,7 @@
             RuntimeDirectory = "syncthing-api-key";
             RuntimeDirectoryMode = "0700";
         };
-        script = config.syncthing-mesh.applyApiKeyScript {
+        script = config.technet.services.syncthing.applyApiKeyScript {
             config_file = "/Storage/Services/Syncthing/Config/config.xml";
             key_file = config.sops.secrets.syncthing_api_key.path;
             # X-Monitor reads the key only at startup, so it is restarted once the extracted copy is fresh.

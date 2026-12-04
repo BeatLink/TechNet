@@ -246,13 +246,13 @@ the logical rate is half the disk rate, and the disk rate fell from about
 
 ## Backups
 
-Borg is configured in [`borg.nix`](../nix/1-backup-server/1-system/borg.nix):
+Borg is configured in [`borg-server.nix`](../nix/5-modules/services/borg-server.nix):
 one repository per source host, `/Storage/Backups/Heimdall` and
 `/Storage/Backups/Odin`, each authorised only for that host's own borg key. The
 `Z` tmpfiles rule there keeps the whole tree owned by `borg`.
 
 The backups, prunes, compacts and checks are driven by X-Backups on Heimdall
-([`x-backups.nix`](../nix/2-server/3-services/backups/x-backups.nix)) as the
+([`x-backups.nix`](../nix/5-modules/services/x-backups.nix)) as the
 `heimdall-ragnarok` and `odin-ragnarok` repositories, which also hold the
 weekly repository and archive checks and the monthly extract and
 `--verify-data` checks.
@@ -337,7 +337,7 @@ wiping it, copy `/persistent` off:
   with the host key, and the initrd secrets are appended at install time.
 - `var/lib/nixos/uid-map`, which records `borg` at uid 999. Lose it and a fresh
   install can give `borg` another uid, after which the `Z` rule in
-  [`borg.nix`](../nix/1-backup-server/1-system/borg.nix) recursively chowns the
+  [`borg-server.nix`](../nix/5-modules/services/borg-server.nix) recursively chowns the
   whole backup tree.
 - `var/lib/syncthing-database`, the Syncthing index, which otherwise means
   rehashing every folder on the shingled drive.

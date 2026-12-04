@@ -5,10 +5,7 @@
 
 {
     imports = [
-        ./backup-excludes.nix
         ./ir-learn
-        ./syncthing.nix
-        ./x-backups-agent.nix
         ./x-monitor-agent.nix
         ./x-nix-agent.nix
     ];
