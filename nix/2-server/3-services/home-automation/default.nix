@@ -5,7 +5,6 @@
         ./lnxlink.nix
         ./mosquitto
         ./traccar.nix
-        ./esphome
 
     ];
 }

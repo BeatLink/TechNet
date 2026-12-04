@@ -7,7 +7,7 @@
 # performance pages are shown, column order, window size — are GSettings and
 # live in dconf, so they are exported into this folder by
 # `nixtool run maintenance/export-dconf` and loaded back by
-# nix/modules/desktop/dconf.nix.
+# nix/5-modules/desktop/dconf.nix.
 #
 # Its "Enabling Additional Values" dialog offers a setup script that cannot work
 # here: it setcaps nethogs in place and drops a udev rule calling /usr/bin/chmod.

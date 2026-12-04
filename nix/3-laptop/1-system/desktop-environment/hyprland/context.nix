@@ -150,7 +150,7 @@ in
 
             programs.context = {
                 enable = true;
-                # Whichever of the two is in use. home-manager.useGlobalPkgs is set in nix/users/common.nix,
+                # Whichever of the two is in use. home-manager.useGlobalPkgs is set in nix/2-users/common.nix,
                 # so this is the system package set and the overlay has already been applied to it.
                 package = cfg.package;
 

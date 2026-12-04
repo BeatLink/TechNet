@@ -47,10 +47,10 @@
                 overrideFolders = true;
             };
 
-            syncthing-mesh.self = "Ragnarok";
+            technet.services.syncthing.self = "Ragnarok";
 
             # This host is a backup tier, not a source: receiveonly keeps a local deletion, such as clearing a file the scrub found corrupt, off the mesh
-            syncthing-mesh.defaultType = "receiveonly";
+            technet.services.syncthing.defaultType = "receiveonly";
         }
 
         # Storage Locations ##########################################################################################################################
@@ -107,7 +107,7 @@
                     RuntimeDirectory = "syncthing-api-key";
                     RuntimeDirectoryMode = "0700";
                 };
-                script = config.syncthing-mesh.applyApiKeyScript {
+                script = config.technet.services.syncthing.applyApiKeyScript {
                     config_file = "${config.services.syncthing.configDir}/config.xml";
                     key_file = config.sops.secrets.syncthing_api_key.path;
                 };
@@ -116,7 +116,7 @@
 
         # Versioning #################################################################################################################################
         {
-            syncthing-mesh.folderOptions.versioning = {
+            technet.services.syncthing.folderOptions.versioning = {
                 type = "staggered";
                 params = {
                     cleanInterval = "3600";
@@ -128,7 +128,7 @@
         # Scan Scheduling ############################################################################################################################
         # Parallel hashers and copiers on the shingled backup drive turn into seeks, so scanning is scheduled and each pool kept to one.
         {
-            syncthing-mesh.folderOptions = {
+            technet.services.syncthing.folderOptions = {
                 rescanIntervalS = 86400;
                 fsWatcherEnabled = true;
                 fsWatcherDelayS = 60;
@@ -138,7 +138,7 @@
                 caseSensitiveFS = true; # btrfs has no case-insensitive mode, so Syncthing's case-conflict checks are skipped
             };
 
-            services.syncthing.settings = lib.recursiveUpdate config.syncthing-mesh.settings {
+            services.syncthing.settings = lib.recursiveUpdate config.technet.services.syncthing.settings {
                 options = {
                     maxConcurrentIncomingRequestKiB = 32768;
                     progressUpdateIntervalS = 30;

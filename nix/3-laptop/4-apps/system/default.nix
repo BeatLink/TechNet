@@ -7,7 +7,6 @@
         ./mission-center
         ./variety.nix
         ./blueman
-        ./laptop-backup.nix
         ./tilix
         ./ssh.nix
     ];
