@@ -78,7 +78,7 @@ let
     haAlertWebhook =
         (builtins.head (builtins.head config.services.home-assistant.config.homeassistant.packages.x_monitor_alerts.automation)
         .triggers).webhook_id;
-    upgradeFlake = config.technet.flake;
+    upgradeFlake = config.technet.software.nix.flake;
 
     # X-Nix's nightly builds link each closure here (x-nix.nix), and keep the closure list of one held only in the cache beside its link.
     buildRoots = "/var/lib/x-nix-build-roots";

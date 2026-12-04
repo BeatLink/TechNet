@@ -7,6 +7,11 @@
     config = lib.mkIf config.technet.profiles.standard.enable {
         technet.system.locale.enable = lib.mkDefault true;
         technet.system.dbus.enable = lib.mkDefault true;
+        technet.services.ssh.enable = lib.mkDefault true;
+        technet.users.root.enable = lib.mkDefault true;
+        technet.users.beatlink.enable = lib.mkDefault true;
+        technet.software.nix.flakes.enable = lib.mkDefault true;
+        technet.software.nix.garbageCollection.enable = lib.mkDefault true;
         technet.core.fileLimits.enable = lib.mkDefault true;
         technet.core.magicSysrq.enable = lib.mkDefault true;
         technet.core.rebootOnPanic.enable = lib.mkDefault true;

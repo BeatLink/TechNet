@@ -19,6 +19,7 @@ rec {
                 inputs.home-manager.nixosModules.home-manager
                 ../modules
                 ../profiles
+                ../users
                 hostModule
             ];
         };
