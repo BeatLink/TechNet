@@ -8,7 +8,6 @@
         ./core
         ./networking
         ./security
-        ./locale
         ./graphics
         ./desktop
     ];
