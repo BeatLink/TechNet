@@ -42,14 +42,16 @@ kind, keep it.
   - [`nix/platforms`](../nix/platforms) is how a machine boots and runs: `nixpkgs.hostPlatform`, kernel,
     bootloader, disko layout, guest agents. One module per platform, and a host imports exactly one.
   - [`nix/profiles`](../nix/profiles) are roles (server, workstation) that set `technet.*` flags with
-    `lib.mkDefault`, so a host can still override any of them. A host imports a profile or none.
+    `lib.mkDefault`, so a host can still override any of them. They are imported for every host like `nix/modules`,
+    under the same auto-import rules, and each sets nothing unless `technet.profiles.<name>.enable` is on;
+    [`standard`](../nix/profiles/standard.nix) is the baseline every current host enables.
   - [`nix/hosts`](../nix/hosts) holds the leaves, one folder per host named as its `nixosConfigurations` entry. Its
-    `default.nix` sets `networking.hostName`, imports a platform and optionally a profile, and flips `technet.*`
-    switches.
-  - [`nix/lib`](../nix/lib) has `mkHost`, which adds the shared modules (`nix/modules`, sops, disko, impermanence,
-    Home Manager, nix-index) and `specialArgs`, and `mkHosts`, which builds every folder in `nix/hosts`. A new host
-    needs no `flake.nix` edit, and CI picks it up from `checks`. A host there replaces a hand-written `flake.nix`
-    entry of the same name, so remove that entry when moving a host in.
+    `default.nix` sets `networking.hostName`, imports a platform, and enables profiles and flips `technet.*`
+    switches. Until their parts move out, hosts also import `0-common` and their numbered folder, and set
+    `nixpkgs.hostPlatform` themselves while `nix/platforms` is empty.
+  - [`nix/lib`](../nix/lib) has `mkHost`, which adds the shared modules (`nix/modules`, `nix/profiles`, sops, disko,
+    impermanence, Home Manager, nix-index) and `specialArgs`, and `mkHosts`, which builds every folder in
+    `nix/hosts`. A new host needs no `flake.nix` edit, and CI picks it up from `checks`.
 - A module holding more than one domain is `config = lib.mkMerge [ … ]`, one `{ }` per domain under a banner. A
   single-domain module stays a plain attrset. Name a domain for its contents ("Silent Boot", not "Boot"), split a
   shared option path across domains when purpose demands, and keep settings that must agree in one block.
