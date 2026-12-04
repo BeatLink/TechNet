@@ -45,13 +45,15 @@ kind, keep it.
     `lib.mkDefault`, so a host can still override any of them. They are imported for every host like `nix/modules`,
     under the same auto-import rules, and each sets nothing unless `technet.profiles.<name>.enable` is on;
     [`standard`](../nix/profiles/standard.nix) is the baseline every current host enables.
+  - [`nix/users`](../nix/users) holds one module per account, imported for every host under the same auto-import
+    rules and gated by `technet.users.<name>.enable`.
   - [`nix/hosts`](../nix/hosts) holds the leaves, one folder per host named as its `nixosConfigurations` entry. Its
     `default.nix` sets `networking.hostName`, imports a platform, and enables profiles and flips `technet.*`
     switches. Until their parts move out, hosts also import `0-common` and their numbered folder, and set
     `nixpkgs.hostPlatform` themselves. Heimdall, Ragnarok and Odin are on
     [`baremetal-uefi`](../nix/platforms/baremetal-uefi); Thor and Rock64 have no platform yet.
-  - [`nix/lib`](../nix/lib) has `mkHost`, which adds the shared modules (`nix/modules`, `nix/profiles`, sops, disko,
-    impermanence, Home Manager, nix-index) and `specialArgs`, and `mkHosts`, which builds every folder in
+  - [`nix/lib`](../nix/lib) has `mkHost`, which adds the shared modules (`nix/modules`, `nix/profiles`, `nix/users`,
+    sops, disko, impermanence, Home Manager, nix-index) and `specialArgs`, and `mkHosts`, which builds every folder in
     `nix/hosts`. A new host needs no `flake.nix` edit, and CI picks it up from `checks`.
 - A module holding more than one domain is `config = lib.mkMerge [ … ]`, one `{ }` per domain under a banner. A
   single-domain module stays a plain attrset. Name a domain for its contents ("Silent Boot", not "Boot"), split a

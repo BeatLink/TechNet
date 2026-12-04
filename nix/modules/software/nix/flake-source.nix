@@ -4,7 +4,7 @@
 #
 { lib, ... }:
 {
-    options.technet.flake = lib.mkOption {
+    options.technet.software.nix.flake = lib.mkOption {
         type = lib.types.str;
         default = "github:BeatLink/TechNet";
         description = ''
