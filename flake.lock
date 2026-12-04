@@ -1833,11 +1833,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1796361106,
-        "narHash": "sha256-YFFjRz+eKGLbBS6dzw6WmqG8/SJLI3y5YmBYcHuhEZQ=",
+        "lastModified": 1796395651,
+        "narHash": "sha256-R6a2B8MJUnEY9uk2qv3DgHCK1FZXaYhizQkra2n6uck=",
         "owner": "x-tech-laboratories",
         "repo": "X-Tasks",
-        "rev": "7e88b38ef8115d8725effa82bf887d385323a66c",
+        "rev": "2baa0f359460c86b5ae86ad098873d8e2c0ba9d7",
         "type": "github"
       },
       "original": {
