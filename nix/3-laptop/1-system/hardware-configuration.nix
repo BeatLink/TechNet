@@ -29,7 +29,6 @@
 
         # CPU and Firmware ###########################################################################################################################
         {
-            nixpkgs.hostPlatform = "x86_64-linux";
             hardware = {
                 cpu.amd.ryzen-smu.enable = true;
                 enableRedistributableFirmware = true;

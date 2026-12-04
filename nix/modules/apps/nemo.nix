@@ -1,4 +1,4 @@
-# File Manager #######################################################################################################################################
+# Nemo ###############################################################################################################################################
 #
 # The shared sidebar bookmarks, written to ~/.config/gtk-3.0/bookmarks, which every GTK file manager reads.
 #
@@ -9,7 +9,7 @@
     ...
 }:
 let
-    cfg = config.technet.desktop.fileManager;
+    cfg = config.technet.apps.nemo;
 
     remoteStorage =
         lib.concatMapStringsSep "\n" (host: "sftp://beatlink@${lib.toLower host}.technet/Storage ${host}")
@@ -23,7 +23,9 @@ let
             );
 in
 {
-    options.technet.desktop.fileManager = {
+    options.technet.apps.nemo = {
+        enable = lib.mkEnableOption "the shared file manager bookmarks";
+
         bookmarks = lib.mkOption {
             type = lib.types.lines;
             default = "";
@@ -42,10 +44,10 @@ in
         };
     };
 
-    config = {
+    config = lib.mkIf cfg.enable {
         programs.fuse.userAllowOther = true;
 
-        technet.desktop.fileManager.bookmarks = lib.mkBefore ''
+        technet.apps.nemo.bookmarks = lib.mkBefore ''
             file:///Storage/Files/Documents Documents
             file:///Storage/Files/Downloads Downloads
             file:///Storage/Files/eBooks eBooks

@@ -6,6 +6,8 @@
         ../../6-rock64
     ];
 
+    networking.hostName = "Rock64";
+
     technet.profiles.standard.enable = true;
     technet.profiles.desktop.enable = true;
     technet.hardware.systemdBoot.enable = true;

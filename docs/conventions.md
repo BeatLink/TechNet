@@ -39,8 +39,10 @@ kind, keep it.
     Each module declares `options.technet.<category>.<feature>` and sets nothing unless its `enable` is on
     (`config = lib.mkIf cfg.enable`). Its `default.nix` imports every `.nix` file beneath it, so a new module needs
     no import line, and no subfolder may have its own `default.nix` or hold a `.nix` file that is not a module.
-  - [`nix/platforms`](../nix/platforms) is how a machine boots and runs: `nixpkgs.hostPlatform`, kernel,
-    bootloader, disko layout, guest agents. One module per platform, and a host imports exactly one.
+  - [`nix/platforms`](../nix/platforms) is how a machine boots and runs, one folder per concern
+    (`architecture`, `boot`, `storage`). It is imported for every host under the same auto-import rules, and each
+    platform sets nothing unless `technet.platforms.<category>.<name>.enable` is on; a host enables at most one per
+    category.
   - [`nix/profiles`](../nix/profiles) are roles (server, workstation) that set `technet.*` flags with
     `lib.mkDefault`, so a host can still override any of them. They are imported for every host like `nix/modules`,
     under the same auto-import rules, and each sets nothing unless `technet.profiles.<name>.enable` is on;
@@ -48,12 +50,12 @@ kind, keep it.
   - [`nix/users`](../nix/users) holds one module per account, imported for every host under the same auto-import
     rules and gated by `technet.users.<name>.enable`.
   - [`nix/hosts`](../nix/hosts) holds the leaves, one folder per host named as its `nixosConfigurations` entry. Its
-    `default.nix` sets `networking.hostName`, imports a platform, and enables profiles and flips `technet.*`
-    switches. Until their parts move out, hosts also import `0-common` and their numbered folder, and set
-    `nixpkgs.hostPlatform` themselves. Heimdall, Ragnarok and Odin are on
-    [`baremetal-uefi`](../nix/platforms/baremetal-uefi); Thor and Rock64 have no platform yet.
-  - [`nix/lib`](../nix/lib) has `mkHost`, which adds the shared modules (`nix/modules`, `nix/profiles`, `nix/users`,
-    sops, disko, impermanence, Home Manager, nix-index) and `specialArgs`, and `mkHosts`, which builds every folder in
+    `default.nix` sets `networking.hostName` and its `technet.host` identity, enables its platforms and profiles,
+    and flips `technet.*` switches. Until their parts move out, hosts also import `0-common` and their numbered
+    folder. Heimdall, Ragnarok and Odin are on `architecture.x86_64` and `boot.uefi`; Thor and Rock64 have no
+    platform yet and set `nixpkgs.hostPlatform` themselves.
+  - [`nix/lib`](../nix/lib) has `mkHost`, which adds the shared modules (`nix/modules`, `nix/profiles`,
+    `nix/platforms`, `nix/users`, sops, disko, impermanence, Home Manager, nix-index) and `specialArgs`, and `mkHosts`, which builds every folder in
     `nix/hosts`. A new host needs no `flake.nix` edit, and CI picks it up from `checks`.
 - A module holding more than one domain is `config = lib.mkMerge [ … ]`, one `{ }` per domain under a banner. A
   single-domain module stays a plain attrset. Name a domain for its contents ("Silent Boot", not "Boot"), split a

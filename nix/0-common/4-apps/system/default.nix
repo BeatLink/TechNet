@@ -1,5 +1,4 @@
 {
     imports = [
-        ./file-manager.nix
     ];
 }

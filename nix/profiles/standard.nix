@@ -8,13 +8,17 @@
         technet.system.locale.enable = lib.mkDefault true;
         technet.system.dbus.enable = lib.mkDefault true;
         technet.services.ssh.enable = lib.mkDefault true;
+        technet.users.common.enable = lib.mkDefault true;
         technet.users.root.enable = lib.mkDefault true;
         technet.users.beatlink.enable = lib.mkDefault true;
-        technet.software.nix.flakes.enable = lib.mkDefault true;
-        technet.software.nix.garbageCollection.enable = lib.mkDefault true;
+        technet.system.nix.flakes.enable = lib.mkDefault true;
+        technet.system.nix.garbageCollection.enable = lib.mkDefault true;
+        technet.system.nix.resourceProtection.enable = lib.mkDefault true;
         technet.core.fileLimits.enable = lib.mkDefault true;
         technet.core.magicSysrq.enable = lib.mkDefault true;
         technet.core.rebootOnPanic.enable = lib.mkDefault true;
+        technet.core.bootRecovery.enable = lib.mkDefault true;
+        technet.core.resourceProtection.enable = lib.mkDefault true;
         technet.hardware.fwupd.enable = lib.mkDefault true;
     };
 }

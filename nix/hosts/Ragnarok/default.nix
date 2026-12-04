@@ -2,14 +2,18 @@
 
 {
     imports = [
-        ../../platforms/baremetal-uefi
         ../../0-common
         ../../1-backup-server
     ];
 
+    networking.hostName = "Ragnarok";
+
+    technet.platforms = {
+        architecture.x86_64.enable = true;
+        boot.uefi.enable = true;
+    };
     technet.profiles.standard.enable = true;
     technet.profiles.desktop.enable = true;
-    nixpkgs.hostPlatform = "x86_64-linux";
 
     technet.host = {
         lanAddress = "192.168.0.7";
