@@ -283,7 +283,7 @@ in
             description = ''
                 LUKS devices unlocked via clevis at boot, named as they are in
                 `boot.initrd.luks.devices.<name>` -- which is what the
-                btrfs-luks layout in disko-btrfs-luks.nix calls `cryptroot`.
+                btrfs-luks layout in filesystems/layout/btrfs-luks.nix calls `cryptroot`.
 
                 Each carries its own binding as a LUKS2 token, written by
                 rebind-clevis with `clevis luks bind` using the host passphrase

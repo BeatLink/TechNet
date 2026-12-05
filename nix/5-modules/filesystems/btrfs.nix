@@ -5,7 +5,7 @@
 
 { config, lib, ... }:
 {
-    config = lib.mkIf (config.technet.storage.backend == "btrfs-luks") {
+    config = lib.mkIf (config.technet.filesystems.root.backend == "btrfs-luks") {
         services.btrfs.autoScrub = {
             enable = true;
             # One entry per LUKS container, not per subvolume: a scrub walks the whole device, so / covers @nix and @home, and /Storage is the second.

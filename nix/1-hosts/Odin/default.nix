@@ -17,6 +17,10 @@
         boot.uefi.enable = true;
     };
     technet.profiles.standard.enable = true;
+    technet.filesystems = {
+        root.backend = "zfs";
+        dataPool.enable = true;
+    };
     technet.profiles.desktop.enable = true;
     technet.networking.networkManager.enable = true;
     technet.networking.bluetooth.enable = true;

@@ -703,7 +703,7 @@ graphical.target` puts it all back.
 
 ## Unlocking
 
-Thor's root is btrfs inside LUKS (`technet.storage.backend = "btrfs-luks"`).
+Thor's root is btrfs inside LUKS (`technet.filesystems.root.backend = "btrfs-luks"`).
 Slot 1 is the clevis binding and slot 0 the passphrase. Clevis unlocks it
 against Odin's tang server, which means it only unlocks where tang is reachable
 **and** Odin's session is unlocked — see [odin.md](odin.md). Away from home it

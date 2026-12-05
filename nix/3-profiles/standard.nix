@@ -28,5 +28,10 @@
         technet.security.fail2ban.enable = lib.mkDefault true;
         technet.security.certs.enable = lib.mkDefault true;
         technet.services.borg.enable = lib.mkDefault true;
+        technet.filesystems.storage.enable = lib.mkDefault true;
+        technet.filesystems.impermanence.enable = lib.mkDefault true;
+        technet.filesystems.temporaryFiles.enable = lib.mkDefault true;
+        technet.filesystems.swap.type = lib.mkDefault "zram";
+        technet.system.tmpfilesResetup.enable = lib.mkDefault true;
     };
 }

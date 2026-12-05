@@ -8,15 +8,10 @@
     config = lib.mkMerge [
 
         # Disko Target ###############################################################################################################################
-        # btrfs on LUKS rather than a ZFS pool: the A53 has aes and pmull, but OpenZFS carries its own crypto and never calls the kernel crypto API, so its
+        # btrfs on LUKS (set in nix/1-hosts/Rock64) rather than a ZFS pool: the A53 has aes and pmull, but OpenZFS carries its own crypto and never calls the kernel crypto API, so its
         # AES-GCM runs as generic C and took 53% of this board's CPU. dm-crypt does reach the instructions -- `cryptsetup benchmark` here reads aes-xts-256
         # at 142/92 MiB/s where aes-cbc manages 31 on the same run.
         {
-            technet.storage = {
-                backend = "btrfs-luks";
-                zfsDataPool = false; # No data drive is attached
-            };
-
             # A placeholder: set this to the by-id path of the drive the board gets before installing
             disko.devices.disk.root-drive.device = "/dev/disk/by-id/rock64-root-drive-not-chosen";
         }

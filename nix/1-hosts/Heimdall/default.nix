@@ -26,6 +26,10 @@
         boot.uefi.enable = true;
     };
     technet.profiles.standard.enable = true;
+    technet.filesystems = {
+        root.backend = "zfs";
+        dataPool.enable = true;
+    };
     technet.profiles.desktop.enable = true;
     technet.services.nginx.enable = true;
 

@@ -13,6 +13,8 @@
         lib.mkEnableOption "the beatlink account and its Home Manager base";
 
     config = lib.mkIf config.technet.users.beatlink.enable {
+        technet.filesystems.storage.xdgUser = "beatlink";
+
         # Setup Linux User Account
         sops.secrets.beatlink_hashed_password = {
             sopsFile = "${config.technet.security.sops.commonPath}/users.yaml";
