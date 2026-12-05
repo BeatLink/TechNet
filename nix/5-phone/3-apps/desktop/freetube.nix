@@ -5,7 +5,7 @@
 # waypipe session has already ended. Subscriptions, history and settings live in there.
 #
 {
-    technet.waypipe.apps.freetube = {
+    technet.services.waypipe.apps.freetube = {
         title = "FreeTube";
         host = "heimdall-waypipe";
         icon = ./freetube.png; # A copy, so the phone does not carry Electron in its closure for one PNG

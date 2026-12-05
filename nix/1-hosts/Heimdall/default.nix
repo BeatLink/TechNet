@@ -10,7 +10,6 @@
         inputs.gmusicbrowser.nixosModules.default
         inputs.calibre-web-nextgen.nixosModules.default
         inputs.lnxlink.nixosModules.default
-        ../../0-common
         ../../2-server
     ];
 
@@ -33,6 +32,8 @@
     technet.profiles.desktop.enable = true;
     technet.services.nginx.enable = true;
     technet.media.codecs.enable = true; # Decodes the webcam stream
+    technet.apps.valent.enable = true; # Also the copy Thor displays over waypipe
+    technet.apps.shell.atuin.server.enable = true;
 
     # Heimdall runs the X-Backups server itself, so its agent takes the short way round rather than depending on WireGuard being up
     technet.services.piHole.enable = true;

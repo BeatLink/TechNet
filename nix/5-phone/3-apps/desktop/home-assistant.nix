@@ -5,7 +5,7 @@
 # whose windows would otherwise come up fullscreen after this one had run.
 #
 {
-    technet.waypipe.apps.home-assistant = {
+    technet.services.waypipe.apps.home-assistant = {
         title = "Home Assistant";
         host = "heimdall-waypipe";
         icon = ./home-assistant.png;

@@ -29,7 +29,7 @@ kind, keep it.
 
 ## Module layout
 
-- Numeric prefixes belong to the top two directory levels only: the host (`0-common`, `3-laptop`) and the category
+- Numeric prefixes belong to the top two directory levels only: the host (`2-server`, `3-laptop`) and the category
   under it (`1-system`, `2-users`, `3-services`, `4-apps`). Deeper folders and every `.nix` file have plain names.
   A category with one file is that file (`5-phone/2-users.nix`). A group of related modules gets a folder with a
   `default.nix`; the import order there is the only sequencing signal, so order it by how things apply.
@@ -54,7 +54,7 @@ kind, keep it.
     (addresses, SSH host keys, Syncthing ID) that other hosts read; `default.nix`, if present, makes it a NixOS
     system named after the folder: it imports `identity.nix`, sets `networking.hostName`, enables its platforms
     and profiles, and flips `technet.*` switches. A device with only `identity.nix` (ThorX, the Android phone) gets
-    no system. Until their parts move out, hosts also import `0-common` and their numbered folder. Heimdall,
+    no system. Until their parts move out, hosts also import their numbered folder. Heimdall,
     Ragnarok and Odin are on `architecture.x86_64` and `boot.uefi`; Thor and Rock64 have no platform yet and set
     `nixpkgs.hostPlatform` themselves.
   - [`nix/6-lib`](../nix/6-lib) has `mkHost`, which adds the shared modules (`nix/5-modules`, `nix/3-profiles`,

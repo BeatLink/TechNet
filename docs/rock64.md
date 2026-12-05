@@ -4,7 +4,7 @@
 | -------- | ---------------------------------------------------------------------------- |
 | Device   | Pine64 Rock64 SBC, Rockchip RK3328                                           |
 | Platform | `aarch64-linux`                                                              |
-| Modules  | [`nix/0-common`](../nix/0-common) + [`nix/6-rock64`](../nix/6-rock64)        |
+| Modules  | [`nix/1-hosts/Rock64`](../nix/1-hosts/Rock64) + [`nix/6-rock64`](../nix/6-rock64)        |
 
 The Rock64 was [Ragnarok](ragnarok.md), the backup server, until that role
 moved to an Acer laptop on 2026-11-21 and took both drives with it. Its

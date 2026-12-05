@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Platform | `x86_64-linux` |
-| Modules | [`nix/0-common`](../nix/0-common) + [`nix/3-laptop`](../nix/3-laptop) |
+| Modules | [`nix/1-hosts/Odin`](../nix/1-hosts/Odin) + [`nix/3-laptop`](../nix/3-laptop) |
 | Address | `odin.technet`, `10.100.100.2` over WireGuard |
 
 Odin is the workstation, and the machine this repo is normally edited and
@@ -116,9 +116,9 @@ WireGuard address then the LAN one. Thor overrides this to its USB link address.
 
 ## nixtool
 
-The module is imported for every host by
-[`nixtool.nix`](../nix/0-common/1-system/software/nixtool.nix), but only Odin
-enables it, in [`nixtool.nix`](../nix/3-laptop/4-apps/technet/nixtool.nix), which
+The module is imported for every host by `mkHost` and configured by
+[`nixtool.nix`](../nix/5-modules/apps/system/nixtool.nix), but only Odin
+enables it, in its [host module](../nix/1-hosts/Odin/default.nix), which
 renders `/etc/nixtool/nixtool-config.json`. Installer credentials are named as
 sops paths rather than values, so nothing sensitive reaches the Nix store.
 

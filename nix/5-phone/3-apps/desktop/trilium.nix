@@ -6,7 +6,7 @@
 # share one document.db.
 #
 {
-    technet.waypipe.apps.trilium = {
+    technet.services.waypipe.apps.trilium = {
         title = "Trilium";
         host = "heimdall-waypipe";
         icon = ./trilium.png; # A copy, so the phone does not carry Electron in its closure for one PNG

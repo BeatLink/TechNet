@@ -4,7 +4,7 @@
 # GtkApplication id this registers is held by nothing else.
 #
 {
-    technet.waypipe.apps.newsflash-heimdall = {
+    technet.services.waypipe.apps.newsflash-heimdall = {
         title = "NewsFlash (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./newsflash.png; # A copy, so the phone does not carry NewsFlash in its closure for one PNG

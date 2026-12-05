@@ -7,7 +7,7 @@
 # and Mozilla's remoting is keyed on the profile, so a second one starts rather than handing over.
 #
 {
-    technet.waypipe.apps.thunderbird-heimdall = {
+    technet.services.waypipe.apps.thunderbird-heimdall = {
         title = "Thunderbird (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./thunderbird.png; # A copy, so the phone does not carry Thunderbird in its closure for one PNG

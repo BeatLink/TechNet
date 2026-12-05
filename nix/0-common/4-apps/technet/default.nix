@@ -1,6 +1,0 @@
-{
-    imports = [
-        ./valent
-        ./waypipe.nix
-    ];
-}

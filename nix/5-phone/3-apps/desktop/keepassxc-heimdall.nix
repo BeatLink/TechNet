@@ -14,7 +14,7 @@ let
     session = "waypipe-session-heimdall-waypipe.service"; # Named after the host key below, which is how waypipe-desktop names its units
 in
 {
-    technet.waypipe.apps.keepassxc-heimdall = {
+    technet.services.waypipe.apps.keepassxc-heimdall = {
         title = "KeePassXC (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./keepassxc.png;

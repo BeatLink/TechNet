@@ -76,7 +76,7 @@ Heimdall's dry-run.
 | `nix/0-common/1-system/software/overlays.nix` | `sops-nix/pkgs/sops-install-secrets/default.nix` still takes `buildGo125Module`, and evaluating that attribute in the pinned nixpkgs throws. No extra cost: sops-nix follows nixpkgs, so the package is built per-arch regardless. Note it is a fleet-wide alias silently shifting a Go major version — it will stop being noticed once sops-nix catches up. |
 | `nix/5-phone/1-system/calls.nix` | Required. The test suite nests user namespaces under bwrap, which qemu-user cannot emulate, so an aarch64 build on Odin dies there. |
 | `hyprland/{lid,overview,edge-snap,sounds,scripts}.nix` | `writeShellApplication` only. No compilation. |
-| `0-common/4-apps/technet/waypipe.nix` | One meson flag on a leaf package. |
+| `5-modules/services/waypipe.nix` | One meson flag on a leaf package. |
 | `5-phone/1-system/clevis.nix`, `5-phone/3-apps/native/phone.nix` | Single leaf packages, no fan-out. |
 
 ## 3. Overlays that cost real build time

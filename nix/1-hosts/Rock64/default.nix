@@ -2,7 +2,6 @@
 
 {
     imports = [
-        ../../0-common
         ../../6-rock64
     ];
 

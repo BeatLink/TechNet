@@ -18,7 +18,7 @@ Configured by this repo, one flake output each:
 | [Thor](docs/thor.md)         | PinePhone                                            | `aarch64-linux` | [`5-phone`](nix/5-phone)                 |
 | [Rock64](docs/rock64.md)     | Spare SBC — basic system, not deployed               | `aarch64-linux` | [`6-rock64`](nix/6-rock64)               |
 
-Every host also imports [`0-common`](nix/0-common).
+Every host also takes the shared modules in [`5-modules`](nix/5-modules), switched on by its folder under [`1-hosts`](nix/1-hosts).
 
 ## Other devices
 

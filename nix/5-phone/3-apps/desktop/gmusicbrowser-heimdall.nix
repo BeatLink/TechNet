@@ -5,7 +5,7 @@
 # the library is built there on first run by pointing it at the music on Heimdall's pool.
 #
 {
-    technet.waypipe.apps.gmusicbrowser-heimdall = {
+    technet.services.waypipe.apps.gmusicbrowser-heimdall = {
         title = "gmusicbrowser (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./gmusicbrowser.png; # A copy, so the phone does not carry gmusicbrowser in its closure for one PNG

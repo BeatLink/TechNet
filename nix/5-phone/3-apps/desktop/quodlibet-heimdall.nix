@@ -5,7 +5,7 @@
 # whose waypipe session has already ended. The library is built there on first run.
 #
 {
-    technet.waypipe.apps.quodlibet-heimdall = {
+    technet.services.waypipe.apps.quodlibet-heimdall = {
         title = "Quod Libet (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./quodlibet.png; # A copy, so the phone does not carry Quod Libet in its closure for one PNG

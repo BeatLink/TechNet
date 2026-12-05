@@ -37,5 +37,12 @@
         technet.filesystems.temporaryFiles.enable = lib.mkDefault true;
         technet.filesystems.swap.type = lib.mkDefault "zram";
         technet.system.tmpfilesResetup.enable = lib.mkDefault true;
+        technet.system.packages.unfree.enable = lib.mkDefault true;
+        technet.system.packages.minimal.enable = lib.mkDefault true;
+        technet.apps.shell.bash.enable = lib.mkDefault true;
+        technet.apps.shell.prompt.enable = lib.mkDefault true;
+        technet.apps.shell.aliases.enable = lib.mkDefault true;
+        technet.apps.shell.atuin.client.enable = lib.mkDefault true;
+        technet.apps.cliTools.enable = lib.mkDefault true;
     };
 }

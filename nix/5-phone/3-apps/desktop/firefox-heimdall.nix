@@ -4,7 +4,7 @@
 # and so no "account already in use" refusal from Sync.
 #
 {
-    technet.waypipe.apps.firefox-heimdall = {
+    technet.services.waypipe.apps.firefox-heimdall = {
         title = "Firefox (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./firefox.png;

@@ -4,7 +4,7 @@
 | --- | --- |
 | Device | Pine64 PinePhone (1.2), Allwinner A64 |
 | Platform | `aarch64-linux` |
-| Modules | [`nix/0-common`](../nix/0-common) + [`nix/5-phone`](../nix/5-phone) |
+| Modules | [`nix/1-hosts/Thor`](../nix/1-hosts/Thor) + [`nix/5-phone`](../nix/5-phone) |
 | Root disk | eMMC, `mmc-ASTCXX_0xd1002721` |
 | Address | `thor.technet`, `10.100.100.4` over WireGuard |
 

@@ -4,7 +4,6 @@
     imports = [
         ./identity.nix
         ./syncthing.nix
-        ../../0-common
         ../../1-backup-server
     ];
 

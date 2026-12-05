@@ -1,6 +1,6 @@
 # Host Identity ######################################################################################################################################
 #
-# What other hosts and services need to know about this one: its addresses, SSH host keys, Syncthing peering, borg key and X-Backups setup. Each
+# What other hosts and services need to know about this one: its addresses, SSH host keys, Syncthing peering, borg and waypipe keys and X-Backups setup. Each
 # host sets these in nix/1-hosts/<Name>/identity.nix; modules read every host's through the technetHosts module argument, built by nix/6-lib.
 #
 
@@ -42,6 +42,8 @@ in
         };
 
         borg.publicKey = optionalString;
+
+        waypipe.publicKey = optionalString;
 
         esphome.config = mkOption {
             type = types.nullOr types.path;

@@ -4,7 +4,7 @@
 # GtkApplication id this registers is held by nothing else.
 #
 {
-    technet.waypipe.apps.pix-heimdall = {
+    technet.services.waypipe.apps.pix-heimdall = {
         title = "Pix (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./pix.png; # A copy, so the phone does not carry pix in its closure for one PNG

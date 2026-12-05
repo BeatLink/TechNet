@@ -4,7 +4,7 @@
 | --- | --- |
 | Device | Lenovo ThinkCentre M710q Tiny, Intel Core i3-7100T |
 | Platform | `x86_64-linux` |
-| Modules | [`nix/0-common`](../nix/0-common) + [`nix/2-server`](../nix/2-server) |
+| Modules | [`nix/1-hosts/Heimdall`](../nix/1-hosts/Heimdall) + [`nix/2-server`](../nix/2-server) |
 | Address | `heimdall.technet`, `10.100.100.1` over WireGuard, `192.168.0.2` on the LAN |
 
 Heimdall is the always-on server and the hub of the network. It terminates the
@@ -285,7 +285,7 @@ to clear it from Microsoft's servers sooner.
 
 ## Shell history
 
-Heimdall runs [Atuin](../nix/2-server/3-services/technet/atuin.nix) at
+Heimdall runs [Atuin](../nix/5-modules/apps/shell/atuin.nix) at
 `https://atuin.heimdall.technet/` as the fleet's shell history store. Every host
 records `beatlink` and `root` shell commands into it end-to-end encrypted, so
 Ctrl-R on any host searches the whole fleet's history. Plain `HISTFILE` is left
