@@ -6,7 +6,7 @@
 # it, on the store-managed set Heimdall shares with Odin's editor.
 #
 {
-    technet.waypipe.apps.vscodium-heimdall = {
+    technet.services.waypipe.apps.vscodium-heimdall = {
         title = "VSCodium (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./vscodium.png; # A copy, so the phone does not carry Electron in its closure for one PNG

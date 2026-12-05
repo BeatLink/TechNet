@@ -5,7 +5,7 @@
 
 {
     technet.security.sops.directory = "5-phone";
-    technet.waypipe.enable = true;
+    technet.services.waypipe.client.enable = true;
     technet.services.activitywatch = {
         monitor = true;
         transport = "rsync"; # Thor is not a Syncthing peer

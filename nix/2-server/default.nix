@@ -1,6 +1,6 @@
 {
     technet.security.sops.directory = "2-server";
-    technet.waypipe.serve = true;
+    technet.services.waypipe.server.enable = true;
 
     imports = [
         ./1-system

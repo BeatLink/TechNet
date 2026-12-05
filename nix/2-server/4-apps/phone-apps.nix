@@ -211,7 +211,7 @@ in
 
         # Valent -------------------------------------------------------------------------------------------------------------------------------------
         {
-            # 0-common/4-apps/technet/valent already installs this in beatlink's profile and persists its pairings; system-wide is what the ssh session resolves
+            # technet.apps.valent already installs this in beatlink's profile and persists its pairings; system-wide is what the ssh session resolves
             environment.systemPackages = [ pkgs.valent ];
         }
 

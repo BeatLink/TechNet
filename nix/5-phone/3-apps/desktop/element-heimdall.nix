@@ -5,7 +5,7 @@
 # has already ended. A separate directory is a separate device in Matrix's eyes, verified on its own.
 #
 {
-    technet.waypipe.apps.element-heimdall = {
+    technet.services.waypipe.apps.element-heimdall = {
         title = "Element (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./element.png; # A copy, so the phone does not carry Electron in its closure for one PNG

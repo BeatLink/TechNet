@@ -5,7 +5,7 @@
 # instead of being handed to one whose waypipe session has already ended.
 #
 {
-    technet.waypipe.apps.libreoffice-heimdall = {
+    technet.services.waypipe.apps.libreoffice-heimdall = {
         title = "LibreOffice (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./libreoffice.png; # A copy, so the phone does not carry LibreOffice in its closure for one PNG

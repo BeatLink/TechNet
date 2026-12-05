@@ -5,7 +5,7 @@
 # session has already ended. The account is logged in per data directory, so this signs in on its own.
 #
 {
-    technet.waypipe.apps.discord-heimdall = {
+    technet.services.waypipe.apps.discord-heimdall = {
         title = "Discord (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./discord.png; # A copy, so the phone does not carry Electron in its closure for one PNG

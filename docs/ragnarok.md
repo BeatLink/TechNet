@@ -4,7 +4,7 @@
 | -------- | ----------------------------------------------------------------------------------- |
 | Device   | Acer Aspire E5-575 laptop, Intel Core i3-7100U                                      |
 | Platform | `x86_64-linux`                                                                      |
-| Modules  | [`nix/0-common`](../nix/0-common) + [`nix/1-backup-server`](../nix/1-backup-server) |
+| Modules  | [`nix/1-hosts/Ragnarok`](../nix/1-hosts/Ragnarok) + [`nix/1-backup-server`](../nix/1-backup-server) |
 | Address  | `ragnarok.technet`, `10.100.100.6` over WireGuard, `192.168.0.7` on the LAN         |
 
 Ragnarok is the machine whose job is to hold backups. It is a WireGuard client,

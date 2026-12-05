@@ -12,5 +12,6 @@
             # The initrd has no WireGuard, so it answers only on the LAN address, and Thor gets no WireGuard-based aliases
             initrdHostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP0HPTCMyqXEvmT4MxXqMVLqhEY016PYyMo/mnd4fZu8";
         };
+        waypipe.publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKVJQ2vYs4+U7rJz4COohgtzTa5k/wXNOtJpX7k6YUjg waypipe-thor-to-heimdall";
     };
 }

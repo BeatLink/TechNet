@@ -3,7 +3,6 @@
 {
     imports = [
         ./identity.nix
-        ../../0-common
         ../../5-phone
     ];
 

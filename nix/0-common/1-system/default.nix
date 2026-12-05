@@ -1,7 +1,0 @@
-# Module Imports
-
-{
-    imports = [
-        ./software
-    ];
-}

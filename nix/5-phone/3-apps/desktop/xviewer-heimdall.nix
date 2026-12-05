@@ -4,7 +4,7 @@
 # GtkApplication id this registers is held by nothing else.
 #
 {
-    technet.waypipe.apps.xviewer-heimdall = {
+    technet.services.waypipe.apps.xviewer-heimdall = {
         title = "XViewer (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./xviewer.png; # A copy, so the phone does not carry xviewer in its closure for one PNG

@@ -7,7 +7,7 @@
 # included, so the phone's own card is one bookmark away.
 #
 {
-    technet.waypipe.apps.nemo-heimdall = {
+    technet.services.waypipe.apps.nemo-heimdall = {
         title = "Nemo (Heimdall)";
         host = "heimdall-waypipe";
         icon = "system-file-manager"; # A theme name rather than a copy, because Mint-Y-Aqua carries this one and nemo's own entry names it as well

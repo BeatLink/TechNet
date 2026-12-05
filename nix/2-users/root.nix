@@ -9,6 +9,7 @@
         lib.mkEnableOption "the locked root account and its Home Manager base";
 
     config = lib.mkIf config.technet.users.root.enable {
+        technet.apps.shell.users = [ "root" ];
         users.users.root.hashedPassword = "!"; # Disables Root Account Password Login
         nix.settings.trusted-users = [ "root" ]; # Sets the Root Account as trusted for nix updates
         home-manager.users.root = {

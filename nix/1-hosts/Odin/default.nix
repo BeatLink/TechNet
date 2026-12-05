@@ -6,7 +6,6 @@
         ./identity.nix
         inputs.halon.nixosModules.halon
         inputs.nixos-hardware.nixosModules.lenovo-ideapad-15ach6
-        ../../0-common
         ../../3-laptop
     ];
 
@@ -30,6 +29,7 @@
 
     technet.services.xBackups.source.enable = true;
     technet.apps.firefox.enable = true;
+    technet.apps.valent.enable = true;
     technet.apps.system.nixtool = {
         enable = true;
         hosts = [

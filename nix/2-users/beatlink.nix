@@ -14,6 +14,7 @@
 
     config = lib.mkIf config.technet.users.beatlink.enable {
         technet.filesystems.storage.xdgUser = "beatlink";
+        technet.apps.shell.users = [ "beatlink" ];
 
         # Setup Linux User Account
         sops.secrets.beatlink_hashed_password = {

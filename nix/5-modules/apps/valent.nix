@@ -5,24 +5,18 @@
 # Started by its own XDG autostart entry, so there is no unit here: one declared alongside it raced the autostarted copy for
 # ca.andyholmes.Valent, lost, and was restarted 4819 times in a night, holding a third of a core and 10C the whole time.
 #
-# No dconf export belongs here: it would carry one host's peers and pairing state to all four, so those live beside each host's own module.
+# No dconf export belongs here: it would carry one host's peers and pairing state to every host, so those live beside each host's own module.
+#
+# Off on a host that shows another's copy instead, as Thor shows Heimdall's over waypipe: a second one there would answer the same protocol on the
+# same network as a separate peer.
 #
 
 { config, lib, ... }:
 {
-    options.technet.valent.enable = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-        description = ''
-            Whether this host runs a Valent of its own.
+    options.technet.apps.valent.enable =
+        lib.mkEnableOption "a Valent of this host's own, paired as a KDE Connect peer";
 
-            False on a host that shows another's instead, which is Thor: its copy
-            is Heimdall's over waypipe, and a second one here would answer the
-            same protocol on the same network as a separate peer.
-        '';
-    };
-
-    config = lib.mkIf config.technet.valent.enable {
+    config = lib.mkIf config.technet.apps.valent.enable {
         networking.firewall = rec {
             allowedTCPPortRanges = [
                 {
@@ -45,9 +39,7 @@
                             ".cache/valent"
                             ".config/valent"
                         ];
-
                     };
-
                 };
             };
     };

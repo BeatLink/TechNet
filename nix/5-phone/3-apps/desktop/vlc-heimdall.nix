@@ -5,7 +5,7 @@
 # about decoding has to be restated here.
 #
 {
-    technet.waypipe.apps.vlc-heimdall = {
+    technet.services.waypipe.apps.vlc-heimdall = {
         title = "VLC (Heimdall)";
         host = "heimdall-waypipe";
         icon = ./vlc.png; # A copy, so the phone does not carry VLC in its closure for one PNG
