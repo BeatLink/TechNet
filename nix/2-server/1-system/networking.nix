@@ -135,6 +135,12 @@
                         PersistentKeepalive = 25;
                     }
                     {
+                        # Google Glass
+                        PublicKey = "S6sFSgVR1Tri6DRk3RlkitsDofnTteTbHLpUHnyMHAQ=";
+                        AllowedIPs = [ "10.100.100.7/32" ];
+                        PersistentKeepalive = 25;
+                    }
+                    {
                         # Bedroom Light
                         PublicKey = "9LaDCzP+4z/RtsvsnfpjZXit/jO/uXX5WkfVoTg6jk8=";
                         AllowedIPs = [ "10.100.100.10/32" ];

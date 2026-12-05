@@ -112,6 +112,10 @@ in
                 agent_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAQiMXi+0bu88Gkiuh+jXXEWROogQ0Uj/icnNZbAQrmJ x-nix-agent-odin";
                 inherit gc;
             };
+            freya = {
+                agent_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA/bWjP11+uVho1jftSS1LVDvXVSPBrbZVCK3d/1muxr x-nix-agent-freya";
+                inherit gc;
+            };
             ragnarok = {
                 agent_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGt5YJVNXiS5IiS4D3eCcD5BhqE3oJGcW4pxy1bnlzjA x-nix-agent-ragnarok";
                 inherit gc;

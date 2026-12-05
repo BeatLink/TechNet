@@ -1,11 +1,22 @@
-# Borg Exclusions ####################################################################################################################################
+# Borg ###############################################################################################################################################
 #
-# The one set of borg exclude patterns every backup in the fleet applies, which X-Backups reads from here. The "Vorta Preset" groups below came
-# from Vorta's built-in presets, from when Vorta backed up Odin.
+# The borg CLI system-wide, because X-Backups' agent runs borg from the system PATH, and the one set of borg exclude patterns every backup in the
+# fleet applies, which X-Backups reads from here. The "Vorta Preset" groups below came from Vorta's built-in presets, from when Vorta backed up Odin.
 #
 
-{ lib, ... }:
 {
+    config,
+    lib,
+    pkgs,
+    ...
+}:
+{
+    options.technet.services.borg.enable = lib.mkEnableOption "the borg CLI on the system PATH";
+
+    config = lib.mkIf config.technet.services.borg.enable {
+        environment.systemPackages = with pkgs; [ borgbackup ];
+    };
+
     options.technet.services.borg.excludes = {
         markers = lib.mkOption {
             type = lib.types.listOf lib.types.str;

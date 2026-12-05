@@ -27,5 +27,6 @@
         technet.services.xMonitor.access.enable = lib.mkDefault true;
         technet.security.fail2ban.enable = lib.mkDefault true;
         technet.security.certs.enable = lib.mkDefault true;
+        technet.services.borg.enable = lib.mkDefault true;
     };
 }

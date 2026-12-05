@@ -32,13 +32,15 @@ let
     hosts = technetHosts;
 
     # Every name a host answers to, shared by its sshd and initrd keys
-    hostNames = name: host: [
-        host.addresses.lan
-        host.addresses.wireguard
-        "${lib.toLower name}.technet"
-        (lib.toLower name)
-        "${lib.toLower name}-boot"
-    ];
+    hostNames =
+        name: host:
+        lib.filter (n: n != null) [
+            host.addresses.lan
+            host.addresses.wireguard
+            "${lib.toLower name}.technet"
+            (lib.toLower name)
+            "${lib.toLower name}-boot"
+        ];
 
     knownHost = name: host: key: {
         publicKey = key;

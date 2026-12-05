@@ -4,6 +4,7 @@ keys:
     - &host_heimdall age1yggjnkvxm45ssrlwx56pcps43gzglrvfnqdmv8hxcqsqcuj68v7qdj25sg
     - &host_odin age19lxeg27tf95vs67jjh6e68ukf0d9hjyj5q4pcprzrvpwnnt6j3fsvjh4rd
     - &host_thor age1pcsyypcrls76syx5zl6szzw9tmnz602jn9fcxm6d8tc3yld2492qkudxhp
+    - &host_freya age1ja9tsjzxtz2xvhe7409ykrzkp8pzl8dstu9krlfa9d96ldl4x9tq7l0crq
 creation_rules:
     - path_regex: secrets/0-common/.*
       key_groups:
@@ -13,6 +14,7 @@ creation_rules:
                 - *host_heimdall
                 - *host_odin
                 - *host_thor
+                - *host_freya
     - path_regex: secrets/1-backup-server/.*
       key_groups:
           - age:
@@ -33,6 +35,11 @@ creation_rules:
           - age:
                 - *user_beatlink
                 - *host_thor
+    - path_regex: secrets/7-freya/.*
+      key_groups:
+          - age:
+                - *user_beatlink
+                - *host_freya
     # Install credentials for every host, read by nixtool with the user's own key and by no host
     - path_regex: secrets/admin/.*
       key_groups:
