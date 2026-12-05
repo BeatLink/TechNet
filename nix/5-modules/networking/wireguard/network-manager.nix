@@ -1,10 +1,28 @@
 # WireGuard over NetworkManager ######################################################################################################################
 #
-# The split- and full-tunnel profiles a roaming host uses to reach Heimdall. NetworkManager owns the interface here, so the tunnel follows whatever
-# network the host is on; the networkd setup beside this is for hosts whose tunnel must also come up in the initrd.
+# The split- and full-tunnel profiles a roaming host uses to reach the hub, whose key comes from its identity, with DNS from the Pi-hole.
+# NetworkManager owns the interface here, so the tunnel follows whatever network the host is on; the networkd setup beside this is for hosts
+# whose tunnel must also come up in the initrd.
 #
 
-{ config, lib, ... }:
+{
+    config,
+    lib,
+    inputs,
+    technetHosts,
+    ...
+}:
+let
+    hub = lib.head (lib.attrValues (lib.filterAttrs (_: host: host.wireguard.server) technetHosts));
+    piHole = lib.head (
+        lib.attrNames (
+            lib.filterAttrs (
+                _: system: system.config.technet.services.piHole.enable
+            ) inputs.self.nixosConfigurations
+        )
+    );
+    dns = "${technetHosts.${piHole}.addresses.wireguard};";
+in
 {
     options.technet.networking.wireguard.networkManager.enable =
         lib.mkEnableOption "the TechNet WireGuard profiles in NetworkManager";
@@ -52,14 +70,14 @@
                     listen-port = "51820";
                     peer-routes = "true";
                 };
-                "wireguard-peer.SLW2DFKk+Cf5K5KZl0OLYrEGyqTCqYHBKV2mTA3W2hQ=" = {
+                "wireguard-peer.${hub.wireguard.publicKey}" = {
                     endpoint = "$TECHNET_DDNS_HOSTNAME:51820";
                     persistent-keepalive = 25;
                     allowed-ips = "10.100.100.0/24";
                 };
                 ipv4 = {
                     method = "manual";
-                    dns = "10.100.100.1;";
+                    inherit dns;
                     dns-priority = 2;
                 };
                 ipv6.method = "ignore";
@@ -77,14 +95,14 @@
                     listen-port = "51820";
                     peer-routes = "true";
                 };
-                "wireguard-peer.SLW2DFKk+Cf5K5KZl0OLYrEGyqTCqYHBKV2mTA3W2hQ=" = {
+                "wireguard-peer.${hub.wireguard.publicKey}" = {
                     endpoint = "$TECHNET_DDNS_HOSTNAME:51820";
                     persistent-keepalive = 25;
                     allowed-ips = "0.0.0.0/0";
                 };
                 ipv4 = {
                     method = "manual";
-                    dns = "10.100.100.1;";
+                    inherit dns;
                     dns-priority = 2;
                 };
                 ipv6.method = "ignore";

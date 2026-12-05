@@ -238,7 +238,7 @@ once the Tow-Boot menu's *Firmware Console* entry is chosen.
 
 ## Freeze recovery
 
-[`freeze-recovery.nix`](../nix/6-rock64/1-system/freeze-recovery.nix)
+[`watchdog.nix`](../nix/5-modules/system/watchdog.nix)
 reboots a frozen board through softdog, the kernel's software watchdog, which
 systemd feeds every 30s. The RK3328's own DesignWare watchdog is disabled in
 the device tree, because its reset leaves the board dead until a power cycle.

@@ -18,7 +18,9 @@ let
     fsCfg = config.technet.filesystems;
 
     luksDevices =
-        lib.optional (fsCfg.root.backend == "btrfs-luks") "cryptroot" ++ clevisCfg.luksDevices;
+        lib.optional (fsCfg.root.backend == "btrfs-luks") "cryptroot"
+        ++ lib.optional (fsCfg.data.backend == "btrfs-luks") "cryptstorage"
+        ++ clevisCfg.luksDevices;
 
     # Helpers ----------------------------------------------------------------------------------------------------------------------------------------
     clevisPackage = config.boot.initrd.clevis.package;
@@ -264,10 +266,10 @@ in
         datasets = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default =
-                lib.optional fsCfg.dataPool.enable "data-pool-${config.networking.hostName}/storage"
+                lib.optional (fsCfg.data.backend == "zfs") "data-pool-${config.networking.hostName}/storage"
                 ++ lib.optional (fsCfg.root.backend == "zfs") "root-pool-${config.networking.hostName}/root";
             defaultText = lib.literalExpression ''
-                the data pool's storage dataset when technet.filesystems.dataPool is on, and the root pool's root dataset when root.backend is zfs
+                the data pool's storage dataset when data.backend is zfs, and the root pool's root dataset when root.backend is zfs
             '';
             description = ''
                 ZFS datasets unlocked via clevis at boot, each from a JWE file
@@ -281,10 +283,10 @@ in
             type = lib.types.listOf lib.types.str;
             default = [ ];
             description = ''
-                LUKS devices beyond the root unlocked via clevis at boot, named as
-                in `boot.initrd.luks.devices.<name>`. The root's `cryptroot` is
-                added on its own when root.backend is btrfs-luks, so this lists
-                only the extra drives, each set by the module that declares it.
+                Further LUKS devices unlocked via clevis at boot, named as in
+                `boot.initrd.luks.devices.<name>`. `cryptroot` and `cryptstorage`
+                are added on their own when root.backend or data.backend is
+                btrfs-luks, so this lists only drives outside that layout.
 
                 Each carries its own binding as a LUKS2 token, written by
                 rebind-clevis with `clevis luks bind`. At boot,

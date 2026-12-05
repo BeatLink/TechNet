@@ -1,7 +1,8 @@
 # Host Identity ######################################################################################################################################
 #
-# What other hosts and services need to know about this one: its addresses, SSH host keys, Syncthing peering, borg and waypipe keys and X-Backups setup. Each
-# host sets these in nix/1-hosts/<Name>/identity.nix; modules read every host's through the technetHosts module argument, built by nix/6-lib.
+# What other hosts and services need to know about this one: its addresses, WireGuard key, SSH host keys, Syncthing peering, borg and waypipe
+# keys and X-Backups setup. Each host sets these in nix/1-hosts/<Name>/identity.nix; modules read every host's through the technetHosts module
+# argument, built by nix/6-lib.
 #
 
 { lib, ... }:
@@ -18,6 +19,16 @@ in
             lan = optionalString;
             wireguard = optionalString;
             mac = optionalString;
+        };
+
+        wireguard = {
+            publicKey = optionalString;
+            server = lib.mkEnableOption "this host as the WireGuard hub every other peer dials in to";
+            keepalive = mkOption {
+                type = types.bool;
+                default = true;
+                description = "Whether the hub sends this peer keepalives, which a peer behind NAT needs to stay reachable.";
+            };
         };
 
         dns.subdomains = mkOption {

@@ -11,13 +11,11 @@
         {
             boot = {
                 initrd.availableKernelModules = [
-                    "nvme"
                     "xhci_pci"
                     "usbhid"
                     "mt7921e"
                     "ideapad_laptop"
                 ];
-                kernelModules = [ "kvm-amd" ];
                 kernelParams = [ "pcie_aspm=off" ];
             };
         }
@@ -31,7 +29,6 @@
         {
             hardware = {
                 cpu.amd.ryzen-smu.enable = true;
-                enableRedistributableFirmware = true;
             };
         }
     ];

@@ -29,6 +29,15 @@ let
     );
 
     # Every service a host serves itself is named <service>.<host>.technet, and every nginx vhost domain on this host points at it.
+    # Pi-hole answers this host's own loopback queries with every address a host has, so each is pinned to its WireGuard address instead.
+    wireguardPins =
+        lib.mapAttrs' (host: identity: lib.nameValuePair identity.addresses.wireguard [ (name host) ])
+            (
+                lib.filterAttrs (
+                    host: identity: identity.addresses.wireguard != null && host != config.networking.hostName
+                ) technetHosts
+            );
+
     cnameRecords =
         lib.concatLists (
             lib.mapAttrsToList (
@@ -73,6 +82,22 @@ in
 
     config = lib.mkIf cfg.enable {
         technet.networking.ddns.enable = true;
+
+        networking.nameservers = [ config.technet.host.addresses.wireguard ];
+        networking.hosts = wireguardPins;
+
+        # FTL holds port 53, so resolved runs without its stub listener and keeps only its fallbacks.
+        services.resolved = {
+            enable = true;
+            settings.Resolve = {
+                DNSStubListener = false;
+                # Written to resolved.conf verbatim, so resolved's own spelling: a camelCase `fallbackDns` was ignored, leaving no fallback.
+                FallbackDNS = [
+                    "8.8.8.8"
+                    "1.1.1.1"
+                ];
+            };
+        };
 
         # Read by FTL's dnsmasq as an addn-hosts file, wired up in the settings below.
         sops.templates."pihole-ddns-hosts" = {

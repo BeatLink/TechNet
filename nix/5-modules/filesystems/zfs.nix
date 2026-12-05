@@ -8,7 +8,8 @@ let
     rootPool = "root-pool-${config.networking.hostName}";
     dataPool = "data-pool-${config.networking.hostName}";
     usesZfs =
-        config.technet.filesystems.root.backend == "zfs" || config.technet.filesystems.dataPool.enable;
+        config.technet.filesystems.root.backend == "zfs"
+        || config.technet.filesystems.data.backend == "zfs";
 in
 {
     # Only on a host with a ZFS root or data pool, since loading the module and running its timers elsewhere costs memory and battery for nothing

@@ -4,7 +4,5 @@
         ./boot.nix
         ./root-drive-disko.nix
         ./software.nix
-        ./networking.nix
-        ./freeze-recovery.nix
     ];
 }

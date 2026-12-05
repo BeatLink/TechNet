@@ -39,6 +39,7 @@
         technet.system.tmpfilesResetup.enable = lib.mkDefault true;
         technet.system.packages.unfree.enable = lib.mkDefault true;
         technet.system.packages.minimal.enable = lib.mkDefault true;
+        technet.hardware.redistributableFirmware.enable = lib.mkDefault true;
         technet.apps.shell.bash.enable = lib.mkDefault true;
         technet.apps.shell.prompt.enable = lib.mkDefault true;
         technet.apps.shell.aliases.enable = lib.mkDefault true;
