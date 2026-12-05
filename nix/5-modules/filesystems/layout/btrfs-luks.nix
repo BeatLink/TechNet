@@ -2,13 +2,13 @@
 #
 # The same roles as the ZFS layout -- an EFI partition, then root, nix, persistent and home -- as btrfs subvolumes inside one LUKS container.
 #
-# Selected by technet.storage.backend = "btrfs-luks". LUKS2 defaults to aes-xts-plain64, which dm-crypt runs through the kernel crypto API and so
-# through the CPU's aes/pmull instructions; that is the entire reason this layout exists. See storage-backend.nix for the measurements.
+# Selected by technet.filesystems.root.backend = "btrfs-luks". LUKS2 defaults to aes-xts-plain64, which dm-crypt runs through the kernel crypto API and so
+# through the CPU's aes/pmull instructions; that is the entire reason this layout exists. See ../root.nix for the measurements.
 #
 
 { config, lib, ... }:
 {
-    config = lib.mkIf (config.technet.storage.backend == "btrfs-luks") {
+    config = lib.mkIf (config.technet.filesystems.root.backend == "btrfs-luks") {
         disko.devices.disk.root-drive = {
             type = "disk";
             content = {

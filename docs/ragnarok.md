@@ -82,12 +82,12 @@ every five seconds.
 ## Root drive
 
 The root drive is btrfs subvolumes inside one LUKS container, `cryptroot`,
-selected by `technet.storage.backend = "btrfs-luks"` in
-[`root-drive-disko.nix`](../nix/1-backup-server/1-system/root-drive-disko.nix),
+selected by `technet.filesystems.root.backend = "btrfs-luks"` in
+[`nix/1-hosts/Ragnarok`](../nix/1-hosts/Ragnarok/default.nix),
 on the 64 GB Dogfish SSD. Swap is an 8 GiB swapfile on its own `@swap`
 subvolume, mounted at `/swap`, so it sits inside the LUKS container and outside
 the `@root` rollback.
-[`swap.nix`](../nix/1-backup-server/1-system/swap.nix) puts zswap in front of it
+[`swap.nix`](../nix/5-modules/filesystems/swap.nix) puts zswap in front of it
 in place of the fleet's zram. disko only creates the swapfile at format time;
 the one in use was made by hand on 2026-11-24 with
 `btrfs filesystem mkswapfile --size 8G`. The layout

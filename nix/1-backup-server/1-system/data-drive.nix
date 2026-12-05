@@ -27,8 +27,6 @@ in
 
         # Storage Mount ##############################################################################################################################
         {
-            technet.storage.zfsDataPool = false; # /Storage is this drive, not the fleet's data-pool-Ragnarok
-
             boot.initrd.luks.devices.cryptstorage = {
                 device = luksPartition;
                 crypttabExtraOpts = [ "nofail" ];

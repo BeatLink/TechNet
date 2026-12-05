@@ -2,7 +2,7 @@
 #
 # The declarative layout of the root drive: an EFI partition and a ZFS pool holding root, nix, persistent and home.
 #
-# Selected by technet.storage.backend = "zfs", the fleet default. The btrfs-luks alternative lives in disko-btrfs-luks.nix.
+# Selected by technet.filesystems.root.backend = "zfs". The btrfs-luks alternative lives in btrfs-luks.nix beside it.
 #
 
 { config, lib, ... }:
@@ -10,7 +10,7 @@ let
     rootPool = "root-pool-${config.networking.hostName}";
 in
 {
-    config = lib.mkIf (config.technet.storage.backend == "zfs") {
+    config = lib.mkIf (config.technet.filesystems.root.backend == "zfs") {
         disko.devices = {
 
             # Disks and partitions -------------------------------------------------------------------------------------------------------------------

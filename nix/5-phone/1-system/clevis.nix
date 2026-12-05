@@ -6,7 +6,7 @@
         # Nothing on this host is ZFS any more: the root drive and the SD card are both LUKS
         datasets = [ ];
 
-        # cryptroot from disko-btrfs-luks.nix, cryptstorage from data-drive.nix
+        # cryptroot from nix/5-modules/filesystems/layout/btrfs-luks.nix, cryptstorage from data-drive.nix
         luksDevices = [
             "cryptroot"
             "cryptstorage"
