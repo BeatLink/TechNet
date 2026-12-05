@@ -25,6 +25,7 @@
         boot.uefi.enable = true;
     };
     technet.profiles.standard.enable = true;
+    technet.security.clevis.enable = true;
     technet.filesystems = {
         root.backend = "zfs";
         dataPool.enable = true;

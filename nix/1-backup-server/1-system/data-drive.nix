@@ -31,6 +31,7 @@ in
                 device = luksPartition;
                 crypttabExtraOpts = [ "nofail" ];
             };
+            technet.security.clevis.luksDevices = [ "cryptstorage" ];
         }
 
         # Mount ######################################################################################################################################

@@ -20,6 +20,7 @@
         allowDiscards = true;
         crypttabExtraOpts = [ "nofail" ]; # A phone's card is removable, and without this its absence stalls the initrd rather than booting without /Storage
     };
+    technet.security.clevis.luksDevices = [ "cryptstorage" ];
 
     fileSystems."/Storage" = {
         device = "/dev/mapper/cryptstorage";
