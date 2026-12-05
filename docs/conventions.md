@@ -58,7 +58,7 @@ kind, keep it.
     Ragnarok and Odin are on `architecture.x86_64` and `boot.uefi`; Thor and Rock64 have no platform yet and set
     `nixpkgs.hostPlatform` themselves.
   - [`nix/6-lib`](../nix/6-lib) has `mkHost`, which adds the shared modules (`nix/5-modules`, `nix/3-profiles`,
-    `nix/4-platforms`, `nix/2-users`, sops, disko, impermanence, Home Manager, nix-index) and `specialArgs`, including
+    `nix/4-platforms`, `nix/2-users`, sops, disko, impermanence, Home Manager, nix-index, X-Plymouth) and `specialArgs`, including
     `technetHosts`, every folder's identity read by `hostIdentities` without evaluating any system. `mkHosts` builds
     every folder in `nix/1-hosts` that has a `default.nix`. A new host needs no `flake.nix` edit, and CI picks it up
     from `checks`.

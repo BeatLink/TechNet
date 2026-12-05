@@ -2,7 +2,6 @@
 
 {
     imports = [
-        ./hardware
         ./software
         ./networking
         ./graphics

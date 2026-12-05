@@ -17,7 +17,7 @@
         technet.core.fileLimits.enable = lib.mkDefault true;
         technet.core.magicSysrq.enable = lib.mkDefault true;
         technet.core.rebootOnPanic.enable = lib.mkDefault true;
-        technet.core.bootRecovery.enable = lib.mkDefault true;
+        technet.boot.recovery.enable = lib.mkDefault true;
         technet.core.resourceProtection.enable = lib.mkDefault true;
         technet.hardware.fwupd.enable = lib.mkDefault true;
         technet.hardware.smartd.enable = lib.mkDefault true;
