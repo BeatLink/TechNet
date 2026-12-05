@@ -30,6 +30,7 @@
     technet.services.xBackups.source.enable = true;
     technet.apps.firefox.enable = true;
     technet.apps.valent.enable = true;
+    technet.system.nix.wpeNodeCache.enable = true;
     technet.apps.system.nixtool = {
         enable = true;
         hosts = [

@@ -13,6 +13,5 @@
         ./utilities.nix
         ./sound.nix
         ./display.nix
-        ./clevis.nix
     ];
 }

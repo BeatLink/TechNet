@@ -15,6 +15,10 @@
 let
     tangCfg = config.technet.security.tang;
     clevisCfg = config.technet.security.clevis;
+    fsCfg = config.technet.filesystems;
+
+    luksDevices =
+        lib.optional (fsCfg.root.backend == "btrfs-luks") "cryptroot" ++ clevisCfg.luksDevices;
 
     # Helpers ----------------------------------------------------------------------------------------------------------------------------------------
     clevisPackage = config.boot.initrd.clevis.package;
@@ -223,11 +227,11 @@ let
                     clevis luks unbind -f -d "$dev" -s "$old"
                     echo "rebind-clevis: ${name}: removed the previous binding in slot $old"
                 done
-            '') clevisCfg.luksDevices}
+            '') luksDevices}
 
             echo
             echo "rebind-clevis: everything rebound and verified."
-            ${lib.optionalString (clevisCfg.luksDevices != [ ]) ''
+            ${lib.optionalString (luksDevices != [ ]) ''
                 echo "LUKS bindings live in the headers and are used from the next boot on."
             ''}
             ${lib.optionalString (clevisCfg.datasets != [ ]) ''
@@ -259,21 +263,17 @@ in
 
         datasets = lib.mkOption {
             type = lib.types.listOf lib.types.str;
-            default = [
-                "data-pool-${config.networking.hostName}/storage"
-                "root-pool-${config.networking.hostName}/root"
-            ];
+            default =
+                lib.optional fsCfg.dataPool.enable "data-pool-${config.networking.hostName}/storage"
+                ++ lib.optional (fsCfg.root.backend == "zfs") "root-pool-${config.networking.hostName}/root";
             defaultText = lib.literalExpression ''
-                [ "data-pool-\''${hostName}/storage" "root-pool-\''${hostName}/root" ]
+                the data pool's storage dataset when technet.filesystems.dataPool is on, and the root pool's root dataset when root.backend is zfs
             '';
             description = ''
                 ZFS datasets unlocked via clevis at boot, each from a JWE file
                 in stateDir that rebind-clevis writes and the initrd embeds.
-
-                The default is the standard TechNet layout laid down by
-                3-filesystem/1-disko.nix (the root pool) plus the host's data pool.
-                Override this on a host whose pools differ from that layout, and
-                set it empty on a host with no ZFS left to unlock.
+                The default follows technet.filesystems; override it only for a
+                pool outside that layout.
             '';
         };
 
@@ -281,22 +281,26 @@ in
             type = lib.types.listOf lib.types.str;
             default = [ ];
             description = ''
-                LUKS devices unlocked via clevis at boot, named as they are in
-                `boot.initrd.luks.devices.<name>` -- which is what the
-                btrfs-luks layout in filesystems/layout/btrfs-luks.nix calls `cryptroot`.
+                LUKS devices beyond the root unlocked via clevis at boot, named as
+                in `boot.initrd.luks.devices.<name>`. The root's `cryptroot` is
+                added on its own when root.backend is btrfs-luks, so this lists
+                only the extra drives, each set by the module that declares it.
 
                 Each carries its own binding as a LUKS2 token, written by
-                rebind-clevis with `clevis luks bind` using the host passphrase
-                Odin sends it. At boot, clevis-luks-askpass answers the device's
-                password prompt from that token whenever tang can be reached, and
-                keeps retrying while the prompt is pending; the prompt itself stays
-                open for the console and the initrd sshd the whole time. The
-                binding is read from the header, so it needs no rebuild to take
-                effect and no file has to exist before the host can be built.
+                rebind-clevis with `clevis luks bind`. At boot,
+                clevis-luks-askpass answers the device's password prompt from that
+                token whenever tang can be reached, while the prompt stays open for
+                the console and the initrd sshd.
+            '';
+        };
 
-                Empty on a host whose root is ZFS. A host may carry both kinds
-                at once, listing one of each, though none does today: Ragnarok
-                and Thor have moved both of their drives to LUKS.
+        tangConnectTimeout = lib.mkOption {
+            type = lib.types.nullOr lib.types.ints.positive;
+            default = null;
+            description = ''
+                Seconds clevis waits to connect to a tang server, in place of its
+                built-in 10. Also paces clevis-luks-askpass's retries, so a host
+                that often boots off the network unlocks sooner with a shorter one.
             '';
         };
 
@@ -334,11 +338,21 @@ in
         {
             assertions = [
                 {
-                    assertion = lib.all (name: lib.hasAttr name config.boot.initrd.luks.devices) clevisCfg.luksDevices;
+                    assertion = lib.all (name: lib.hasAttr name config.boot.initrd.luks.devices) luksDevices;
                     message = "technet.security.clevis.luksDevices on ${config.networking.hostName} names a device that boot.initrd.luks.devices does not declare.";
                 }
             ];
         }
+
+        # Tang Timeout ###############################################################################################################################
+        (lib.mkIf (clevisCfg.tangConnectTimeout != null) {
+            boot.initrd.clevis.package = pkgs.clevis.overrideAttrs (old: {
+                postPatch = (old.postPatch or "") + ''
+                    substituteInPlace src/pins/tang/clevis-decrypt-tang \
+                        --replace-fail "--connect-timeout 10" "--connect-timeout ${toString clevisCfg.tangConnectTimeout}"
+                '';
+            });
+        })
 
         # Rebind Tool ################################################################################################################################
         # Available whether or not boot unlocking is on, so a new host can write its first binding before enabling the feature that consumes it.
@@ -378,7 +392,7 @@ in
 
         # LUKS Boot Unlock ###########################################################################################################################
         # nixpkgs' module installs clevis' own askpass path and service units; the only local addition is clevis on the initrd shell's PATH.
-        (lib.mkIf (clevisCfg.enable && clevisCfg.luksDevices != [ ]) {
+        (lib.mkIf (clevisCfg.enable && luksDevices != [ ]) {
             boot.initrd = {
                 clevisLuksAskpass = {
                     enable = true;
@@ -390,7 +404,7 @@ in
                 systemd.extraBin.clevis = clevis; # So `clevis luks list -d ...` works from the initrd sshd when a boot needs looking at
 
                 # Each binding has its own random key, so a cached answer only burns a KDF pass on the other device, and once root opens it is left locked
-                luks.devices = lib.genAttrs clevisCfg.luksDevices (name: {
+                luks.devices = lib.genAttrs luksDevices (name: {
                     crypttabExtraOpts = [ "password-cache=no" ];
                 });
             };

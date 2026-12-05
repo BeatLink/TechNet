@@ -21,6 +21,8 @@
         boot.uefi.enable = true;
     };
     technet.profiles.standard.enable = true;
+    technet.security.clevis.enable = true;
+    technet.system.journal.frequentSync.enable = true;
     technet.services.nginx.localNames = true;
     technet.profiles.desktop.enable = true;
     technet.filesystems.swap = {

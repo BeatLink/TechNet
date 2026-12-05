@@ -15,6 +15,10 @@
     };
     technet.services.xMonitor.agent.enable = true;
     technet.profiles.standard.enable = true;
+    technet.security.clevis = {
+        enable = true;
+        tangConnectTimeout = 2;
+    };
     technet.filesystems.root.backend = "btrfs-luks"; # Its Cortex-A53 cores have aes/pmull that OpenZFS never reaches; see nix/5-phone/1-system/root-drive-disko.nix
     technet.profiles.desktop.enable = true;
     technet.networking.networkManager.enable = true;
