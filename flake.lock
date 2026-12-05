@@ -743,6 +743,26 @@
         "url": "https://github.com/InfiniTimeOrg/InfiniSim"
       }
     },
+    "ir-experiments": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796454933,
+        "narHash": "sha256-KIJE59gyO2SkWFAEvXpGHolJKVEuairdtkeoTqtlHss=",
+        "owner": "BeatLink",
+        "repo": "IR-Experiments",
+        "rev": "73299b9d63b4335a3ab16d3fcb08c90a072c1c7e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "BeatLink",
+        "repo": "IR-Experiments",
+        "type": "github"
+      }
+    },
     "linux-sidebar": {
       "inputs": {
         "nixpkgs": [
@@ -1091,6 +1111,7 @@
         "halon": "halon",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
+        "ir-experiments": "ir-experiments",
         "linux-sidebar": "linux-sidebar",
         "lnxlink": "lnxlink",
         "mobile-nixos": "mobile-nixos",
