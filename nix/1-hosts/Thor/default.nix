@@ -19,6 +19,12 @@
         enable = true;
         tangConnectTimeout = 2;
     };
+    technet.filesystems.data = {
+        backend = "btrfs-luks";
+        device = "/dev/disk/by-partuuid/06625445-3637-49aa-bc36-f3a301616e0b"; # Its partlabel still reads zfs-data-partition
+        discard = true;
+        deviceTimeout = "10s"; # The SD card is removable, so its absence costs 10s of boot rather than 90
+    };
     technet.filesystems.root.backend = "btrfs-luks"; # Its Cortex-A53 cores have aes/pmull that OpenZFS never reaches; see nix/5-phone/1-system/root-drive-disko.nix
     technet.profiles.desktop.enable = true;
     technet.networking.networkManager.enable = true;

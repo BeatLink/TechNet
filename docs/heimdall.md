@@ -40,7 +40,7 @@ is also recorded with the MAC `6C:4B:90:AD:5F:36`, which neither interface
 reports; a DHCP reservation made for it matches nothing, and `lan0` does not
 need one because its address is static.
 
-[`networking.nix`](../nix/2-server/1-system/networking.nix) renames the wired
+[`ethernet.nix`](../nix/5-modules/networking/ethernet.nix) renames the wired
 NIC to `lan0` by type, not by PCI slot, so the address and the firewall rules
 follow it onto other hardware. Both `e1000e` and `r8169` are in the initrd.
 [`wifi.nix`](../nix/2-server/1-system/wifi.nix) joins the fleet's known Wi-Fi

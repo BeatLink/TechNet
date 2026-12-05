@@ -6,6 +6,7 @@
             lan = "192.168.0.3";
             wireguard = "10.100.100.2";
         };
+        wireguard.publicKey = "WlTdwgmdSvXTGjB+kaOkZEV9vyOk/fKELv3IkRdJOAE=";
         dns.subdomains = [
             "activitywatch"
             "syncthing"

@@ -5,6 +5,7 @@
     imports = [
         ./identity.nix
         ./syncthing.nix
+        ./storage-dependents.nix
         inputs.arion.nixosModules.arion
         inputs.blockurl.nixosModules.blockurl
         inputs.gmusicbrowser.nixosModules.default
@@ -23,15 +24,39 @@
     technet.platforms = {
         architecture.x86_64.enable = true;
         boot.uefi.enable = true;
+        cpu.intel.enable = true;
+        storage = {
+            sata.enable = true;
+            nvme.enable = true;
+            usb.enable = true;
+        };
     };
     technet.profiles.standard.enable = true;
     technet.security.clevis.enable = true;
     technet.filesystems = {
         root.backend = "zfs";
-        dataPool.enable = true;
+        data.backend = "zfs";
     };
     technet.profiles.desktop.enable = true;
     technet.services.nginx.enable = true;
+    technet.networking.ethernet = {
+        enable = true;
+        address = "${config.technet.host.addresses.lan}/24";
+        gateway = "192.168.0.1";
+        metric = 1024; # Between the Thor hotspot's 100 and home Wi-Fi's 2048, so wifi-failover's route wins
+    };
+    technet.networking.wireguard.networkd = {
+        enable = true;
+        probe.address = "192.168.0.1";
+        reconfigureLinks = [
+            "lan0"
+            "wireguard0"
+        ];
+        relay.uplinks = [
+            "lan0"
+            "wlp2s0"
+        ];
+    };
     technet.media.codecs.enable = true; # Decodes the webcam stream
     technet.apps.valent.enable = true; # Also the copy Thor displays over waypipe
     technet.apps.shell.atuin.server.enable = true;

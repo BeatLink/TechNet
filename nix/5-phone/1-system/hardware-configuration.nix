@@ -9,7 +9,6 @@
 
     # Firmware ---------------------------------------------------------------------------------------------------------------------------------------
     hardware = {
-        enableRedistributableFirmware = true;
         firmware = [ (pkgs.callPackage "${inputs.mobile-nixos}/devices/pine64-pinephone/firmware" { }) ];
         deviceTree.name = "allwinner/sun50i-a64-pinephone-1.2.dtb";
     };

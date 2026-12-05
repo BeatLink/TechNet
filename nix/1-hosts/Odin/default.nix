@@ -14,12 +14,14 @@
     technet.platforms = {
         architecture.x86_64.enable = true;
         boot.uefi.enable = true;
+        cpu.amd.enable = true;
+        storage.nvme.enable = true;
     };
     technet.profiles.standard.enable = true;
     technet.services.nginx.localNames = true;
     technet.filesystems = {
         root.backend = "zfs";
-        dataPool.enable = true;
+        data.backend = "zfs";
     };
     technet.profiles.desktop.enable = true;
     technet.networking.networkManager.enable = true;

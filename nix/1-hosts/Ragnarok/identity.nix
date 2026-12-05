@@ -7,6 +7,7 @@
             wireguard = "10.100.100.6";
             mac = "a8:1e:84:32:4d:ca";
         };
+        wireguard.publicKey = "rntfoR0iPjL90MhrwIFOVI0hSoZ8hHj8A512Q4+1hk4=";
         dns.subdomains = [
             "ir-blaster"
             "ir-learn"

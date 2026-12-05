@@ -72,6 +72,23 @@ in
                 # Without the name, systemd-boot leaves the firmware's device tree in place and the overlay never reaches the kernel
                 name = "rockchip/rk3328-rock64.dtb";
                 overlays = [
+                    # The DesignWare timer's reset hangs the board until a power cycle, so the kernel never gets a device for it
+                    {
+                        name = "no-hardware-watchdog";
+                        dtsText = ''
+                            /dts-v1/;
+                            /plugin/;
+                            / {
+                                compatible = "pine64,rock64", "rockchip,rk3328";
+                                fragment@0 {
+                                    target-path = "/watchdog@ff1a0000";
+                                    __overlay__ {
+                                        status = "disabled";
+                                    };
+                                };
+                            };
+                        '';
+                    }
                     {
                         name = "usb3-no-park-mode";
                         dtsText = ''

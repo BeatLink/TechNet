@@ -47,7 +47,7 @@ Writes are slower without the cache.
 | Watchdog | Intel PCH TCO timer           | `iTCO_wdt`, unused |
 | Clock    | CMOS clock with its own battery | `rtc_cmos` |
 
-[`networking.nix`](../nix/1-backup-server/1-system/networking.nix) renames the
+[`ethernet.nix`](../nix/5-modules/networking/ethernet.nix) renames the
 wired NIC to `lan0` by type and takes its address by DHCP. Pi-hole on Heimdall
 serves DHCP for the LAN and reserves `192.168.0.7` for the MAC above. The
 initrd and the booted system each ask for a lease under a different client ID;
@@ -65,7 +65,7 @@ loader from the drive's fallback path.
 
 ## Freeze recovery
 
-[`freeze-recovery.nix`](../nix/1-backup-server/1-system/freeze-recovery.nix)
+[`watchdog.nix`](../nix/5-modules/system/watchdog.nix)
 reboots a frozen machine through softdog, the kernel's software watchdog, which
 systemd feeds every 30s. Softdog loads from the initrd and so is
 `/dev/watchdog0`, ahead of the chipset's own TCO timer, which is left unused.
@@ -127,7 +127,7 @@ drive, 2.3 TiB usable of 4.55 TiB raw, which holds the ~850 GiB stored
 
 ### Mounting
 
-[`data-drive.nix`](../nix/1-backup-server/1-system/data-drive.nix) opens the
+[`btrfs-luks.nix`](../nix/5-modules/filesystems/data/btrfs-luks.nix) opens the
 container in the initrd as `cryptstorage`, with `nofail`, and mounts `/Storage`
 with `nofail` and a 90 s device timeout, so a missing drive does not stop the
 boot. The timeout waits on the clevis unlock, which takes about 35 s, not on
@@ -213,7 +213,7 @@ sudo mount -o subvol=@storage,compress=zstd,noatime /dev/mapper/cryptstorage /mn
 ```
 
 A new container gets a new PARTUUID, which
-[`data-drive.nix`](../nix/1-backup-server/1-system/data-drive.nix) names, and
+Ragnarok's [host module](../nix/1-hosts/Ragnarok/default.nix) names, and
 its tang binding from `rebind-clevis Ragnarok` on Odin.
 
 Things that are not obvious:

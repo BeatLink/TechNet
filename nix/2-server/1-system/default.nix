@@ -4,9 +4,7 @@
         ./filesystem.nix
         ./account-ids.nix
         ./directories.nix
-        ./storage-dependents.nix
         ./software.nix
-        ./networking.nix
         ./wifi.nix
         ./bluetooth.nix
         ./serial-console.nix
