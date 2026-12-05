@@ -152,6 +152,7 @@ in
                 "context"
                 "gmusicbrowser"
                 "halon"
+                "ir-experiments"
                 "linux-sidebar"
                 "lnxlink"
                 "nixtool"
