@@ -101,7 +101,7 @@ in
         allowedTCPPorts = [ 6881 ];
         allowedUDPPorts = [ 6881 ];
     };
-    nginx-vhosts.qbittorrent = {
+    technet.services.nginx.vhosts.qbittorrent = {
         domain = "qbittorrent.heimdall.technet";
         port = 9050;
     };

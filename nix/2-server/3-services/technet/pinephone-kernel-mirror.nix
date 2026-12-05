@@ -44,7 +44,7 @@ in
             nix
             zstd
         ];
-        environment.XDG_CONFIG_HOME = config.technet.atticPush.configDir;
+        environment.XDG_CONFIG_HOME = config.technet.system.nix.attic.push.configDir;
         serviceConfig = {
             Type = "oneshot";
             CacheDirectory = "pinephone-kernel-mirror";

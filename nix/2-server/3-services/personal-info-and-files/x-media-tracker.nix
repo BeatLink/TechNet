@@ -31,7 +31,7 @@
         "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Media-Tracker"
     ];
 
-    nginx-vhosts.x-media-tracker = {
+    technet.services.nginx.vhosts.x-media-tracker = {
         domain = "media-tracker.heimdall.technet";
         port = 9004;
         extraConfig = {

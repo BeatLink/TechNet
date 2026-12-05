@@ -103,7 +103,7 @@ in
         {
             # Two names rather than one: the UI resolves every server call against the root of the streaming server URL, so putting the
             # server under a path on the UI's own name would drop the path and 404.
-            nginx-vhosts.stremio = {
+            technet.services.nginx.vhosts.stremio = {
                 domain = webDomain;
                 port = serverPort; # Unused -- this vhost serves files, and the option is mandatory
                 extraConfig = {
@@ -141,7 +141,7 @@ in
                 };
             };
 
-            nginx-vhosts.stremio-server = {
+            technet.services.nginx.vhosts.stremio-server = {
                 domain = serverDomain;
                 port = serverPort;
                 extraConfig.locations = {

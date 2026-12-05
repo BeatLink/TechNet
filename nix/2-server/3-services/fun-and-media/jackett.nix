@@ -56,7 +56,7 @@ in
             }
         ))
     ];
-    nginx-vhosts.jackett = {
+    technet.services.nginx.vhosts.jackett = {
         domain = "jackett.heimdall.technet";
         port = 9117;
     };

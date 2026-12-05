@@ -97,7 +97,7 @@ Peers connect *to* Heimdall rather than to each other, so it is the one host
 whose reachability everything else depends on. Its initrd WireGuard probe
 therefore targets the LAN gateway rather than a peer — a peer may legitimately be
 down or still locked, so it is not a usable health signal. See
-[`initrd-wireguard.nix`](../nix/0-common/1-system/6-networking/2-initrd-wireguard.nix).
+[`networkd.nix`](../nix/5-modules/networking/wireguard/networkd.nix).
 
 DNS for the network is Pi-hole at `10.100.100.1`, backed by Unbound.
 
@@ -107,7 +107,7 @@ Grouped by directory under [`3-services`](../nix/2-server/3-services):
 
 | Group | Services |
 | --- | --- |
-| `networking` | nginx, nginx-vhosts, pi-hole, unbound |
+| `networking` | nginx, pi-hole, unbound |
 | `communication` | mail (dovecot, imapsync, roundcube), matrix (synapse, mautrix bridges) |
 | `personal-info-and-files` | blockurl, radicale, syncthing, trilium |
 | `fun-and-media` | calibre-web-automated, comet, freshrss, jackett, qbittorrent, stremio, vlc |
@@ -126,7 +126,7 @@ as its own module.
 Heimdall runs [Attic](../nix/2-server/3-services/technet/attic.nix) as the
 network's binary cache at `https://attic.heimdall.technet/`. Every host
 substitutes from the `technet` cache, configured in
-[`attic-cache.nix`](../nix/0-common/1-system/software/attic-cache.nix); pushing
+[`attic.nix`](../nix/5-modules/system/nix/attic.nix); pushing
 into it needs a write token, which is not handed out by default.
 
 Caches and tokens have no declarative provisioning — they are created once by
@@ -141,7 +141,7 @@ atticd-atticadm make-token --sub bootstrap --validity '1h' \
 attic login technet https://attic.heimdall.technet/ <token>
 attic cache create technet
 attic cache configure technet --public
-attic cache info technet          # prints the public key for attic-cache.nix
+attic cache info technet          # prints the public key for nix/5-modules/system/nix/attic.nix
 ```
 
 `--configure-cache-retention` is needed even though nothing here sets a

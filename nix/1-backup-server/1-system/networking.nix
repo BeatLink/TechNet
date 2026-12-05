@@ -14,7 +14,7 @@
 
         # WireGuard Tunnel ###########################################################################################################################
         {
-            technet.initrdWireguard = {
+            technet.networking.wireguard.networkd = {
                 enable = true;
                 sopsFile = "${config.technet.security.sops.path}/wireguard.yaml";
                 probe = {
@@ -32,7 +32,10 @@
                 };
             };
 
-            networking.firewall.trustedInterfaces = [ "wg0" ];
+            networking.firewall = {
+                trustedInterfaces = [ "wg0" ];
+                checkReversePath = false; # Kept as it was when the common firewall set it fleet-wide; untested on Ragnarok's routes with the check on
+            };
 
             systemd.network.netdevs."wg0" = {
                 netdevConfig = {

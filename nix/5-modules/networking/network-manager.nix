@@ -1,12 +1,13 @@
 # NetworkManager #####################################################################################################################################
 #
-# NetworkManager with the TechNet Wi-Fi and WireGuard profiles, whose credentials sops renders into env files so none reach the store.
+# NetworkManager with the TechNet Wi-Fi profiles, whose credentials sops renders into env files so none reach the store. The WireGuard profiles
+# are in wireguard/network-manager.nix.
 #
 
 { config, lib, ... }:
 {
     options.technet.networking.networkManager.enable =
-        lib.mkEnableOption "NetworkManager with the TechNet Wi-Fi and WireGuard profiles";
+        lib.mkEnableOption "NetworkManager with the TechNet Wi-Fi profiles";
 
     config = lib.mkIf config.technet.networking.networkManager.enable (
         lib.mkMerge [
@@ -25,7 +26,6 @@
                     technet_wifi_password.sopsFile = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
                     family_home_wifi_password.sopsFile = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
                     thor_wifi_password.sopsFile = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
-                    wireguard_private_key.sopsFile = "${config.technet.security.sops.path}/networkmanager.yaml";
                 };
 
                 # The profiles carry these as $VARIABLES that ensureProfiles substitutes with envsubst, so no credential lands in the nix store.
@@ -34,7 +34,6 @@
                         TECHNET_WIFI_PASSWORD=${config.sops.placeholder.technet_wifi_password}
                         FAMILY_HOME_WIFI_PASSWORD=${config.sops.placeholder.family_home_wifi_password}
                         THOR_WIFI_PASSWORD=${config.sops.placeholder.thor_wifi_password}
-                        WIREGUARD_PRIVATE_KEY=${config.sops.placeholder.wireguard_private_key}
                     '';
                 };
 
@@ -111,73 +110,6 @@
 
                 };
 
-            }
-
-            # Setup Wireguard NM PRofile #############################################################################################################
-            {
-                # The peer endpoint is the home connection's dynamic-DNS name, picked up as $TECHNET_DDNS_HOSTNAME rather than a literal.
-                sops.templates."networkmanager-ddns.env" = {
-                    content = ''
-                        TECHNET_DDNS_HOSTNAME=${config.sops.placeholder.ddns_hostname}
-                    '';
-                };
-
-                networking.networkmanager.ensureProfiles.environmentFiles = [
-                    config.sops.templates."networkmanager-ddns.env".path
-                ];
-
-                networking.networkmanager.ensureProfiles.profiles = {
-                    "TechNet WireGuard (Split Tunnel)" = {
-                        connection = {
-                            id = "TechNet Wireguard (Split Tunnel)";
-                            type = "wireguard";
-                            interface-name = "wireguard0";
-                            autoconnect = "true";
-                        };
-
-                        wireguard = {
-                            private-key = "$WIREGUARD_PRIVATE_KEY";
-                            listen-port = "51820";
-                            peer-routes = "true";
-                        };
-                        "wireguard-peer.SLW2DFKk+Cf5K5KZl0OLYrEGyqTCqYHBKV2mTA3W2hQ=" = {
-                            endpoint = "$TECHNET_DDNS_HOSTNAME:51820";
-                            persistent-keepalive = 25;
-                            allowed-ips = "10.100.100.0/24";
-                        };
-                        ipv4 = {
-                            method = "manual";
-                            dns = "10.100.100.1;";
-                            dns-priority = 2;
-                        };
-                        ipv6.method = "ignore";
-                    };
-
-                    "TechNet WireGuard (Full Tunnel)" = {
-                        connection = {
-                            id = "TechNet Wireguard (Full Tunnel)";
-                            type = "wireguard";
-                            interface-name = "wireguard0";
-                        };
-
-                        wireguard = {
-                            private-key = "$WIREGUARD_PRIVATE_KEY";
-                            listen-port = "51820";
-                            peer-routes = "true";
-                        };
-                        "wireguard-peer.SLW2DFKk+Cf5K5KZl0OLYrEGyqTCqYHBKV2mTA3W2hQ=" = {
-                            endpoint = "$TECHNET_DDNS_HOSTNAME:51820";
-                            persistent-keepalive = 25;
-                            allowed-ips = "0.0.0.0/0";
-                        };
-                        ipv4 = {
-                            method = "manual";
-                            dns = "10.100.100.1;";
-                            dns-priority = 2;
-                        };
-                        ipv6.method = "ignore";
-                    };
-                };
             }
 
         ]

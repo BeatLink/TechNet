@@ -56,7 +56,7 @@
         nginx.virtualHosts.freshrss = {
             serverName = "freshrss.heimdall.technet";
             addSSL = true;
-            sslCertificate = config.technet.vhosts.certificate;
+            sslCertificate = config.technet.services.nginx.certificate;
             sslCertificateKey = config.sops.secrets."https_certificate_key".path;
         };
     };

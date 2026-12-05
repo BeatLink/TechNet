@@ -19,7 +19,11 @@ in
         socket = "$HOME/.config/trilium-37840/SingletonSocket";
     };
 
-    technet.vhosts.ports.trilium = 37840;
+    technet.services.nginx.vhosts.trilium = {
+        port = 37840;
+        forceSSL = true;
+        proxyHeaders = false;
+    };
 
     home-manager.users.beatlink.home = {
         packages = [ trilium-desktop ];

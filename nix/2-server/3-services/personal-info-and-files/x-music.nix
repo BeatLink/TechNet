@@ -36,7 +36,7 @@
         ReadOnlyPaths = [ "/Storage/Files/Music" ];
     };
 
-    nginx-vhosts.x-music = {
+    technet.services.nginx.vhosts.x-music = {
         domain = "music.heimdall.technet";
         port = 9007;
         extraConfig = {

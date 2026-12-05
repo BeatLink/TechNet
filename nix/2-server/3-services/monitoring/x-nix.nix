@@ -234,7 +234,7 @@ in
                 "Thor"
             ];
             # A check that finds a closure the cache lacks paths of pushes it again (retry_push, on by default).
-            push_command = "env XDG_CONFIG_HOME=${config.technet.atticPush.configDir} ${pkgs.attic-client}/bin/attic push --jobs 2 technet";
+            push_command = "env XDG_CONFIG_HOME=${config.technet.system.nix.attic.push.configDir} ${pkgs.attic-client}/bin/attic push --jobs 2 technet";
         };
     };
 
@@ -273,7 +273,7 @@ in
         }
     ];
 
-    nginx-vhosts.x-nix = {
+    technet.services.nginx.vhosts.x-nix = {
         domain = "nix.heimdall.technet";
         inherit port;
     };

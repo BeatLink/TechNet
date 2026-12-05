@@ -147,6 +147,8 @@ in
         owner = "x-monitor";
     };
 
+    technet.networking.ddns.enable = true;
+
     # The domain that monitor keeps current, handed over as a file (domain_file) for the same reason the update URL is: it names the home connection.
     sops.templates."x-monitor-ddns-domain" = {
         content = config.sops.placeholder.ddns_hostname;
@@ -2521,7 +2523,7 @@ in
     networking.firewall.interfaces."wireguard0".allowedTCPPorts = [ 9611 ];
     networking.firewall.interfaces.lan0.allowedTCPPorts = [ 9611 ];
 
-    nginx-vhosts.x-monitor = {
+    technet.services.nginx.vhosts.x-monitor = {
         domain = "monitor.heimdall.technet";
         port = 9611;
     };

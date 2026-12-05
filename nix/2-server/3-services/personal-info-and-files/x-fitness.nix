@@ -30,7 +30,7 @@
         "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Fitness"
     ];
 
-    nginx-vhosts.x-fitness = {
+    technet.services.nginx.vhosts.x-fitness = {
         domain = "fitness.heimdall.technet";
         port = 9003;
         extraConfig = {

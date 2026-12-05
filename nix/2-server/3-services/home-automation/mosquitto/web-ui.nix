@@ -51,7 +51,7 @@ in
         }
     ];
 
-    nginx-vhosts.mqtt-web = {
+    technet.services.nginx.vhosts.mqtt-web = {
         inherit domain;
         port = websocketPort;
         extraConfig = {

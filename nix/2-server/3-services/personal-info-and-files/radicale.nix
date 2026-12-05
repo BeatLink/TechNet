@@ -85,7 +85,7 @@
         '';
     };
 
-    nginx-vhosts.radicale = {
+    technet.services.nginx.vhosts.radicale = {
         domain = "radicale.heimdall.technet";
         port = 5232;
     };

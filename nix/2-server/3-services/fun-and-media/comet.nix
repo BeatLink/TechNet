@@ -67,7 +67,7 @@ in
 
         # Reverse Proxy ##############################################################################################################################
         {
-            nginx-vhosts.comet = {
+            technet.services.nginx.vhosts.comet = {
                 domain = "comet.heimdall.technet";
                 port = config.services.comet.port;
             };

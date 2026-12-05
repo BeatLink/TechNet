@@ -89,7 +89,7 @@ in
                 ''}"
             ];
 
-            nginx-vhosts.matrix = {
+            technet.services.nginx.vhosts.matrix = {
                 domain = server_name;
                 port = synapse_port;
                 extraConfig.extraConfig = "client_max_body_size 100M;";

@@ -16,8 +16,8 @@ Every certificate file lives under `secrets/`, public or not.
 | A host's key | `https_certificate_key` in `secrets/<folder>/nginx.yaml` |
 
 A host's certificate covers `<host>.technet` and `*.<host>.technet`. nginx finds it through
-`technet.vhosts.certificate`, which defaults to the host's own file
-([`vhosts.nix`](../nix/0-common/1-system/networking/vhosts.nix)).
+`technet.services.nginx.certificate`, which defaults to the host's own file
+([`nginx.nix`](../nix/5-modules/services/nginx.nix)).
 
 ## A certificate for a new host
 

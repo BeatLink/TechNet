@@ -32,6 +32,7 @@
     };
     technet.profiles.desktop.enable = true;
     technet.services.nginx.enable = true;
+    technet.media.codecs.enable = true; # Decodes the webcam stream
 
     # Heimdall runs the X-Backups server itself, so its agent takes the short way round rather than depending on WireGuard being up
     technet.services.piHole.enable = true;
@@ -51,18 +52,18 @@
         enable = true;
         url = "ws://127.0.0.1:9611/api/agent/ws"; # Heimdall runs the X-Monitor server itself, so its agent doesn't depend on WireGuard being up
     };
-    nginx-vhosts.esphome = {
+    technet.services.nginx.vhosts.esphome = {
         domain = "esphome.heimdall.technet";
         inherit (config.technet.services.esphome) port;
     };
     technet.services.borgServer.enable = true;
-    nginx-vhosts.pi-hole = {
+    technet.services.nginx.vhosts.pi-hole = {
         domain = "pi-hole.heimdall.technet";
         port = config.technet.services.piHole.webPort;
     };
 
     technet.services.xBackups.server.enable = true;
-    nginx-vhosts.x-backups = {
+    technet.services.nginx.vhosts.x-backups = {
         domain = "backups.heimdall.technet";
         inherit (config.technet.services.xBackups.server) port;
     };

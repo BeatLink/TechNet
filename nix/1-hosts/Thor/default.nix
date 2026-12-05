@@ -19,6 +19,8 @@
     technet.filesystems.root.backend = "btrfs-luks"; # Its Cortex-A53 cores have aes/pmull that OpenZFS never reaches; see nix/5-phone/1-system/root-drive-disko.nix
     technet.profiles.desktop.enable = true;
     technet.networking.networkManager.enable = true;
+    technet.networking.wireguard.networkManager.enable = true;
+    technet.media.codecs.enable = true;
     technet.boot.systemdBoot.enable = true;
     technet.hardware.smartd.enable = false; # The eMMC and SD card expose no SMART, and smartd exits rather than start with zero devices registered
     nixpkgs.hostPlatform = "aarch64-linux";

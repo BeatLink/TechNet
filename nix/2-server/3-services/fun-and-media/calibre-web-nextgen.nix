@@ -29,7 +29,9 @@
     services.calibre-web-nextgen = {
         enable = true;
         # nixpkgs' own calibre, which cache.nixos.org serves; any override of it is rebuilt here from source with its timing-sensitive tests
-        package = inputs.calibre-web-nextgen.packages.${pkgs.stdenv.hostPlatform.system}.default.override { inherit (pkgs) calibre; };
+        package = inputs.calibre-web-nextgen.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+            inherit (pkgs) calibre;
+        };
         port = 8083;
         listenAddress = "127.0.0.1"; # Only nginx reaches it; exposed directly over WireGuard it holds half-open requests forever
         configDir = "/Storage/Services/Calibre-Web/config";
@@ -72,7 +74,7 @@
                 serviceConfig.UMask = "0002";
             });
 
-    nginx-vhosts.calibre-web = {
+    technet.services.nginx.vhosts.calibre-web = {
         domain = "calibre-web.heimdall.technet";
         port = 8083;
     };
