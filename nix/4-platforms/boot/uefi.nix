@@ -5,7 +5,7 @@
     options.technet.platforms.boot.uefi.enable = lib.mkEnableOption "the UEFI boot platform";
 
     config = lib.mkIf config.technet.platforms.boot.uefi.enable {
-        technet.hardware = {
+        technet.boot = {
             uefi.enable = lib.mkDefault true;
             systemdBoot.enable = lib.mkDefault true;
         };

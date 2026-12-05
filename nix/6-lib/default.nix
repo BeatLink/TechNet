@@ -46,6 +46,7 @@ rec {
                 inputs.impermanence.nixosModules.impermanence
                 inputs.sops-nix.nixosModules.sops
                 inputs.home-manager.nixosModules.home-manager
+                inputs.x-plymouth.nixosModules.default
                 ../5-modules
                 ../3-profiles
                 ../4-platforms

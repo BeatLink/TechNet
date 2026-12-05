@@ -5,10 +5,9 @@
 
 { config, lib, ... }:
 {
-    options.technet.hardware.systemdBoot.enable =
-        lib.mkEnableOption "systemd-boot and the systemd initrd";
+    options.technet.boot.systemdBoot.enable = lib.mkEnableOption "systemd-boot and the systemd initrd";
 
-    config = lib.mkIf config.technet.hardware.systemdBoot.enable {
+    config = lib.mkIf config.technet.boot.systemdBoot.enable {
         boot.loader = {
             grub.enable = false;
             systemd-boot = {

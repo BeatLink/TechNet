@@ -1785,11 +1785,11 @@
     },
     "x-plymouth": {
       "locked": {
-        "lastModified": 1795860278,
-        "narHash": "sha256-uBPPLVDZ0nTvYddRCWSJ5VVBhR93FSyz9IELnWSS6O8=",
+        "lastModified": 1796441918,
+        "narHash": "sha256-Vugedk9vW8LUKWT61aIXsyxx5/WFPcvOBVEid+pqPHo=",
         "owner": "x-tech-laboratories",
         "repo": "X-Plymouth",
-        "rev": "56fbdbf808c4cb1c51b7016489761b6adc525d80",
+        "rev": "3be1dd991b2f30ac6009c30944ebcbdf63791b79",
         "type": "github"
       },
       "original": {

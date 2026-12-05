@@ -14,6 +14,6 @@
         swap.type = "zswap"; # In front of the encrypted swap partition in 6-rock64's root-drive-disko.nix
     };
     technet.profiles.desktop.enable = true;
-    technet.hardware.systemdBoot.enable = true;
+    technet.boot.systemdBoot.enable = true;
     nixpkgs.hostPlatform = "aarch64-linux";
 }
