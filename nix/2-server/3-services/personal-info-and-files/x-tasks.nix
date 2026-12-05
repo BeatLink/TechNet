@@ -30,7 +30,7 @@
         "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Tasks"
     ];
 
-    nginx-vhosts.x-tasks = {
+    technet.services.nginx.vhosts.x-tasks = {
         domain = "tasks.heimdall.technet";
         port = 9002;
         extraConfig = {

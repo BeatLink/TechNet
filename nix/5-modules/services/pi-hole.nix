@@ -2,7 +2,7 @@
 #
 # Ad-blocking DNS and DHCP for the TechNet, and the resolver that names every host <host>.technet. Each host's DNS entries come from the
 # LAN and WireGuard addresses in its identity, its DHCP reservation from its MAC and LAN address, and its services' CNAMEs from
-# dns.subdomains, as are this host's nginx-vhosts; extraHosts and extraReservations add devices that have no identity.
+# dns.subdomains, as are this host's nginx vhosts; extraHosts and extraReservations add devices that have no identity.
 #
 
 {
@@ -28,7 +28,7 @@ let
         ) technetHosts
     );
 
-    # Every service a host serves itself is named <service>.<host>.technet, and every nginx-vhosts domain on this host points at it.
+    # Every service a host serves itself is named <service>.<host>.technet, and every nginx vhost domain on this host points at it.
     cnameRecords =
         lib.concatLists (
             lib.mapAttrsToList (
@@ -36,7 +36,7 @@ let
             ) technetHosts
         )
         ++ lib.mapAttrsToList (_: vhost: "${vhost.domain},${name config.networking.hostName}") (
-            config.nginx-vhosts or { }
+            config.technet.services.nginx.vhosts
         );
 
     reservations =
@@ -72,6 +72,7 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.networking.ddns.enable = true;
 
         # Read by FTL's dnsmasq as an addn-hosts file, wired up in the settings below.
         sops.templates."pihole-ddns-hosts" = {

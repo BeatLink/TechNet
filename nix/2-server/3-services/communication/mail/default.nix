@@ -27,21 +27,25 @@ let
     delete_from_source = true;
 
     gmail_new_mail_file = "/run/mail-notify-gmail/new-mail";
-    gmail_notify_config = pkgs.writeText "mail-notify-gmail.json" (builtins.toJSON {
-        configurations = [
-            {
-                host = "imap.gmail.com";
-                port = 993;
-                tls = true;
-                usernameCMD = "head -n 1 ${path_of "gmail_address"}";
-                passwordCMD = "head -n 1 ${path_of "gmail_app_password"}";
-                onNewMail = "${pkgs.coreutils}/bin/touch ${gmail_new_mail_file}";
-                boxes = [ { mailbox = "[Gmail]/All Mail"; } ];
-            }
-        ];
-    });
+    gmail_notify_config = pkgs.writeText "mail-notify-gmail.json" (
+        builtins.toJSON {
+            configurations = [
+                {
+                    host = "imap.gmail.com";
+                    port = 993;
+                    tls = true;
+                    usernameCMD = "head -n 1 ${path_of "gmail_address"}";
+                    passwordCMD = "head -n 1 ${path_of "gmail_app_password"}";
+                    onNewMail = "${pkgs.coreutils}/bin/touch ${gmail_new_mail_file}";
+                    boxes = [ { mailbox = "[Gmail]/All Mail"; } ];
+                }
+            ];
+        }
+    );
 
-    mail-oauth = pkgs.writers.writePython3Bin "mail-oauth" { flakeIgnore = [ "E501" ]; } (builtins.readFile ./mail-oauth.py);
+    mail-oauth = pkgs.writers.writePython3Bin "mail-oauth" { flakeIgnore = [ "E501" ]; } (
+        builtins.readFile ./mail-oauth.py
+    );
 
     # Sends one message from Postfix through Gmail or Outlook, signing in the same way the fetch does
     relay_send = pkgs.writeShellApplication {
@@ -125,11 +129,21 @@ let
                     Nice = 10;
                 };
                 script = ''
-                    ${placeholder_check ([ "mail_username" "mail_password" ] ++ secret_names)}
+                    ${placeholder_check (
+                        [
+                            "mail_username"
+                            "mail_password"
+                        ]
+                        ++ secret_names
+                    )}
                     ${prepare}
                     imapsync \
                         ${lib.trim source_arguments} \
-                        ${lib.concatMapStringsSep " " (folder: lib.escapeShellArg "--f1f2=${folder.name}=${folder.value}") (lib.attrsToList main_folders)} \
+                        ${
+                            lib.concatMapStringsSep " " (folder: lib.escapeShellArg "--f1f2=${folder.name}=${folder.value}") (
+                                lib.attrsToList main_folders
+                            )
+                        } \
                         --host2 127.0.0.1 --port2 ${toString imap_port} --nossl2 --notls2 \
                         --user2 "$(< ${path_of "mail_username"})" --passfile2 ${path_of "mail_password"} \
                         --regextrans2 's,^,${description}/,' \
@@ -197,16 +211,19 @@ in
                     "namespace inbox" = {
                         inbox = true;
                         separator = "/";
-                        mailbox = lib.mapAttrsToList (folder: special_use: {
-                            _section.name = folder;
-                            inherit special_use;
-                            auto = "subscribe";
-                        }) {
-                            Drafts = "\\Drafts";
-                            Sent = "\\Sent";
-                            Archive = "\\Archive";
-                            Trash = "\\Trash";
-                        };
+                        mailbox =
+                            lib.mapAttrsToList
+                                (folder: special_use: {
+                                    _section.name = folder;
+                                    inherit special_use;
+                                    auto = "subscribe";
+                                })
+                                {
+                                    Drafts = "\\Drafts";
+                                    Sent = "\\Sent";
+                                    Archive = "\\Archive";
+                                    Trash = "\\Trash";
+                                };
                     };
 
                     "passdb passwd-file".passwd_file_path = users_file;
@@ -231,7 +248,10 @@ in
                     RuntimeDirectoryMode = "0755";
                 };
                 script = ''
-                    ${placeholder_check [ "mail_username" "mail_password" ]}
+                    ${placeholder_check [
+                        "mail_username"
+                        "mail_password"
+                    ]}
                     password_hash=$(${pkgs.mkpasswd}/bin/mkpasswd --method=yescrypt --stdin < ${path_of "mail_password"})
                     umask 027
                     printf '%s:{CRYPT}%s\n' "$(< ${path_of "mail_username"})" "$password_hash" > ${users_file}.new
@@ -267,14 +287,14 @@ in
             services.nginx.streamConfig = ''
                 server {
                     listen 993 ssl;
-                    ssl_certificate ${config.technet.vhosts.certificate};
+                    ssl_certificate ${config.technet.services.nginx.certificate};
                     ssl_certificate_key ${config.sops.secrets.https_certificate_key.path};
                     proxy_pass 127.0.0.1:${toString imap_port};
                 }
 
                 server {
                     listen 465 ssl;
-                    ssl_certificate ${config.technet.vhosts.certificate};
+                    ssl_certificate ${config.technet.services.nginx.certificate};
                     ssl_certificate_key ${config.sops.secrets.https_certificate_key.path};
                     proxy_pass 127.0.0.1:${toString submission_port};
                 }
@@ -302,7 +322,7 @@ in
                 forceSSL = false;
                 enableACME = false;
                 addSSL = true;
-                sslCertificate = config.technet.vhosts.certificate;
+                sslCertificate = config.technet.services.nginx.certificate;
                 sslCertificateKey = config.sops.secrets.https_certificate_key.path;
                 # The Roundcube module's Cache-Control here would otherwise drop the HSTS header nginx.nix sets for the whole http block
                 locations."/".extraConfig = "add_header_inherit merge;";
@@ -338,14 +358,22 @@ in
                         chroot = false;
                         command = "smtpd";
                         args = [
-                            "-o" "syslog_name=postfix/submission"
-                            "-o" "smtpd_sasl_auth_enable=yes"
-                            "-o" "smtpd_sasl_type=dovecot"
-                            "-o" "smtpd_sasl_path=/run/dovecot2/auth-postfix"
-                            "-o" "smtpd_client_restrictions=permit_sasl_authenticated,reject"
-                            "-o" "smtpd_sender_restrictions=$relay_sender_restrictions"
-                            "-o" "smtpd_relay_restrictions=permit_sasl_authenticated,reject"
-                            "-o" "smtpd_recipient_restrictions=permit_sasl_authenticated,reject"
+                            "-o"
+                            "syslog_name=postfix/submission"
+                            "-o"
+                            "smtpd_sasl_auth_enable=yes"
+                            "-o"
+                            "smtpd_sasl_type=dovecot"
+                            "-o"
+                            "smtpd_sasl_path=/run/dovecot2/auth-postfix"
+                            "-o"
+                            "smtpd_client_restrictions=permit_sasl_authenticated,reject"
+                            "-o"
+                            "smtpd_sender_restrictions=$relay_sender_restrictions"
+                            "-o"
+                            "smtpd_relay_restrictions=permit_sasl_authenticated,reject"
+                            "-o"
+                            "smtpd_recipient_restrictions=permit_sasl_authenticated,reject"
                         ];
                     };
                 }
@@ -383,12 +411,18 @@ in
                     umask 022
                     : > ${relay_maps_directory}/senders.new
                     : > ${relay_maps_directory}/transports.new
-                    ${lib.concatMapStrings (account: ''
-                        if ! grep -qix changeme ${path_of "${account}_address"}; then
-                            tr '[:upper:]' '[:lower:]' < ${path_of "${account}_address"} | sed 's/$/ OK/' >> ${relay_maps_directory}/senders.new
-                            tr '[:upper:]' '[:lower:]' < ${path_of "${account}_address"} | sed 's/$/ relay-${account}:/' >> ${relay_maps_directory}/transports.new
-                        fi
-                    '') [ "gmail" "outlook" ]}
+                    ${lib.concatMapStrings
+                        (account: ''
+                            if ! grep -qix changeme ${path_of "${account}_address"}; then
+                                tr '[:upper:]' '[:lower:]' < ${path_of "${account}_address"} | sed 's/$/ OK/' >> ${relay_maps_directory}/senders.new
+                                tr '[:upper:]' '[:lower:]' < ${path_of "${account}_address"} | sed 's/$/ relay-${account}:/' >> ${relay_maps_directory}/transports.new
+                            fi
+                        '')
+                        [
+                            "gmail"
+                            "outlook"
+                        ]
+                    }
                     mv ${relay_maps_directory}/senders.new ${relay_maps_directory}/senders
                     mv ${relay_maps_directory}/transports.new ${relay_maps_directory}/transports
                 '';
@@ -433,7 +467,10 @@ in
                     Group = "vmail";
                     RuntimeDirectory = "mail-notify-gmail";
                     RuntimeDirectoryMode = "0700";
-                    ExecStartPre = pkgs.writeShellScript "mail-notify-gmail-check" (placeholder_check [ "gmail_address" "gmail_app_password" ]);
+                    ExecStartPre = pkgs.writeShellScript "mail-notify-gmail-check" (placeholder_check [
+                        "gmail_address"
+                        "gmail_app_password"
+                    ]);
                     ExecStart = "${pkgs.goimapnotify}/bin/goimapnotify -conf ${gmail_notify_config}";
                     Restart = "always";
                     RestartSec = "30s";

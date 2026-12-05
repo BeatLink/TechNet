@@ -196,7 +196,7 @@ in
         "/Storage/Files/Sounds"."a+".argument = "u:hass:rx";
     };
 
-    nginx-vhosts.home-assistant = {
+    technet.services.nginx.vhosts.home-assistant = {
         domain = "home-assistant.heimdall.technet";
         port = 8123;
     };

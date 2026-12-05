@@ -30,7 +30,7 @@
         "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Budget"
     ];
 
-    nginx-vhosts.x-budget = {
+    technet.services.nginx.vhosts.x-budget = {
         domain = "budget.heimdall.technet";
         port = 9006;
         extraConfig = {

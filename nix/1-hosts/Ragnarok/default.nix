@@ -22,6 +22,7 @@
         boot.uefi.enable = true;
     };
     technet.profiles.standard.enable = true;
+    technet.services.nginx.localNames = true;
     technet.profiles.desktop.enable = true;
     technet.filesystems.swap = {
         type = "zswap";

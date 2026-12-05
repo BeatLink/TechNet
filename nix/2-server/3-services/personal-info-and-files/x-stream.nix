@@ -32,7 +32,7 @@
         "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Stream"
     ];
 
-    nginx-vhosts.x-stream = {
+    technet.services.nginx.vhosts.x-stream = {
         domain = "stream.heimdall.technet";
         port = 9005;
         extraConfig = {

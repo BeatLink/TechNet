@@ -30,7 +30,7 @@
 
         # Reverse Proxy ##############################################################################################################################
         {
-            nginx-vhosts.atuin-web = {
+            technet.services.nginx.vhosts.atuin-web = {
                 domain = "atuin-web.heimdall.technet";
                 port = config.services.atuin-web.port;
             };

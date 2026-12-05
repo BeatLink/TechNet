@@ -9,7 +9,7 @@
 #
 # This link helped a lot with getting this configuration working: https://flo-the.dev/posts/wireguard/
 #
-# The initrd wireguard key handling and the tunnel recovery loop come from the shared module in 0-common; what is left here is
+# The initrd wireguard key handling and the tunnel recovery loop come from nix/5-modules/networking/wireguard/networkd.nix; what is left here is
 # Heimdall-specific -- its identity, the NAT/forwarding that makes it the relay, and the peer table for the whole TechNet.
 #
 
@@ -18,7 +18,7 @@
     ...
 }:
 {
-    technet.initrdWireguard = {
+    technet.networking.wireguard.networkd = {
         enable = true;
         sopsFile = "${config.technet.security.sops.path}/wireguard.yaml";
         # Heimdall is the wireguard server, so peers dial in to it: what actually
@@ -56,6 +56,7 @@
             "10.100.100.1"
         ];
         firewall = {
+            checkReversePath = false; # Relayed peer traffic arrives on wireguard0 for addresses routed elsewhere, which the reverse-path check drops
             allowedUDPPorts = [ 51820 ]; # Allows Wireguard on Firewall
             extraCommands = ''
                 iptables -t nat -A POSTROUTING -o lan0 -j MASQUERADE

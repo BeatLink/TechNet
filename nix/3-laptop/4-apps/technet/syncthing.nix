@@ -37,7 +37,11 @@
         owner = "beatlink";
     };
 
-    technet.vhosts.ports.syncthing = 8384;
+    technet.services.nginx.vhosts.syncthing = {
+        port = 8384;
+        forceSSL = true;
+        proxyHeaders = false;
+    };
 
     home-manager.users.beatlink =
         { lib, pkgs, ... }:

@@ -596,7 +596,7 @@ in
         config.environment.etc."homepage-dashboard/custom.js".source
     ];
 
-    nginx-vhosts.homepage = {
+    technet.services.nginx.vhosts.homepage = {
         domain = "dashboard.heimdall.technet";
         port = 9610;
     };

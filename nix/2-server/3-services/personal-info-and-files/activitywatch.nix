@@ -135,7 +135,7 @@ in
 
         # Reverse Proxy ##############################################################################################################################
         {
-            nginx-vhosts.activitywatch = {
+            technet.services.nginx.vhosts.activitywatch = {
                 inherit domain;
                 inherit port;
             };

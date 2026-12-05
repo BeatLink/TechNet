@@ -237,7 +237,7 @@
         };
     };
     environment.persistence."/Storage/Services/Frigate".directories = [ "/var/lib/frigate" ];
-    nginx-vhosts."frigate-web" = {
+    technet.services.nginx.vhosts."frigate-web" = {
         domain = "frigate.heimdall.technet";
         port = 9310;
     };

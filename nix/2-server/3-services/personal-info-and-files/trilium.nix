@@ -51,7 +51,7 @@ in
         '';
     };
 
-    nginx-vhosts.trilium = {
+    technet.services.nginx.vhosts.trilium = {
         domain = "trilium.heimdall.technet";
         port = 8080;
     };

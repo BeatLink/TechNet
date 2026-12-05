@@ -17,7 +17,7 @@
                 openRegistration = false;
             };
 
-            nginx-vhosts.atuin = {
+            technet.services.nginx.vhosts.atuin = {
                 domain = "atuin.heimdall.technet";
                 port = config.services.atuin.port;
             };

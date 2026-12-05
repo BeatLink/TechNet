@@ -1,4 +1,4 @@
-# Initrd Wireguard
+# WireGuard over systemd-networkd
 #
 # Remote unlock depends on wireguard coming up inside initrd, and on it still
 # working by the time someone tries to SSH in. This module carries the parts of
@@ -32,7 +32,7 @@
     ...
 }:
 let
-    cfg = config.technet.initrdWireguard;
+    cfg = config.technet.networking.wireguard.networkd;
 
     initrdSystemd = config.boot.initrd.systemd.package;
 
@@ -60,7 +60,7 @@ let
     ) cfg.reconfigureLinks;
 in
 {
-    options.technet.initrdWireguard = {
+    options.technet.networking.wireguard.networkd = {
         enable = lib.mkEnableOption "wireguard in initrd for remote unlock, with a recovery loop";
 
         sopsFile = lib.mkOption {
@@ -169,6 +169,8 @@ in
         };
 
         # Netdev drop-ins are parsed after the main file, so this is the only [WireGuardPeer] section wg0 has and the endpoint stays out of the store.
+        technet.networking.ddns.enable = lib.mkIf (cfg.peer != null) true;
+
         sops.templates = lib.optionalAttrs (cfg.peer != null) {
             ${peerTemplate} = {
                 content = ''

@@ -10,7 +10,7 @@
     ...
 }:
 let
-    cfg = config.technet.codecs;
+    cfg = config.technet.media.codecs;
 
     gstPlugins = with pkgs.gst_all_1; [
         gst-plugins-good
@@ -20,7 +20,7 @@ let
     ];
 in
 {
-    options.technet.codecs.enable = lib.mkEnableOption "the gstreamer and ffmpeg codec set";
+    options.technet.media.codecs.enable = lib.mkEnableOption "the gstreamer and ffmpeg codec set";
 
     config = lib.mkIf cfg.enable (
         lib.mkMerge [
@@ -41,11 +41,11 @@ in
             }
 
             # Thumbnail Cache ########################################################################################################################
-            {
+            (lib.mkIf config.technet.users.beatlink.enable {
                 home-manager.users.beatlink.home.persistence."/Storage/Apps/System/Codecs".directories = [
                     ".cache/thumbnails/"
                 ];
-            }
+            })
         ]
     );
 }

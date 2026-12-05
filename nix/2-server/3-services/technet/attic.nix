@@ -15,7 +15,7 @@
     environment.systemPackages = [ pkgs.attic-client ];
 
     # Heimdall pushes too, so X-Nix's nightly builds of every host land in the cache rather than only in Heimdall's own store.
-    technet.atticPush.enable = true;
+    technet.system.nix.attic.push.enable = true;
 
     # X-Nix's TechNet cache pushes each build with this host's token, as Heimdall's agent.
     sops.secrets.attic_push_token = {
@@ -41,7 +41,7 @@
         };
     };
 
-    nginx-vhosts.attic = {
+    technet.services.nginx.vhosts.attic = {
         domain = "attic.heimdall.technet";
         port = 9400;
         extraConfig = {

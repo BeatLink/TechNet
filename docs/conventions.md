@@ -58,7 +58,7 @@ kind, keep it.
     Ragnarok and Odin are on `architecture.x86_64` and `boot.uefi`; Thor and Rock64 have no platform yet and set
     `nixpkgs.hostPlatform` themselves.
   - [`nix/6-lib`](../nix/6-lib) has `mkHost`, which adds the shared modules (`nix/5-modules`, `nix/3-profiles`,
-    `nix/4-platforms`, `nix/2-users`, sops, disko, impermanence, Home Manager, nix-index, X-Plymouth) and `specialArgs`, including
+    `nix/4-platforms`, `nix/2-users`, sops, disko, impermanence, Home Manager, nix-index, X-Plymouth, NixTool) and `specialArgs`, including
     `technetHosts`, every folder's identity read by `hostIdentities` without evaluating any system. `mkHosts` builds
     every folder in `nix/1-hosts` that has a `default.nix`. A new host needs no `flake.nix` edit, and CI picks it up
     from `checks`.
@@ -105,9 +105,9 @@ banners off 150 columns, so check them afterwards.
   copy has a v4 UUID, while ensureProfiles derives a v3 one.
 - At home, Pi-hole answers `.technet` names with Heimdall's LAN address, so a Heimdall service reached by name
   from home needs its port open on the LAN interface as well as `wireguard0`. Test both addresses.
-- A web service on Odin or Ragnarok is named `<name>.<host>.technet` by `technet.vhosts.ports`
-  ([`vhosts.nix`](../nix/0-common/1-system/networking/vhosts.nix)): the host's own nginx serves it over HTTPS, and
-  Pi-hole needs a `cnameRecords` entry pointing the name at `<host>.technet`. Its certificate comes from
+- A web service is named `<name>.<host>.technet` by `technet.services.nginx.vhosts`
+  ([`nginx.nix`](../nix/5-modules/services/nginx.nix)): the host's own nginx serves it over HTTPS. On a host other than
+  Heimdall, the name also goes in that host's `dns.subdomains` so Pi-hole points it at `<host>.technet`. Its certificate comes from
   `scripts/new-host-certificate.sh`; see [certificates](certificates.md).
 
 ## Secrets
@@ -119,7 +119,7 @@ banners off 150 columns, so check them afterwards.
 - `boot.initrd.secrets` values must be string paths; a path literal is copied into the store at eval. They stay out
   of the store only while `boot.loader.supportsInitrdSecrets` is true; otherwise NixOS bakes them into the initrd
   store path. That is why the WireGuard peer endpoint is a sops-rendered `.netdev.d` drop-in
-  (`technet.initrdWireguard.peer` in [`initrd-wireguard.nix`](../nix/0-common/1-system/networking/initrd-wireguard.nix)).
+  (`technet.networking.wireguard.networkd.peer` in [`networkd.nix`](../nix/5-modules/networking/wireguard/networkd.nix)).
 - [`secrets/admin/credential-flow.drawio`](../secrets/admin) maps what unlocks what; open it with
   [`open-credential-flow.sh`](open-credential-flow.sh).
 

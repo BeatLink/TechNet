@@ -3,7 +3,11 @@
 # A launcher for Heimdall's ActivityWatch web UI, which shows every monitored host rather than this one alone; Odin's own is activitywatch.odin.technet.
 #
 {
-    technet.vhosts.ports.activitywatch = 5600;
+    technet.services.nginx.vhosts.activitywatch = {
+        port = 5600;
+        forceSSL = true;
+        proxyHeaders = false;
+    };
 
     home-manager.users.beatlink = {
         home.file = {

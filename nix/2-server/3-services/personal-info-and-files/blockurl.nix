@@ -52,7 +52,7 @@
         };
     };
 
-    nginx-vhosts.blockurl = {
+    technet.services.nginx.vhosts.blockurl = {
         domain = "blockurl.heimdall.technet";
         port = 9001;
     };

@@ -17,16 +17,29 @@
         boot.uefi.enable = true;
     };
     technet.profiles.standard.enable = true;
+    technet.services.nginx.localNames = true;
     technet.filesystems = {
         root.backend = "zfs";
         dataPool.enable = true;
     };
     technet.profiles.desktop.enable = true;
     technet.networking.networkManager.enable = true;
+    technet.networking.wireguard.networkManager.enable = true;
     technet.networking.bluetooth.enable = true;
+    technet.media.codecs.enable = true;
 
     technet.services.xBackups.source.enable = true;
     technet.apps.firefox.enable = true;
+    technet.apps.system.nixtool = {
+        enable = true;
+        hosts = [
+            "Odin"
+            "Heimdall"
+            "Ragnarok"
+            "Thor"
+        ];
+        values.TOWBOOT_REPO = "/Storage/Files/Projects/Coding/Pinephone/Tow-Boot";
+    };
     technet.services.xNix.agent.enable = true;
     # Deploys from GitHub by itself once Heimdall has been gone half a day; only the laptop can evaluate the flake in reasonable time.
     services.x-nix-agent.pull = {

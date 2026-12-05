@@ -9,5 +9,6 @@
         technet.desktop.dconf.enable = lib.mkDefault true;
         technet.apps.nemo.enable = lib.mkDefault true;
         technet.boot.splash.enable = lib.mkDefault true;
+        technet.desktop.shaderCache.enable = lib.mkDefault true;
     };
 }

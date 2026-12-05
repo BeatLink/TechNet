@@ -3,7 +3,5 @@
 {
     imports = [
         ./software
-        ./networking
-        ./graphics
     ];
 }

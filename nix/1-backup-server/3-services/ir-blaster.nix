@@ -15,8 +15,16 @@
 
     services.ir-learn.enable = true;
 
-    technet.vhosts.ports = {
-        ir-blaster = 9620;
-        ir-learn = 9621;
+    technet.services.nginx.vhosts = {
+        ir-blaster = {
+            port = 9620;
+            forceSSL = true;
+            proxyHeaders = false;
+        };
+        ir-learn = {
+            port = 9621;
+            forceSSL = true;
+            proxyHeaders = false;
+        };
     };
 }

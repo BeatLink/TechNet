@@ -14,6 +14,9 @@
         technet.system.nix.flakes.enable = lib.mkDefault true;
         technet.system.nix.garbageCollection.enable = lib.mkDefault true;
         technet.system.nix.resourceProtection.enable = lib.mkDefault true;
+        technet.system.nix.attic.substitute.enable = lib.mkDefault true;
+        technet.system.nix.nixIndex.enable = lib.mkDefault true;
+        technet.system.nix.githubToken.enable = lib.mkDefault true;
         technet.core.fileLimits.enable = lib.mkDefault true;
         technet.core.magicSysrq.enable = lib.mkDefault true;
         technet.core.rebootOnPanic.enable = lib.mkDefault true;
@@ -27,6 +30,7 @@
         technet.services.xMonitor.access.enable = lib.mkDefault true;
         technet.security.fail2ban.enable = lib.mkDefault true;
         technet.security.certs.enable = lib.mkDefault true;
+        technet.security.firewall.enable = lib.mkDefault true;
         technet.services.borg.enable = lib.mkDefault true;
         technet.filesystems.storage.enable = lib.mkDefault true;
         technet.filesystems.impermanence.enable = lib.mkDefault true;
