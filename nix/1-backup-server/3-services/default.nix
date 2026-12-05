@@ -1,5 +1,5 @@
 {
     imports = [
-        ./ir-blaster
+        ./ir-blaster.nix
     ];
 }

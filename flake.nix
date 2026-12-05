@@ -191,6 +191,10 @@
             url = "github:BeatLink/BatteryGuardian";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        ir-experiments = {
+            url = "github:BeatLink/IR-Experiments";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
     outputs =
         inputs@{ self, nixpkgs, ... }:
