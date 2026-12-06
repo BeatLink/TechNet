@@ -123,8 +123,8 @@ in
 
                 dconfImports = {
                     enable = true;
-                    roots = [
-                        # Narrower than the flake root because the importer walks the filesystem and would otherwise load every host's exports onto every host
+                    # Narrower than the flake root because the importer walks the filesystem and would otherwise load every host's exports onto every host
+                    roots = lib.filter builtins.pathExists [
                         "${flakeRoot}/nix/${config.technet.security.sops.directory}"
                     ];
                 };

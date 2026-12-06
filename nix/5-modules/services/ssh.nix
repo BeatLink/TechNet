@@ -72,6 +72,8 @@ in
         lib.mkEnableOption "the SSH daemon, initrd SSH and the TechNet known hosts";
 
     config = lib.mkIf config.technet.services.ssh.enable {
+        users.users.sshd.uid = 985;
+        users.groups.sshd.gid = 983;
         # No OOMScoreAdjust here: sshd restores its saved value into every child, so the boost would follow each command run over SSH
         systemd.services.sshd.serviceConfig = {
             MemoryMin = "48M";

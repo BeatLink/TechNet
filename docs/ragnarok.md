@@ -4,7 +4,7 @@
 | -------- | ----------------------------------------------------------------------------------- |
 | Device   | Acer Aspire E5-575 laptop, Intel Core i3-7100U                                      |
 | Platform | `x86_64-linux`                                                                      |
-| Modules  | [`nix/1-hosts/Ragnarok`](../nix/1-hosts/Ragnarok) + [`nix/1-backup-server`](../nix/1-backup-server) |
+| Modules  | [`nix/1-hosts/Ragnarok`](../nix/1-hosts/Ragnarok) |
 | Address  | `ragnarok.technet`, `10.100.100.6` over WireGuard, `192.168.0.7` on the LAN         |
 
 Ragnarok is the machine whose job is to hold backups. It is a WireGuard client,
@@ -33,7 +33,7 @@ limit. No USB storage is involved any more, so the enclosure quirks, the
 `storage-recover` re-probe and the explicit smartd device list from the Rock64
 are gone; smartd's autodetect from the shared module finds both disks.
 
-[`hardware-configuration.nix`](../nix/1-backup-server/1-system/hardware-configuration.nix)
+[`hardware.nix`](../nix/1-hosts/Ragnarok/hardware.nix)
 matches the backup drive by serial and gives it a three-minute command timeout,
 because the shingled drive pauses for long stretches while rewriting. It also
 turns the write cache off on every spinning disk as it appears, so a power cut
@@ -267,7 +267,7 @@ from 2026-09-06 until a borg check found it.
 Both containers are made with the same passphrase, `ragnarok_encryption_key`
 in `secrets/admin/nixtool.yaml`, and each carries a clevis binding to Odin's
 tang server in its LUKS2 header, written by `rebind-clevis Ragnarok` on Odin
-through [`clevis.nix`](../nix/1-backup-server/1-system/clevis.nix). At boot,
+through [`clevis.nix`](../nix/5-modules/security/clevis.nix). At boot,
 systemd-cryptsetup puts up a password prompt for each container as its disk
 appears, and three things can answer it:
 
@@ -300,7 +300,7 @@ reachable. `clevis luks list -d <device>` shows the binding, and
 
 ## IR blaster
 
-[`ir-blaster.nix`](../nix/1-backup-server/3-services/ir-blaster.nix) runs
+[`ir-blaster.nix`](../nix/5-modules/services/ir-blaster.nix) runs
 `ir-blaster` and `ir-learn` from
 [IR-Experiments](https://github.com/BeatLink/IR-Experiments), whose README covers
 the wiring and the API. `ir-blaster` sends from a CH340 (`1a86:7523`) USB serial

@@ -3,6 +3,5 @@
         ./hardware-configuration.nix
         ./boot.nix
         ./root-drive-disko.nix
-        ./software.nix
     ];
 }

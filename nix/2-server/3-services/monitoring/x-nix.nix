@@ -64,6 +64,8 @@ let
         // safety;
 in
 {
+    users.users."x-nix".uid = 973;
+    users.groups."x-nix".gid = 964;
     imports = [ inputs.x-nix.nixosModules.default ];
 
     sops.secrets.x_nix_password_hash.sopsFile = "${config.technet.security.sops.path}/x-nix.yaml";

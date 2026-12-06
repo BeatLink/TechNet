@@ -126,6 +126,8 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        users.users.esphome.uid = 997;
+        users.groups.esphome.gid = 997;
         # Enable the service -------------------------------------------------------------------------------------------------------------------------
         services.esphome = {
             enable = true;

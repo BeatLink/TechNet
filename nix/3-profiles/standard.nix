@@ -7,6 +7,7 @@
     config = lib.mkIf config.technet.profiles.standard.enable {
         technet.system.locale.enable = lib.mkDefault true;
         technet.system.dbus.enable = lib.mkDefault true;
+        technet.system.accountIds.enable = lib.mkDefault true;
         technet.services.ssh.enable = lib.mkDefault true;
         technet.users.common.enable = lib.mkDefault true;
         technet.users.root.enable = lib.mkDefault true;

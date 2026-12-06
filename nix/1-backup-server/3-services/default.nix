@@ -1,5 +1,0 @@
-{
-    imports = [
-        ./ir-blaster.nix
-    ];
-}

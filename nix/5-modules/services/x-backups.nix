@@ -231,6 +231,8 @@ in
 
         # Agent ######################################################################################################################################
         (lib.mkIf cfg.agent.enable {
+            users.users."x-backups-agent".uid = 974;
+            users.groups."x-backups-agent".gid = 965;
             sops.secrets.x_backups_agent_key = {
                 sopsFile = "${config.technet.security.sops.path}/x-backups-agent.yaml";
                 owner = "x-backups-agent";

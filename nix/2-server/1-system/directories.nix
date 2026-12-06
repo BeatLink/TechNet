@@ -5,6 +5,7 @@
 
 { pkgs, ... }:
 {
+    users.groups.ebooks.gid = 972;
     # eBooks is written by Syncthing (as beatlink) and calibre-web, each under its own account, so they share it through
     # this group: setgid directories hand it to everything created inside, and each writer's umask keeps group write on.
     users.groups.ebooks = { };

@@ -65,6 +65,8 @@ in
 
         # Agent ######################################################################################################################################
         (lib.mkIf cfg.agent.enable {
+            users.users."x-monitor-agent".uid = 975;
+            users.groups."x-monitor-agent".gid = 968;
 
             # The agent's private signing key, held only by this host; the X-Monitor server checks it against the public key it lists.
             sops.secrets.x_monitor_agent_key = {
@@ -139,6 +141,9 @@ in
 
         # SSH Fallback Login #########################################################################################################################
         (lib.mkIf cfg.access.enable {
+            users.users."x-monitor-access".uid = 976;
+            users.groups."x-monitor-access".gid = 969;
+            users.groups."x-monitor-credentials".gid = 967;
             users = {
                 groups."x-monitor-access" = { };
 

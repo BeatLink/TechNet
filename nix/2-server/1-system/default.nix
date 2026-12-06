@@ -2,9 +2,7 @@
     imports = [
         ./hardware.nix
         ./filesystem.nix
-        ./account-ids.nix
         ./directories.nix
-        ./software.nix
         ./wifi.nix
         ./bluetooth.nix
         ./serial-console.nix

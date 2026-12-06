@@ -40,6 +40,12 @@ let
 in
 {
     config = lib.mkMerge [
+        {
+            users.users."mautrix-discord".uid = 970;
+            users.groups."mautrix-discord".gid = 966;
+            users.users."mautrix-whatsapp".uid = 967;
+            users.groups."mautrix-whatsapp".gid = 959;
+        }
 
         # Homeserver #################################################################################################################################
         {

@@ -7,7 +7,6 @@
         ./memory-guard.nix
         ./app-slices.nix
         ./sops.nix
-        ./software.nix
         ./display.nix
         ./ideapad.nix
         ./sound.nix

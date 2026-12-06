@@ -2,7 +2,6 @@
     imports = [
         ./hardware-configuration.nix
         ./root-drive-disko.nix
-        ./software.nix
         ./network-manager.nix
         ./display.nix
         ./sensors.nix

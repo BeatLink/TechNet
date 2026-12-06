@@ -15,6 +15,8 @@ let
     });
 in
 {
+    users.users.trilium.uid = 983;
+    users.groups.trilium.gid = 980;
     # X-Monitor's `trilium` plugin reads /etapi/metrics to check the note
     # database is actually being modified, not just that the server answers.
     # Trilium has no declarative token provisioning — ETAPI tokens are

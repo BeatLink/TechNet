@@ -10,6 +10,12 @@
     ];
 
     networking.hostName = "Odin";
+    system.stateVersion = "24.05"; # Don't change unless reinstalled
+
+    # Aarch64 builds are emulated here rather than sent to an ARM board: the Rock64 measured 1053s against Odin's 691s for the same package --
+    # three A53 cores and 2GB of RAM lose to twelve Zen 3 threads even at a 10-20x emulation penalty.
+    technet.system.nix.aarch64Emulation.enable = true;
+    nix.distributedBuilds = false;
 
     technet.platforms = {
         architecture.x86_64.enable = true;

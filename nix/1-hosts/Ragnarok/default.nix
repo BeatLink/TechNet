@@ -6,10 +6,11 @@
         ./identity.nix
         ./syncthing.nix
         ./hardware.nix
-        ../../1-backup-server
     ];
 
     networking.hostName = "Ragnarok";
+    system.stateVersion = "25.05"; # Don't change unless reinstalled
+    technet.security.sops.directory = "1-backup-server";
 
     technet.services.xNix.agent.enable = true;
     technet.services.xMonitor.agent.enable = true;
@@ -27,7 +28,6 @@
             dependents = [
                 "syncthing"
                 "syncthing-init"
-                "ir-blaster"
             ]
             ++ map (name: "borgbackup-repo-${name}") (builtins.attrNames config.services.borgbackup.repos);
         };
@@ -75,6 +75,10 @@
     technet.filesystems.swap = {
         type = "zswap";
         swapfile.enable = true;
+    };
+    technet.services.irBlaster = {
+        enable = true;
+        device = "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0";
     };
     technet.services.borgServer = {
         enable = true;

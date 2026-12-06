@@ -28,6 +28,8 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        users.users."x-nix-agent".uid = 971;
+        users.groups."x-nix-agent".gid = 962;
         sops.secrets.x_nix_agent_key = {
             sopsFile = "${config.technet.security.sops.path}/x-nix-agent.yaml";
             owner = "x-nix-agent";

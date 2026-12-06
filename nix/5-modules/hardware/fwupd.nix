@@ -14,6 +14,8 @@
         lib.mkEnableOption "fwupd with a weekly automatic firmware update";
 
     config = lib.mkIf config.technet.hardware.fwupd.enable {
+        users.users."fwupd-refresh".uid = 994;
+        users.groups."fwupd-refresh".gid = 994;
         services.fwupd.enable = true;
 
         systemd = {
