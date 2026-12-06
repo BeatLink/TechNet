@@ -1,5 +1,7 @@
 { pkgs, ... }:
 {
+    users.users.unbound.uid = 982;
+    users.groups.unbound.gid = 979;
     # dig, for X-Monitor's `unbound` plugin to issue a live resolution probe over
     # SSH (services.unbound only installs the server/unbound-control itself,
     # not a general-purpose query client).

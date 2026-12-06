@@ -9,6 +9,7 @@
         lib.mkEnableOption "banning IPs that repeatedly fail SSH authentication";
 
     config = lib.mkIf config.technet.security.fail2ban.enable {
+        users.groups."fail2ban".gid = 971;
         services.fail2ban = {
             enable = true;
             maxretry = 5;

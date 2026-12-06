@@ -81,6 +81,8 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        users.users.pihole.uid = 989;
+        users.groups.pihole.gid = 988;
         technet.networking.ddns.enable = true;
 
         networking.nameservers = [ config.technet.host.addresses.wireguard ];

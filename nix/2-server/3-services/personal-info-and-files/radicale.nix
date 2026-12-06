@@ -15,6 +15,8 @@
     ...
 }:
 {
+    users.users.radicale.uid = 987;
+    users.groups.radicale.gid = 985;
     # Owned by `x-monitor`, not `x-monitor-access`, unlike the probe credentials that
     # are read on the target host over SSH. X-Monitor's HTTP-style plugins resolve
     # `password_command` on the X-Monitor host itself at plugin construction --

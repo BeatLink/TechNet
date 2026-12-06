@@ -1,5 +1,6 @@
 # Thor: the PinePhone
 
+{ pkgs, ... }:
 {
     imports = [
         ./identity.nix
@@ -7,6 +8,11 @@
     ];
 
     networking.hostName = "Thor";
+    system.stateVersion = "25.05"; # Don't change unless reinstalled
+
+    environment.systemPackages = [
+        pkgs.wl-clipboard # Command line clipboard access for the session, which windowless programs shell out to
+    ];
 
     technet.services.xNix.agent.enable = true;
     services.x-nix-agent.switchCommands = {

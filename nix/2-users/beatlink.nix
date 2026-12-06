@@ -22,11 +22,12 @@
             neededForUsers = true;
         };
         users = {
-            groups."beatlink" = { }; # Creates group for my account
+            groups."beatlink".gid = 999; # Creates group for my account
             users = {
                 "beatlink" = {
                     # Creates my account
                     isNormalUser = true; # Real (non service) user
+                    uid = 1000;
                     description = "BeatLink"; # Sets the name of the user
                     hashedPasswordFile = lib.mkDefault config.sops.secrets.beatlink_hashed_password.path; # Sets my password using sops
                     group = "beatlink"; # Adds me to my group

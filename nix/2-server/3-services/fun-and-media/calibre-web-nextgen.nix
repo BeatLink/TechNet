@@ -12,6 +12,8 @@
     ...
 }:
 {
+    users.users."calibre-web".uid = 981;
+    users.groups."calibre-web".gid = 977;
     # X-Monitor's `calibre_web` plugin authenticates to /opds as this account to
     # confirm the DB layer actually serves a real book feed, not just that
     # the login page renders. Calibre-Web has no declarative user creation

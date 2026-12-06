@@ -4,6 +4,8 @@
     ...
 }:
 {
+    users.users.frigate.uid = 995;
+    users.groups.frigate.gid = 995;
     sops.secrets."frigate_env" = {
         sopsFile = "${config.technet.security.sops.path}/frigate.yaml";
         owner = "frigate";

@@ -50,6 +50,8 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        users.users.borg.uid = 998;
+        users.groups.borg.gid = 978;
         services.borgbackup.repos = repos;
 
         systemd.tmpfiles.settings."Borg-Server" =

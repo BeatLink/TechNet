@@ -1,6 +1,8 @@
 # https://github.com/BeatLink/BlockURL
 
 { config, ... }: {
+    users.users.blockurl.uid = 999;
+    users.groups.blockurl.gid = 998;
     # X-Monitor's own client key; the server itself holds only the hashes below.
     sops.secrets.blockurl_x_monitor_api_key = {
         group = "x-monitor-credentials"; # Read by the `cat` the blockurl plugin runs on the X-Monitor host as the `x-monitor` user

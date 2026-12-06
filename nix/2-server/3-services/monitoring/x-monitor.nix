@@ -114,6 +114,8 @@ let
 
 in
 {
+    users.users."x-monitor".uid = 977;
+    users.groups."x-monitor".gid = 970;
     imports = [ inputs.x-monitor.nixosModules.default ];
 
     # Private SSH key the x-monitor service user authenticates with, used only to log

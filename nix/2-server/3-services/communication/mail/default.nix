@@ -164,6 +164,12 @@ let
 in
 {
     config = lib.mkMerge [
+        {
+            users.users.roundcube.uid = 965;
+            users.groups.roundcube.gid = 957;
+            users.users.vmail.uid = 966;
+            users.groups.vmail.gid = 958;
+        }
 
         # Mailbox ####################################################################################################################################
         {

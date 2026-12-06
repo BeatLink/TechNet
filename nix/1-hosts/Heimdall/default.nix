@@ -18,6 +18,24 @@
         hostName = "Heimdall";
         hostId = "e5aa3553"; # ZFS records pool ownership by host ID; the pools refuse to import if it changes
     };
+    system.stateVersion = "24.11"; # Don't change unless reinstalled
+
+    technet.system.nix.aarch64Emulation.enable = true; # The nightly builds compile Thor's closure here, since the phone does not build its own
+
+    # X-Monitor's builds run inside nix-daemon, so the daemon's own scheduling is what keeps an hours-long emulated build off the services.
+    nix.daemonCPUSchedPolicy = "idle";
+    nix.daemonIOSchedClass = "idle";
+
+    # Two jobs of two threads, at most four compilers on the four cores. Since X-Nix builds every host here, the default of four jobs each using
+    # every core ran sixteen rustc and cc1plus at up to 1GB apiece; on 2026-11-28 that pushed 10GB into swap and stalled the services.
+    # The nightly builds of every host share the root pool with / and once filled it, so the store is collected before them (X-Nix's gc.collect_at)
+    # and during them.
+    nix.settings = {
+        max-jobs = 2;
+        cores = 2;
+        min-free = 5 * 1024 * 1024 * 1024;
+        max-free = 15 * 1024 * 1024 * 1024;
+    };
     disko.devices.disk.root-drive.device =
         "/dev/disk/by-id/nvme-SAMSUNG_MZALQ256HAJD-000L2_S4ULNF0NB92732";
 
