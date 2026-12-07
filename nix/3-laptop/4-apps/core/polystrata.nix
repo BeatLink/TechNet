@@ -18,13 +18,13 @@
     symlinkJoin,
 }:
 let
-    version = "0.2.20-poly.6";
+    version = "0.2.20-poly.12";
 
     source = fetchFromGitHub {
         owner = "simplexai-labs";
         repo = "PolyStrata";
         rev = "v${version}";
-        hash = "sha256-YKB0oCkQcRod0KHRJgJFouf2vYHP6Oy+T23i54CSc1g=";
+        hash = "sha256-z+orfpfV8rhAaoS8mf6bCw3BXh4gMnIUd6FDa3VN8hY=";
     };
 
     engine = stdenv.mkDerivation {
@@ -32,8 +32,8 @@ let
         inherit version;
 
         src = fetchurl {
-            url = "https://github.com/simplexai-labs/PolyStrata/releases/download/v${version}/strata-poly-linux-x64-cuda13-a5588664228fc21e.tar.gz";
-            hash = "sha256-v/UD1/r3uf5NDd8DAkgTosxApm87Xf+pbuEaArHdT+w=";
+            url = "https://github.com/simplexai-labs/PolyStrata/releases/download/v${version}/strata-poly-linux-x64-cuda13-7c16e2d38bef8f3b.tar.gz";
+            hash = "sha256-q1HSZ3wdUYJXp6tiRknRNwAo9elR+yfz2g7r06MYnnQ=";
         };
 
         sourceRoot = ".";
