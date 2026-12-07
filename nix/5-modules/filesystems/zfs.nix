@@ -5,6 +5,7 @@
 
 { config, lib, ... }:
 let
+    cfg = config.technet.filesystems.zfs;
     rootPool = "root-pool-${config.networking.hostName}";
     dataPool = "data-pool-${config.networking.hostName}";
     usesZfs =
@@ -12,6 +13,9 @@ let
         || config.technet.filesystems.data.backend == "zfs";
 in
 {
+    options.technet.filesystems.zfs.shingledDisks.enable =
+        lib.mkEnableOption "deep ZFS vdev queues so spinning shingled drives can elevator-sort writes";
+
     # Only on a host with a ZFS root or data pool, since loading the module and running its timers elsewhere costs memory and battery for nothing
     config = lib.mkIf usesZfs (
         lib.mkMerge [
@@ -42,6 +46,22 @@ in
                     };
                 };
             }
+
+            # Shingled Disks #########################################################################################################################
+            (lib.mkIf cfg.shingledDisks.enable {
+                # Deep queues let the disks sort requests by head position, which is the only thing that makes the shingled drive keep up
+                boot.extraModprobeConfig = ''
+                    options zfs zfs_vdev_max_active=32
+                    options zfs zfs_vdev_async_write_min_active=12
+                    options zfs zfs_vdev_async_write_max_active=24
+                    options zfs zfs_vdev_async_read_max_active=8
+                    options zfs zfs_vdev_sync_read_min_active=10
+                    options zfs zfs_vdev_sync_read_max_active=16
+                    options zfs zfs_vdev_scrub_min_active=8
+                    options zfs zfs_vdev_scrub_max_active=24
+                    options zfs zfs_resilver_min_time_ms=6000
+                '';
+            })
         ]
     );
 }

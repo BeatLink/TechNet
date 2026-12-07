@@ -14,6 +14,8 @@
 {
     users.users."calibre-web".uid = 981;
     users.groups."calibre-web".gid = 977;
+    users.groups.ebooks.gid = 972;
+    users.users.beatlink.extraGroups = [ "ebooks" ];
     # X-Monitor's `calibre_web` plugin authenticates to /opds as this account to
     # confirm the DB layer actually serves a real book feed, not just that
     # the login page renders. Calibre-Web has no declarative user creation
@@ -52,6 +54,11 @@
             group = "calibre-web";
             mode = "0750";
         };
+        "/Storage/Files/eBooks".d = {
+            user = "beatlink";
+            group = "ebooks";
+            mode = "2775";
+        };
         "/Storage/Files/eBooks/Calibre/Library".d = {
             user = "calibre-web";
             group = "ebooks";
@@ -74,7 +81,24 @@
             ]
             (_: {
                 serviceConfig.UMask = "0002";
-            });
+            })
+        // {
+            # Runs as a boot service rather than an activation script, which runs in the initrd and would stall switch-root walking /Storage
+            ebooks-shared-group = {
+                description = "Fold eBooks back into the shared ebooks group";
+                wantedBy = [ "multi-user.target" ];
+                unitConfig.RequiresMountsFor = [ "/Storage/Files/eBooks" ];
+                serviceConfig.Type = "oneshot";
+                script = ''
+                    ${pkgs.findutils}/bin/find /Storage/Files/eBooks \! -group ebooks \
+                        -exec ${pkgs.coreutils}/bin/chgrp ebooks {} + 2>/dev/null || true
+                    ${pkgs.findutils}/bin/find /Storage/Files/eBooks -type d \! -perm -g+rwxs \
+                        -exec ${pkgs.coreutils}/bin/chmod g+rwxs {} + 2>/dev/null || true
+                    ${pkgs.findutils}/bin/find /Storage/Files/eBooks -type f \! -perm -g+rw \
+                        -exec ${pkgs.coreutils}/bin/chmod g+rw {} + 2>/dev/null || true
+                '';
+            };
+        };
 
     technet.services.nginx.vhosts.calibre-web = {
         domain = "calibre-web.heimdall.technet";

@@ -29,7 +29,7 @@
     };
 
     systemd.services.syncthing.serviceConfig = {
-        UMask = "0002"; # Files it pulls into eBooks must stay writable by the other ebooks-group services (see 1-system/directories.nix); this applies to every folder it writes
+        UMask = "0002"; # Keeps files pulled into eBooks writable by the ebooks group (calibre-web-nextgen.nix); applies to all folders
     };
 
     technet.services.nginx.vhosts.syncthing = {

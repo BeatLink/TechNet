@@ -41,9 +41,9 @@ kind, keep it.
     (`config = lib.mkIf cfg.enable`). Its `default.nix` imports every `.nix` file beneath it, so a new module needs
     no import line, and no subfolder may have its own `default.nix` or hold a `.nix` file that is not a module.
   - [`nix/4-platforms`](../nix/4-platforms) is how a machine boots and runs, one folder per concern
-    (`architecture`, `boot`, `cpu`, `storage`). It is imported for every host under the same auto-import rules, and each
+    (`architecture`, `boot`, `cpu`, `gpu`, `storage`). It is imported for every host under the same auto-import rules, and each
     platform sets nothing unless `technet.platforms.<category>.<name>.enable` is on; a host enables at most one per
-    category, except `storage`, where it enables one per bus its drives sit on (`sata`, `nvme`, `usb`).
+    category, except `gpu` (hybrid graphics) and `storage`, where it enables one per bus its drives sit on (`sata`, `nvme`, `usb`).
   - [`nix/3-profiles`](../nix/3-profiles) are roles (server, workstation) that set `technet.*` flags with
     `lib.mkDefault`, so a host can still override any of them. They are imported for every host like `nix/5-modules`,
     under the same auto-import rules, and each sets nothing unless `technet.profiles.<name>.enable` is on;

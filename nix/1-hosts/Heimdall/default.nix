@@ -4,6 +4,7 @@
 {
     imports = [
         ./identity.nix
+        ./hardware.nix
         ./syncthing.nix
         ./storage-dependents.nix
         inputs.arion.nixosModules.arion
@@ -20,9 +21,12 @@
     };
     system.stateVersion = "24.11"; # Don't change unless reinstalled
 
-    technet.system.nix = {
-        aarch64Emulation.enable = true; # The nightly builds compile Thor's closure here, since the phone does not build its own
-        wpeNodeCache.enable = true;
+    technet.system = {
+        nix = {
+            aarch64Emulation.enable = true; # The nightly builds compile Thor's closure here, since the phone does not build its own
+            wpeNodeCache.enable = true;
+        };
+        serialConsole.enable = true;
     };
 
     # X-Monitor's builds run inside nix-daemon, so the daemon's own scheduling is what keeps an hours-long emulated build off the services.
@@ -46,6 +50,7 @@
         architecture.x86_64.enable = true;
         boot.uefi.enable = true;
         cpu.intel.enable = true;
+        gpu.intel.enable = true;
         storage = {
             sata.enable = true;
             nvme.enable = true;
@@ -57,6 +62,7 @@
     technet.filesystems = {
         root.backend = "zfs";
         data.backend = "zfs";
+        zfs.shingledDisks.enable = true;
     };
     technet.profiles.desktop.enable = true;
     technet.services.nginx.enable = true;
@@ -78,6 +84,7 @@
             "wlp2s0"
         ];
     };
+    technet.networking.bluetooth.enable = true; # Home Assistant scans BLE for presence and sensors
     technet.media.codecs.enable = true; # Decodes the webcam stream
     technet.apps.valent.enable = true; # Also the copy Thor displays over waypipe
     technet.apps.shell.atuin.server.enable = true;

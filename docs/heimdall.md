@@ -23,7 +23,7 @@ Heimdall moved from an Acer Aspire E5-575 to the M710q on 2026-11-20. It has
 
 The root drive was a 64 GB M.2 SATA SSD in a USB enclosure until the NVMe drive
 replaced it, as the M.2 slot takes NVMe only.
-[`hardware.nix`](../nix/2-server/1-system/hardware.nix) still loads `usb_storage`
+[`storage/usb.nix`](../nix/4-platforms/storage/usb.nix) still loads `usb_storage`
 and `uas` in the initrd so the root drive can boot from an enclosure again.
 
 The data pool was a mirror of the ADATA SSD and a Toshiba MQ04ABF100 hard disk.
@@ -72,7 +72,7 @@ connection's address, so remote access stays down until it returns.
 
 ## Bluetooth
 
-[`bluetooth.nix`](../nix/2-server/1-system/bluetooth.nix) turns on the 8265's
+[`bluetooth.nix`](../nix/5-modules/networking/bluetooth.nix) turns on the 8265's
 Bluetooth radio (`hci0`, USB `8087:0a2b`) for Home Assistant.
 [`presence.nix`](../nix/2-server/3-services/home-automation/home-assistant/presence.nix)
 adds two presence entities:
@@ -506,7 +506,7 @@ Initrd WireGuard plus initrd SSH mean a stuck boot can be fixed remotely, which
 is the reason that combination exists.
 
 With no network and no display there is a third way in, from
-[`serial-console.nix`](../nix/2-server/1-system/serial-console.nix): a USB
+[`serial-console.nix`](../nix/5-modules/system/serial-console.nix): a USB
 serial adapter plugged into Heimdall as `ttyUSB0` answers the boot password
 prompts in the initrd and carries a login prompt once booted, at 115200 baud.
 Wire it to a second adapter on another machine with TX to RX, RX to TX and

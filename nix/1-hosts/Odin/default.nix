@@ -32,7 +32,10 @@
     technet.profiles.desktop.enable = true;
     technet.networking.networkManager.enable = true;
     technet.networking.wireguard.networkManager.enable = true;
-    technet.networking.bluetooth.enable = true;
+    technet.networking.bluetooth = {
+        enable = true;
+        pairing.enable = true;
+    };
     technet.media.codecs.enable = true;
 
     technet.services.xBackups.source.enable = true;

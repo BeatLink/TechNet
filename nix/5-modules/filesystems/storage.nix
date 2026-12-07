@@ -49,6 +49,11 @@ in
                         group = "root";
                         mode = "1777";
                     };
+                    "/Storage/Services".d = {
+                        user = "root"; # Root-owned so per-service tmpfiles rules beneath it are not skipped
+                        group = "root";
+                        mode = "0755";
+                    };
                 };
             }
 
