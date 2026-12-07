@@ -32,7 +32,7 @@
         ExecStartPre = [
             "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Music"
         ];
-        # The music is world-readable (directories.nix), so the service's dynamic user reads it; it never writes there.
+        # The music is world-readable (storage.nix), so the service's dynamic user reads it; it never writes there.
         ReadOnlyPaths = [ "/Storage/Files/Music" ];
     };
 

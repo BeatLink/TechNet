@@ -37,6 +37,18 @@ let
         group = "borg";
         mode = "0750";
     };
+
+    # Parent directories must be root-owned so systemd-tmpfiles does not skip the borg-owned repo rules beneath them
+    repoParents = lib.listToAttrs (
+        map (dir: {
+            name = dir;
+            value.d = {
+                user = "root";
+                group = "root";
+                mode = "0755";
+            };
+        }) (lib.unique (map (repo: dirOf repo.path) (lib.attrValues repos)))
+    );
 in
 {
     options.technet.services.borgServer = {
@@ -63,6 +75,6 @@ in
                     };
                 }
             else
-                lib.mapAttrs' (_: repo: lib.nameValuePair repo.path { Z = ownership; }) repos;
+                repoParents // lib.mapAttrs' (_: repo: lib.nameValuePair repo.path { Z = ownership; }) repos;
     };
 }
