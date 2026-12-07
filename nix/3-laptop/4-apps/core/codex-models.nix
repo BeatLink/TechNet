@@ -1,6 +1,6 @@
 # CODEX Local Models ##################################################################################################################################
 #
-# A server each for Inkling 2 Mini (PolyStrata), Qwen4-35B-A3B and Ternary Bonsai 2.5 27B (llama.cpp), as user units the owner starts by hand.
+# A server each for Inkling 2 Mini and Qwen4-35B-A3B (PolyStrata), and Ternary Bonsai 2.5 27B (llama.cpp), as user units the owner starts by hand.
 # Every chat model answers on one port, the one CODEX is declared with, so the one running is the one CODEX uses; starting one stops the others.
 # A chat model holds /run/user/1000/codex-gpu.lock while it runs, so no other session loads the 4 GB GPU underneath it.
 #
@@ -47,11 +47,41 @@ let
     });
 
     # The tokenizer is read from the GGUF once; the config is copied so the server can save its settings beside it
-    inkling_prepare = pkgs.writeShellScript "polystrata-inkling-prepare" ''
-        mkdir -p ${inkling_state}
-        [ -e ${inkling_state}/tokenizer/vocab.json ] || ${polystrata}/bin/polystrata-prepare ${inkling_model} ${inkling_state}
-        install -m 644 ${inkling_config} ${inkling_state}/strata.json
+    poly_prepare = name: model: state: config: pkgs.writeShellScript "polystrata-${name}-prepare" ''
+        mkdir -p ${state}
+        [ -e ${state}/tokenizer/vocab.json ] || ${polystrata}/bin/polystrata-prepare ${model} ${state}
+        install -m 644 ${config} ${state}/strata.json
     '';
+
+    inkling_prepare = poly_prepare "inkling" inkling_model inkling_state inkling_config;
+
+    qwen4_state = "/home/beatlink/.local/state/polystrata/qwen4-35b-a3b-ud-iq3_xxs";
+    qwen4_model = "${models}/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf";
+
+    # BasinKV keeps a fixed hot KV slab in 4 GB VRAM, --ple-direct streams the 20B Engram table from NVMe, and --no-draft saves VRAM
+    qwen4_config = pkgs.writeText "strata-qwen4-35b-a3b.json" (builtins.toJSON {
+        exe = polystrata.engine;
+        args = [
+            "--model" qwen4_model
+            "--max-context" "32768"
+            "--expert-profile" "${qwen4_state}/expert-profile.txt"
+            "--no-draft"
+            "--basinkv"
+            "--ple-direct"
+            "--stage-ring" "1"
+        ];
+        cwd = qwen4_state;
+        tokenizer = "${qwen4_state}/tokenizer";
+        model_name = "qwen4-35b-a3b";
+        display_name = "Qwen4-35B-A3B UD-IQ3_XXS";
+        arch = "qwen4exp";
+        log = "${qwen4_state}/strata.log";
+        port = chat_port;
+        mtp = false;
+        gpu = 0;
+    });
+
+    qwen4_prepare = poly_prepare "qwen4" qwen4_model qwen4_state qwen4_config;
 
     chat = { description, others, exec, prepare ? null }: {
         Unit = {
@@ -80,11 +110,11 @@ in
             exec = "${polystrata}/bin/polystrata-serve ${inkling_state}/strata.json ${toString chat_port}";
         };
 
-        # Keep the 20B Engram table lazy-mapped on CPU from NVMe and all 40 MoE layers in RAM, or the 4 GB card OOMs.
         codex-llm-qwen = chat {
             description = "Qwen4-35B-A3B";
             others = [ "codex-llm-inkling" "codex-llm-bonsai" ];
-            exec = "${llama}/bin/llama-server --host 127.0.0.1 --port ${toString chat_port} --model ${models}/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf --alias qwen4-35b-a3b --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU -ngl 999 --n-cpu-moe 40 -fa on -ctk q8_0 -ctv q8_0 -c 32768 -t 6 -b 1024 -ub 1024 --parallel 1 --jinja --reasoning-format auto --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0";
+            prepare = qwen4_prepare;
+            exec = "${polystrata}/bin/polystrata-serve ${qwen4_state}/strata.json ${toString chat_port}";
         };
 
         # The Q2_0 file runs on stock llama.cpp from b11556 (https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF), with its card's sampling;
