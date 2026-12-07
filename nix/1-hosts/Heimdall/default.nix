@@ -20,7 +20,10 @@
     };
     system.stateVersion = "24.11"; # Don't change unless reinstalled
 
-    technet.system.nix.aarch64Emulation.enable = true; # The nightly builds compile Thor's closure here, since the phone does not build its own
+    technet.system.nix = {
+        aarch64Emulation.enable = true; # The nightly builds compile Thor's closure here, since the phone does not build its own
+        wpeNodeCache.enable = true;
+    };
 
     # X-Monitor's builds run inside nix-daemon, so the daemon's own scheduling is what keeps an hours-long emulated build off the services.
     nix.daemonCPUSchedPolicy = "idle";
