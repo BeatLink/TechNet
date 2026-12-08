@@ -5,7 +5,6 @@
         ./directories.nix
         ./performance.nix
         ./memory-guard.nix
-        ./app-slices.nix
         ./sops.nix
         ./display.nix
         ./ideapad.nix

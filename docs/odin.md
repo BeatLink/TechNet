@@ -179,7 +179,7 @@ every Agent SDK app (Trilium's Claude Agent chat, claude-chat-manager) passes.
 Add a token with `set-mcp-token <server>` after adding the server to its `APPS`. Trilium's servers
 take the raw ETAPI token as `Authorization`, the X-apps `Bearer <token>`.
 
-[`app-slices.nix`](../nix/3-laptop/1-system/app-slices.nix) places desktop apps
+[`app-slices.nix`](../nix/5-modules/desktop/app-slices.nix) places desktop apps
 in user slices through prefix drop-ins on the transient `app-<id>-<pid>.scope`
 units GLib creates. An app started outside GLib, such as one restored by the
 session, stays in `session-N.scope`. The VS Code extension's

@@ -30,6 +30,7 @@
         data.backend = "zfs";
     };
     technet.profiles.desktop.enable = true;
+    technet.desktop.appSlices.enable = true;
     technet.networking.networkManager.enable = true;
     technet.networking.wireguard.networkManager.enable = true;
     technet.networking.bluetooth = {
@@ -75,6 +76,22 @@
         enable = true;
         url = "wss://backups.heimdall.technet/api/agent";
     };
+    technet.services.lnxlink = {
+        enable = true;
+        mode = "user";
+        mqtt = {
+            server = "mqtt.heimdall.technet";
+            port = 8883;
+            tls = true;
+        };
+        updateInterval = 5;
+        exclude = [
+            "brightness" # Its DDC/CI poll over the AMD i2c buses blanks the LG HDMI monitor on every update_interval
+            "gpu"
+            "speech_recognition"
+            "webcam"
+        ];
+    };
 
     networking.networkmanager.ensureProfiles.profiles = {
         "TechNet Wi-Fi".ipv4 = {
@@ -89,7 +106,6 @@
     home-manager.sharedModules = [
         inputs.xdg-autostart.homeManagerModules.xdg-autostart
         inputs.gmusicbrowser.homeManagerModules.gmusicbrowser
-        inputs.lnxlink.homeModules.default
         inputs.linux-sidebar.homeManagerModules.default
         inputs.halon.homeManagerModules.halon
         inputs.nemo-trilium.homeManagerModules.default
