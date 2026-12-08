@@ -1,11 +1,17 @@
 # Nitrox #############################################################################################################################################
 #
 # The Subnautica multiplayer mod, taken from upstream's native Linux build as there is no nixpkgs package.
-# To update, bump version and take the new hash from nix-prefetch-url --unpack.
 #
 
-{ lib, pkgs, ... }:
+{
+    config,
+    lib,
+    pkgs,
+    ...
+}:
 let
+    cfg = config.technet.apps.fun.nitrox;
+
     nitrox = pkgs.stdenv.mkDerivation (finalAttrs: {
         pname = "nitrox";
         version = "1.8.1.0";
@@ -42,7 +48,6 @@ let
             zlib
         ];
 
-        # Installs the published .NET assemblies and wraps each entry point in the dotnet runtime that runs it.
         installPhase = ''
             runHook preInstall
 
@@ -83,14 +88,14 @@ let
     });
 in
 {
-    home-manager.users.beatlink = {
-        home = {
+    options.technet.apps.fun.nitrox.enable = lib.mkEnableOption "Nitrox Subnautica multiplayer mod";
+
+    config = lib.mkIf cfg.enable {
+        home-manager.users.beatlink.home = {
             packages = [ nitrox ];
-            persistence."/Storage/Apps/Fun/Nitrox" = {
-                directories = [
-                    ".config/Nitrox" # Launcher settings, hosted server saves and logs
-                ];
-            };
+            persistence."/Storage/Apps/Fun/Nitrox".directories = [
+                ".config/Nitrox" # Launcher settings, hosted server saves and logs
+            ];
         };
     };
 }

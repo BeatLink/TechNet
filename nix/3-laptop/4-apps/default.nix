@@ -1,6 +1,5 @@
 {
     imports = [
-        ./fun
         ./programming
         ./system
         ./technet

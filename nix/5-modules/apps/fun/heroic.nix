@@ -1,0 +1,24 @@
+# Heroic #############################################################################################################################################
+
+{
+    config,
+    lib,
+    pkgs,
+    ...
+}:
+let
+    cfg = config.technet.apps.fun.heroic;
+in
+{
+    options.technet.apps.fun.heroic.enable = lib.mkEnableOption "Heroic Games Launcher";
+
+    config = lib.mkIf cfg.enable {
+        home-manager.users.beatlink.home = {
+            packages = [ pkgs.heroic ];
+            persistence."/Storage/Apps/Fun/Heroic".directories = [
+                ".config/heroic"
+                "Games/Heroic"
+            ];
+        };
+    };
+}
