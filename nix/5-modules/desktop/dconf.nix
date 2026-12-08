@@ -5,13 +5,10 @@
 
 {
     config,
-    inputs,
     lib,
     ...
 }:
 let
-    flakeRoot = inputs.self.outPath;
-
     dconfImportsModule =
         {
             config,
@@ -130,12 +127,7 @@ in
 
                 dconfImports = {
                     enable = true;
-                    # Narrower than the flake root because the importer walks the filesystem and would otherwise load every host's exports onto every host
-                    roots =
-                        lib.filter builtins.pathExists [
-                            "${flakeRoot}/nix/${config.technet.security.sops.directory}"
-                        ]
-                        ++ config.technet.desktop.dconf.roots;
+                    roots = config.technet.desktop.dconf.roots;
                 };
             };
     };
