@@ -4,28 +4,28 @@
 | --- | --- |
 | Device | Pine64 PinePhone (1.2), Allwinner A64 |
 | Platform | `aarch64-linux` |
-| Modules | [`nix/1-hosts/Thor`](../nix/1-hosts/Thor) + [`nix/5-phone`](../nix/5-phone) |
+| Modules | [`nix/1-hosts/Thor`](../nix/1-hosts/Thor) |
 | Root disk | eMMC, `mmc-ASTCXX_0xd1002721` |
 | Address | `thor.technet`, `10.100.100.4` over WireGuard |
 
 Thor runs the common configuration plus a phone-specific layer: the modem and
-SMS stack in [`3-apps/native`](../nix/5-phone/3-apps/native), display and sensor
+SMS stack in [`apps/mobile`](../nix/5-modules/apps/mobile), display and sensor
 setup, and NetworkManager profiles for WiFi and the WireGuard tunnel.
 
 The mobile-nixos device import in
-[`hardware-configuration.nix`](../nix/5-phone/1-system/hardware-configuration.nix)
+[`pinephone.nix`](../nix/4-platforms/devices/pinephone/pinephone.nix)
 is commented out; only its firmware package is used. Thor boots via Tow-Boot,
 which provides UEFI, so the bootloader is systemd-boot rather than extlinux.
 
 The kernel is megi's tree, built by nixpkgs' `linuxManualConfig` from source,
 config and patches borrowed out of mobile-nixos' device directory —
-see [`kernel.nix`](../nix/5-phone/1-system/kernel.nix) for why its own
+see [`pinephone.nix`](../nix/4-platforms/devices/pinephone/pinephone.nix) for why its own
 `kernel-builder` cannot be used. The short version: that builder deletes the
 kernel build tree, and ZFS is an out-of-tree module.
 
 ## Shell
 
-Thor has two shells installed, from [`shell.nix`](../nix/5-phone/1-system/shell.nix): X-DE, which is river on the
+Thor has two shells installed, from [`shell.nix`](../nix/5-modules/mobile/shell.nix): X-DE, which is river on the
 Mali-400 through Lima with X-DE's window manager and session in it, from X-DE's flake module, and Phosh.
 `technet.phone.shell` picks the one started at boot. Starting either by hand stops the other, so
 `sudo systemctl start phosh` or `sudo systemctl start x-de` switches without a deploy.
@@ -321,7 +321,7 @@ session, so no value of `sleep-inactive-battery-timeout` would ever have fired.
 Setting those keys looks like a fix and is inert.
 
 What *does* work is the logind session idle hint, which phosh sets, so
-[`sleep.nix`](../nix/5-phone/1-system/sleep.nix) drives suspend from logind:
+[`sleep.nix`](../nix/4-platforms/devices/pinephone/sleep.nix) drives suspend from logind:
 
 ```
 IdleAction=suspend
@@ -458,7 +458,7 @@ That is the whole procedure now. Everything below this is why it works and what
 was needed before the kernel was right — the elaborate JumpDrive dance in
 [What actually helped](#what-actually-helped) was working around mainline
 refusing to charge at all, which
-[kernel.nix](../nix/5-phone/1-system/kernel.nix) has since settled.
+[pinephone.nix](../nix/4-platforms/devices/pinephone/pinephone.nix) has since settled.
 
 Do **not** improvise a charger. USB is 5V against a 4.2V maximum with no current
 limit, and a cell that has sat at 0.13V is the highest-risk case there is. A
@@ -585,7 +585,7 @@ step, so those constants are resistances in ohms. `1080 * 80 / 12800` truncates 
 so charging proceeds.
 
 That is the fix. It needs no patch and no hardware change: the kernel in
-[kernel.nix](../nix/5-phone/1-system/kernel.nix) already carries it.
+[pinephone.nix](../nix/4-platforms/devices/pinephone/pinephone.nix) already carries it.
 
 **Confirmed on hardware.** Booting postmarketOS from an SD card — same megi tree,
 eMMC untouched — produced:
@@ -621,7 +621,7 @@ source code directly"*, and singling out PMICs as the reason. The `#undef` sits
 above the guard, so `-D` on the command line is discarded before it is read. The
 same symbol picks 0600 over 0400 for the `registers` file further down.
 
-[kernel.nix](../nix/5-phone/1-system/kernel.nix) flips it to `#define` with
+[pinephone.nix](../nix/4-platforms/devices/pinephone/pinephone.nix) flips it to `#define` with
 a `substituteInPlace --replace-fail`, so the build breaks loudly if that line ever
 moves. Once the megi kernel is running, REG 39H and REG 84H become writable and
 the thermistor threshold is testable without a rebuild per attempt.
@@ -725,7 +725,7 @@ against Odin's tang server, which means it only unlocks where tang is reachable
 falls back to prompting.
 
 The prompt is systemd's console agent with buffyboard drawing a touch keyboard
-under it ([`buffyboard.nix`](../nix/5-phone/1-system/buffyboard.nix)). It
+under it ([`buffyboard.nix`](../nix/5-modules/mobile/buffyboard.nix)). It
 replaced unl0kr because buffybox 3.x removed unl0kr's software rotation, while
 buffyboard follows the console's rotation, so the prompt turns with the panel
 when the firmware has marked it sideways for the keyboard case. The case types
@@ -756,7 +756,7 @@ their parent.
 ## Location
 
 - A QMI LOC session sends NMEA only over QMI; `/dev/ttyUSB1` stays silent.
-  [`gnss.nix`](../nix/5-phone/1-system/gnss.nix) bridges it to a socket, and
+  [`gnss.nix`](../nix/4-platforms/devices/pinephone/gnss.nix) bridges it to a socket, and
   works around qmicli writing into a closed socket forever, which keeps GNSS
   powered. Check a fix outdoors with `sudo nc -U /run/gnss-nmea.sock`, reading GGA
   and GSV; indoors the receiver sees no satellites.
@@ -776,5 +776,5 @@ rotation, the device-tree `rotation = <90>` on the panel names its physical pose
 that to wl transform 270. U-Boot's fixups reach the device tree systemd-boot
 loads through the EFI DT fixup protocol. To change the docked pose, change U-Boot's
 `rot`, the DT `rotation` and the `landscape` value in
-[`dock-rotation.nix`](../nix/5-phone/1-system/dock-rotation.nix) together, and
+[`dock-rotation.nix`](../nix/4-platforms/devices/pinephone/dock-rotation.nix) together, and
 check the result on the phone.

@@ -83,7 +83,7 @@ system's derivation, the sanity check `nixos-rebuild` runs before a build or swi
 is X-Nix's job on Heimdall, so a change that evaluates but fails to build shows up in X-Nix, not in CI. Its first
 job reads the flake's `checks` output to fill the matrix, so a new host joins with no workflow edit.
 
-- Thor is evaluated on an arm64 runner, because [`gnss.nix`](../nix/5-phone/1-system/gnss.nix) reads a file out
+- Thor is evaluated on an arm64 runner, because [`gnss.nix`](../nix/4-platforms/devices/pinephone/gnss.nix) reads a file out
   of an aarch64 source at evaluation time.
 - Odin's check stubs Packet Tracer (`ciModules` in `flake.nix`), since its installer is added by hand.
 
@@ -92,5 +92,5 @@ job reads the flake's `checks` output to fill the matrix, so a new host joins wi
 Odin and Heimdall can both build aarch64 under binfmt emulation, but hosts are built on Heimdall only
 ([above](#driving-x-nix-from-a-session)). qemu-user cannot emulate user namespaces, so a check phase
 that runs `bwrap` fails whatever the sandbox setting; turn the check off (as in
-[`calls.nix`](../nix/5-phone/1-system/calls.nix)). Emulation also cannot run foreign tools that talk to the host
+[`calls.nix`](../nix/5-modules/mobile/calls.nix)). Emulation also cannot run foreign tools that talk to the host
 kernel, such as `zpool`; see [installing](installing.md#disko-for-an-aarch64-host).
