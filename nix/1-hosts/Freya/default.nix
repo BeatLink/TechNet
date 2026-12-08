@@ -2,6 +2,18 @@
 # Stage A of the move onto TechNet: today's unencrypted /data layout from the Glass flake, with TechNet's tunnel, secrets, users and agents on top.
 
 { inputs, lib, pkgs, ... }:
+let
+    nodejs = inputs.wpe-node.packages.aarch64-linux.nodejs-armv7l;
+    armv7lAgent =
+        flake: name:
+        pkgs.runCommand "${name}-armv7l" { nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ]; } ''
+            mkdir -p $out/bin
+            cp -r ${flake.packages.x86_64-linux.agent}/lib $out/lib
+            chmod -R u+w $out/lib
+            find $out/lib -name '*.node' -delete
+            makeWrapper ${nodejs}/bin/node $out/bin/${name} --add-flags $out/lib/${name}/src/agent/main.ts
+        '';
+in
 {
     imports = [
         ./identity.nix
@@ -86,10 +98,11 @@
         agent.enable = true;
         access.enable = true;
     };
-    # The agents' flakes only build for x86_64 and aarch64; cross-build them with Freya's own (x86_64 -> armv7l) package set
-    services.x-nix-agent.package = pkgs.callPackage "${inputs.x-nix}/nix/agent-package.nix" { };
-    services.x-backups-agent.package = pkgs.callPackage "${inputs.x-backups}/nix/agent-package.nix" { };
-    services.x-monitor-agent.package = pkgs.callPackage "${inputs.x-monitor}/nix/agent-package.nix" { };
+    # The agents' flakes only build for x86_64 and aarch64. They are plain JavaScript, so Freya runs the x86_64 builds on WPE-Node's armv7l Node.js
+    # (cached), with any prebuilt native addons removed (their packages fall back to JavaScript)
+    services.x-nix-agent.package = armv7lAgent inputs.x-nix "x-nix-agent";
+    services.x-backups-agent.package = armv7lAgent inputs.x-backups "x-backups-agent";
+    services.x-monitor-agent.package = armv7lAgent inputs.x-monitor "x-monitor-agent";
     # No impermanence here; without this the X-Backups agent's /persistent bind mount would shadow its cache with an empty tmpfs directory
     environment.persistence."/persistent".enable = lib.mkForce false;
 }

@@ -166,6 +166,8 @@
             url = "github:BeatLink/glass-xe-nixos";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        # Freya's Node.js: WPE-Node's armv7l build, which its armv7l cache serves (no follows, so the hash matches the cache)
+        wpe-node.url = "github:WPE-Node/wpe-node";
         nixos-hardware = {
             url = "github:NixOS/nixos-hardware";
             inputs.nixpkgs.follows = "nixpkgs";
