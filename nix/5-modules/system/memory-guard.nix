@@ -3,21 +3,26 @@
 # Stops one runaway desktop, agent or build process from exhausting RAM, so the kernel never has to pick a victim from the whole laptop.
 #
 
+{ config, lib, ... }:
+let
+    cfg = config.technet.system.memoryGuard;
+in
 {
-    config = {
+    options.technet.system.memoryGuard.enable =
+        lib.mkEnableOption "cgroup memory ceilings, systemd-oomd, and earlyoom desktop protection";
 
+    config = lib.mkIf cfg.enable {
         # User Session Ceiling #######################################################################################################################
         # A process that grows past this cgroup limit is killed alone, and the swap cap stops it filling swap before the limit is ever reached.
-        #
         systemd.slices.user.sliceConfig = {
             MemoryHigh = "78%";
             MemoryMax = "85%";
             MemorySwapMax = "6G";
+            ManagedOOMSwap = "kill";
         };
 
         # Nix Work Ceiling ###########################################################################################################################
         # X-Nix's evaluation and every build it starts, emulated ones included, share one cap and only use CPU the desktop leaves idle.
-        #
         systemd.slices.nix-work.sliceConfig = {
             MemoryHigh = "30%";
             MemoryMax = "40%";
@@ -27,8 +32,10 @@
             ManagedOOMSwap = "kill";
         };
 
-        nix.daemonCPUSchedPolicy = "idle";
-        nix.daemonIOSchedClass = "idle";
+        nix = {
+            daemonCPUSchedPolicy = "idle";
+            daemonIOSchedClass = "idle";
+        };
 
         systemd.services.x-nix-agent.serviceConfig = {
             CPUSchedulingPolicy = "idle";
@@ -37,14 +44,11 @@
 
         # Pressure Kills #############################################################################################################################
         # Thrashing on zram never trips earlyoom's percentages, so stalls and swap use decide instead.
-        #
         systemd.oomd = {
             enable = true;
             enableUserSlices = true;
             settings.OOM.SwapUsedLimit = "80%";
         };
-
-        systemd.slices.user.sliceConfig.ManagedOOMSwap = "kill";
 
         # Without this the desktop session is one group to oomd, and killing it logs the user out.
         systemd.units."session-.scope" = {
@@ -55,17 +59,8 @@
             '';
         };
 
-        # Build Width ################################################################################################################################
-        # Three jobs of four threads fill the twelve threads once, rather than twelve jobs each spawning a compiler per thread.
-        #
-        nix.settings = {
-            max-jobs = 3;
-            cores = 4;
-        };
-
         # Early User Kills ###########################################################################################################################
         # A backstop for growth outside the user slice; it never touches root's processes or the backup and sync tools, which may not stop mid-write.
-        #
         services.earlyoom = {
             enable = true;
             # Reclaimable slab and a shrinking total keep this above 10% through a zram thrash, so oomd is the real guard.

@@ -1,16 +1,5 @@
 {
     imports = [
-        ./hardware-configuration.nix
-        ./filesystem.nix
-        ./directories.nix
-        ./performance.nix
-        ./memory-guard.nix
-        ./sops.nix
-        ./display.nix
-        ./ideapad.nix
-        ./sound.nix
-        ./fuse.nix
-        ./tang.nix
         ./desktop-environment
     ];
 }
