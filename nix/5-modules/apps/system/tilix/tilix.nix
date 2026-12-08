@@ -1,19 +1,28 @@
-{ inputs, pkgs, ... }:
-{
-    environment.systemPackages = with pkgs; [
-        tilix
-        inputs.halon.packages.${pkgs.stdenv.hostPlatform.system}.halon-tilix-theme
-    ];
-    home-manager.users.beatlink =
-        { pkgs, ... }:
-        {
-            home = {
-                persistence."/Storage/Apps/Tools/Tilix" = {
-                    directories = [
-                    ];
+# Tilix ##############################################################################################################################################
 
-                };
-            };
+{
+    config,
+    inputs,
+    lib,
+    pkgs,
+    ...
+}:
+let
+    cfg = config.technet.apps.system.tilix;
+in
+{
+    options.technet.apps.system.tilix.enable = lib.mkEnableOption "Tilix tiling terminal emulator";
+
+    config = lib.mkIf cfg.enable {
+        technet.desktop.dconf.roots = [ ./dconf ];
+
+        environment.systemPackages = [
+            pkgs.tilix
+            inputs.halon.packages.${pkgs.stdenv.hostPlatform.system}.halon-tilix-theme
+        ];
+
+        home-manager.users.beatlink = {
+            home.persistence."/Storage/Apps/Tools/Tilix".directories = [ ];
             xdg.desktopEntries."com.gexperts.Tilix" = {
                 name = "Tilix";
                 genericName = "Terminal emulator";
@@ -31,7 +40,6 @@
                 settings = {
                     Keywords = "shell;prompt;command;commandline;cmd;terminal;";
                     StartupWMClass = "Tilix";
-                    # DBusActivatable intentionally removed
                 };
                 actions = {
                     "new-window" = {
@@ -49,4 +57,5 @@
                 };
             };
         };
+    };
 }

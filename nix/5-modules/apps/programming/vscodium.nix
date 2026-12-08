@@ -23,6 +23,8 @@ in
     options.technet.apps.programming.vscodium = {
         enable = lib.mkEnableOption "the shared VSCodium configuration";
 
+        workstation.enable = lib.mkEnableOption "workstation dev toolchains, Claude Code, URL handlers, and persistence for VSCodium";
+
         userSettings = lib.mkOption {
             type = lib.types.attrsOf lib.types.anything;
             description = "Editor settings shared by every VSCodium instance in the TechNet, written as a profile's userSettings.";
@@ -297,6 +299,65 @@ in
                                     inputs.claude-chat-manager.packages.${pkgs.stdenv.hostPlatform.system}.vscode-extension
                                 ];
                         };
+                    };
+                };
+        })
+
+        # Workstation Toolchains & Claude Code -------------------------------------------------------------------------------------------------------
+        (lib.mkIf (cfg.enable && cfg.workstation.enable) {
+            home-manager.users.beatlink =
+                { config, pkgs, ... }:
+                {
+                    programs.claude-code.enable = true;
+
+                    xdg.desktopEntries = {
+                        codium-vscode-url-handler = {
+                            name = "VSCodium - vscode:// URL Handler";
+                            exec = "codium --open-url %U";
+                            type = "Application";
+                            noDisplay = true;
+                            mimeType = [ "x-scheme-handler/vscode" ];
+                        };
+
+                        claude-cli-url-handler = {
+                            name = "Claude Code - claude-cli:// URL Handler";
+                            exec = "claude --handle-uri %u";
+                            type = "Application";
+                            noDisplay = true;
+                            mimeType = [ "x-scheme-handler/claude-cli" ];
+                        };
+                    };
+
+                    home = {
+                        sessionVariables = {
+                            CLAUDE_CODE_TMPDIR = "${config.home.homeDirectory}/.claude/tmp";
+                            CLAUDE_CONFIG_DIR = "${config.home.homeDirectory}/.claude";
+                        };
+
+                        packages = with pkgs; [
+                            nixd
+                            nixfmt
+                            nil
+                            vala
+                            vala-language-server
+                            vala-lint
+                            meson
+                            ninja
+                            pkg-config
+                            python3
+                            black
+                            (poetry.overridePythonAttrs (_: {
+                                doCheck = false;
+                            }))
+                        ];
+
+                        persistence."/Storage/Apps/Programming/VsCodium".directories = [
+                            ".config/VSCodium"
+                            ".local/share/codium"
+                            ".vscode-oss"
+                            ".vscode-oss-shared"
+                            ".claude"
+                        ];
                     };
                 };
         })

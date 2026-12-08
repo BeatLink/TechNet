@@ -2,9 +2,7 @@
 #
 # Every MCP server shared by Odin's coding agents, with the API tokens they send, rendered from sops into each client's user config.
 #
-# Hazard: a managed /etc/claude-code/managed-mcp.json makes Claude Code refuse --strict-mcp-config and --mcp-config, which breaks every Agent SDK app.
-# The *-mcp-servers units rewrite mcpServers at boot and on every change, so servers added from a client CLI are dropped; add them here instead.
-#
+
 {
     config,
     lib,
@@ -12,6 +10,8 @@
     ...
 }:
 let
+    cfg = config.technet.mcp;
+
     tokens = [
         "x_nix_mcp_token"
         "x_backups_mcp_token"
@@ -22,10 +22,6 @@ let
     ];
     bearer = token: { Authorization = "Bearer ${config.sops.placeholder.${token}}"; };
 
-    # ProfessionalWiki's MediaWiki server, built from the lockfile in ./mediawiki rather than fetched by npx, so it can be patched.
-    # Its mwn client sends maxlag=5 on every request, and Wikidata counts its query service's lag (often 10 s or more) against that, so even reads
-    # fail for hours at a time. The patch drops maxlag from reads and raises it to 30 s for writes, which are the requests that carry a CSRF token;
-    # every write is approved by hand, so they are never the high-volume traffic maxlag exists to slow down.
     mediawikiModules = pkgs.importNpmLock.buildNodeModules {
         npmRoot = ./mediawiki;
         inherit (pkgs) nodejs;
@@ -54,7 +50,6 @@ let
             headers = bearer "x_budget_mcp_token";
         };
         x-dev.url = "http://127.0.0.1:3921/mcp";
-        # Served by Heimdall, so the desktop apps need not be open; X-Tasks has a token of its own, apart from CODEX's
         x-fitness = {
             url = "https://fitness.heimdall.technet/api/mcp";
             headers = bearer "x_fitness_mcp_token";
@@ -75,8 +70,6 @@ let
                 "@mikusnuz/npm-mcp@1.4.0"
             ];
         };
-        # FoxMCP drives the running Firefox through its add-on, installed below. --single-instance makes every session join one shared worker
-        # holding the add-on's WebSocket on port 8765, instead of each session fighting for the port. uv's own Python builds do not run on NixOS.
         foxmcp = {
             type = "stdio";
             command = "${pkgs.uv}/bin/uvx";
@@ -91,41 +84,46 @@ let
             ];
             env.UV_PYTHON_DOWNLOADS = "never";
         };
-        # The MediaWiki server reads its wikis and their tokens from a config file, rendered from sops below.
         mediawiki = {
             type = "stdio";
             command = "${pkgs.nodejs}/bin/node";
-            args = [ "${mediawikiModules}/node_modules/@professional-wiki/mediawiki-mcp-server/dist/index.js" ];
+            args = [
+                "${mediawikiModules}/node_modules/@professional-wiki/mediawiki-mcp-server/dist/index.js"
+            ];
             env.CONFIG = config.sops.templates."mediawiki-mcp.json".path;
         };
     };
 in
 {
-    options.technet.mcp.clients = lib.mkOption {
-        type = lib.types.attrsOf (
-            lib.types.submodule {
-                options = {
-                    mount = lib.mkOption {
-                        type = lib.types.str;
-                        description = "Persisted mount path required before writing the MCP config.";
+    options.technet.mcp = {
+        enable = lib.mkEnableOption "shared MCP server configurations for coding agents";
+
+        clients = lib.mkOption {
+            type = lib.types.attrsOf (
+                lib.types.submodule {
+                    options = {
+                        mount = lib.mkOption {
+                            type = lib.types.str;
+                            description = "Persisted mount path required before writing the MCP config.";
+                        };
+                        configPath = lib.mkOption {
+                            type = lib.types.str;
+                            description = "Target JSON file whose mcpServers key is managed.";
+                        };
+                        stripType = lib.mkOption {
+                            type = lib.types.bool;
+                            default = false;
+                            description = "Whether to drop the transport type field instead of defaulting HTTP servers to http.";
+                        };
                     };
-                    configPath = lib.mkOption {
-                        type = lib.types.str;
-                        description = "Target JSON file whose mcpServers key is managed.";
-                    };
-                    stripType = lib.mkOption {
-                        type = lib.types.bool;
-                        default = false;
-                        description = "Whether to drop the transport type field instead of defaulting HTTP servers to http.";
-                    };
-                };
-            }
-        );
-        default = { };
-        description = "MCP client configs whose mcpServers key is populated from the shared server list.";
+                }
+            );
+            default = { };
+            description = "MCP client configs whose mcpServers key is populated from the shared server list.";
+        };
     };
 
-    config = {
+    config = lib.mkIf cfg.enable {
         technet.mcp.clients.claude = {
             mount = "/home/beatlink/.claude";
             configPath = "/home/beatlink/.claude/.claude.json";
@@ -139,7 +137,6 @@ in
                 }) tokens
             )
             // {
-                # Saved by scripts/set-codex-api-key.sh beside CODEX's keys; Claude Code's own, not CODEX's
                 x_tasks_mcp_token.sopsFile = "${config.technet.security.sops.path}/codex.yaml";
             };
 
@@ -150,10 +147,13 @@ in
                     owner = "beatlink";
                     restartUnits = [ "${name}-mcp-servers.service" ];
                     content = builtins.toJSON {
-                        mcpServers = builtins.mapAttrs (_: server: if client.stripType then builtins.removeAttrs server [ "type" ] else { type = "http"; } // server) servers;
+                        mcpServers = builtins.mapAttrs (
+                            _: server:
+                            if client.stripType then builtins.removeAttrs server [ "type" ] else { type = "http"; } // server
+                        ) servers;
                     };
                 }
-            ) config.technet.mcp.clients
+            ) cfg.clients
             // {
                 "mediawiki-mcp.json" = {
                     owner = "beatlink";
@@ -171,13 +171,11 @@ in
                 };
             };
 
-        # The add-on half of FoxMCP. Firefox updates it from AMO; keep the server pin above on a version whose protocol matches.
         programs.firefox.policies.ExtensionSettings."foxmcp@codemud.org" = {
             installation_mode = "normal_installed";
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/foxmcp/latest.xpi";
         };
 
-        # Writes the rendered server list over mcpServers in each client's user config, leaving the rest of the file alone.
         systemd.services = lib.mapAttrs' (
             name: client:
             lib.nameValuePair "${name}-mcp-servers" {
@@ -198,42 +196,44 @@ in
                     mkdir -p "$(dirname "$config")"
                     [ -s "$config" ] || echo '{}' > "$config"
                     next=$(mktemp "$config.XXXXXX")
-                    jq --slurpfile servers ${config.sops.templates."${name}-mcp-servers.json".path} '.mcpServers = $servers[0].mcpServers' "$config" > "$next"
+                    jq --slurpfile servers ${
+                        config.sops.templates."${name}-mcp-servers.json".path
+                    } '.mcpServers = $servers[0].mcpServers' "$config" > "$next"
                     mv "$next" "$config"
                 '';
             }
-        ) config.technet.mcp.clients;
+        ) cfg.clients;
 
-        # npm's tools act on the registry with the token in ~/.npmrc, so every call waits for approval; managed rules outrank any user allow.
-        environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
-            permissions.ask = [
-                "mcp__npm"
-            ]
-            # MediaWiki's reads run freely, but every tool it does not mark read-only waits, so each wiki edit is approved after reading it.
-            ++ map (tool: "mcp__mediawiki__${tool}") [
-                "add-wiki"
-                "create-page"
-                "delete-page"
-                "move-page"
-                "neowiki-create-subject"
-                "neowiki-delete-subject"
-                "neowiki-set-main-subject"
-                "neowiki-update-subject"
-                "oauth-logout"
-                "protect-page"
-                "remove-wiki"
-                "undelete-page"
-                "update-file"
-                "update-file-from-url"
-                "update-page"
-                "upload-file"
-                "upload-file-from-url"
-                "wikibase-add-statement"
-                "wikibase-edit-entity"
-            ];
+        environment.etc."claude-code/managed-settings.json" = {
+            text = builtins.toJSON {
+                permissions.ask = [
+                    "mcp__npm"
+                ]
+                ++ map (tool: "mcp__mediawiki__${tool}") [
+                    "add-wiki"
+                    "create-page"
+                    "delete-page"
+                    "move-page"
+                    "neowiki-create-subject"
+                    "neowiki-delete-subject"
+                    "neowiki-set-main-subject"
+                    "neowiki-update-subject"
+                    "oauth-logout"
+                    "protect-page"
+                    "remove-wiki"
+                    "undelete-page"
+                    "update-file"
+                    "update-file-from-url"
+                    "update-page"
+                    "upload-file"
+                    "upload-file-from-url"
+                    "wikibase-add-statement"
+                    "wikibase-edit-entity"
+                ];
+            };
+            # A symlink makes Claude Code watch /nix/store and balloon to gigabytes on every store change (anthropics/claude-code#98701).
+            mode = "0444";
         };
-        # A symlink makes Claude Code watch /nix/store and balloon to gigabytes on every store change (anthropics/claude-code#98701).
-        environment.etc."claude-code/managed-settings.json".mode = "0444";
 
         environment.systemPackages = [
             (pkgs.writeShellApplication {

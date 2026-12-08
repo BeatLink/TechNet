@@ -27,7 +27,13 @@
     disko.devices.disk.root-drive.device =
         "/dev/disk/by-id/nvme-WDC_PC_SN530_SDBPMPZ-256G-1101_22215C456623";
 
-    programs.fuse.userAllowOther = true;
+    programs = {
+        fuse.userAllowOther = true;
+        ssh.knownHosts.odin = {
+            publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINnDCoaEbXWh0rJshd2alkRQrGo+jsmKssXXMVbivl4p";
+            hostNames = [ "localhost" ];
+        };
+    };
 
     nix = {
         distributedBuilds = false;
@@ -56,7 +62,6 @@
     home-manager.sharedModules = [
         inputs.xdg-autostart.homeManagerModules.xdg-autostart
         inputs.linux-sidebar.homeManagerModules.default
-        inputs.nemo-trilium.homeManagerModules.default
     ];
 
     technet = {
@@ -116,6 +121,7 @@
         };
 
         theme.enable = true;
+        mcp.enable = true;
 
         networking = {
             networkManager.enable = true;
@@ -174,15 +180,41 @@
                 vlc.enable = true;
                 xMusic.enable = true;
             };
-            system.nixtool = {
-                enable = true;
-                hosts = [
-                    "Odin"
-                    "Heimdall"
-                    "Ragnarok"
-                    "Thor"
-                ];
-                values.TOWBOOT_REPO = "/Storage/Files/Projects/Coding/Pinephone/Tow-Boot";
+            programming = {
+                antigravity.enable = true;
+                battletimeAppbuilder.enable = true;
+                claudeChatManager.enable = true;
+                claudeDesktop.enable = true;
+                gh.enable = true;
+                nodejs.enable = true;
+                sqlitebrowser.enable = true;
+                vscodium = {
+                    enable = true;
+                    workstation.enable = true;
+                };
+            };
+            system = {
+                baobab.enable = true;
+                blueman.enable = true;
+                context.enable = true;
+                dconfEditor.enable = true;
+                missionCenter.enable = true;
+                nemo = {
+                    enable = true;
+                    trilium.enable = true;
+                };
+                tilix.enable = true;
+                variety.enable = true;
+                nixtool = {
+                    enable = true;
+                    hosts = [
+                        "Odin"
+                        "Heimdall"
+                        "Ragnarok"
+                        "Thor"
+                    ];
+                    values.TOWBOOT_REPO = "/Storage/Files/Projects/Coding/Pinephone/Tow-Boot";
+                };
             };
         };
 
