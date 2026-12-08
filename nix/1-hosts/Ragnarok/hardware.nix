@@ -1,13 +1,10 @@
 # Hardware ###########################################################################################################################################
 #
-# The Acer Aspire E5-575: its USB controller and Ethernet driver, loaded in the initrd, and the WD backup disk behind /Storage, matched by its serial.
+# Per-host WD backup disk udev timeout (matched by serial) and drive temperature monitoring.
 #
 
 {
-    boot.initrd.availableKernelModules = [
-        "xhci_pci"
-        "r8169" # The Ethernet driver, which the initrd's WireGuard needs for remote unlock
-    ];
+    boot.initrd.availableKernelModules = [ "xhci_pci" ];
 
     services.udev.extraRules = ''
         # Give the drive three minutes to answer: it pauses for long stretches while rewriting, and a timeout would disconnect it mid-write

@@ -1,6 +1,6 @@
 # Thor: the PinePhone
 
-{ config, pkgs, ... }:
+{ config, ... }:
 {
     imports = [
         ./identity.nix
@@ -12,21 +12,6 @@
 
     disko.devices.disk.root-drive.device = "/dev/disk/by-id/mmc-ASTCXX_0xd1002721";
 
-    environment.systemPackages = [
-        pkgs.wl-clipboard # Command line clipboard access for the session, which windowless programs shell out to
-    ];
-
-    sops.secrets.beatlink_hashed_password_phone = {
-        sopsFile = "${config.technet.security.sops.path}/users.yaml";
-        neededForUsers = true;
-    };
-    users.users.beatlink.hashedPasswordFile = config.sops.secrets.beatlink_hashed_password_phone.path;
-
-    services.x-nix-agent.switchCommands = {
-        healthCommands.shell = "systemctl is-active --quiet x-de.service || systemctl is-active --quiet phosh.service";
-        postSwitch.shell = "systemctl is-active -q x-de.service || systemctl is-active -q phosh.service || (systemctl restart x-de.service || systemctl restart phosh.service)";
-    };
-
     technet = {
         platforms = {
             architecture.aarch64.enable = true;
@@ -36,6 +21,11 @@
         profiles = {
             standard.enable = true;
             mobile.enable = true;
+        };
+
+        users.beatlink.passwordSecret = {
+            name = "beatlink_hashed_password_phone";
+            sopsFile = "${config.technet.security.sops.path}/users.yaml";
         };
 
         security = {

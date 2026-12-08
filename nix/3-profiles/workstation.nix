@@ -1,11 +1,22 @@
 # Workstation profile: interactive Cinnamon desktop environment, desktop networking/audio, and daily driver apps
 
-{ config, lib, ... }:
+{
+    config,
+    inputs,
+    lib,
+    ...
+}:
 {
     options.technet.profiles.workstation.enable =
         lib.mkEnableOption "the interactive desktop workstation profile";
 
     config = lib.mkIf config.technet.profiles.workstation.enable {
+        programs.fuse.userAllowOther = lib.mkDefault true;
+
+        home-manager.sharedModules = [
+            inputs.xdg-autostart.homeManagerModules.xdg-autostart
+        ];
+
         technet = {
             profiles.desktop.enable = lib.mkDefault true;
 

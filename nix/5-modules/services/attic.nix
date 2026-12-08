@@ -66,7 +66,11 @@ in
 
     config = lib.mkIf cfg.enable (
         lib.mkMerge [
-            { technet.filesystems.storage.dependents = [ "atticd" ]; }
+            {
+                technet.filesystems.storage.dependents = [ "atticd" ];
+                services.x-nix-agent.switchCommands.healthCommands.atticd =
+                    lib.mkIf config.technet.services.xNix.agent.enable "systemctl is-active --quiet atticd.service";
+            }
 
             # Server #################################################################################################################################
             {

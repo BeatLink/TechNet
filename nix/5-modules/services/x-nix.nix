@@ -14,6 +14,21 @@ let
     cfg = config.technet.services.xNix;
     hostLower = lib.toLower config.networking.hostName;
 
+    # The agent flake only builds for x86_64 and aarch64; on armv7l run the x86_64 JS bundle on WPE-Node's cached armv7l Node.js.
+    armv7lAgent =
+        pkgs.runCommand "x-nix-agent-armv7l"
+            {
+                nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
+                meta.mainProgram = "x-nix-agent";
+            }
+            ''
+                mkdir -p $out/bin
+                cp -r ${inputs.x-nix.packages.x86_64-linux.agent}/lib $out/lib
+                chmod -R u+w $out/lib
+                find $out/lib -name '*.node' -delete
+                makeWrapper ${inputs.wpe-node.packages.aarch64-linux.nodejs-armv7l}/bin/node $out/bin/x-nix-agent --add-flags $out/lib/x-nix-agent/src/agent/main.ts
+            '';
+
     # Each host's store: X-Nix collects it daily at 03:30, between attic-gc at 03:00 and the nightly builds at 04:00, in place of the NixOS timer.
     gc = {
         collect_at = "03:30";
@@ -78,6 +93,10 @@ in
                 default = "wss://nix.heimdall.technet/api/agent";
                 description = "WebSocket URL of the X-Nix server's agent endpoint.";
             };
+
+            checkBootSpace.enable = lib.mkEnableOption "pre-switch check requiring /boot to be under 90% full";
+
+            pull.enable = lib.mkEnableOption "pulling and switching from GitHub after 12h if Heimdall is unreachable";
         };
 
         server = {
@@ -112,9 +131,26 @@ in
             services.x-nix-agent = {
                 enable = true;
                 inherit (cfg.agent) url;
+                package = lib.mkIf pkgs.stdenv.hostPlatform.isArmv7 armv7lAgent;
                 keyFile = config.sops.secrets.x_nix_agent_key.path;
                 # The checks and commands a switch runs here, which the X-Nix server names but never sends as text; hosts add their own.
-                switchCommands.healthCommands.sshd = "systemctl is-active --quiet sshd.service";
+                switchCommands = {
+                    healthCommands.sshd = "systemctl is-active --quiet sshd.service";
+                    preSwitchChecks.boot-space = lib.mkIf cfg.agent.checkBootSpace.enable "test \"$(df --output=pcent /boot | tail -1 | tr -dc 0-9)\" -lt 90";
+                };
+                pull = lib.mkIf cfg.agent.pull.enable {
+                    enable = true;
+                    remotes = [
+                        {
+                            url = "https://github.com/BeatLink/TechNet.git";
+                            branch = "main";
+                        }
+                    ];
+                    after = "12h";
+                    configuration = config.networking.hostName;
+                    rebuildArgs = [ "--no-write-lock-file" ];
+                    allowedSignersFile = ../../6-lib/allowed-signers;
+                };
                 # The agent refuses a server that does not sign with this key, Heimdall's x-nix-server-key.yaml; a rotation lists the new line beside this one first.
                 serverPublicKeys = [
                     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJt/w3UoBWUZ16g4i7miu7FYY2aiujPJhBd98TGwNlBX x-nix-server"

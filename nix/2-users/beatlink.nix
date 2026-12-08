@@ -8,17 +8,35 @@
     lib,
     ...
 }:
+let
+    cfg = config.technet.users.beatlink;
+in
 {
-    options.technet.users.beatlink.enable =
-        lib.mkEnableOption "the beatlink account and its Home Manager base";
+    options.technet.users.beatlink = {
+        enable = lib.mkEnableOption "the beatlink account and its Home Manager base";
 
-    config = lib.mkIf config.technet.users.beatlink.enable {
+        passwordSecret = {
+            name = lib.mkOption {
+                type = lib.types.str;
+                default = "beatlink_hashed_password";
+                description = "sops secret name containing beatlink's hashed password.";
+            };
+
+            sopsFile = lib.mkOption {
+                type = lib.types.path;
+                default = "${config.technet.security.sops.commonPath}/users.yaml";
+                description = "sops file providing the hashed password secret.";
+            };
+        };
+    };
+
+    config = lib.mkIf cfg.enable {
         technet.filesystems.storage.xdgUser = "beatlink";
         technet.apps.shell.users = [ "beatlink" ];
 
         # Setup Linux User Account
-        sops.secrets.beatlink_hashed_password = {
-            sopsFile = "${config.technet.security.sops.commonPath}/users.yaml";
+        sops.secrets.${cfg.passwordSecret.name} = {
+            sopsFile = cfg.passwordSecret.sopsFile;
             neededForUsers = true;
         };
         users = {
@@ -29,7 +47,7 @@
                     isNormalUser = true; # Real (non service) user
                     uid = 1000;
                     description = "BeatLink"; # Sets the name of the user
-                    hashedPasswordFile = lib.mkDefault config.sops.secrets.beatlink_hashed_password.path; # Sets my password using sops
+                    hashedPasswordFile = lib.mkDefault config.sops.secrets.${cfg.passwordSecret.name}.path; # Sets my password using sops
                     group = "beatlink"; # Adds me to my group
                     extraGroups = [
                         "wheel"

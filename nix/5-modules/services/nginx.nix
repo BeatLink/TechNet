@@ -140,5 +140,11 @@ in
         (lib.mkIf (cfg.localNames && cfg.vhosts != { }) {
             networking.hosts."127.0.0.1" = lib.mapAttrsToList (_: vhost: vhost.domain) cfg.vhosts;
         })
+
+        # X-Nix Health Check #########################################################################################################################
+        (lib.mkIf (cfg.enable && config.technet.services.xNix.agent.enable) {
+            services.x-nix-agent.switchCommands.healthCommands.nginx =
+                "systemctl is-active --quiet nginx.service";
+        })
     ];
 }

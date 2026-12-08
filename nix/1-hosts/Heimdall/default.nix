@@ -34,24 +34,21 @@
         };
     };
 
-    services.x-nix-agent.switchCommands = {
-        preSwitchChecks.boot-space = "test \"$(df --output=pcent /boot | tail -1 | tr -dc 0-9)\" -lt 90";
-        healthCommands = {
-            nginx = "systemctl is-active --quiet nginx.service";
-            atticd = "systemctl is-active --quiet atticd.service";
-        };
-    };
-
     technet = {
         platforms = {
             architecture.x86_64.enable = true;
             boot.uefi.enable = true;
             cpu.intel.enable = true;
             gpu.intel.enable = true;
+            network = {
+                intelEthernet.enable = true;
+                realtekEthernet.enable = true;
+            };
             storage = {
                 sata.enable = true;
                 nvme.enable = true;
                 usb.enable = true;
+                sdCard.enable = true;
             };
         };
 
@@ -217,7 +214,10 @@
             xMusic.enable = true;
             xNix = {
                 server.enable = true;
-                agent.url = "ws://127.0.0.1:7720/api/agent";
+                agent = {
+                    url = "ws://127.0.0.1:7720/api/agent";
+                    checkBootSpace.enable = true;
+                };
             };
             xStream.enable = true;
             xTasks.enable = true;

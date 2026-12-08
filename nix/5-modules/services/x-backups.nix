@@ -19,6 +19,20 @@
 let
     cfg = config.technet.services.xBackups;
 
+    armv7lAgent =
+        pkgs.runCommand "x-backups-agent-armv7l"
+            {
+                nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
+                meta.mainProgram = "x-backups-agent";
+            }
+            ''
+                mkdir -p $out/bin
+                cp -r ${inputs.x-backups.packages.x86_64-linux.agent}/lib $out/lib
+                chmod -R u+w $out/lib
+                find $out/lib -name '*.node' -delete
+                makeWrapper ${inputs.wpe-node.packages.aarch64-linux.nodejs-armv7l}/bin/node $out/bin/x-backups-agent --add-flags $out/lib/x-backups-agent/src/agent/main.ts
+            '';
+
     self = technetHosts.${config.networking.hostName};
 
     # The on-disk repositories, by path, that this host lets the borg group read.
@@ -252,6 +266,7 @@ in
             services.x-backups-agent = {
                 enable = true;
                 inherit (cfg.agent) url;
+                package = lib.mkIf pkgs.stdenv.hostPlatform.isArmv7 armv7lAgent;
                 host = cfg.agent.name;
                 keyFile = config.sops.secrets.x_backups_agent_key.path;
                 # sudo resolves `borg` on this PATH, and the sudo rule below names the system profile's borg

@@ -1,10 +1,19 @@
 # Mobile profile: Linux smartphone defaults (mobile shell, native phone apps, waypipe client, NetworkManager, and fleet agents)
 
-{ config, lib, ... }:
+{
+    config,
+    lib,
+    pkgs,
+    ...
+}:
 {
     options.technet.profiles.mobile.enable = lib.mkEnableOption "the Linux mobile phone profile";
 
     config = lib.mkIf config.technet.profiles.mobile.enable {
+        environment.systemPackages = [
+            pkgs.wl-clipboard # Command line clipboard access for the session, which windowless programs shell out to
+        ];
+
         technet = {
             profiles.desktop.enable = lib.mkDefault true;
 

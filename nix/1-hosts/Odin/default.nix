@@ -26,12 +26,9 @@
     disko.devices.disk.root-drive.device =
         "/dev/disk/by-id/nvme-WDC_PC_SN530_SDBPMPZ-256G-1101_22215C456623";
 
-    programs = {
-        fuse.userAllowOther = true;
-        ssh.knownHosts.odin = {
-            publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINnDCoaEbXWh0rJshd2alkRQrGo+jsmKssXXMVbivl4p";
-            hostNames = [ "localhost" ];
-        };
+    programs.ssh.knownHosts.odin = {
+        publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINnDCoaEbXWh0rJshd2alkRQrGo+jsmKssXXMVbivl4p";
+        hostNames = [ "localhost" ];
     };
 
     nix = {
@@ -42,25 +39,6 @@
             cores = 4;
         };
     };
-
-    # Deploys from GitHub by itself once Heimdall has been gone half a day; only the laptop can evaluate the flake in reasonable time.
-    services.x-nix-agent.pull = {
-        enable = true;
-        remotes = [
-            {
-                url = "https://github.com/BeatLink/TechNet.git";
-                branch = "main";
-            }
-        ];
-        after = "12h";
-        configuration = config.networking.hostName;
-        rebuildArgs = [ "--no-write-lock-file" ];
-        allowedSignersFile = ../../6-lib/allowed-signers;
-    };
-
-    home-manager.sharedModules = [
-        inputs.xdg-autostart.homeManagerModules.xdg-autostart
-    ];
 
     technet = {
         platforms = {
@@ -135,7 +113,10 @@
                 monitor = true;
                 sessionTarget = "display.target"; # Cinnamon hands the user manager its display only after graphical-session.target
             };
-            xNix.agent.enable = true;
+            xNix.agent = {
+                enable = true;
+                pull.enable = true; # Deploys from GitHub by itself once Heimdall has been gone half a day
+            };
             xMonitor.agent = {
                 enable = true;
                 desktop.enable = true;
