@@ -48,7 +48,7 @@ in
 
     programs.codex.declared = {
         engines = {
-            # Whichever of codex-llm-inkling, codex-llm-qwen and codex-llm-bonsai runs answers here; the model picker lists it
+            # codex-llm (llama-swap) answers here, starting whichever model CODEX asks for on demand and unloading it when idle
             "codex.openai" = {
                 endpoint = "http://127.0.0.1:18082/v1";
                 model = "inkling-2-mini";
