@@ -59,6 +59,11 @@ in
     config = lib.mkIf cfg.enable (
         lib.mkMerge [
             {
+                technet.filesystems.storage.dependents = [
+                    "matrix-synapse"
+                    "mautrix-discord"
+                    "mautrix-whatsapp"
+                ];
                 users.users."mautrix-discord".uid = 970;
                 users.groups."mautrix-discord".gid = 966;
                 users.users."mautrix-whatsapp".uid = 967;

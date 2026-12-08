@@ -62,6 +62,10 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = map (name: "borgbackup-repo-${name}") (
+            builtins.attrNames config.services.borgbackup.repos
+        );
+
         users.users.borg.uid = 998;
         users.groups.borg.gid = 978;
         services.borgbackup.repos = repos;

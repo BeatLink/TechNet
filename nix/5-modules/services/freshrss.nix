@@ -29,6 +29,10 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [
+            "freshrss-config"
+            "freshrss-updater"
+        ];
         users.users.freshrss.uid = 996;
         users.groups.freshrss.gid = 996;
         # README: Feed updates will fail if IPV6 is disabled on the host system. This can be solved by setting the following

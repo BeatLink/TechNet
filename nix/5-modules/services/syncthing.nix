@@ -172,6 +172,26 @@ in
             '';
         };
 
+        backupTier.enable = lib.mkEnableOption "receive-only staggered versioning, single-threaded btrfs scanning, and /persistent SQLite index";
+
+        xMonitorApiKey.enable = lib.mkEnableOption "extracting Syncthing's API key for X-Monitor and restarting X-Monitor on rotation";
+
+        umask = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+            description = "Optional UMask for the Syncthing system service.";
+        };
+
+        nginx = {
+            enable = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Expose Syncthing's web UI through nginx.";
+            };
+
+            localOnly = lib.mkEnableOption "proxy only on localNames (forceSSL without proxyHeaders)";
+        };
+
         settings = lib.mkOption {
             type = lib.types.attrs;
             readOnly = true;
@@ -229,6 +249,63 @@ in
         };
     };
 
+    config.technet.services.syncthing.defaultType = lib.mkIf (cfg.enable && cfg.backupTier.enable) (
+        lib.mkDefault "receiveonly"
+    );
+    config.technet.services.syncthing.apiKeyOnChange =
+        lib.mkIf (cfg.enable && cfg.xMonitorApiKey.enable)
+            (
+                lib.mkDefault "systemctl start syncthing-x-monitor-api-key.service && systemctl try-restart --no-block x-monitor.service"
+            );
+    config.technet.services.syncthing.folderOptions = lib.mkIf cfg.enable (
+        lib.mkDefault (
+            {
+                rescanIntervalS = 86400;
+                fsWatcherEnabled = true;
+                fsWatcherDelayS = 60;
+            }
+            // lib.optionalAttrs cfg.backupTier.enable {
+                versioning = {
+                    type = "staggered";
+                    params = {
+                        cleanInterval = "3600";
+                        maxAge = "0";
+                    };
+                };
+                hashers = 1;
+                copiers = 1;
+                copyRangeMethod = "copy_file_range";
+                caseSensitiveFS = true;
+            }
+        )
+    );
+
+    config.technet.filesystems.storage.dependents = lib.mkIf cfg.enable [
+        "syncthing"
+        "syncthing-init"
+    ];
+
+    config.technet.services.nginx.vhosts.syncthing =
+        lib.mkIf
+            (
+                cfg.enable
+                && cfg.nginx.enable
+                && (config.technet.services.nginx.enable || config.technet.services.nginx.localNames)
+            )
+            (
+                if cfg.nginx.localOnly then
+                    {
+                        port = 8384;
+                        forceSSL = true;
+                        proxyHeaders = false;
+                    }
+                else
+                    {
+                        domain = "syncthing.${lib.toLower config.networking.hostName}.technet";
+                        port = 8384;
+                    }
+            );
+
     config.sops.secrets = lib.mkIf cfg.enable {
         syncthing_cert = {
             sopsFile = "${config.technet.security.sops.path}/syncthing.yaml";
@@ -244,7 +321,10 @@ in
         };
         syncthing_api_key = {
             sopsFile = "${config.technet.security.sops.path}/syncthing.yaml";
-            restartUnits = [ "syncthing-api-key.service" ];
+            restartUnits = [
+                "syncthing-api-key.service"
+            ]
+            ++ lib.optional config.technet.services.homepage.enable "homepage-dashboard.service";
         };
     };
 
@@ -253,13 +333,64 @@ in
         openDefaultPorts = true;
         user = "beatlink";
         group = "beatlink";
+        databaseDir = lib.mkDefault (
+            if cfg.backupTier.enable then
+                "/var/lib/syncthing-database"
+            else
+                "/Storage/Services/Syncthing/Database"
+        );
+        dataDir = lib.mkDefault "/Storage/Services/Syncthing/Data";
+        configDir = lib.mkDefault "/Storage/Services/Syncthing/Config";
         cert = config.sops.secrets.syncthing_cert.path;
         key = config.sops.secrets.syncthing_key.path;
         guiPasswordFile = config.sops.secrets.syncthing_gui_password.path;
         overrideDevices = true;
         overrideFolders = true;
-        settings = cfg.settings // {
-            gui.user = "beatlink";
+        settings = lib.recursiveUpdate cfg.settings {
+            options = {
+                maxConcurrentIncomingRequestKiB = 32768;
+                progressUpdateIntervalS = 30;
+            };
+            gui = {
+                user = "beatlink";
+            }
+            // lib.optionalAttrs (!cfg.nginx.localOnly) {
+                insecureSkipHostcheck = true;
+            };
+        };
+    };
+
+    config.environment.persistence."/persistent".directories =
+        lib.mkIf (cfg.enable && cfg.backupTier.enable)
+            [
+                {
+                    directory = "/var/lib/syncthing-database";
+                    user = "beatlink";
+                    group = "beatlink";
+                    mode = "0700";
+                }
+            ];
+
+    config.systemd.tmpfiles.settings."Syncthing" = lib.mkIf (cfg.enable && cfg.backupTier.enable) {
+        "/Storage/Services".d = {
+            user = "beatlink";
+            group = "beatlink";
+            mode = "0755";
+        };
+        "/Storage/Services/Syncthing".d = {
+            user = "beatlink";
+            group = "beatlink";
+            mode = "0755";
+        };
+    };
+
+    config.systemd.timers = lib.mkIf (cfg.enable && cfg.xMonitorApiKey.enable) {
+        syncthing-x-monitor-api-key = {
+            wantedBy = [ "timers.target" ];
+            timerConfig = {
+                OnBootSec = "1m";
+                OnUnitActiveSec = "1h";
+            };
         };
     };
 
@@ -267,9 +398,14 @@ in
         (lib.mkIf config.services.syncthing.enable {
             syncthing = {
                 environment = cfg.environment;
-                serviceConfig = cfg.serviceConfig // {
-                    Slice = "sync.slice";
-                };
+                serviceConfig =
+                    cfg.serviceConfig
+                    // {
+                        Slice = "sync.slice";
+                    }
+                    // lib.optionalAttrs (cfg.umask != null) {
+                        UMask = cfg.umask;
+                    };
             };
         })
 
@@ -289,6 +425,23 @@ in
                     key_file = config.sops.secrets.syncthing_api_key.path;
                     on_change = cfg.apiKeyOnChange;
                 };
+            };
+        })
+
+        (lib.mkIf (cfg.enable && cfg.xMonitorApiKey.enable) {
+            syncthing-x-monitor-api-key = {
+                description = "Extract Syncthing's API key for X-Monitor";
+                after = [ "syncthing-init.service" ];
+                serviceConfig.Type = "oneshot";
+                script = ''
+                    ${pkgs.libxml2}/bin/xmllint --xpath 'string(configuration/gui/apikey)' \
+                        ${config.services.syncthing.configDir}/config.xml \
+                        > /Storage/Services/Syncthing/.x-monitor-api-key.new
+                    chown root:x-monitor-credentials /Storage/Services/Syncthing/.x-monitor-api-key.new
+                    chmod 0440 /Storage/Services/Syncthing/.x-monitor-api-key.new
+                    mv -f /Storage/Services/Syncthing/.x-monitor-api-key.new \
+                        /Storage/Services/Syncthing/x-monitor-api-key
+                '';
             };
         })
     ];

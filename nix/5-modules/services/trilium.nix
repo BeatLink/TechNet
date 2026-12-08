@@ -50,6 +50,7 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [ "trilium-server" ];
         users.users.trilium.uid = 983;
         users.groups.trilium.gid = 980;
 

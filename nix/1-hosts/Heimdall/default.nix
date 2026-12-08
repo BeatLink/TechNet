@@ -5,8 +5,6 @@
     imports = [
         ./identity.nix
         ./hardware.nix
-        ./syncthing.nix
-        ./storage-dependents.nix
         inputs.arion.nixosModules.arion
     ];
 
@@ -122,22 +120,11 @@
         };
 
         services = {
-            nginx = {
+            nginx.enable = true;
+            syncthing = {
                 enable = true;
-                vhosts = {
-                    esphome = {
-                        domain = "esphome.heimdall.technet";
-                        inherit (config.technet.services.esphome) port;
-                    };
-                    pi-hole = {
-                        domain = "pi-hole.heimdall.technet";
-                        port = config.technet.services.piHole.webPort;
-                    };
-                    x-backups = {
-                        domain = "backups.heimdall.technet";
-                        inherit (config.technet.services.xBackups.server) port;
-                    };
-                };
+                xMonitorApiKey.enable = true;
+                umask = "0002"; # Keeps files pulled into eBooks writable by the ebooks group (calibre-web-nextgen.nix); applies to all folders
             };
 
             activitywatch.server.enable = true;

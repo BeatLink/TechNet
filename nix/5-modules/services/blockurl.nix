@@ -38,6 +38,7 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [ "blockurl" ];
         users.users.blockurl.uid = 999;
         users.groups.blockurl.gid = 998;
 

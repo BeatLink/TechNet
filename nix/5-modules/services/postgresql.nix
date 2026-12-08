@@ -19,6 +19,7 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [ "postgresql" ];
         services.postgresql.dataDir = "/Storage/Services/PostgreSQL/${config.services.postgresql.package.psqlSchema}";
 
         # Its own hand-made dataset with recordsize=16K, so an 8K page write does not rewrite a whole 128K record.
