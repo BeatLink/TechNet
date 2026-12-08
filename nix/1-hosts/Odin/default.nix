@@ -138,6 +138,25 @@
         apps = {
             firefox.enable = true;
             valent.enable = true;
+            comms = {
+                discord.enable = true;
+                element.enable = true;
+                thunderbird.enable = true;
+                whatsapp.enable = true;
+            };
+            core = {
+                codex = {
+                    enable = true;
+                    localModels.enable = true;
+                };
+                keepassxc.enable = true;
+                trilium.enable = true;
+                xBudget.enable = true;
+                xFitness.enable = true;
+                xMediaTracker.enable = true;
+                xStream.enable = true;
+                xTasks.enable = true;
+            };
             system.nixtool = {
                 enable = true;
                 hosts = [
