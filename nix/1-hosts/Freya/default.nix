@@ -6,7 +6,10 @@ let
     nodejs = inputs.wpe-node.packages.aarch64-linux.nodejs-armv7l;
     armv7lAgent =
         flake: name:
-        pkgs.runCommand "${name}-armv7l" { nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ]; } ''
+        pkgs.runCommand "${name}-armv7l" {
+            nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
+            meta.mainProgram = name;
+        } ''
             mkdir -p $out/bin
             cp -r ${flake.packages.x86_64-linux.agent}/lib $out/lib
             chmod -R u+w $out/lib
@@ -103,6 +106,8 @@ in
     services.x-nix-agent.package = armv7lAgent inputs.x-nix "x-nix-agent";
     services.x-backups-agent.package = armv7lAgent inputs.x-backups "x-backups-agent";
     services.x-monitor-agent.package = armv7lAgent inputs.x-monitor "x-monitor-agent";
+    # nix-index-database ships no armv7l database
+    programs.nix-index.enable = lib.mkForce false;
     # No impermanence here; without this the X-Backups agent's /persistent bind mount would shadow its cache with an empty tmpfs directory
     environment.persistence."/persistent".enable = lib.mkForce false;
 }
