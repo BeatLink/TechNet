@@ -2,7 +2,7 @@
 # rock64-pinephone-fixes branch. Not part of the NixOS closure; the image is
 # written to the SD card out-of-band per docs/rock64.md:
 #
-#   nix-build nix/6-rock64/firmware.nix -A pine64-rock64
+#   nix-build nix/1-hosts/Rock64/firmware.nix -A pine64-rock64
 {
     src ? null,
 }:
