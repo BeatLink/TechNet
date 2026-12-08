@@ -96,7 +96,10 @@ in
 
     # Agents -----------------------------------------------------------------------------------------------------------------------------------------
     technet.services.xNix.agent.enable = true;
-    technet.services.xBackups.agent.enable = true;
+    technet.services.xBackups.agent = {
+        enable = true;
+        url = "wss://backups.heimdall.technet/api/agent";
+    };
     technet.services.xMonitor = {
         agent.enable = true;
         access.enable = true;
