@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Platform | `x86_64-linux` |
-| Modules | [`nix/1-hosts/Odin`](../nix/1-hosts/Odin) + [`nix/3-laptop`](../nix/3-laptop) |
+| Modules | [`nix/1-hosts/Odin`](../nix/1-hosts/Odin) |
 | Address | `odin.technet`, `10.100.100.2` over WireGuard |
 
 Odin is the workstation, and the machine this repo is normally edited and
@@ -28,8 +28,9 @@ clears it.
 
 ## Desktop environments
 
-[`18-desktop-environment/default.nix`](../nix/3-laptop/1-system/desktop-environment/default.nix)
-selects which are built. Cinnamon and Hyprland can both be imported at once —
+[`cinnamon.nix`](../nix/5-modules/desktop/cinnamon/cinnamon.nix) and
+[`hyprland.nix`](../nix/5-modules/desktop/hyprland/hyprland.nix)
+configure the available sessions. Cinnamon and Hyprland can both be enabled at once —
 LightDM lists Wayland sessions alongside X11 ones, so all of them appear at login
 and you switch by logging out.
 
@@ -47,8 +48,8 @@ Constraints learned the hard way:
 
 ### Hyprland
 
-Configured entirely through home-manager, split across submodules imported at the
-bottom of `hyprland/default.nix` — bar, launcher, notifications, lock screen and
+Configured entirely through home-manager, split across sibling modules under
+[`nix/5-modules/desktop/hyprland`](../nix/5-modules/desktop/hyprland) — bar, launcher, notifications, lock screen and
 so on are separate programs, since Hyprland is a compositor rather than a
 desktop.
 
@@ -71,7 +72,7 @@ desktop.
 
 ## Packet Tracer
 
-[`tools/packet-tracer.nix`](../nix/3-laptop/4-apps/tools/packet-tracer.nix)
+[`tools/desktop-tools.nix`](../nix/5-modules/apps/tools/desktop-tools.nix)
 installs `cisco-packet-tracer_9` from nixpkgs, but Cisco only serves the
 installer behind a NetAcad login, so nixpkgs cannot fetch it and the build stops
 with `Unfortunately, we cannot download file ...` until the `.deb` is in the
@@ -104,7 +105,7 @@ host has fetched for 30 days, so push them again with `attic push technet
 ## Tang server
 
 Odin hosts the tang server that unlocks Heimdall, Ragnarok and Thor, configured
-in [`tang.nix`](../nix/3-laptop/1-system/tang.nix). It is **gated on an
+in [`tang.nix`](../nix/5-modules/security/tang.nix). It is **gated on an
 unlocked desktop session**: `tangd.socket` stops when the screensaver locks.
 
 The consequence is network-wide — a host that reboots while Odin is locked or
@@ -145,7 +146,7 @@ given that boot, so `install-nixos` prompts for it.
 
 ## SSH keys
 
-Odin has no private key on disk. [`keepassxc.nix`](../nix/3-laptop/4-apps/core/keepassxc.nix)
+Odin has no private key on disk. [`keepassxc.nix`](../nix/5-modules/apps/core/keepassxc.nix)
 has KeePassXC add the keys in its database to gcr-ssh-agent at
 `/run/user/1000/gcr/ssh`, and it takes them out again when the database locks,
 which it does with the desktop session. So `Permission denied (publickey)` from
@@ -166,11 +167,11 @@ architecture note in [thor.md](thor.md#3-run-the-install).
 ## Claude Code
 
 Every MCP server Claude Code uses is declared in
-[`mcp-servers`](../nix/3-laptop/4-apps/programming/mcp-servers/default.nix). Tokens
+[`mcp-servers`](../nix/5-modules/apps/programming/mcp-servers/mcp-servers.nix). Tokens
 live in `secrets/3-laptop/claude-mcp.yaml`, and the `claude-mcp-servers` unit
 writes the rendered list over `mcpServers` in `~/.claude/.claude.json` at boot
 and whenever it changes, so a server added with `claude mcp add` is dropped.
-[`antigravity.nix`](../nix/3-laptop/4-apps/programming/antigravity.nix) registers
+[`antigravity.nix`](../nix/5-modules/apps/programming/antigravity.nix) registers
 Antigravity as a second `technet.mcp.clients` target so `antigravity-mcp-servers`
 writes the same servers (with `type` stripped) into `~/.gemini/config/mcp_config.json`.
 The list is user scope, not `/etc/claude-code/managed-mcp.json`: a managed MCP
@@ -184,7 +185,7 @@ in user slices through prefix drop-ins on the transient `app-<id>-<pid>.scope`
 units GLib creates. An app started outside GLib, such as one restored by the
 session, stays in `session-N.scope`. The VS Code extension's
 `claudeProcessWrapper` gives each Claude session its own scope in
-`agents.slice`, capped by [`memory-guard.nix`](../nix/3-laptop/1-system/memory-guard.nix).
+`agents.slice`, capped by [`memory-guard.nix`](../nix/5-modules/system/memory-guard.nix).
 
 ## Troubleshooting
 
@@ -199,7 +200,7 @@ session, stays in `session-N.scope`. The VS Code extension's
 - **A WebKitGTK app dies with SIGFPE** and only a coredump, in
   `WebKit::DisplayLink::platformInitialize`: a connected but unlit output (the
   closed lid's `eDP-1`) reports a refresh rate of 0. The fix is in
-  [`linux-sidebar.nix`](../nix/3-laptop/4-apps/tools/linux-sidebar.nix).
+  [`linux-sidebar.nix`](../nix/5-modules/apps/tools/linux-sidebar.nix).
 - **An app moved off Flatpak** that cannot find its files may carry
   `~/.var/app/…` paths in its own database or config, as itch did in
   `~/.config/itch/db/butler.db`. Grep for `.var/app` before changing persistence.

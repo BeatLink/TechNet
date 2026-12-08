@@ -23,7 +23,7 @@ public repo; the app's status screen shows it.
 ### How it works
 
 - **Odin** has `adb` from
-  [`android-debug-bridge.nix`](../nix/3-laptop/4-apps/tools/android-debug-bridge.nix).
+  [`android-debug-bridge.nix`](../nix/5-modules/apps/tools/android-debug-bridge.nix).
   Its private key is the sops secret `adb_private_key` in
   [`secrets/3-laptop/android-debug-bridge.yaml`](../secrets/3-laptop/android-debug-bridge.yaml),
   and `~/.android/adbkey` is a link to the decrypted copy. ThorX trusts that key,

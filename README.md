@@ -10,13 +10,14 @@ The TechNet is my personal network of computing devices, all connected via a Wir
 
 Configured by this repo, one flake output each:
 
-| Host                        | Role                                                 | Platform          | Modules                                   |
-| --------------------------- | ---------------------------------------------------- | ----------------- | ----------------------------------------- |
-| [Heimdall](docs/heimdall.md) | Server — WireGuard hub, DNS, services, binary cache | `x86_64-linux`  | [`2-server`](nix/2-server)               |
-| [Odin](docs/odin.md)         | Laptop — workstation, deploy host, tang server      | `x86_64-linux`  | [`3-laptop`](nix/3-laptop)               |
-| [Ragnarok](docs/ragnarok.md) | Backup server — Acer Aspire E5-575, off site        | `x86_64-linux`  | [`1-backup-server`](nix/1-backup-server) |
-| [Thor](docs/thor.md)         | PinePhone                                            | `aarch64-linux` | [`5-phone`](nix/5-phone)                 |
-| [Rock64](docs/rock64.md)     | Spare SBC — basic system, not deployed               | `aarch64-linux` | [`6-rock64`](nix/6-rock64)               |
+| Host                        | Role                                                 | Platform          | Config                                   |
+| --------------------------- | ---------------------------------------------------- | ----------------- | ---------------------------------------- |
+| [Heimdall](docs/heimdall.md) | Server — WireGuard hub, DNS, services, binary cache | `x86_64-linux`  | [`Heimdall`](nix/1-hosts/Heimdall)       |
+| [Odin](docs/odin.md)         | Laptop — workstation, deploy host, tang server      | `x86_64-linux`  | [`Odin`](nix/1-hosts/Odin)               |
+| [Ragnarok](docs/ragnarok.md) | Backup server — Acer Aspire E5-575, off site        | `x86_64-linux`  | [`Ragnarok`](nix/1-hosts/Ragnarok)       |
+| [Thor](docs/thor.md)         | PinePhone                                            | `aarch64-linux` | [`Thor`](nix/1-hosts/Thor)               |
+| [Rock64](docs/rock64.md)     | Spare SBC — basic system, not deployed               | `aarch64-linux` | [`Rock64`](nix/1-hosts/Rock64)           |
+| [Freya](docs/glass.md)       | Google Glass Explorer Edition                        | `armv7l-linux`  | [`Freya`](nix/1-hosts/Freya)             |
 
 Every host also takes the shared modules in [`5-modules`](nix/5-modules), switched on by its folder under [`1-hosts`](nix/1-hosts).
 
@@ -33,7 +34,7 @@ On the network, but not configured from here:
   to the phone by GlassLink.
 - **Home automation** — ESPHome lights, sensors, an IR bridge and two smart
   sockets, defined under
-  [`esphome/devices`](nix/2-server/3-services/home-automation/esphome/devices)
+  [`nix/1-hosts/IoT`](nix/1-hosts/IoT)
   and addressed in [Architecture](docs/architecture.md#addresses).
 
 Off the network entirely: a tech kit of computer repair tools, peripherals and
