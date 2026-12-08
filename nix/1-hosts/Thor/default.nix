@@ -21,7 +21,12 @@
     };
     technet.services.xMonitor.agent.enable = true;
     technet.profiles.standard.enable = true;
-    technet.phone.shell = "phosh";
+    disko.devices.disk.root-drive.device = "/dev/disk/by-id/mmc-ASTCXX_0xd1002721";
+
+    technet.phone = {
+        enable = true;
+        shell = "phosh";
+    };
     technet.security.clevis = {
         enable = true;
         tangConnectTimeout = 2;

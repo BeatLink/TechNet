@@ -4,23 +4,37 @@
 # X-DE has no idle handling yet, so swayidle blanks and suspends while it runs; logind's idle action would suspend a session that sets no idle hint.
 #
 
-{ config, lib, pkgs, inputs, ... }:
+{
+    config,
+    lib,
+    pkgs,
+    inputs,
+    ...
+}:
 let
-    xDe = config.technet.phone.shell == "x-de";
+    cfg = config.technet.phone;
+    xDe = cfg.shell == "x-de";
 in
 {
     imports = [ inputs.x-de.nixosModules.default ];
 
-    options.technet.phone.shell = lib.mkOption {
-        type = lib.types.enum [ "x-de" "phosh" ];
-        default = "x-de";
-        description = "The phone's shell started at boot.";
+    options.technet.phone = {
+        enable = lib.mkEnableOption "TechNet mobile phone shell and system stack";
+
+        shell = lib.mkOption {
+            type = lib.types.enum [
+                "x-de"
+                "phosh"
+            ];
+            default = "x-de";
+            description = "The phone's shell started at boot.";
+        };
     };
 
-    config = {
+    config = lib.mkIf cfg.enable {
+        technet.desktop.dconf.roots = [ ./dconf ];
 
         # X-DE #######################################################################################################################################
-
         services.x-de = {
             enable = true;
             device = "phone";
@@ -44,7 +58,6 @@ in
         services.logind.settings.Login.IdleAction = lib.mkIf xDe (lib.mkForce "ignore");
 
         # Phosh ######################################################################################################################################
-
         services.desktopManager.phosh = {
             enable = true;
             user = "beatlink";
@@ -77,6 +90,9 @@ in
             stopIfChanged = false;
         };
 
-        environment.systemPackages = [ pkgs.phosh-mobile-settings pkgs.foot ];
+        environment.systemPackages = [
+            pkgs.phosh-mobile-settings
+            pkgs.foot
+        ];
     };
 }
