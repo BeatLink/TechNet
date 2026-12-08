@@ -10,7 +10,10 @@
 
     config = lib.mkIf config.technet.system.nix.wpeNodeCache.enable {
         nix.settings = {
-            extra-substituters = [ "https://github.com/WPE-Node/wpe-node/releases/download/nix-cache" ];
+            extra-substituters = [
+                "https://github.com/WPE-Node/wpe-node/releases/download/nix-cache"
+                "https://github.com/WPE-Node/wpe-node/releases/download/nix-cache-armv7l" # Its armv7l builds, Freya's Node.js among them
+            ];
             extra-trusted-public-keys = [ "wpe-node-1:pF0NnI4/p/bLlYNRqxS3brafH5XasCEh8PA/WUTjO7c=" ];
         };
     };
