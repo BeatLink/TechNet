@@ -23,6 +23,21 @@ see [`kernel.nix`](../nix/5-phone/1-system/kernel.nix) for why its own
 `kernel-builder` cannot be used. The short version: that builder deletes the
 kernel build tree, and ZFS is an out-of-tree module.
 
+## Shell
+
+Thor has two shells installed, from [`shell.nix`](../nix/5-phone/1-system/shell.nix): X-DE, which is river on the
+Mali-400 through Lima with X-DE's window manager and session in it, from X-DE's flake module, and Phosh.
+`technet.phone.shell` picks the one started at boot. Starting either by hand stops the other, so
+`sudo systemctl start phosh` or `sudo systemctl start x-de` switches without a deploy.
+
+X-DE does not have all of Phosh's features yet; X-DE's `docs/phosh-features.md` lists them and which are still
+missing. Not in X-DE yet: the on-screen keyboard, a PIN lock screen, calls in the status bar, and polkit and network
+prompts. The keyboard case and SSH cover these meanwhile. X-DE has no idle handling yet, so while it runs, swayidle
+turns the screen off after two minutes and suspends after five. When X-DE is the boot shell, logind's idle action is
+off, since X-DE's session sets no idle hint.
+
+The session logs to the journal: `journalctl -u x-de`.
+
 ## Serial console
 
 The PinePhone's 3.5 mm jack doubles as a UART console. **DIP switch 6** under the
