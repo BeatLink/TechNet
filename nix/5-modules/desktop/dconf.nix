@@ -107,8 +107,15 @@ let
         };
 in
 {
-    options.technet.desktop.dconf.enable =
-        lib.mkEnableOption "loading the .dconf exports beside each app's module";
+    options.technet.desktop.dconf = {
+        enable = lib.mkEnableOption "loading the .dconf exports beside each app's module";
+
+        roots = lib.mkOption {
+            type = lib.types.listOf lib.types.path;
+            default = [ ];
+            description = "Directories searched for dconf-settings.json exports.";
+        };
+    };
 
     config = lib.mkIf config.technet.desktop.dconf.enable {
         programs.dconf.enable = true;
@@ -124,9 +131,11 @@ in
                 dconfImports = {
                     enable = true;
                     # Narrower than the flake root because the importer walks the filesystem and would otherwise load every host's exports onto every host
-                    roots = lib.filter builtins.pathExists [
-                        "${flakeRoot}/nix/${config.technet.security.sops.directory}"
-                    ];
+                    roots =
+                        lib.filter builtins.pathExists [
+                            "${flakeRoot}/nix/${config.technet.security.sops.directory}"
+                        ]
+                        ++ config.technet.desktop.dconf.roots;
                 };
             };
     };

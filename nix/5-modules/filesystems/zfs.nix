@@ -13,8 +13,21 @@ let
         || config.technet.filesystems.data.backend == "zfs";
 in
 {
-    options.technet.filesystems.zfs.shingledDisks.enable =
-        lib.mkEnableOption "deep ZFS vdev queues so spinning shingled drives can elevator-sort writes";
+    options.technet.filesystems.zfs = {
+        shingledDisks.enable = lib.mkEnableOption "deep ZFS vdev queues so spinning shingled drives can elevator-sort writes";
+
+        arcMax = lib.mkOption {
+            type = lib.types.nullOr lib.types.int;
+            default = null;
+            description = "Optional zfs_arc_max cap in bytes.";
+        };
+
+        arcDnodeLimit = lib.mkOption {
+            type = lib.types.nullOr lib.types.int;
+            default = null;
+            description = "Optional zfs_arc_dnode_limit in bytes.";
+        };
+    };
 
     # Only on a host with a ZFS root or data pool, since loading the module and running its timers elsewhere costs memory and battery for nothing
     config = lib.mkIf usesZfs (
@@ -46,6 +59,18 @@ in
                     };
                 };
             }
+
+            # ARC Cap ################################################################################################################################
+            (lib.mkIf (cfg.arcMax != null || cfg.arcDnodeLimit != null) {
+                boot.extraModprobeConfig = ''
+                    options zfs ${
+                        lib.concatStringsSep " " (
+                            lib.optional (cfg.arcMax != null) "zfs_arc_max=${toString cfg.arcMax}"
+                            ++ lib.optional (cfg.arcDnodeLimit != null) "zfs_arc_dnode_limit=${toString cfg.arcDnodeLimit}"
+                        )
+                    }
+                '';
+            })
 
             # Shingled Disks #########################################################################################################################
             (lib.mkIf cfg.shingledDisks.enable {

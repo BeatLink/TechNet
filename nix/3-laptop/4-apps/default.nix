@@ -1,7 +1,5 @@
 {
     imports = [
-        ./comms
-        ./core
         ./fun
         ./programming
         ./system

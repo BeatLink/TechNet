@@ -4,7 +4,7 @@
 | -------- | ---------------------------------------------------------------------------- |
 | Device   | Pine64 Rock64 SBC, Rockchip RK3328                                           |
 | Platform | `aarch64-linux`                                                              |
-| Modules  | [`nix/1-hosts/Rock64`](../nix/1-hosts/Rock64) + [`nix/6-rock64`](../nix/6-rock64)        |
+| Modules  | [`nix/1-hosts/Rock64`](../nix/1-hosts/Rock64)                                            |
 
 The Rock64 was [Ragnarok](ragnarok.md), the backup server, until that role
 moved to an Acer laptop on 2026-11-21 and took both drives with it. Its
@@ -13,7 +13,7 @@ Syncthing, no WireGuard peer, no monitoring agents and no X-Nix deployment.
 
 Before it can be installed it needs two things this repository does not have
 yet. The root drive in
-[`root-drive-disko.nix`](../nix/6-rock64/1-system/root-drive-disko.nix) is a
+[`default.nix`](../nix/1-hosts/Rock64/default.nix) is a
 placeholder path, because the board has no drive of its own. And the board
 needs a host key of its own listed in `.sops.yaml`, because the shared secrets
 every host reads, the user's password among them, are encrypted to each host's
@@ -30,7 +30,7 @@ is Rockchip maskrom rather than Allwinner FEL. Its ethernet is `dwmac_rk` +
 2 GB RAM and a 32 GB MicroSD card carrying Tow-Boot. Nothing is internal: as
 Ragnarok, both the system and the data lived on USB-attached 2.5" disks. What
 follows describes that arrangement, which
-[`hardware-configuration.nix`](../nix/6-rock64/1-system/hardware-configuration.nix)
+[`hardware.nix`](../nix/1-hosts/Rock64/hardware.nix)
 still carries the settings for.
 
 ### USB layout
@@ -86,7 +86,7 @@ aborted and reset on about half the boots.
 ### Root SSD TRIM
 
 A udev rule in
-[`hardware-configuration.nix`](../nix/6-rock64/1-system/hardware-configuration.nix)
+[`hardware.nix`](../nix/1-hosts/Rock64/hardware.nix)
 forces the root SSD's enclosure, `152d:0583`, to provisioning mode `unmap` and
 caps `discard_max_bytes` at 8191 × 4 KiB, the largest 4 KiB multiple under a
 SATA erase range's 65535-sector limit; without the cap the kernel sent 64 MiB
@@ -112,7 +112,7 @@ References — [product page](https://pine64.com/product/rock64-2gb-single-board
 
 ## Storage
 
-[`root-drive-disko.nix`](../nix/6-rock64/1-system/root-drive-disko.nix) lays
+[`default.nix`](../nix/1-hosts/Rock64/default.nix) lays
 the root drive out as btrfs on LUKS rather than ZFS. The A53 has `aes` and
 `pmull`, but OpenZFS carries its own crypto and never calls the kernel crypto
 API, so its AES-GCM ran as generic C and took 53% of the CPU under load.
@@ -151,10 +151,10 @@ It builds from a fork, on the `rock64-pinephone-fixes` branch — ROCK64/RK3328
 support on the fork's own Tow-Boot U-Boot tree (2026.04), with the Tow-Boot menu
 on HDMI and USB keyboard input. [Tow-Boot](tow-boot.md) describes the fork.
 This board's build sets its own preboot and drops network boot, through
-[`nix/6-rock64/firmware.nix`](../nix/6-rock64/firmware.nix):
+[`nix/1-hosts/Rock64/firmware.nix`](../nix/1-hosts/Rock64/firmware.nix):
 
 ```sh
-nix-build nix/6-rock64/firmware.nix -A pine64-rock64
+nix-build nix/1-hosts/Rock64/firmware.nix -A pine64-rock64
 ```
 
 A fresh card takes the whole image, from NixTool's `formatting/flash-towboot`
@@ -216,7 +216,7 @@ console shows:
   transfer after it halts an endpoint. Linux sees the same drop on its own
   first enumeration every boot and re-enumerates; that is what the
   `usbcore.quirks` entry in
-  [`hardware-configuration.nix`](../nix/6-rock64/1-system/hardware-configuration.nix)
+  [`hardware.nix`](../nix/1-hosts/Rock64/hardware.nix)
   is for.
 
 Neither is a stall the firmware can clear; only a fresh enumeration brings the

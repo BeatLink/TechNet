@@ -112,10 +112,10 @@ nix-build nix/5-phone/firmware.nix -A pine64-pinephoneA64
 ```
 
 The Rock64's sets its own preboot, through
-[`nix/6-rock64/firmware.nix`](../nix/6-rock64/firmware.nix):
+[`nix/1-hosts/Rock64/firmware.nix`](../nix/1-hosts/Rock64/firmware.nix):
 
 ```sh
-nix-build nix/6-rock64/firmware.nix -A pine64-rock64
+nix-build nix/1-hosts/Rock64/firmware.nix -A pine64-rock64
 ```
 
 NixTool's `formatting/flash-towboot` builds from the same checkout, via its

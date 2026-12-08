@@ -65,6 +65,8 @@ let
     };
 in
 {
+    imports = [ inputs.atuin-web.nixosModules.default ];
+
     options.technet.apps.shell.atuin = {
         client.enable = lib.mkEnableOption "Atuin history sync for every shell user";
 
@@ -75,6 +77,22 @@ in
                 type = lib.types.port;
                 default = 9410;
                 description = "Loopback port the server listens on behind nginx.";
+            };
+        };
+
+        web = {
+            enable = lib.mkEnableOption "Atuin Web read-only browser UI over the shell history";
+
+            domain = lib.mkOption {
+                type = lib.types.str;
+                default = "atuin-web.${lib.toLower config.networking.hostName}.technet";
+                description = "HTTPS hostname for nginx.";
+            };
+
+            port = lib.mkOption {
+                type = lib.types.port;
+                default = 9411;
+                description = "Loopback port for atuin-web.";
             };
         };
     };
@@ -135,6 +153,24 @@ in
             };
 
             technet.services.nginx.vhosts.atuin.port = cfg.server.port;
+        })
+
+        # Web UI #####################################################################################################################################
+        (lib.mkIf cfg.web.enable {
+            nixpkgs.overlays = [ inputs.atuin-web.overlays.default ];
+
+            services.atuin-web = {
+                enable = true;
+                host = "127.0.0.1";
+                inherit (cfg.web) port;
+                atuinServerUrl = "http://127.0.0.1:${toString config.services.atuin.port}";
+                secureCookies = true; # The vhost is HTTPS-only, and without this the session cookie may travel in clear
+            };
+
+            technet.services.nginx.vhosts.atuin-web = lib.mkIf config.technet.services.nginx.enable {
+                inherit (cfg.web) domain;
+                port = config.services.atuin-web.port;
+            };
         })
     ];
 }
