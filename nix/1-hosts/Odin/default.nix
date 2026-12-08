@@ -55,7 +55,6 @@
 
     home-manager.sharedModules = [
         inputs.xdg-autostart.homeManagerModules.xdg-autostart
-        inputs.gmusicbrowser.homeManagerModules.gmusicbrowser
         inputs.linux-sidebar.homeManagerModules.default
         inputs.nemo-trilium.homeManagerModules.default
     ];
@@ -156,6 +155,24 @@
                 xMediaTracker.enable = true;
                 xStream.enable = true;
                 xTasks.enable = true;
+            };
+            fun = {
+                calibreWeb.enable = true;
+                ckan.enable = true;
+                freetube.enable = true;
+                gmusicbrowser.enable = true;
+                heroic.enable = true;
+                itch.enable = true;
+                lmms.enable = true;
+                newsflash.enable = true;
+                nitrox.enable = true;
+                picard.enable = true;
+                playitslowly.enable = true;
+                quodlibet.enable = true;
+                steam.enable = true;
+                stremio.enable = true;
+                vlc.enable = true;
+                xMusic.enable = true;
             };
             system.nixtool = {
                 enable = true;
