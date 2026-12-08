@@ -1,8 +1,17 @@
-{ lib, pkgs, ... }:
+# Claude Desktop #####################################################################################################################################
+#
 # Claude Desktop, unpacked from Anthropic's apt .deb and patched for NixOS, as there is no nixpkgs package.
-# To update, bump version and take the matching amd64 SHA256 from
-# https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages
+#
+
+{
+    config,
+    lib,
+    pkgs,
+    ...
+}:
 let
+    cfg = config.technet.apps.programming.claudeDesktop;
+
     claude-desktop = pkgs.stdenv.mkDerivation rec {
         pname = "claude-desktop";
         version = "1.32885.1";
@@ -47,7 +56,6 @@ let
             libxtst
         ];
 
-        # The Electron bundle dlopens these at runtime rather than linking them.
         runtimeDependencies = with pkgs; [
             libglvnd
             libgbm
@@ -55,7 +63,6 @@ let
             vulkan-loader
         ];
 
-        # Unpacks the .deb payload, dropping chrome-sandbox since tar cannot restore its setuid mode in the build sandbox.
         unpackPhase = ''
             runHook preUnpack
 
@@ -65,7 +72,6 @@ let
             runHook postUnpack
         '';
 
-        # Installs the bundle and wraps the launcher for Wayland.
         installPhase = ''
             runHook preInstall
 
@@ -73,8 +79,6 @@ let
             cp -r usr/lib/claude-desktop $out/lib/
             cp -r usr/share/icons $out/share/
 
-            # --no-sandbox is required because chrome-sandbox was dropped above and a store path cannot be setuid root.
-            # CLAUDE_CODE_LOCAL_BINARY is read but never acted on upstream, so the app still fetches its own CLI into ~/.config/Claude.
             makeWrapper $out/lib/claude-desktop/claude-desktop $out/bin/claude-desktop \
                 --add-flags "--no-sandbox" \
                 --add-flags "--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true" \
@@ -84,7 +88,6 @@ let
             runHook postInstall
         '';
 
-        # Restates the upstream entry so the claude:// handler and its two actions survive.
         desktopItems = [
             (pkgs.makeDesktopItem {
                 name = "com.anthropic.Claude";
@@ -129,24 +132,23 @@ let
     };
 in
 {
-    environment.systemPackages = [ claude-desktop ];
+    options.technet.apps.programming.claudeDesktop.enable =
+        lib.mkEnableOption "Claude Desktop application";
 
-    # The CLI the app fetches at runtime is a generic-linux binary, so it needs a real loader rather than NixOS's stub-ld.
-    programs.nix-ld = {
-        enable = true;
-        libraries = with pkgs; [
-            stdenv.cc.cc.lib # libstdc++/libgcc_s
-            zlib
-        ];
-    };
+    config = lib.mkIf cfg.enable {
+        environment.systemPackages = [ claude-desktop ];
 
-    home-manager.users.beatlink = {
-        home = {
-            persistence."/Storage/Apps/AI/ClaudeDesktop" = {
-                directories = [
-                    ".config/Claude" # App settings, window state and MCP server config
-                ];
-            };
+        # The CLI the app fetches at runtime is a generic-linux binary, so it needs a real loader rather than NixOS's stub-ld.
+        programs.nix-ld = {
+            enable = true;
+            libraries = with pkgs; [
+                stdenv.cc.cc.lib # libstdc++/libgcc_s
+                zlib
+            ];
         };
+
+        home-manager.users.beatlink.home.persistence."/Storage/Apps/AI/ClaudeDesktop".directories = [
+            ".config/Claude" # App settings, window state and MCP server config
+        ];
     };
 }
