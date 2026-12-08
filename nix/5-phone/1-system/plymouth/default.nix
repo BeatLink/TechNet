@@ -25,4 +25,5 @@
     };
 
     systemd.services.phosh.after = [ "plymouth-quit-wait.service" ];
+    systemd.services.x-de.after = [ "plymouth-quit-wait.service" ];
 }

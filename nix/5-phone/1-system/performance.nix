@@ -6,6 +6,16 @@
     pkgs,
     ...
 }:
+let
+    shellPriority = {
+        Nice = -5;
+        CPUWeight = 1000;
+        IOWeight = 1000;
+        OOMScoreAdjust = -500;
+        MemoryMin = "192M";
+        MemoryLow = "512M";
+    };
+in
 {
     # vm.vfs_cache_pressure is lowered from the default 100, because every
     # measurement of what makes an app slow to start on this phone came back
@@ -132,14 +142,8 @@
     # 2972M total is deliberately modest -- phoc and phosh together sit around
     # 160M measured -- because a floor the system cannot satisfy trades a freeze
     # for an OOM kill.
-    systemd.services.phosh.serviceConfig = {
-        Nice = -5;
-        CPUWeight = 1000;
-        IOWeight = 1000;
-        OOMScoreAdjust = -500;
-        MemoryMin = "192M";
-        MemoryLow = "512M";
-    };
+    systemd.services.phosh.serviceConfig = shellPriority;
+    systemd.services.x-de.serviceConfig = shellPriority;
 
     # High, not Max: Max OOM-kills the app instead of pushing it to zram
     systemd.user.slices.app.sliceConfig.MemoryHigh = "1800M";

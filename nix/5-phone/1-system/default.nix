@@ -4,6 +4,7 @@
         ./root-drive-disko.nix
         ./network-manager.nix
         ./display.nix
+        ./shell.nix
         ./sensors.nix
         ./camera.nix
         ./modem.nix
