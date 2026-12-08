@@ -4,12 +4,12 @@
 | --- | --- |
 | Device | Lenovo ThinkCentre M710q Tiny, Intel Core i3-7100T |
 | Platform | `x86_64-linux` |
-| Modules | [`nix/1-hosts/Heimdall`](../nix/1-hosts/Heimdall) + [`nix/2-server`](../nix/2-server) |
+| Modules | [`nix/1-hosts/Heimdall`](../nix/1-hosts/Heimdall) |
 | Address | `heimdall.technet`, `10.100.100.1` over WireGuard, `192.168.0.2` on the LAN |
 
 Heimdall is the always-on server and the hub of the network. It terminates the
 WireGuard tunnel that every other host dials into, serves DNS, and runs the
-services in [`3-services`](../nix/2-server/3-services).
+services in [`5-modules/services`](../nix/5-modules/services).
 
 ## Hardware
 
@@ -103,7 +103,7 @@ DNS for the network is Pi-hole at `10.100.100.1`, backed by Unbound.
 
 ## Services
 
-Grouped by directory under [`3-services`](../nix/2-server/3-services):
+Service modules live under [`5-modules/services`](../nix/5-modules/services):
 
 | Group | Services |
 | --- | --- |
@@ -117,13 +117,13 @@ Grouped by directory under [`3-services`](../nix/2-server/3-services):
 | `backups` | borg, borgmatic |
 
 Port assignments are tracked in
-[`_Port Maps.md`](../nix/2-server/3-services/_Port%20Maps.md). Services are
+[`port-maps.md`](port-maps.md). Services are
 reverse-proxied through nginx; a new service usually needs a vhost entry as well
 as its own module.
 
 ## Binary cache
 
-Heimdall runs [Attic](../nix/2-server/3-services/technet/attic.nix) as the
+Heimdall runs [Attic](../nix/5-modules/services/attic.nix) as the
 network's binary cache at `https://attic.heimdall.technet/`. Every host
 substitutes from the `technet` cache, configured in
 [`attic.nix`](../nix/5-modules/system/nix/attic.nix); pushing
@@ -331,7 +331,7 @@ synthetic times before the import; searching is unaffected.
 
 ## Shell history in a browser
 
-[atuin-web](../nix/2-server/3-services/technet/atuin-web.nix) serves the same
+[atuin-web](../nix/5-modules/apps/shell/atuin.nix) serves the same
 history at `https://atuin-web.heimdall.technet/`. It is read-only and keeps no
 account of its own — it proxies to the atuin server on loopback, and a visitor
 signs in with the same credentials the hosts use.
@@ -434,7 +434,7 @@ served substituter — it attaches a signed cache to a GitHub release per commit
 because the GitHub Pages it used before answered HTTP 429 once more than a
 machine or two pulled from it.
 
-[`pinephone-kernel-mirror.nix`](../nix/2-server/3-services/technet/pinephone-kernel-mirror.nix)
+[`attic.nix`](../nix/5-modules/services/attic.nix)
 closes that gap: daily, it downloads the release asset for whatever revision the
 flake has locked, imports it, and pushes the three kernel outputs into Attic.
 The fleet then substitutes the kernel from Heimdall at LAN speed. It only

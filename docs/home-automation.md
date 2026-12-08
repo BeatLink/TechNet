@@ -1,7 +1,7 @@
 # Home automation
 
-Home Assistant, ESPHome, Frigate and Mosquitto run on Heimdall, under
-[`home-automation`](../nix/2-server/3-services/home-automation).
+Home Assistant, ESPHome, Frigate and Mosquitto run on Heimdall, configured in
+[`nix/5-modules/services/`](../nix/5-modules/services).
 
 ## Home Assistant
 

@@ -1,7 +1,7 @@
 # Port Maps
 
 Ports used by Heimdall's services, grouped by category. Values are taken from
-the service definitions under `nix/2-server/3-services/`. Most web UIs listen on
+the service definitions under `nix/5-modules/services/`. Most web UIs listen on
 localhost and are reached through nginx (443) via their `*.heimdall.technet`
 vhost; the "Port" column is the upstream/service port nginx proxies to.
 

@@ -127,7 +127,7 @@ banners off 150 columns, so check them afterwards.
 
 Odin signs commits with an SSH key from `secrets/3-laptop/git-signing.yaml`
 ([`git-signing.nix`](../nix/3-laptop/4-apps/tools/git-signing.nix)), and X-Nix signs its input updates with
-`secrets/2-server/x-nix-signing.yaml` ([`x-nix.nix`](../nix/2-server/3-services/monitoring/x-nix.nix)). Both public
+`secrets/2-server/x-nix-signing.yaml` ([`x-nix.nix`](../nix/5-modules/services/x-nix.nix)). Both public
 keys are in [`allowed-signers`](../nix/6-lib/allowed-signers), which git and X-Nix's pull mode read.
 Odin's pull mode only accepts signed heads; GitHub's merge commits are signed by GitHub's own key and never verify,
 so the next X-Nix update commit on top is what Odin takes.
