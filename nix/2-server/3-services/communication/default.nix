@@ -1,6 +1,0 @@
-{
-    imports = [
-        ./mail
-        ./matrix.nix
-    ];
-}

@@ -10,8 +10,6 @@
         inputs.arion.nixosModules.arion
         inputs.blockurl.nixosModules.blockurl
         inputs.gmusicbrowser.nixosModules.default
-        inputs.calibre-web-nextgen.nixosModules.default
-        inputs.lnxlink.nixosModules.default
         ../../2-server
     ];
 
@@ -85,13 +83,70 @@
         ];
     };
     technet.networking.bluetooth.enable = true; # Home Assistant scans BLE for presence and sensors
-    technet.media.codecs.enable = true; # Decodes the webcam stream
+    technet.networking.wifi = {
+        enable = true;
+        failover.enable = true;
+    };
+    technet.media = {
+        audio = {
+            enable = true;
+            systemWide = true;
+        };
+        codecs.enable = true; # Decodes the webcam stream
+    };
     technet.apps.valent.enable = true; # Also the copy Thor displays over waypipe
     technet.apps.shell.atuin.server.enable = true;
 
     # Heimdall runs the X-Backups server itself, so its agent takes the short way round rather than depending on WireGuard being up
     technet.services.piHole.enable = true;
     technet.services.esphome.enable = true;
+    technet.services.mail.enable = true;
+    technet.services.matrix.enable = true;
+    technet.services.mosquitto = {
+        enable = true;
+        remoteAccess.enable = true;
+        webUi.enable = true;
+    };
+    technet.services.calibreWeb.enable = true;
+    technet.services.comet.enable = true;
+    technet.services.freshrss.enable = true;
+    technet.services.frigate = {
+        enable = true;
+        usbReplugId = "1-1";
+    };
+    technet.services.homeAssistant.enable = true;
+    technet.services.jackett = {
+        enable = true;
+        flareSolverr.enable = true;
+    };
+    technet.services.lnxlink = {
+        enable = true;
+        mqtt.passwordSecret = "mosquitto_lnxlink_heimdall_password";
+        exclude = [
+            "battery"
+            "bluetooth"
+            "brightness"
+            "camera_used"
+            "display_env"
+            "gamepad"
+            "gpu"
+            "idle"
+            "media"
+            "microphone_used"
+            "mouse"
+            "notify"
+            "power_profile"
+            "speaker_used"
+            "speech_recognition"
+            "steam"
+            "webcam"
+            "wifi"
+            "wol"
+        ];
+    };
+    technet.services.qbittorrent.enable = true;
+    technet.services.stremio.enable = true;
+    technet.services.vlc.enable = true;
     technet.services.xNix.agent = {
         enable = true;
         url = "ws://127.0.0.1:7720/api/agent";

@@ -1,12 +1,41 @@
+# VLC ################################################################################################################################################
+#
+# Headless VLC media player exposing a loopback telnet interface for Home Assistant audio playback over PipeWire.
+#
+
 {
-    pkgs,
     config,
+    lib,
+    pkgs,
     ...
 }:
+let
+    cfg = config.technet.services.vlc;
+in
 {
-    sops.secrets.vlc_env.sopsFile = "${config.technet.security.sops.path}/vlc.yaml";
-    systemd.services = {
-        vlc-audio = {
+    options.technet.services.vlc = {
+        enable = lib.mkEnableOption "headless VLC audio player for Home Assistant";
+
+        user = lib.mkOption {
+            type = lib.types.str;
+            default = "beatlink";
+            description = "User account running the headless VLC service.";
+        };
+
+        readOnlyPaths = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
+            default = [
+                "/Storage/Files/Music"
+                "/Storage/Files/Sounds"
+            ];
+            description = "Audio directories exposed read-only to the sandboxed VLC service.";
+        };
+    };
+
+    config = lib.mkIf cfg.enable {
+        sops.secrets.vlc_env.sopsFile = "${config.technet.security.sops.path}/vlc.yaml";
+
+        systemd.services.vlc-audio = {
             description = "Headless VLC Media Player for Playing Audio from Home Assistant";
             after = [
                 "network.target"
@@ -19,7 +48,7 @@
 
             serviceConfig = {
                 Type = "simple";
-                User = "beatlink";
+                User = cfg.user;
                 Group = "audio";
                 EnvironmentFile = config.sops.secrets.vlc_env.path;
                 ExecStart = ''
@@ -54,10 +83,7 @@
                     "@system-service"
                     "~@privileged"
                 ];
-                ReadOnlyPaths = [
-                    "/Storage/Files/Music"
-                    "/Storage/Files/Sounds"
-                ];
+                ReadOnlyPaths = cfg.readOnlyPaths;
             };
             wantedBy = [ "multi-user.target" ];
         };

@@ -43,7 +43,7 @@ need one because its address is static.
 [`ethernet.nix`](../nix/5-modules/networking/ethernet.nix) renames the wired
 NIC to `lan0` by type, not by PCI slot, so the address and the firewall rules
 follow it onto other hardware. Both `e1000e` and `r8169` are in the initrd.
-[`wifi.nix`](../nix/2-server/1-system/wifi.nix) joins the fleet's known Wi-Fi
+[`wifi.nix`](../nix/5-modules/networking/wifi.nix) joins the fleet's known Wi-Fi
 networks once the system has booted, with a higher route metric than `lan0`, so
 Wi-Fi only carries traffic when the wired link is down. It does not run in the
 initrd.
@@ -74,7 +74,7 @@ connection's address, so remote access stays down until it returns.
 
 [`bluetooth.nix`](../nix/5-modules/networking/bluetooth.nix) turns on the 8265's
 Bluetooth radio (`hci0`, USB `8087:0a2b`) for Home Assistant.
-[`presence.nix`](../nix/2-server/3-services/home-automation/home-assistant/presence.nix)
+[`presence.nix`](../nix/5-modules/services/home-assistant/presence.nix)
 adds two presence entities:
 
 | Entity | How it is detected | Limit |
@@ -172,7 +172,7 @@ makes systemd try to migrate a mountpoint and the unit dies with `EBUSY`.
 
 ## Matrix
 
-Heimdall runs a private [Matrix](../nix/2-server/3-services/communication/matrix.nix)
+Heimdall runs a private [Matrix](../nix/5-modules/services/matrix.nix)
 homeserver, Synapse, at `https://matrix.heimdall.technet/`. Federation is off, so
 it is reachable only over WireGuard and talks to no other Matrix server. Bridges
 bring WhatsApp and Discord chats into it as ordinary rooms, so one Matrix
@@ -219,7 +219,7 @@ it behaves like the official apps:
 
 ## Mail
 
-[`mail`](../nix/2-server/3-services/communication/mail) moves mail off Gmail and
+[`mail`](../nix/5-modules/services/mail) moves mail off Gmail and
 Outlook.com into a Dovecot mailbox on Heimdall. Every 10 minutes imapsync copies
 both accounts into one shared `INBOX`, `Drafts`, `Sent` and `Archive`, marked as
 special folders so every mail client lists them first with their usual icons;
@@ -354,7 +354,7 @@ deliberately left unset.
 
 ## Stremio addon
 
-[Comet](../nix/2-server/3-services/fun-and-media/comet.nix) serves a Stremio
+[Comet](../nix/5-modules/services/comet.nix) serves a Stremio
 addon at `https://comet.heimdall.technet/configure`. It searches the local
 Jackett and the public Torrentio instance when a title is opened and hands
 Stremio the deduplicated torrents directly, so no debrid account is needed; the [streaming server](#stremio) plays them. Jackett's
@@ -367,11 +367,11 @@ is not upstream yet. Repoint the input at `github:g0ldyy/comet` once it merges.
 
 ## Stremio
 
-[`stremio.nix`](../nix/2-server/3-services/fun-and-media/stremio.nix) runs
+[`stremio.nix`](../nix/5-modules/services/stremio.nix) runs
 Stremio as two pieces on two vhosts:
 
-* `https://stremio.heimdall.technet` — the web UI, built from source by
-  [`stremio-web.nix`](../nix/2-server/3-services/fun-and-media/stremio-web.nix)
+* `https://stremio.heimdall.technet` — the web UI, built from source in
+  [`stremio.nix`](../nix/5-modules/services/stremio.nix)
   and served straight off disk by nginx.
 * `https://stremio-server.heimdall.technet` — the streaming server, the Node
   blob that turns a torrent into a playable HTTP stream and transcodes it with
@@ -469,7 +469,7 @@ Home Assistant, ESPHome and Frigate have their own page:
   `/api/services/proxy?group=<group>&service=<tile>&endpoint=<mapping>`.
 - **Jackett.** A sitelink not in the definition's `links` is reverted on restart
   even though the POST succeeds, so a domain change means overriding the whole
-  definition in [`jackett.nix`](../nix/2-server/3-services/fun-and-media/jackett.nix).
+  definition in [`jackett.nix`](../nix/5-modules/services/jackett.nix).
   "certificate validation failed: CN=heimdall.technet" means Pi-hole blocks the
   indexer's domain. "A task was canceled" across many indexers is FlareSolverr
   queueing; test them one at a time.
@@ -493,7 +493,7 @@ Home Assistant, ESPHome and Frigate have their own page:
 ## Unlocking
 
 Heimdall's root pool is unlocked by clevis against Odin's tang server, enabled in
-[`clevis.nix`](../nix/2-server/1-system/clevis.nix). The passphrase is stored
+[`clevis.nix`](../nix/5-modules/security/clevis.nix). The passphrase is stored
 as `heimdall_encryption_key` in `secrets/admin/nixtool.yaml`, readable only with
 your own age key; `rebind-clevis Heimdall` on Odin renews the bindings from it.
 

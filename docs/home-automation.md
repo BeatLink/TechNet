@@ -16,7 +16,7 @@ Home Assistant, ESPHome, Frigate and Mosquitto run on Heimdall, under
 - On an ESPHome reconnect, entities come back one by one, so a `wait_template` can see a sibling still
   `unavailable`. Athom "Uptime" is text, so `numeric_state` on it never fires. Entity ids differ between old and
   re-adopted devices; read `.storage/core.entity_registry` before writing a package.
-- [`fan-speed-buttons.js`](../nix/2-server/3-services/home-automation/home-assistant/fan-speed-buttons.js) relies
+- [`fan-speed-buttons.js`](../nix/5-modules/services/home-assistant/fan-speed-buttons.js) relies
   on frontend internals: the elements `ha-state-control-fan-speed` and `hui-fan-speed-card-feature`,
   `LitElement.prototype.html`, and `stateObj`/`context` surviving minification. After a `home-assistant-frontend`
   bump, grep the new wheel's `hass_frontend/frontend_latest/*.js` for each of those.
