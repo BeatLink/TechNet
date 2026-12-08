@@ -4,7 +4,6 @@
 {
     imports = [
         ./identity.nix
-        ./waypipe-apps
     ];
 
     networking.hostName = "Thor";
