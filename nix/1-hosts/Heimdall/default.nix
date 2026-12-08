@@ -59,13 +59,11 @@
 
         profiles = {
             standard.enable = true;
+            server.enable = true;
             desktop.enable = true;
         };
 
-        security = {
-            sops.directory = "2-server";
-            clevis.enable = true;
-        };
+        security.sops.directory = "2-server";
 
         filesystems = {
             root.backend = "zfs";
@@ -84,13 +82,11 @@
 
         networking = {
             ethernet = {
-                enable = true;
                 address = "${config.technet.host.addresses.lan}/24";
                 gateway = "192.168.0.1";
                 metric = 1024; # Between the Thor hotspot's 100 and home Wi-Fi's 2048, so wifi-failover's route wins
             };
             wireguard.networkd = {
-                enable = true;
                 probe.address = "192.168.0.1";
                 reconfigureLinks = [
                     "lan0"
@@ -222,28 +218,19 @@
                     enable = true;
                     groupReadable = [ "on-disk" ];
                 };
-                agent = {
-                    enable = true;
-                    url = "ws://127.0.0.1:7710/api/agent";
-                };
+                agent.url = "ws://127.0.0.1:7710/api/agent";
             };
             xBudget.enable = true;
             xFitness.enable = true;
             xMediaTracker.enable = true;
             xMonitor = {
                 server.enable = true;
-                agent = {
-                    enable = true;
-                    url = "ws://127.0.0.1:9611/api/agent/ws";
-                };
+                agent.url = "ws://127.0.0.1:9611/api/agent/ws";
             };
             xMusic.enable = true;
             xNix = {
                 server.enable = true;
-                agent = {
-                    enable = true;
-                    url = "ws://127.0.0.1:7720/api/agent";
-                };
+                agent.url = "ws://127.0.0.1:7720/api/agent";
             };
             xStream.enable = true;
             xTasks.enable = true;
