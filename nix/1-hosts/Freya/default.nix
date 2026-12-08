@@ -1,7 +1,7 @@
 # Freya: the Google Glass, booting its own stage 1 from /data/nixos with no initrd, disko, impermanence or bootloader of TechNet's
 # Stage A of the move onto TechNet: today's unencrypted /data layout from the Glass flake, with TechNet's tunnel, secrets, users and agents on top.
 
-{ inputs, lib, ... }:
+{ inputs, lib, pkgs, ... }:
 {
     imports = [
         ./identity.nix
@@ -86,6 +86,10 @@
         agent.enable = true;
         access.enable = true;
     };
+    # The agents' flakes only build for x86_64 and aarch64; cross-build them with Freya's own (x86_64 -> armv7l) package set
+    services.x-nix-agent.package = pkgs.callPackage "${inputs.x-nix}/nix/agent-package.nix" { };
+    services.x-backups-agent.package = pkgs.callPackage "${inputs.x-backups}/nix/agent-package.nix" { };
+    services.x-monitor-agent.package = pkgs.callPackage "${inputs.x-monitor}/nix/agent-package.nix" { };
     # No impermanence here; without this the X-Backups agent's /persistent bind mount would shadow its cache with an empty tmpfs directory
     environment.persistence."/persistent".enable = lib.mkForce false;
 }
