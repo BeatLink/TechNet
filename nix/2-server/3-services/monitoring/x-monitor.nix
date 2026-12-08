@@ -192,6 +192,11 @@ in
             # Each agent signs in with its own ed25519 key, whose private half lives only in that host's x-monitor-agent.yaml.
             agents = [
                 {
+                    id = "freya";
+                    host = "freya.technet";
+                    public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE0oOjfHGEmmd+15bCotKKo6Q1FB0NmTgmc2uy/hBWaS x-monitor-agent-freya";
+                }
+                {
                     id = "heimdall";
                     host = "heimdall.technet";
                     public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIKPAW5Enb1dGlrqkwXso3KRlvZYob2qAXgukolDNtW4 vigil-agent-heimdall";

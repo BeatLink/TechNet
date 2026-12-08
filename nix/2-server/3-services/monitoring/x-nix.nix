@@ -152,6 +152,7 @@ in
                 "codex"
                 "comet"
                 "context"
+                "glass"
                 "gmusicbrowser"
                 "halon"
                 "ir-experiments"
@@ -192,6 +193,7 @@ in
             ];
         }
         // safety;
+        deployments.freya = remote "Freya" [ "arm" ];
         deployments.odin = remote "Odin" [ "desktop" ];
         deployments.ragnarok = remote "Ragnarok" [ "backup" ];
         deployments.thor = remote "Thor" [ "arm" ] // {
