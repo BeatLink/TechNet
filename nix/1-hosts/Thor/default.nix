@@ -38,7 +38,10 @@
     technet.networking.wireguard.networkManager.enable = true;
     technet.media.codecs.enable = true;
     technet.boot.systemdBoot.enable = true;
+    technet.platforms = {
+        architecture.aarch64.enable = true;
+        devices.pinephone.enable = true;
+    };
     technet.hardware.smartd.enable = false; # The eMMC and SD card expose no SMART, and smartd exits rather than start with zero devices registered
-    nixpkgs.hostPlatform = "aarch64-linux";
 
 }
