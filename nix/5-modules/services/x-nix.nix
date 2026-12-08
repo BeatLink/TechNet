@@ -32,6 +32,7 @@ let
     cacheUrl = "https://attic.heimdall.technet/technet";
 
     fleet = [
+        "Freya"
         "Heimdall"
         "Odin"
         "Ragnarok"
@@ -290,6 +291,7 @@ in
                     build_links = lib.genAttrs fleet lib.toLower;
                     # Once fully pushed these live only in the cache, and their deploys substitute them back from it.
                     drop_pushed = [
+                        "Freya"
                         "Heimdall"
                         "Odin"
                         "Ragnarok"
