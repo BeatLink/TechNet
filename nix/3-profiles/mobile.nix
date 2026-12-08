@@ -29,14 +29,17 @@
             media.codecs.enable = lib.mkDefault true;
             phone.enable = lib.mkDefault true;
 
-            apps.mobile = {
-                camera.enable = lib.mkDefault true;
-                phone.enable = lib.mkDefault true;
-                sms.enable = lib.mkDefault true;
-                xBudget.enable = lib.mkDefault true;
-                xFitness.enable = lib.mkDefault true;
-                xMediaTracker.enable = lib.mkDefault true;
-                xTasks.enable = lib.mkDefault true;
+            apps = {
+                waypipeApps.enable = lib.mkDefault true;
+                mobile = {
+                    camera.enable = lib.mkDefault true;
+                    phone.enable = lib.mkDefault true;
+                    sms.enable = lib.mkDefault true;
+                    xBudget.enable = lib.mkDefault true;
+                    xFitness.enable = lib.mkDefault true;
+                    xMediaTracker.enable = lib.mkDefault true;
+                    xTasks.enable = lib.mkDefault true;
+                };
             };
 
             services = {
