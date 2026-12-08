@@ -2,6 +2,7 @@
 #
 # Downloads galleries, and records the page each one came from so BlockURL can hide it from the browser once it has been downloaded.
 #
+
 {
     config,
     lib,
@@ -9,13 +10,14 @@
     ...
 }:
 let
+    cfg = config.technet.apps.tools.galleryDl;
+
     apiUrl = "https://blockurl.heimdall.technet";
     apiKeyFile = config.sops.secrets.blockurl_api_key.path;
 
-    stateDir = "/Storage/Apps/Tools/Gallery-DL/blockurl"; # Beside the archives the hand-written config.json already keeps there
+    stateDir = "/Storage/Apps/Tools/Gallery-DL/blockurl";
     database = "${stateDir}/urls.sqlite3";
 
-    # Resolves the browsable page a downloaded file came from; extend the per-site rules as new sites come up.
     recorder = pkgs.writeText "blockurl-record.py" ''
         """Record the page URL behind each file gallery-dl has downloaded."""
 
@@ -42,7 +44,6 @@ let
 
         def page_url(kwdict):
             """Return the page a file is browsable at, or None when nothing identifies one."""
-            # Site rules come first: they match the address bar, while a site's own post_url can carry a slug the browser drops.
             category = kwdict.get("category")
             identifier = kwdict.get("id")
             if category == "reddit" and kwdict.get("permalink"):
@@ -67,7 +68,6 @@ let
             url = page_url(kwdict)
             if not url:
                 return
-            # The addon strips one trailing slash before both blocking and checking, so a stored URL keeping one never matches.
             if url.endswith("/"):
                 url = url[:-1]
             con = connection()
@@ -117,7 +117,6 @@ let
             for index in range(0, len(urls), BATCH):
                 batch = urls[index:index + BATCH]
                 block(api_key(), batch)
-                # Marked a batch at a time, so a failure part way through does not resend what BlockURL already took.
                 con.executemany("UPDATE urls SET sent = 1 WHERE url = ?", [(url,) for url in batch])
                 con.commit()
                 sent += len(batch)
@@ -133,47 +132,36 @@ let
     '';
 in
 {
-    config = lib.mkMerge [
+    options.technet.apps.tools.galleryDl.enable =
+        lib.mkEnableOption "gallery-dl with BlockURL download recorder and daily sync";
 
-        # BlockURL API Key ###########################################################################################################################
-        {
-            # gallery-dl's own client key; BlockURL on Heimdall holds only its hash.
-            sops.secrets.blockurl_api_key = {
-                key = "blockurl_gallery_dl_api_key";
-                sopsFile = "${config.technet.security.sops.path}/blockurl.yaml";
-                owner = "beatlink";
+    config = lib.mkIf cfg.enable {
+        sops.secrets.blockurl_api_key = {
+            key = "blockurl_gallery_dl_api_key";
+            sopsFile = "${config.technet.security.sops.path}/blockurl.yaml";
+            owner = "beatlink";
+        };
+
+        environment.etc."gallery-dl.conf".source = (pkgs.formats.json { }).generate "gallery-dl.conf" {
+            extractor.postprocessors = [
+                {
+                    name = "python";
+                    event = "after,skip";
+                    function = "${recorder}:record";
+                }
+            ];
+        };
+
+        home-manager.users.beatlink = {
+            programs.gallery-dl.enable = true;
+
+            home = {
+                packages = [ sync ];
+                persistence."/Storage/Apps/Tools/Gallery-DL".directories = [ ".config/gallery-dl" ];
             };
-        }
 
-        # Gallery-DL #################################################################################################################################
-        {
-            # gallery-dl merges /etc over its own hand-written config.json, so the recorder is added without Nix owning that file.
-            environment.etc."gallery-dl.conf".source = (pkgs.formats.json { }).generate "gallery-dl.conf" {
-                extractor.postprocessors = [
-                    {
-                        name = "python";
-                        # Both hooks run only for a file that is on disk; a failed download goes to the error hook instead.
-                        event = "after,skip";
-                        function = "${recorder}:record";
-                    }
-                ];
-            };
-
-            home-manager.users.beatlink = {
-                programs.gallery-dl.enable = true;
-
-                home.persistence."/Storage/Apps/Tools/Gallery-DL".directories = [
-                    ".config/gallery-dl"
-                ];
-            };
-        }
-
-        # BlockURL Sync ##############################################################################################################################
-        {
-            home-manager.users.beatlink = {
-                home.packages = [ sync ];
-
-                systemd.user.services.gallery-dl-blockurl-sync = {
+            systemd.user = {
+                services.gallery-dl-blockurl-sync = {
                     Unit.Description = "Send the pages gallery-dl downloaded from to BlockURL";
                     Service = {
                         Type = "oneshot";
@@ -181,16 +169,16 @@ in
                     };
                 };
 
-                systemd.user.timers.gallery-dl-blockurl-sync = {
+                timers.gallery-dl-blockurl-sync = {
                     Unit.Description = "Daily BlockURL sync of gallery-dl downloads";
                     Timer = {
                         OnCalendar = "daily";
-                        Persistent = true; # The laptop is asleep at most fixed times, so the run has to be caught up rather than missed
+                        Persistent = true;
                         RandomizedDelaySec = "30m";
                     };
                     Install.WantedBy = [ "timers.target" ];
                 };
             };
-        }
-    ];
+        };
+    };
 }

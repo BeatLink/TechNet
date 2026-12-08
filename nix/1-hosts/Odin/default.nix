@@ -6,7 +6,6 @@
         ./identity.nix
         ./monitors.nix
         inputs.nixos-hardware.nixosModules.lenovo-ideapad-15ach6
-        ../../3-laptop
     ];
 
     networking = {
@@ -61,7 +60,6 @@
 
     home-manager.sharedModules = [
         inputs.xdg-autostart.homeManagerModules.xdg-autostart
-        inputs.linux-sidebar.homeManagerModules.default
     ];
 
     technet = {
@@ -80,7 +78,10 @@
         };
 
         security = {
-            sops.secretServiceKey.enable = true;
+            sops = {
+                directory = "3-laptop";
+                secretServiceKey.enable = true;
+            };
             tang.server = {
                 enable = true;
                 sopsFile = "${config.technet.security.sops.path}/tang.yaml";
@@ -118,6 +119,7 @@
         desktop = {
             appSlices.enable = true;
             cinnamon.enable = true;
+            dconf.roots = [ ./valent-dconf ];
         };
 
         theme.enable = true;
@@ -216,9 +218,42 @@
                     values.TOWBOOT_REPO = "/Storage/Files/Projects/Coding/Pinephone/Tow-Boot";
                 };
             };
+            technet = {
+                activitywatch.enable = true;
+                battletimeCompanion.enable = true;
+                rebindClevis.enable = true;
+                rotatePassphrase.enable = true;
+                syncthingDesktop.enable = true;
+            };
+            tools = {
+                adb.enable = true;
+                calculator.enable = true;
+                cheese.enable = true;
+                czkawka.enable = true;
+                drawio.enable = true;
+                fileroller.enable = true;
+                galleryDl.enable = true;
+                gitSigning.enable = true;
+                inkscape.enable = true;
+                libreoffice.enable = true;
+                linuxSidebar.enable = true;
+                packetTracer.enable = true;
+                pix.enable = true;
+                separator.enable = true;
+                universalAndroidDebloater.enable = true;
+                videoDownloader.enable = true;
+                virtManager.enable = true;
+                wmctrl.enable = true;
+                xed.enable = true;
+                xviewer.enable = true;
+            };
         };
 
         services = {
+            activitywatch = {
+                monitor = true;
+                sessionTarget = "display.target"; # Cinnamon hands the user manager its display only after graphical-session.target
+            };
             nginx.localNames = true;
             xNix.agent.enable = true;
             xMonitor.agent = {
