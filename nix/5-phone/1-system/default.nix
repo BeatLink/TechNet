@@ -1,44 +1,22 @@
 {
     imports = [
-        ./hardware-configuration.nix
         ./root-drive-disko.nix
         ./network-manager.nix
         ./display.nix
         ./shell.nix
-        ./sensors.nix
-        ./camera.nix
-        ./modem.nix
-        ./initrd-wifi.nix
-        ./power.nix
-        ./sleep.nix
-        ./keyboard.nix
         ./on-screen-keyboard.nix
-        ./keyboard-firmware.nix
-        ./kernel.nix
         ./phosh-bump.nix
         ./screen-off.nix
         ./calls.nix
         ./mobile-data.nix
-        ./performance.nix
         ./focus-boost.nix
-        ./keyboard-layout
-        ./audio.nix
-        ./bluetooth.nix
         ./location.nix
-        ./gnss.nix
         ./traccar-client.nix
-        ./gpu-meter.nix
         ./webkit.nix
         ./launchapp.nix
         ./plymouth
         ./buffyboard.nix
-        ./boot-leds.nix
-        ./charging.nix
         ./theme.nix
-        ./fn-lock.nix
-        ./pine-key.nix
-        ./dock-rotation.nix
-        ./usb-networking.nix
         ./wireguard-watchdog.nix
     ];
 }
