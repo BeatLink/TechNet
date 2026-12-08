@@ -4,8 +4,15 @@
 # that target can start with no display and die. This is that session's network-online.target: the service blocks until the display
 # answers, and display.target is the milestone graphical units install into instead.
 #
-{ pkgs, ... }:
+{
+    config,
+    lib,
+    pkgs,
+    ...
+}:
 let
+    cfg = config.technet.desktop.displayWait;
+
     # Either session type counts, and the display has to answer rather than the variable merely be set.
     displayWait = pkgs.writeShellScript "display-wait" ''
         set -u
@@ -32,8 +39,18 @@ let
     '';
 in
 {
-    home-manager.users.beatlink = {
-        systemd.user = {
+    options.technet.desktop.displayWait = {
+        enable = lib.mkEnableOption "display.target user milestone that waits until DISPLAY or WAYLAND_DISPLAY answers";
+
+        user = lib.mkOption {
+            type = lib.types.str;
+            default = "beatlink";
+            description = "User whose systemd --user session defines display.target.";
+        };
+    };
+
+    config = lib.mkIf cfg.enable {
+        home-manager.users.${cfg.user}.systemd.user = {
             services.display-wait = {
                 Unit = {
                     Description = "Wait for the session display";

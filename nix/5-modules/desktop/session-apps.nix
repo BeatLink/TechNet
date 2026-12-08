@@ -91,22 +91,24 @@ in
         );
     };
 
-    config.home-manager.users.beatlink = {
-        systemd.user.services = lib.mapAttrs (name: app: {
-            Unit = {
-                Description = app.description;
-                PartOf = [ "graphical-session.target" ];
-                Requires = [ "display.target" ];
-                After = [ "display.target" ];
-            };
-            Service.ExecStart = lib.escapeShellArgs ([ app.command ] ++ app.args);
-            Install.WantedBy = [ "display.target" ];
-        }) cfg;
+    config = lib.mkIf (cfg != { }) {
+        home-manager.users.beatlink = {
+            systemd.user.services = lib.mapAttrs (name: app: {
+                Unit = {
+                    Description = app.description;
+                    PartOf = [ "graphical-session.target" ];
+                    Requires = [ "display.target" ];
+                    After = [ "display.target" ];
+                };
+                Service.ExecStart = lib.escapeShellArgs ([ app.command ] ++ app.args);
+                Install.WantedBy = [ "display.target" ];
+            }) cfg;
 
-        xdg.dataFile = lib.mapAttrs' (
-            name: app:
-            lib.nameValuePair "applications/${builtins.unsafeDiscardStringContext (baseNameOf app.desktopFile)}"
-                { source = desktopEntry name app; }
-        ) (lib.filterAttrs (_: app: app.desktopFile != null) cfg);
+            xdg.dataFile = lib.mapAttrs' (
+                name: app:
+                lib.nameValuePair "applications/${builtins.unsafeDiscardStringContext (baseNameOf app.desktopFile)}"
+                    { source = desktopEntry name app; }
+            ) (lib.filterAttrs (_: app: app.desktopFile != null) cfg);
+        };
     };
 }

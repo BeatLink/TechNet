@@ -1,15 +1,8 @@
-# Desktop Theme
+# Desktop Theme ######################################################################################################################################
 #
-# One option choosing the look of the Hyprland session, and the palette every module reads instead of
-# hard-coding colours. There is no such thing as "a Hyprland theme" to install — Hyprland has no theme
-# format — so a look is assembled: a GTK theme for the applications, and the same handful of colours
-# applied to the compositor chrome (borders, bar, lock screen, OSD, window bars) and to Context's
-# launcher. Switching looks is changing `technet.theme.look` and rebuilding; only user services restart,
-# so the session survives it.
+# One option choosing the look of the Hyprland session, and the palette every module reads instead of hard-coding colours.
+# Also configures Qt platform theming with Halon when enabled.
 #
-# Cinnamon is deliberately not driven from here. Its appearance is dconf settings exported from the
-# session, its look is Halon by choice, and a GTK theme set through home-manager does not override its
-# xsettings daemon anyway — so the option themes the Hyprland session and leaves Cinnamon alone.
 
 {
     config,
@@ -19,6 +12,8 @@
     ...
 }:
 let
+    cfg = config.technet.theme;
+
     # GTK3 consumers (waybar) reject 8-digit hex, so translucency there needs rgba() with decimal
     # channels. Every colour is therefore also published as an "r, g, b" triplet under palette.rgb.
     hexToDec = h: (builtins.fromTOML "v = 0x${h}").v;
@@ -80,12 +75,23 @@ let
     };
 in
 {
+    imports = [ inputs.halon.nixosModules.halon ];
+
     options.technet.theme = {
+        enable = lib.mkEnableOption "Halon Qt platform theming";
+
+        user = lib.mkOption {
+            type = lib.types.str;
+            default = "beatlink";
+            description = "User whose Home Manager Halon Qt theme is configured.";
+        };
+
         look = lib.mkOption {
             type = lib.types.enum (builtins.attrNames looks);
             default = "halon";
             description = "Which look the Hyprland session wears.";
         };
+
         palette = lib.mkOption {
             type = lib.types.attrs;
             readOnly = true;
@@ -93,33 +99,40 @@ in
         };
     };
 
-    config = {
-        technet.theme.palette =
-            let
-                chosen = looks.${config.technet.theme.look};
-                colours = lib.filterAttrs (
-                    _: v: builtins.isString v && builtins.match "[0-9a-f]{6}" v != null
-                ) chosen;
-            in
-            chosen // { rgb = lib.mapAttrs (_: rgbOf) colours; };
+    config = lib.mkMerge [
+        {
+            technet.theme.palette =
+                let
+                    chosen = looks.${cfg.look};
+                    colours = lib.filterAttrs (
+                        _: v: builtins.isString v && builtins.match "[0-9a-f]{6}" v != null
+                    ) chosen;
+                in
+                chosen // { rgb = lib.mapAttrs (_: rgbOf) colours; };
+        }
 
-        # Selecting the platform theme is this machine's call; what Halon looks like through it is Halon's
-        qt = {
-            enable = true;
-            platformTheme = "qt5ct";
-        };
+        (lib.mkIf cfg.enable {
+            # Selecting the platform theme is this machine's call; what Halon looks like through it is Halon's
+            qt = {
+                enable = true;
+                platformTheme = "qt5ct";
+            };
 
-        # The qt module exports the variable to the login session only, and systemd --user gets it
-        # second-hand from the session's import-environment, which a user unit starting a Qt app can
-        # beat. systemd --user reads environment.d itself before it starts anything, so a unit like
-        # keepassxc.service is themed whichever of the two wins.
-        environment.etc."environment.d/50-qt-platform-theme.conf".text = ''
-            QT_QPA_PLATFORMTHEME=${config.qt.platformTheme}
-        '';
-        home-manager.users.beatlink.themes.halon = {
-            qt = true;
-            qtScheme = "light";
-        };
-    };
+            # The qt module exports the variable to the login session only, and systemd --user gets it
+            # second-hand from the session's import-environment, which a user unit starting a Qt app can
+            # beat. systemd --user reads environment.d itself before it starts anything, so a unit like
+            # keepassxc.service is themed whichever of the two wins.
+            environment.etc."environment.d/50-qt-platform-theme.conf".text = ''
+                QT_QPA_PLATFORMTHEME=${config.qt.platformTheme}
+            '';
 
+            home-manager.users.${cfg.user} = {
+                imports = [ inputs.halon.homeManagerModules.halon ];
+                themes.halon = {
+                    qt = true;
+                    qtScheme = "light";
+                };
+            };
+        })
+    ];
 }

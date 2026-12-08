@@ -4,7 +4,7 @@
 {
     imports = [
         ./identity.nix
-        inputs.halon.nixosModules.halon
+        ./monitors.nix
         inputs.nixos-hardware.nixosModules.lenovo-ideapad-15ach6
         ../../3-laptop
     ];
@@ -57,7 +57,6 @@
         inputs.xdg-autostart.homeManagerModules.xdg-autostart
         inputs.gmusicbrowser.homeManagerModules.gmusicbrowser
         inputs.linux-sidebar.homeManagerModules.default
-        inputs.halon.homeManagerModules.halon
         inputs.nemo-trilium.homeManagerModules.default
     ];
 
@@ -112,7 +111,12 @@
             defaultPowerProfile = "power-saver";
         };
 
-        desktop.appSlices.enable = true;
+        desktop = {
+            appSlices.enable = true;
+            cinnamon.enable = true;
+        };
+
+        theme.enable = true;
 
         networking = {
             networkManager.enable = true;
