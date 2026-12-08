@@ -162,6 +162,10 @@
             url = "github:josegonzalez/atuin-web";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        glass = {
+            url = "github:BeatLink/glass-xe-nixos";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
         nixos-hardware = {
             url = "github:NixOS/nixos-hardware";
             inputs.nixpkgs.follows = "nixpkgs";

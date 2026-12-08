@@ -585,6 +585,26 @@
         "type": "github"
       }
     },
+    "glass": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796697445,
+        "narHash": "sha256-UQTsXondQ4+bIQ5R2rEKikKXV3Hs1KxrjyLVkG7Bj/E=",
+        "owner": "BeatLink",
+        "repo": "glass-xe-nixos",
+        "rev": "3bb8d416214ec39bd3549dfca743099ecd398837",
+        "type": "github"
+      },
+      "original": {
+        "owner": "BeatLink",
+        "repo": "glass-xe-nixos",
+        "type": "github"
+      }
+    },
     "gmusicbrowser": {
       "inputs": {
         "nixpkgs": [
@@ -1171,6 +1191,7 @@
         "comet": "comet",
         "context": "context",
         "disko": "disko",
+        "glass": "glass",
         "gmusicbrowser": "gmusicbrowser",
         "halon": "halon",
         "home-manager": "home-manager",
