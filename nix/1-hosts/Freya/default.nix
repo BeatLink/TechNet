@@ -109,6 +109,8 @@ in
     services.x-nix-agent.package = armv7lAgent inputs.x-nix "x-nix-agent";
     services.x-backups-agent.package = armv7lAgent inputs.x-backups "x-backups-agent";
     services.x-monitor-agent.package = armv7lAgent inputs.x-monitor "x-monitor-agent";
+    # No initrd: stage 1 lives in boot.img, so nothing can be appended to one
+    boot.initrd.secrets = lib.mkForce { };
     # nix-index-database ships no armv7l database
     programs.nix-index.enable = lib.mkForce false;
     # No impermanence here; without this the X-Backups agent's /persistent bind mount would shadow its cache with an empty tmpfs directory
