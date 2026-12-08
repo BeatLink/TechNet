@@ -74,14 +74,13 @@
 
         profiles = {
             standard.enable = true;
-            desktop.enable = true;
+            workstation.enable = true;
+            dev.enable = true;
+            gaming.enable = true;
         };
 
         security = {
-            sops = {
-                directory = "3-laptop";
-                secretServiceKey.enable = true;
-            };
+            sops.directory = "3-laptop";
             tang.server = {
                 enable = true;
                 sopsFile = "${config.technet.security.sops.path}/tang.yaml";
@@ -112,140 +111,22 @@
                 aarch64Emulation.enable = true;
                 wpeNodeCache.enable = true;
             };
-            memoryGuard.enable = true;
             defaultPowerProfile = "power-saver";
         };
 
-        desktop = {
-            appSlices.enable = true;
-            cinnamon.enable = true;
-            dconf.roots = [ ./valent-dconf ];
-        };
-
-        theme.enable = true;
-        mcp.enable = true;
-
-        networking = {
-            networkManager.enable = true;
-            wireguard.networkManager.enable = true;
-            bluetooth = {
-                enable = true;
-                pairing.enable = true;
-            };
-        };
-
-        media = {
-            audio = {
-                enable = true;
-                clientTools.enable = true;
-            };
-            codecs.enable = true;
-        };
+        desktop.dconf.roots = [ ./valent-dconf ];
 
         apps = {
-            firefox.enable = true;
-            valent.enable = true;
-            comms = {
-                discord.enable = true;
-                element.enable = true;
-                thunderbird.enable = true;
-                whatsapp.enable = true;
-            };
-            core = {
-                codex = {
-                    enable = true;
-                    localModels.enable = true;
-                };
-                keepassxc.enable = true;
-                trilium.enable = true;
-                xBudget.enable = true;
-                xFitness.enable = true;
-                xMediaTracker.enable = true;
-                xStream.enable = true;
-                xTasks.enable = true;
-            };
-            fun = {
-                calibreWeb.enable = true;
-                ckan.enable = true;
-                freetube.enable = true;
-                gmusicbrowser.enable = true;
-                heroic.enable = true;
-                itch.enable = true;
-                lmms.enable = true;
-                newsflash.enable = true;
-                nitrox.enable = true;
-                picard.enable = true;
-                playitslowly.enable = true;
-                quodlibet.enable = true;
-                steam.enable = true;
-                stremio.enable = true;
-                vlc.enable = true;
-                xMusic.enable = true;
-            };
-            programming = {
-                antigravity.enable = true;
-                battletimeAppbuilder.enable = true;
-                claudeChatManager.enable = true;
-                claudeDesktop.enable = true;
-                gh.enable = true;
-                nodejs.enable = true;
-                sqlitebrowser.enable = true;
-                vscodium = {
-                    enable = true;
-                    workstation.enable = true;
-                };
-            };
-            system = {
-                baobab.enable = true;
-                blueman.enable = true;
-                context.enable = true;
-                dconfEditor.enable = true;
-                missionCenter.enable = true;
-                nemo = {
-                    enable = true;
-                    trilium.enable = true;
-                };
-                tilix.enable = true;
-                variety.enable = true;
-                nixtool = {
-                    enable = true;
-                    hosts = [
-                        "Odin"
-                        "Heimdall"
-                        "Ragnarok"
-                        "Thor"
-                    ];
-                    values.TOWBOOT_REPO = "/Storage/Files/Projects/Coding/Pinephone/Tow-Boot";
-                };
-            };
-            technet = {
-                activitywatch.enable = true;
-                battletimeCompanion.enable = true;
-                rebindClevis.enable = true;
-                rotatePassphrase.enable = true;
-                syncthingDesktop.enable = true;
-            };
-            tools = {
-                adb.enable = true;
-                calculator.enable = true;
-                cheese.enable = true;
-                czkawka.enable = true;
-                drawio.enable = true;
-                fileroller.enable = true;
-                galleryDl.enable = true;
-                gitSigning.enable = true;
-                inkscape.enable = true;
-                libreoffice.enable = true;
-                linuxSidebar.enable = true;
-                packetTracer.enable = true;
-                pix.enable = true;
-                separator.enable = true;
-                universalAndroidDebloater.enable = true;
-                videoDownloader.enable = true;
-                virtManager.enable = true;
-                wmctrl.enable = true;
-                xed.enable = true;
-                xviewer.enable = true;
+            core.codex.localModels.enable = true;
+            system.nixtool = {
+                enable = true;
+                hosts = [
+                    "Odin"
+                    "Heimdall"
+                    "Ragnarok"
+                    "Thor"
+                ];
+                values.TOWBOOT_REPO = "/Storage/Files/Projects/Coding/Pinephone/Tow-Boot";
             };
         };
 
@@ -254,7 +135,6 @@
                 monitor = true;
                 sessionTarget = "display.target"; # Cinnamon hands the user manager its display only after graphical-session.target
             };
-            nginx.localNames = true;
             xNix.agent.enable = true;
             xMonitor.agent = {
                 enable = true;

@@ -26,13 +26,11 @@
 
         profiles = {
             standard.enable = true;
+            server.enable = true;
             desktop.enable = true;
         };
 
-        security = {
-            sops.directory = "1-backup-server";
-            clevis.enable = true;
-        };
+        security.sops.directory = "1-backup-server";
 
         # btrfs on LUKS is a leftover from the Rock64 this host first ran on; x86 would be as fast on ZFS, but switching means a reformat
         filesystems = {
@@ -77,13 +75,7 @@
             lidClosedServer.enable = true;
         };
 
-        networking = {
-            ethernet = {
-                enable = true;
-                initrdWaitOnline = true;
-            };
-            wireguard.networkd.enable = true;
-        };
+        networking.ethernet.initrdWaitOnline = true;
 
         services = {
             nginx.localNames = true;
@@ -96,12 +88,7 @@
                 enable = true;
                 root = "/Storage/Backups";
             };
-            xBackups.agent = {
-                enable = true;
-                url = "wss://backups.heimdall.technet/api/agent";
-            };
-            xMonitor.agent.enable = true;
-            xNix.agent.enable = true;
+            xBackups.agent.url = "wss://backups.heimdall.technet/api/agent";
         };
     };
 }

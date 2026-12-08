@@ -35,7 +35,7 @@
 
         profiles = {
             standard.enable = true;
-            desktop.enable = true;
+            mobile.enable = true;
         };
 
         security = {
@@ -45,9 +45,6 @@
                 tangConnectTimeout = 2;
             };
         };
-
-        boot.systemdBoot.enable = true;
-        hardware.smartd.enable = false; # The eMMC and SD card expose no SMART, and smartd exits rather than start with zero devices registered
 
         filesystems = {
             root.backend = "btrfs-luks"; # Its Cortex-A53 cores have aes/pmull that OpenZFS never reaches
@@ -59,37 +56,12 @@
             };
         };
 
-        networking = {
-            networkManager.enable = true;
-            wireguard.networkManager.enable = true;
-        };
+        phone.shell = "phosh";
 
-        media.codecs.enable = true;
-
-        phone = {
-            enable = true;
-            shell = "phosh";
-        };
-
-        apps.mobile = {
-            camera.enable = true;
-            phone.enable = true;
-            sms.enable = true;
-            xBudget.enable = true;
-            xFitness.enable = true;
-            xMediaTracker.enable = true;
-            xTasks.enable = true;
-        };
-
-        services = {
-            waypipe.client.enable = true;
-            activitywatch = {
-                monitor = true;
-                transport = "rsync"; # Thor is not a Syncthing peer
-                serverAddress = "heimdall.technet";
-            };
-            xNix.agent.enable = true;
-            xMonitor.agent.enable = true;
+        services.activitywatch = {
+            monitor = true;
+            transport = "rsync"; # Thor is not a Syncthing peer
+            serverAddress = "heimdall.technet";
         };
     };
 }

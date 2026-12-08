@@ -94,36 +94,9 @@ in
 
     technet = {
         platforms.architecture.armv7l.enable = true;
+        profiles.minimal.enable = true;
 
-        security = {
-            sops.directory = "7-freya";
-            firewall.enable = true;
-        };
-
-        system = {
-            nix = {
-                flakes.enable = true;
-                attic.substitute.enable = true;
-                garbageCollection.enable = true;
-            };
-            locale.enable = true;
-            dbus.enable = true;
-            packages.minimal.enable = true;
-        };
-
-        core = {
-            fileLimits.enable = true;
-            magicSysrq.enable = true;
-            rebootOnPanic.enable = true;
-        };
-
-        users = {
-            common.enable = true;
-            root.enable = true;
-            beatlink.enable = true;
-        };
-
-        apps.cliTools.enable = true;
+        security.sops.directory = "7-freya";
 
         networking = {
             wireguard.networkd.enable = true;
@@ -131,16 +104,12 @@ in
         };
 
         services = {
-            ssh.enable = true;
             xNix.agent.enable = true;
             xBackups.agent = {
                 enable = true;
                 url = "wss://backups.heimdall.technet/api/agent";
             };
-            xMonitor = {
-                agent.enable = true;
-                access.enable = true;
-            };
+            xMonitor.agent.enable = true;
         };
     };
 }
