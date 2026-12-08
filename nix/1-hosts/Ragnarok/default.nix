@@ -19,6 +19,7 @@
             architecture.x86_64.enable = true;
             boot.uefi.enable = true;
             cpu.intel.enable = true;
+            network.realtekEthernet.enable = true;
             storage.sata.enable = true;
         };
 

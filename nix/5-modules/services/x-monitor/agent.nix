@@ -23,6 +23,20 @@
 let
     cfg = config.technet.services.xMonitor;
 
+    armv7lAgent =
+        pkgs.runCommand "x-monitor-agent-armv7l"
+            {
+                nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
+                meta.mainProgram = "x-monitor-agent";
+            }
+            ''
+                mkdir -p $out/bin
+                cp -r ${inputs.x-monitor.packages.x86_64-linux.agent}/lib $out/lib
+                chmod -R u+w $out/lib
+                find $out/lib -name '*.node' -delete
+                makeWrapper ${inputs.wpe-node.packages.aarch64-linux.nodejs-armv7l}/bin/node $out/bin/x-monitor-agent --add-flags $out/lib/x-monitor-agent/src/agent/main.ts
+            '';
+
     # A borg poll carries its deadline inside the sudo, so sudo matches `timeout` rather than `borg` and the plain borg rule below never fires. One spec
     # per digit count, because a `*` in place of the seconds would span the space after them and let any command follow.
     borgDeadlineRules =
@@ -77,6 +91,7 @@ in
             services.x-monitor-agent = {
                 enable = true;
                 inherit (cfg.agent) url;
+                package = lib.mkIf pkgs.stdenv.hostPlatform.isArmv7 armv7lAgent;
                 id = lib.toLower config.networking.hostName;
                 keyFile = config.sops.secrets.x_monitor_agent_key.path;
 

@@ -34,6 +34,11 @@ in
     config = lib.mkIf cfg.enable {
         technet.desktop.dconf.roots = [ ./dconf ];
 
+        services.x-nix-agent.switchCommands = lib.mkIf config.technet.services.xNix.agent.enable {
+            healthCommands.shell = "systemctl is-active --quiet x-de.service || systemctl is-active --quiet phosh.service";
+            postSwitch.shell = "systemctl is-active -q x-de.service || systemctl is-active -q phosh.service || (systemctl restart x-de.service || systemctl restart phosh.service)";
+        };
+
         # X-DE #######################################################################################################################################
         services.x-de = {
             enable = true;
