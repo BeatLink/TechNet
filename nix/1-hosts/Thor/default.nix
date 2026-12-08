@@ -16,11 +16,12 @@
 
     technet.services.xNix.agent.enable = true;
     services.x-nix-agent.switchCommands = {
-        healthCommands.phosh = "systemctl is-active --quiet phosh.service";
-        postSwitch.phosh = "systemctl is-active -q phosh.service || systemctl restart phosh.service";
+        healthCommands.shell = "systemctl is-active --quiet x-de.service || systemctl is-active --quiet phosh.service";
+        postSwitch.shell = "systemctl is-active -q x-de.service || systemctl is-active -q phosh.service || (systemctl restart x-de.service || systemctl restart phosh.service)";
     };
     technet.services.xMonitor.agent.enable = true;
     technet.profiles.standard.enable = true;
+    technet.phone.shell = "phosh";
     technet.security.clevis = {
         enable = true;
         tangConnectTimeout = 2;

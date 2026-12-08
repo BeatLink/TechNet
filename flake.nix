@@ -81,6 +81,8 @@
             url = "github:x-tech-laboratories/X-Budget?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        # Its own WPE-Node pin, not followed, so X-DE's and WPE-Node's caches hold its closure
+        x-de.url = "github:x-tech-laboratories/X-DE";
         x-stream = {
             url = "github:x-tech-laboratories/X-Stream?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";

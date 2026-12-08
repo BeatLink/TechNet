@@ -10,42 +10,12 @@
     # Compositor #####################################################################################################################################
 
     services = {
-        desktopManager.phosh = {
-            enable = true;
-            user = "beatlink";
-            group = "beatlink";
-            # Written out by hand because the module's output options have no drm-panel-orientation, which is what starts phoc sideways
-            # when the firmware saw the keyboard case at power-on and marked the panel so.
-            phocConfig = ''
-                [core]
-                xwayland = false
-
-                [output:DSI-1]
-                mode = 720x1440
-                scale = 1.5
-                drm-panel-orientation = true
-
-                [output:HDMI-A-1]
-                mode = 1920x1080
-                scale = 1
-
-                [cursor]
-                theme = default
-            '';
-        };
-
         avahi.enable = false;
     };
 
     # Session ########################################################################################################################################
 
-    # Start the session only once home-manager has linked the user's units.
-    systemd.services.phosh.after = [ "systemd-user-sessions.service" ];
-
-    # Restart phosh in one step instead of stopping it for the whole switch.
-    systemd.services.phosh.stopIfChanged = false;
-
-    # tty1 belongs to phosh.
+    # tty1 belongs to the shell.
     systemd.targets.getty.wants = lib.mkForce [ ];
 
     # Backlight ######################################################################################################################################
@@ -92,7 +62,6 @@
     environment.systemPackages = with pkgs; [
         gnome-terminal
         pipes
-        phosh-mobile-settings
         hunspellDicts.en_US
     ];
 
