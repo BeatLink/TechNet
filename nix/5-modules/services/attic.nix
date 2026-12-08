@@ -66,6 +66,7 @@ in
 
     config = lib.mkIf cfg.enable (
         lib.mkMerge [
+            { technet.filesystems.storage.dependents = [ "atticd" ]; }
 
             # Server #################################################################################################################################
             {

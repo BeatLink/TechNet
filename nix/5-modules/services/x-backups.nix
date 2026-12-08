@@ -127,6 +127,12 @@ in
                 default = 7710;
                 description = "Port the server listens on.";
             };
+
+            domain = lib.mkOption {
+                type = lib.types.str;
+                default = "backups.${lib.toLower config.networking.hostName}.technet";
+                description = "HTTPS hostname for nginx.";
+            };
         };
 
         agent = {
@@ -159,6 +165,11 @@ in
 
         # Server #####################################################################################################################################
         (lib.mkIf cfg.server.enable {
+            technet.filesystems.storage.dependents = [ "x-backups" ];
+
+            technet.services.nginx.vhosts.x-backups = lib.mkIf config.technet.services.nginx.enable {
+                inherit (cfg.server) domain port;
+            };
             # The login's password hash is its own, in the host's x-backups.yaml, written by X-Backups' `npm run hash-password`.
             sops.secrets.x_backups_password_hash.sopsFile = "${config.technet.security.sops.path}/x-backups.yaml";
 

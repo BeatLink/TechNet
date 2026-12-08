@@ -33,6 +33,7 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [ "vlc-audio" ];
         sops.secrets.vlc_env.sopsFile = "${config.technet.security.sops.path}/vlc.yaml";
 
         systemd.services.vlc-audio = {

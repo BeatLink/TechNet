@@ -36,6 +36,7 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [ "frigate" ];
         users.users.frigate.uid = 995;
         users.groups.frigate.gid = 995;
 

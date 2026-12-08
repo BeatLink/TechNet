@@ -67,6 +67,12 @@ in
             description = "Loopback port of the Pi-hole web interface.";
         };
 
+        domain = lib.mkOption {
+            type = lib.types.str;
+            default = "pi-hole.${lib.toLower config.networking.hostName}.technet";
+            description = "HTTPS hostname for nginx.";
+        };
+
         extraHosts = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default = [ ];
@@ -81,6 +87,16 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [
+            "pihole-ftl"
+            "pihole-ftl-setup"
+            "pihole-gravity"
+        ];
+
+        technet.services.nginx.vhosts.pi-hole = lib.mkIf config.technet.services.nginx.enable {
+            inherit (cfg) domain;
+            port = cfg.webPort;
+        };
         users.users.pihole.uid = 989;
         users.groups.pihole.gid = 988;
         technet.networking.ddns.enable = true;

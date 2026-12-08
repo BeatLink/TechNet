@@ -30,6 +30,7 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [ "home-assistant" ];
         services.home-assistant = {
             enable = true;
 

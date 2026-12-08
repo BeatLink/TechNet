@@ -135,6 +135,10 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [
+            "x-monitor"
+            "x-monitor-import-vigil-db"
+        ];
         users.users."x-monitor".uid = 977;
         users.groups."x-monitor".gid = 970;
 

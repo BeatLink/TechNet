@@ -123,9 +123,20 @@ in
             default = 6052;
             description = "Port the dashboard listens on.";
         };
+
+        domain = lib.mkOption {
+            type = lib.types.str;
+            default = "esphome.${lib.toLower config.networking.hostName}.technet";
+            description = "HTTPS hostname for nginx.";
+        };
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [ "esphome" ];
+
+        technet.services.nginx.vhosts.esphome = lib.mkIf config.technet.services.nginx.enable {
+            inherit (cfg) domain port;
+        };
         users.users.esphome.uid = 997;
         users.groups.esphome.gid = 997;
         # Enable the service -------------------------------------------------------------------------------------------------------------------------

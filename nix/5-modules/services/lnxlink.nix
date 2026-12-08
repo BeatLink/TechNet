@@ -106,6 +106,9 @@ in
 
     config = lib.mkIf cfg.enable (
         lib.mkMerge [
+            (lib.mkIf (cfg.mode == "system") {
+                technet.filesystems.storage.dependents = [ "lnxlink" ];
+            })
 
             # Credentials ############################################################################################################################
             {

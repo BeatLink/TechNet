@@ -33,6 +33,10 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [
+            "unbound"
+            "unbound-root-hints"
+        ];
         users.users.unbound.uid = 982;
         users.groups.unbound.gid = 979;
 

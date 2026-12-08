@@ -34,6 +34,14 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [
+            "calibre-web-nextgen"
+            "calibre-web-nextgen-auto-zipper"
+            "calibre-web-nextgen-checksums"
+            "calibre-web-nextgen-ingest"
+            "calibre-web-nextgen-metadata"
+            "calibre-web-nextgen-preview-cache"
+        ];
         users.users."calibre-web".uid = 981;
         users.groups."calibre-web".gid = 977;
         users.groups.ebooks.gid = 972;

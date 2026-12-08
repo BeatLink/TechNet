@@ -35,6 +35,7 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        technet.filesystems.storage.dependents = [ "traccar" ];
         # Read by whichever X-Monitor transport runs the `cat` -- the agent today, x-monitor-access as fallback
         sops.secrets.traccar_x_monitor_password = {
             sopsFile = "${config.technet.security.sops.path}/traccar.yaml";
