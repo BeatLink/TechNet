@@ -79,9 +79,9 @@ in
         boot-led-failed = failed;
 
         boot-led-off = phase releaseOwn // {
-            description = "Turn the indicator LEDs off once phosh is up";
+            description = "Turn the indicator LEDs off once the shell is up";
             wantedBy = [ "graphical.target" ];
-            after = [ "phosh.service" ];
+            after = [ "phosh.service" "x-de.service" ];
         };
     };
 }

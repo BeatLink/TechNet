@@ -77,6 +77,7 @@
             nix = {
                 aarch64Emulation.enable = true; # The nightly builds compile Thor's closure here, since the phone does not build its own
                 wpeNodeCache.enable = true;
+                xDeCache.enable = true;
             };
             serialConsole.enable = true;
         };
