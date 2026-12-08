@@ -2,7 +2,7 @@
 #
 # Odin's file manager. Nemo is Cinnamon's, built for a mouse and a wide window,
 # and this is a machine that has both. Thor reaches one too, but the copy it
-# shows is Heimdall's over waypipe (2-server/4-apps/phone-apps.nix), because GTK4
+# shows is Heimdall's over waypipe (5-modules/apps/phone-apps.nix), because GTK4
 # rendered in software on a Mali-400 and GTK3 was not worth the card either.
 #
 # Still under 3-laptop rather than 0-common, because the hosts share only the

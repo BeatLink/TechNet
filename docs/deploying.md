@@ -1,6 +1,6 @@
 # Deploying
 
-Every host is deployed by [X-Nix](../nix/2-server/3-services/monitoring/x-nix.nix) on Heimdall, never by hand:
+Every host is deployed by [X-Nix](../nix/5-modules/services/x-nix.nix) on Heimdall, never by hand:
 no `nixos-rebuild`, `nixtool` or `switch-to-configuration` from a shell.
 
 ## How a change reaches the hosts
