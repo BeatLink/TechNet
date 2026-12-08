@@ -2,7 +2,7 @@
 # rock64-pinephone-fixes branch. Not part of the NixOS closure; the image is
 # installed out-of-band per docs/thor.md:
 #
-#   nix-build nix/5-phone/firmware.nix -A pine64-pinephoneA64
+#   nix-build nix/1-hosts/Thor/firmware.nix -A pine64-pinephoneA64
 import /Storage/Files/Projects/Coding/Pinephone/Tow-Boot {
     configuration = { lib, ... }: {
         Tow-Boot.config = [

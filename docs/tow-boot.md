@@ -105,10 +105,10 @@ nix-build -A pine64-pinephoneA64      # or -A pine64-rock64
 Thor's firmware takes personal overrides on top — currently a 5-second boot
 delay, which `phone-ux` otherwise forces to zero for the blind UX. Build that
 one from this repo, through
-[`nix/5-phone/firmware.nix`](../nix/5-phone/firmware.nix):
+[`nix/1-hosts/Thor/firmware.nix`](../nix/1-hosts/Thor/firmware.nix):
 
 ```sh
-nix-build nix/5-phone/firmware.nix -A pine64-pinephoneA64
+nix-build nix/1-hosts/Thor/firmware.nix -A pine64-pinephoneA64
 ```
 
 The Rock64's sets its own preboot, through
