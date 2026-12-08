@@ -4,56 +4,40 @@
 {
     imports = [
         ./identity.nix
-        inputs.halon.nixosModules.halon
+        ./monitors.nix
         inputs.nixos-hardware.nixosModules.lenovo-ideapad-15ach6
         ../../3-laptop
     ];
 
-    networking.hostName = "Odin";
+    networking = {
+        hostName = "Odin";
+        hostId = "ee42298c"; # ZFS records pool ownership by host ID; the pools refuse to import if it changes
+        networkmanager.ensureProfiles.profiles = {
+            "TechNet Wi-Fi".ipv4 = {
+                method = "manual";
+                addresses = "${config.technet.host.addresses.lan}/24";
+                gateway = "192.168.0.1"; # Static addressing runs no DHCP, so without this nothing gives the main table a default route.
+            };
+            "TechNet WireGuard (Split Tunnel)".ipv4.addresses = "${config.technet.host.addresses.wireguard}/24";
+            "TechNet WireGuard (Full Tunnel)".ipv4.addresses = "${config.technet.host.addresses.wireguard}/24";
+        };
+    };
     system.stateVersion = "24.05"; # Don't change unless reinstalled
 
-    # Aarch64 builds are emulated here rather than sent to an ARM board: the Rock64 measured 1053s against Odin's 691s for the same package --
-    # three A53 cores and 2GB of RAM lose to twelve Zen 3 threads even at a 10-20x emulation penalty.
-    technet.system.nix.aarch64Emulation.enable = true;
-    nix.distributedBuilds = false;
+    disko.devices.disk.root-drive.device =
+        "/dev/disk/by-id/nvme-WDC_PC_SN530_SDBPMPZ-256G-1101_22215C456623";
 
-    technet.platforms = {
-        architecture.x86_64.enable = true;
-        boot.uefi.enable = true;
-        cpu.amd.enable = true;
-        storage.nvme.enable = true;
-    };
-    technet.profiles.standard.enable = true;
-    technet.services.nginx.localNames = true;
-    technet.filesystems = {
-        root.backend = "zfs";
-        data.backend = "zfs";
-    };
-    technet.profiles.desktop.enable = true;
-    technet.desktop.appSlices.enable = true;
-    technet.networking.networkManager.enable = true;
-    technet.networking.wireguard.networkManager.enable = true;
-    technet.networking.bluetooth = {
-        enable = true;
-        pairing.enable = true;
-    };
-    technet.media.codecs.enable = true;
+    programs.fuse.userAllowOther = true;
 
-    technet.services.xBackups.source.enable = true;
-    technet.apps.firefox.enable = true;
-    technet.apps.valent.enable = true;
-    technet.system.nix.wpeNodeCache.enable = true;
-    technet.apps.system.nixtool = {
-        enable = true;
-        hosts = [
-            "Odin"
-            "Heimdall"
-            "Ragnarok"
-            "Thor"
-        ];
-        values.TOWBOOT_REPO = "/Storage/Files/Projects/Coding/Pinephone/Tow-Boot";
+    nix = {
+        distributedBuilds = false;
+        # Three jobs of four threads fill the twelve threads once, rather than twelve jobs each spawning a compiler per thread.
+        settings = {
+            max-jobs = 3;
+            cores = 4;
+        };
     };
-    technet.services.xNix.agent.enable = true;
+
     # Deploys from GitHub by itself once Heimdall has been gone half a day; only the laptop can evaluate the flake in reasonable time.
     services.x-nix-agent.pull = {
         enable = true;
@@ -68,46 +52,153 @@
         rebuildArgs = [ "--no-write-lock-file" ];
         allowedSignersFile = ../../6-lib/allowed-signers;
     };
-    technet.services.xMonitor.agent = {
-        enable = true;
-        desktop.enable = true;
-    };
-    technet.services.xBackups.agent = {
-        enable = true;
-        url = "wss://backups.heimdall.technet/api/agent";
-    };
-    technet.services.lnxlink = {
-        enable = true;
-        mode = "user";
-        mqtt = {
-            server = "mqtt.heimdall.technet";
-            port = 8883;
-            tls = true;
-        };
-        updateInterval = 5;
-        exclude = [
-            "brightness" # Its DDC/CI poll over the AMD i2c buses blanks the LG HDMI monitor on every update_interval
-            "gpu"
-            "speech_recognition"
-            "webcam"
-        ];
-    };
-
-    networking.networkmanager.ensureProfiles.profiles = {
-        "TechNet Wi-Fi".ipv4 = {
-            method = "manual";
-            addresses = "${config.technet.host.addresses.lan}/24";
-            gateway = "192.168.0.1"; # Static addressing runs no DHCP, so without this nothing gives the main table a default route.
-        };
-        "TechNet WireGuard (Split Tunnel)".ipv4.addresses = "${config.technet.host.addresses.wireguard}/24";
-        "TechNet WireGuard (Full Tunnel)".ipv4.addresses = "${config.technet.host.addresses.wireguard}/24";
-    };
 
     home-manager.sharedModules = [
         inputs.xdg-autostart.homeManagerModules.xdg-autostart
         inputs.gmusicbrowser.homeManagerModules.gmusicbrowser
         inputs.linux-sidebar.homeManagerModules.default
-        inputs.halon.homeManagerModules.halon
         inputs.nemo-trilium.homeManagerModules.default
     ];
+
+    technet = {
+        platforms = {
+            architecture.x86_64.enable = true;
+            boot.uefi.enable = true;
+            cpu.amd.enable = true;
+            gpu.nvidia.enable = true;
+            devices.ideapad15ach6.enable = true;
+            storage.nvme.enable = true;
+        };
+
+        profiles = {
+            standard.enable = true;
+            desktop.enable = true;
+        };
+
+        security = {
+            sops.secretServiceKey.enable = true;
+            tang.server = {
+                enable = true;
+                sopsFile = "${config.technet.security.sops.path}/tang.yaml";
+            };
+        };
+
+        filesystems = {
+            root.backend = "zfs";
+            data.backend = "zfs";
+            # Uncapped the ARC grows to most of RAM, and reclaiming it under a game's sudden allocations stalls the frame loop.
+            # Raising dnode limit to half the cap avoids arc_prune spinning on metadata eviction without growing the ARC cap.
+            zfs = {
+                arcMax = 2147483648;
+                arcDnodeLimit = 1073741824;
+            };
+            storage.extraPlaces = [
+                "Backups"
+                "ISOs"
+                "Projects"
+                "VMs"
+            ];
+        };
+
+        system = {
+            # Aarch64 builds are emulated here rather than sent to an ARM board: the Rock64 measured 1053s against Odin's 691s for the same package --
+            # three A53 cores and 2GB of RAM lose to twelve Zen 3 threads even at a 10-20x emulation penalty.
+            nix = {
+                aarch64Emulation.enable = true;
+                wpeNodeCache.enable = true;
+            };
+            memoryGuard.enable = true;
+            defaultPowerProfile = "power-saver";
+        };
+
+        desktop = {
+            appSlices.enable = true;
+            cinnamon.enable = true;
+        };
+
+        theme.enable = true;
+
+        networking = {
+            networkManager.enable = true;
+            wireguard.networkManager.enable = true;
+            bluetooth = {
+                enable = true;
+                pairing.enable = true;
+            };
+        };
+
+        media = {
+            audio = {
+                enable = true;
+                clientTools.enable = true;
+            };
+            codecs.enable = true;
+        };
+
+        apps = {
+            firefox.enable = true;
+            valent.enable = true;
+            comms = {
+                discord.enable = true;
+                element.enable = true;
+                thunderbird.enable = true;
+                whatsapp.enable = true;
+            };
+            core = {
+                codex = {
+                    enable = true;
+                    localModels.enable = true;
+                };
+                keepassxc.enable = true;
+                trilium.enable = true;
+                xBudget.enable = true;
+                xFitness.enable = true;
+                xMediaTracker.enable = true;
+                xStream.enable = true;
+                xTasks.enable = true;
+            };
+            system.nixtool = {
+                enable = true;
+                hosts = [
+                    "Odin"
+                    "Heimdall"
+                    "Ragnarok"
+                    "Thor"
+                ];
+                values.TOWBOOT_REPO = "/Storage/Files/Projects/Coding/Pinephone/Tow-Boot";
+            };
+        };
+
+        services = {
+            nginx.localNames = true;
+            xNix.agent.enable = true;
+            xMonitor.agent = {
+                enable = true;
+                desktop.enable = true;
+            };
+            xBackups = {
+                source.enable = true;
+                agent = {
+                    enable = true;
+                    url = "wss://backups.heimdall.technet/api/agent";
+                };
+            };
+            lnxlink = {
+                enable = true;
+                mode = "user";
+                mqtt = {
+                    server = "mqtt.heimdall.technet";
+                    port = 8883;
+                    tls = true;
+                };
+                updateInterval = 5;
+                exclude = [
+                    "brightness" # Its DDC/CI poll over the AMD i2c buses blanks the LG HDMI monitor on every update_interval
+                    "gpu"
+                    "speech_recognition"
+                    "webcam"
+                ];
+            };
+        };
+    };
 }

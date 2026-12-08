@@ -25,6 +25,12 @@ in
             default = null;
             description = "User who owns the XDG directories under /Storage/Files and whose Home Manager XDG directories point there.";
         };
+
+        extraPlaces = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
+            default = [ ];
+            description = "Additional directories under /Storage/Files owned by xdgUser and bookmarked in Nemo.";
+        };
     };
 
     config = lib.mkIf cfg.enable (
@@ -73,6 +79,23 @@ in
                     enable = true;
                 }
                 // lib.mapAttrs (_: dir: "/Storage/Files/${dir}") xdgDirs;
+            })
+
+            (lib.mkIf (cfg.xdgUser != null && cfg.extraPlaces != [ ]) {
+                systemd.tmpfiles.settings."Storage-Extra" = lib.listToAttrs (
+                    map (place: {
+                        name = "/Storage/Files/${place}";
+                        value.d = {
+                            user = cfg.xdgUser;
+                            group = config.users.users.${cfg.xdgUser}.group;
+                            mode = "0755";
+                        };
+                    }) cfg.extraPlaces
+                );
+
+                technet.apps.nemo.bookmarks = lib.mkAfter (
+                    lib.concatMapStringsSep "\n" (place: "file:///Storage/Files/${place} ${place}") cfg.extraPlaces
+                );
             })
         ]
     );

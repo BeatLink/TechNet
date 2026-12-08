@@ -340,7 +340,7 @@ systemd-run --user --unit=deploy-inhibit systemd-inhibit --what=idle:sleep --mod
 
 `ssh thor` failing with "No route to host" means Thor is asleep. X-Nix sends a
 Wake-on-WLAN magic packet before every job on it (`wake_on_lan` in
-[`x-nix.nix`](../nix/2-server/3-services/monitoring/x-nix.nix)); by hand, send
+[`x-nix.nix`](../nix/5-modules/services/x-nix.nix)); by hand, send
 one to its Wi-Fi MAC with `nix run nixpkgs#wakeonlan`. If the LAN path still
 fails, check Thor's handshake on Heimdall with `wg show` and use its WireGuard
 address.

@@ -28,7 +28,7 @@
 # substituter anyone can point at. Heimdall unpacks it once and re-serves it from
 # Attic, which is where every host including Odin substitutes the kernel from
 # while building Thor's closure. See
-# nix/2-server/3-services/technet/pinephone-kernel-mirror.nix.
+# nix/5-modules/services/attic.nix.
 #
 { pkgs, inputs, ... }:
 {
