@@ -293,10 +293,10 @@ in
                 deployments.ragnarok = remote "Ragnarok" [ "backup" ];
                 deployments.thor = remote "Thor" [ "arm" ] // {
                     interval = "30m"; # The phone wakes on battery only every half hour
-                    host_post_switch = [ "phosh" ]; # A switch that touches phosh stops it and leaves the screen dark
+                    host_post_switch = [ "shell" ]; # A switch that touches the shell stops it and leaves the screen dark
                     host_health_commands = [
                         "sshd"
-                        "phosh"
+                        "shell"
                     ];
                 };
                 fleet = {
