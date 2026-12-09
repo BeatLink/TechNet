@@ -1035,6 +1035,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_10": {
+      "locked": {
+        "lastModified": 1796431218,
+        "narHash": "sha256-nIh1le/huM9rqkC69rqSsnJnAj7zz/p2dMZjNruy3t0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "8406a1d9dff38ff2786f24009b623a28cbcc8313",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1796087880,
@@ -1775,10 +1791,32 @@
     "wpe-node_6": {
       "inputs": {
         "flake-utils": [
-          "x-tasks",
+          "x-music",
           "flake-utils"
         ],
         "nixpkgs": "nixpkgs_9"
+      },
+      "locked": {
+        "lastModified": 1796784367,
+        "narHash": "sha256-SqFhPeh+B2sx/k7BwQkDvdgNirt1xW6yn7Uj901tEi8=",
+        "owner": "WPE-Node",
+        "repo": "wpe-node",
+        "rev": "4328349316911d14f4bbeb627674b2dc97d4be87",
+        "type": "github"
+      },
+      "original": {
+        "owner": "WPE-Node",
+        "repo": "wpe-node",
+        "type": "github"
+      }
+    },
+    "wpe-node_7": {
+      "inputs": {
+        "flake-utils": [
+          "x-tasks",
+          "flake-utils"
+        ],
+        "nixpkgs": "nixpkgs_10"
       },
       "locked": {
         "lastModified": 1796570186,
@@ -1901,11 +1939,11 @@
     },
     "x-app_7": {
       "locked": {
-        "lastModified": 1796113047,
-        "narHash": "sha256-tbjRXIsAKCmhHpmkmPus4hMMprgIhgBwmTGMRyZkvk0=",
+        "lastModified": 1796784346,
+        "narHash": "sha256-n0ihVG8Wi/CHy5Jtvpmul0dSzK5sPV2/9JvCP3yWVXw=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "4b931a241b5e51fe1da2650128b84a7a543a9671",
+        "rev": "38a62c135bfc915a4302634f87c344af27ff0776",
         "type": "github"
       },
       "original": {
@@ -2091,15 +2129,16 @@
         "nixpkgs": [
           "nixpkgs"
         ],
+        "wpe-node": "wpe-node_6",
         "x-app": "x-app_7"
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1796361051,
-        "narHash": "sha256-0Atrv/TOVfXNylDuQLMkNJLYI6SMCo5iHT4Zs5hjiNU=",
+        "lastModified": 1796785034,
+        "narHash": "sha256-PoXN4z/IWQwjGCg+/mAyJrU5RGzDgWXyyQJ0eFrUBQQ=",
         "owner": "x-tech-laboratories",
         "repo": "X-Music",
-        "rev": "4dd9ebf32606e0796d91eb12d48b1d36033e6a02",
+        "rev": "c2bfe2668b79fbf6c2f7adbc892719fb750c1863",
         "type": "github"
       },
       "original": {
@@ -2178,7 +2217,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "wpe-node": "wpe-node_6",
+        "wpe-node": "wpe-node_7",
         "x-app": "x-app_10"
       },
       "locked": {
