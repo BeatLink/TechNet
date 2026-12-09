@@ -95,6 +95,7 @@
         desktop.dconf.roots = [ ./valent-dconf ];
 
         apps = {
+            comms.xChat.enable = true;
             core.codex.localModels.enable = true;
             system.nixtool = {
                 enable = true;

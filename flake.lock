@@ -356,11 +356,11 @@
         "systems": "systems_12"
       },
       "locked": {
-        "lastModified": 1791914995,
-        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
         "type": "github"
       },
       "original": {
@@ -374,11 +374,11 @@
         "systems": "systems_13"
       },
       "locked": {
-        "lastModified": 1794427683,
-        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "cd489559845d81f673a12885576016c65cbe9363",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
         "type": "github"
       },
       "original": {
@@ -392,11 +392,11 @@
         "systems": "systems_14"
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
         "type": "github"
       },
       "original": {
@@ -410,11 +410,11 @@
         "systems": "systems_15"
       },
       "locked": {
-        "lastModified": 1794427683,
-        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "cd489559845d81f673a12885576016c65cbe9363",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
         "type": "github"
       },
       "original": {
@@ -446,6 +446,24 @@
         "systems": "systems_17"
       },
       "locked": {
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_17": {
+      "inputs": {
+        "systems": "systems_18"
+      },
+      "locked": {
         "lastModified": 1791914995,
         "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
         "owner": "numtide",
@@ -459,9 +477,9 @@
         "type": "github"
       }
     },
-    "flake-utils_17": {
+    "flake-utils_18": {
       "inputs": {
-        "systems": "systems_18"
+        "systems": "systems_19"
       },
       "locked": {
         "lastModified": 1791914995,
@@ -1318,6 +1336,7 @@
         "wpe-node": "wpe-node",
         "x-backups": "x-backups",
         "x-budget": "x-budget",
+        "x-chat": "x-chat",
         "x-de": "x-de",
         "x-fitness": "x-fitness",
         "x-media-tracker": "x-media-tracker",
@@ -1418,11 +1437,11 @@
     },
     "systems_12": {
       "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
         "owner": "nix-systems",
         "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
         "type": "github"
       },
       "original": {
@@ -1433,21 +1452,6 @@
     },
     "systems_13": {
       "locked": {
-        "lastModified": 1791244623,
-        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_14": {
-      "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
         "owner": "nix-systems",
@@ -1461,13 +1465,28 @@
         "type": "github"
       }
     },
-    "systems_15": {
+    "systems_14": {
       "locked": {
         "lastModified": 1791244623,
         "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
         "owner": "nix-systems",
         "repo": "default",
         "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_15": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
         "type": "github"
       },
       "original": {
@@ -1493,6 +1512,21 @@
     },
     "systems_17": {
       "locked": {
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_18": {
+      "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
         "owner": "nix-systems",
@@ -1506,7 +1540,7 @@
         "type": "github"
       }
     },
-    "systems_18": {
+    "systems_19": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
@@ -1765,7 +1799,7 @@
     },
     "wpe-node_4": {
       "inputs": {
-        "flake-utils": "flake-utils_10",
+        "flake-utils": "flake-utils_11",
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
@@ -1887,6 +1921,21 @@
     },
     "x-app_10": {
       "locked": {
+        "lastModified": 1795902993,
+        "narHash": "sha256-wC8RfCAyEam/78yQarpo1SCXoEDKfrHvaG7/cn/ZYuY=",
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "rev": "223f16085a2379804be5fd8d6a32336767466a31",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "type": "github"
+      }
+    },
+    "x-app_11": {
+      "locked": {
         "lastModified": 1796570193,
         "narHash": "sha256-RUKof8WOaOer4ktAsTj2Fcb0A+IgEpouynRs+8uePpU=",
         "owner": "x-tech-laboratories",
@@ -1932,11 +1981,11 @@
     },
     "x-app_4": {
       "locked": {
-        "lastModified": 1796570193,
-        "narHash": "sha256-RUKof8WOaOer4ktAsTj2Fcb0A+IgEpouynRs+8uePpU=",
+        "lastModified": 1796785002,
+        "narHash": "sha256-G3u1ilJs66hgxtblb625OmToFxiDZPOAIhPk0JoPsOU=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "61c405baf8bae69cc014a9157507a7794675235e",
+        "rev": "bc7f59e3ac6dd2b0cef4a04903a43bd8b44b2b49",
         "type": "github"
       },
       "original": {
@@ -1962,6 +2011,21 @@
     },
     "x-app_6": {
       "locked": {
+        "lastModified": 1796570193,
+        "narHash": "sha256-RUKof8WOaOer4ktAsTj2Fcb0A+IgEpouynRs+8uePpU=",
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "rev": "61c405baf8bae69cc014a9157507a7794675235e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-tech-laboratories",
+        "repo": "X-App",
+        "type": "github"
+      }
+    },
+    "x-app_7": {
+      "locked": {
         "lastModified": 1795932196,
         "narHash": "sha256-Xl2IRNBUS99bug5SmTzib60N919WRDqAW+r4YdRmQUQ=",
         "owner": "x-tech-laboratories",
@@ -1975,7 +2039,7 @@
         "type": "github"
       }
     },
-    "x-app_7": {
+    "x-app_8": {
       "locked": {
         "lastModified": 1796784346,
         "narHash": "sha256-n0ihVG8Wi/CHy5Jtvpmul0dSzK5sPV2/9JvCP3yWVXw=",
@@ -1990,28 +2054,13 @@
         "type": "github"
       }
     },
-    "x-app_8": {
+    "x-app_9": {
       "locked": {
         "lastModified": 1795959003,
         "narHash": "sha256-SVfuUPXeCwpB7bfp0a3qtgZ//M6HPPG+EJZqvpHLtUs=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
         "rev": "7dd25e0acd289a878b41b601223151cdd3cc45dd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "x-tech-laboratories",
-        "repo": "X-App",
-        "type": "github"
-      }
-    },
-    "x-app_9": {
-      "locked": {
-        "lastModified": 1795902993,
-        "narHash": "sha256-wC8RfCAyEam/78yQarpo1SCXoEDKfrHvaG7/cn/ZYuY=",
-        "owner": "x-tech-laboratories",
-        "repo": "X-App",
-        "rev": "223f16085a2379804be5fd8d6a32336767466a31",
         "type": "github"
       },
       "original": {
@@ -2070,6 +2119,30 @@
         "type": "github"
       }
     },
+    "x-chat": {
+      "inputs": {
+        "flake-utils": "flake-utils_10",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "x-app": "x-app_4"
+      },
+      "locked": {
+        "dir": "nix",
+        "lastModified": 1796801702,
+        "narHash": "sha256-yc8fGyWw7svwNETGj1JXmSzw7DV9l1OQbIuJHtFAXk0=",
+        "owner": "x-tech-laboratories",
+        "repo": "X-Chat",
+        "rev": "049b574d7db5b930816faaadf8d9ea1d3589b2b7",
+        "type": "github"
+      },
+      "original": {
+        "dir": "nix",
+        "owner": "x-tech-laboratories",
+        "repo": "X-Chat",
+        "type": "github"
+      }
+    },
     "x-de": {
       "inputs": {
         "wpe-node": "wpe-node_4"
@@ -2090,12 +2163,12 @@
     },
     "x-fitness": {
       "inputs": {
-        "flake-utils": "flake-utils_11",
+        "flake-utils": "flake-utils_12",
         "nixpkgs": [
           "nixpkgs"
         ],
         "wpe-node": "wpe-node_5",
-        "x-app": "x-app_4"
+        "x-app": "x-app_5"
       },
       "locked": {
         "dir": "nix",
@@ -2115,12 +2188,12 @@
     },
     "x-media-tracker": {
       "inputs": {
-        "flake-utils": "flake-utils_12",
+        "flake-utils": "flake-utils_13",
         "nixpkgs": [
           "nixpkgs"
         ],
         "wpe-node": "wpe-node_6",
-        "x-app": "x-app_5"
+        "x-app": "x-app_6"
       },
       "locked": {
         "dir": "nix",
@@ -2140,11 +2213,11 @@
     },
     "x-monitor": {
       "inputs": {
-        "flake-utils": "flake-utils_13",
+        "flake-utils": "flake-utils_14",
         "nixpkgs": [
           "nixpkgs"
         ],
-        "x-app": "x-app_6"
+        "x-app": "x-app_7"
       },
       "locked": {
         "dir": "nix",
@@ -2164,12 +2237,12 @@
     },
     "x-music": {
       "inputs": {
-        "flake-utils": "flake-utils_14",
+        "flake-utils": "flake-utils_15",
         "nixpkgs": [
           "nixpkgs"
         ],
         "wpe-node": "wpe-node_7",
-        "x-app": "x-app_7"
+        "x-app": "x-app_8"
       },
       "locked": {
         "dir": "nix",
@@ -2189,11 +2262,11 @@
     },
     "x-nix": {
       "inputs": {
-        "flake-utils": "flake-utils_15",
+        "flake-utils": "flake-utils_16",
         "nixpkgs": [
           "nixpkgs"
         ],
-        "x-app": "x-app_8"
+        "x-app": "x-app_9"
       },
       "locked": {
         "dir": "nix",
@@ -2228,11 +2301,11 @@
     },
     "x-stream": {
       "inputs": {
-        "flake-utils": "flake-utils_16",
+        "flake-utils": "flake-utils_17",
         "nixpkgs": [
           "nixpkgs"
         ],
-        "x-app": "x-app_9"
+        "x-app": "x-app_10"
       },
       "locked": {
         "dir": "nix",
@@ -2252,12 +2325,12 @@
     },
     "x-tasks": {
       "inputs": {
-        "flake-utils": "flake-utils_17",
+        "flake-utils": "flake-utils_18",
         "nixpkgs": [
           "nixpkgs"
         ],
         "wpe-node": "wpe-node_8",
-        "x-app": "x-app_10"
+        "x-app": "x-app_11"
       },
       "locked": {
         "dir": "nix",
