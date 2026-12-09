@@ -34,7 +34,7 @@ in
     };
 
     config = lib.mkIf cfg.enable {
-        # nixpkgs marks flask-wtf 1.3.0 broken until wtforms reaches 3.3.0; drop this once it does
+        # nixpkgs marks flask-wtf 1.3.0 broken until wtforms reaches 3.3.0; drop this and python313 below once it does
         nixpkgs.overlays = [
             (_: prev: {
                 pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
@@ -81,7 +81,7 @@ in
             enable = true;
             # nixpkgs' own calibre, which cache.nixos.org serves; any override of it is rebuilt here from source with its timing-sensitive tests
             package = inputs.calibre-web-nextgen.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
-                inherit (pkgs) calibre;
+                inherit (pkgs) calibre python313;
             };
             inherit (cfg) port;
             listenAddress = "127.0.0.1"; # Only nginx reaches it; exposed directly over WireGuard it holds half-open requests forever
