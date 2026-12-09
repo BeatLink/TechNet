@@ -2334,11 +2334,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1796846855,
-        "narHash": "sha256-RDUxGetH9TpbOLOsT2VYVkDMk/Lld/0WzGzJSIUdRi0=",
+        "lastModified": 1796847838,
+        "narHash": "sha256-KcxhmWgmm6VRvvmgMy2LY52a9r/i9uPnrqC8/cqeu0g=",
         "owner": "x-tech-laboratories",
         "repo": "X-Tasks",
-        "rev": "5a270715c6784d1c2a179dfd7bfa1c1213eaa737",
+        "rev": "8d411fdeccdb1b05c501af051cd92878fbedc7cd",
         "type": "github"
       },
       "original": {
