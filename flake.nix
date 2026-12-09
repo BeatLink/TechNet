@@ -69,6 +69,10 @@
             url = "github:x-tech-laboratories/X-Tasks?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        x-chat = {
+            url = "github:x-tech-laboratories/X-Chat?dir=nix";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
         x-fitness = {
             url = "github:x-tech-laboratories/X-Fitness?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
