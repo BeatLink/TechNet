@@ -27,8 +27,10 @@ kernel build tree, and ZFS is an out-of-tree module.
 
 Thor has two shells installed, from [`shell.nix`](../nix/5-modules/mobile/shell.nix): X-DE, which is river on the
 Mali-400 through Lima with X-DE's window manager and session in it, from X-DE's flake module, and Phosh.
-`technet.phone.shell` picks the one started at boot. Starting either by hand stops the other, so
-`sudo systemctl start phosh` or `sudo systemctl start x-de` switches without a deploy.
+`technet.phone.shell` picks the one started at boot, X-DE unless Thor's host file says `"phosh"`. Starting either by
+hand stops the other, so `sudo systemctl start phosh` falls back to Phosh and `sudo systemctl start x-de` returns to
+X-DE, without a deploy; the next boot takes the configured shell again. X-DE's unit restarts river whenever it ends, as
+right after Phosh lets go of the screen.
 
 X-DE does not have all of Phosh's features yet; X-DE's `docs/phosh-features.md` lists them and which are still
 missing. Not in X-DE yet: the on-screen keyboard, a PIN lock screen, calls in the status bar, and polkit and network
@@ -36,7 +38,10 @@ prompts. The keyboard case and SSH cover these meanwhile. X-DE has no idle handl
 turns the screen off after two minutes and suspends after five. When X-DE is the boot shell, logind's idle action is
 off, since X-DE's session sets no idle hint.
 
-The session logs to the journal: `journalctl -u x-de`.
+The session logs to the journal: `journalctl -u x-de`, and river to the user journal, `journalctl --user -t river`.
+Keep river at its `warning` log level: at `debug` it logs every frame, which floods the journal and slows the phone
+enough to change what is being looked at. For a one-off debug run, a runtime drop-in under
+`/run/systemd/system/x-de.service.d/` goes away at the next boot.
 
 ## Serial console
 
