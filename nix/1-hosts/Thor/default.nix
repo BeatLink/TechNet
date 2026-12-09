@@ -45,8 +45,6 @@
             };
         };
 
-        phone.shell = "phosh";
-
         services.activitywatch = {
             monitor = true;
             transport = "rsync"; # Thor is not a Syncthing peer

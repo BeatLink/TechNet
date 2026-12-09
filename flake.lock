@@ -1998,11 +1998,11 @@
         "wpe-node": "wpe-node_3"
       },
       "locked": {
-        "lastModified": 1796742188,
-        "narHash": "sha256-CH9alpVzVtm6VpAHXJHOq+67w0gk5LPsxdo2QsBMexM=",
+        "lastModified": 1796781890,
+        "narHash": "sha256-4Eaw21Fl1rtU65KlJPOEoJ8t0791Nx2ks8TV1HMN/X8=",
         "owner": "x-tech-laboratories",
         "repo": "X-DE",
-        "rev": "955710c4a798aff5c58a50efd459af22c49ba861",
+        "rev": "6ef4fd2641f9d77c85e59eaba09a972301aba366",
         "type": "github"
       },
       "original": {
