@@ -34,6 +34,28 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        # nixpkgs marks flask-wtf 1.3.0 broken until wtforms reaches 3.3.0; drop this once it does
+        nixpkgs.overlays = [
+            (_: prev: {
+                pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+                    (pyfinal: pyprev: {
+                        flask-wtf = pyprev.flask-wtf.overridePythonAttrs (old: {
+                            version = "1.2.2";
+                            src = pyfinal.fetchPypi {
+                                pname = "flask_wtf";
+                                version = "1.2.2";
+                                hash = "sha256-edLuHkNs9XC8y32RZTP6GHV6LxjCkKzP+rG5oLaEZms=";
+                            };
+                            build-system = (old.build-system or [ ]) ++ [ pyfinal.setuptools ];
+                            meta = old.meta // {
+                                broken = false;
+                            };
+                        });
+                    })
+                ];
+            })
+        ];
+
         technet.filesystems.storage.dependents = [
             "calibre-web-nextgen"
             "calibre-web-nextgen-auto-zipper"
