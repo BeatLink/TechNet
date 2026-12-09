@@ -64,7 +64,7 @@
 # Heimdall alone: it is only ever used to log INTO the monitored hosts, which
 # X-Monitor does from here, so no other host needs a copy.
 #
-# Heimdall's and Odin's borg backups are run and watched by X-Backups (nix/5-modules/services/x-backups.nix); X-Monitor only checks X-Backups' health.
+# Heimdall's and Odin's borg backups are run and watched by X-Backups (nix/5-modules/services/x-backups.nix); X-Monitor reads X-Backups' health report.
 #
 {
     config,
@@ -1598,13 +1598,11 @@ in
                                         type = "group";
                                         children = [
                                             {
-                                                # X-Backups runs and watches every borg backup and answers 503 when one is critical, so a plain request is the whole check.
                                                 name = "X-Backups";
                                                 id = "heimdall-x-backups";
-                                                type = "http";
+                                                type = "x_backups";
                                                 interval = "5m";
-                                                url = "http://127.0.0.1:7710/api/health";
-                                                agent = "heimdall";
+                                                url = "http://127.0.0.1:7710";
                                             }
                                         ];
                                     }
