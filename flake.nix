@@ -168,10 +168,9 @@
             url = "github:josegonzalez/atuin-web";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        glass = {
-            url = "github:BeatLink/glass-xe-nixos";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
+        # Deliberately does NOT follow nixpkgs: Freya builds on its pin (nix/1-hosts/Freya/nixpkgs.nix), which its armv7l binary cache was
+        # built from; TechNet's revision would turn every substitution back into a cross build.
+        glass.url = "github:BeatLink/glass-xe-nixos";
         # Freya's Node.js: WPE-Node's armv7l build, which its armv7l cache serves (no follows, so the hash matches the cache)
         wpe-node.url = "github:WPE-Node/wpe-node";
         nixos-hardware = {

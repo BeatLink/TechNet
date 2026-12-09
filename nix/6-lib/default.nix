@@ -32,9 +32,15 @@ rec {
         dir: lib.foldl' (acc: name: acc // identitiesIn (dir + "/${name}") name) { } (hostDirs dir);
 
     # Builds one NixOS system from a host module, injecting the modules and specialArgs every host shares.
+    # A host folder with a nixpkgs.nix ({ inputs }: <nixpkgs input>) builds on that nixpkgs instead of TechNet's, such as Freya on the
+    # revision glass-xe-nixos's armv7l binary cache was built from.
     mkHost =
         hostModule:
-        lib.nixosSystem {
+        let
+            pinned = hostModule + "/nixpkgs.nix";
+            nixpkgs = if builtins.pathExists pinned then import pinned { inherit inputs; } else inputs.nixpkgs;
+        in
+        nixpkgs.lib.nixosSystem {
             specialArgs = {
                 inherit inputs;
                 technetHosts = hostIdentities ../1-hosts;
