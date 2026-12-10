@@ -128,6 +128,20 @@ in
                 owner = "x-nix-agent";
             };
 
+            # On armv7l only git and ssh: nix-diff (Haskell, a cross GHC), nix-eval-jobs and nixos-anywhere would be cross-built for a host that
+            # never evaluates, builds or provisions; without nix-diff the agent notes it and skips the derivation diff before a switch
+            systemd.services.x-nix-agent.path = lib.mkIf pkgs.stdenv.hostPlatform.isArmv7 (
+                lib.mkForce (
+                    [
+                        "/run/wrappers"
+                        "/run/current-system/sw"
+                        pkgs.git
+                        pkgs.openssh
+                    ]
+                    ++ config.services.x-nix-agent.path
+                )
+            );
+
             services.x-nix-agent = {
                 enable = true;
                 inherit (cfg.agent) url;

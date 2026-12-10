@@ -31,6 +31,22 @@ in
             nixPath = lib.mkForce [ "nixpkgs=${pkgs.path}" ];
         };
 
+        nixpkgs.overlays = [
+            (final: prev: {
+                # Built from source when cross-compiling, with ImageMagick and its codecs; the fonts are the same on every platform
+                # (buildPackages carries this overlay too, so only the cross package set takes it from there)
+                noto-fonts-color-emoji =
+                    if prev.stdenv.hostPlatform.isArmv7 then final.buildPackages.noto-fonts-color-emoji else prev.noto-fonts-color-emoji;
+                # asciidoc (a Python application) is not spliced when cross-compiling, so luksmeta's man pages built it for armv7l, and
+                # with it LilyPond, TeX Live and Inkscape
+                luksmeta = prev.luksmeta.override { asciidoc = final.buildPackages.asciidoc; };
+            })
+        ];
+
+        # Neither is used on the Glass, and both are cross-built: the options manual needs git, nixos-generate-config bcachefs-tools (Rust, clang)
+        documentation.nixos.enable = false;
+        system.tools.nixos-generate-config.enable = false;
+
         # nix-index-database ships no armv7l database
         programs.nix-index.enable = lib.mkForce false;
 
