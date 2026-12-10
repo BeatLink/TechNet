@@ -21,7 +21,6 @@ in
             nano
             ncdu
             tree
-            fastfetch
             htop
             iputils
             pciutils
@@ -29,7 +28,9 @@ in
             usbutils
             curl
             wget
-        ];
+        ]
+        # fastfetch is always built with every desktop integration (EFL, GTK, GStreamer), too much to cross-compile for the Glass
+        ++ lib.optional (!pkgs.stdenv.hostPlatform.isArmv7) fastfetch;
 
         home-manager.users = lib.genAttrs config.technet.apps.shell.users (
             _:
