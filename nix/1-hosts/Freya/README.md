@@ -3,7 +3,7 @@
 Google Glass XE-C (OMAP4430, armv7l, 1 GiB RAM), running the glass-xe-nixos hardware layer. Heimdall cross-builds
 it (buildPlatform x86_64) on glass-xe-nixos's nixpkgs pin (`nixpkgs.nix`), substituting that repo's armv7l cache.
 
-## Stage A (now)
+## Stage A (before the install)
 
 Freya runs on the Glass's existing storage and boot chain: the system lives unencrypted in `/data/nixos` on the
 userdata partition, and the busybox stage 1 inside the flashed boot.img (boot partition p7) finds
@@ -11,7 +11,7 @@ userdata partition, and the busybox stage 1 inside the flashed boot.img (boot pa
 NetworkManager Wi-Fi, users and ssh, and the X-Nix, X-Backups and X-Monitor agents. glass-showcase stays as the
 display UI.
 
-## Stage B (planned): kexec loader + LUKS btrfs
+## Stage B (current config): kexec loader + LUKS btrfs
 
 The boot and recovery partitions are 8 MiB each. A real NixOS initrd with cryptsetup, btrfs and Wi-Fi firmware
 doesn't fit there beside the kernel, and the bootloader loads an external ramdisk at 0x81000000, which a large
@@ -29,3 +29,17 @@ decompressed kernel overlaps. So:
     the root that gets encrypted.
   - New secrets in `secrets/admin/nixtool.yaml`: `freya_ssh_initrd_key` (with `technet.host.ssh.initrdHostKey` in
     `identity.nix`) and `freya_encryption_key` (the LUKS passphrase, for the installer and rebinding clevis).
+
+Set by `technet.platforms.devices.glassXe.encryptedRoot`: `glass.boot.loader = "kexec"`, `glass.initrd.wifi` with the home network's
+PSK (a sops template appended to the initrd, so unencrypted on `/boot`), `filesystems.root.backend = "btrfs-luks"` on
+`existingPartitions` (partlabels `nixos-boot` and `nixos-root`, never a GPT over the whole eMMC), impermanence and clevis.
+`/var/lib/glass-firmware` is persisted: the stock system partition it was copied from is gone.
+
+## Install (stage A -> B)
+
+1. Back up `/data` (the Glass flake's `scripts/repartition.py` does this for its own modes) and `/var/lib/glass-firmware`.
+2. Split userdata (p10) into `nixos-boot` (ext4, 512 MiB) and `nixos-root` with the Glass rescue image; partitions 1-9 stay.
+3. Run disko for Freya against those partitions with `freya_encryption_key`, install the system built on Heimdall, put the
+   firmware under `/persistent/var/lib/glass-firmware` and the host and initrd keys under `/persistent/etc/ssh`.
+4. `switch-to-configuration boot` writes the loader entry to `/boot`; flash the Glass flake's boot.img (its stage 1 kexecs it).
+5. Bind clevis with `rebind-clevis` once the system is up.

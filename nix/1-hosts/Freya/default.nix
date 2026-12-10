@@ -1,5 +1,5 @@
-# Freya: the Google Glass, booting its own stage 1 from /data/nixos with no initrd, disko, impermanence or bootloader of TechNet's
-# Stage A of the move onto TechNet: today's unencrypted /data layout from the Glass flake, with TechNet's tunnel, secrets, users and agents on top.
+# Freya: the Google Glass, on TechNet's encrypted btrfs root (stage B): the Glass flake's kexec loader boots a NixOS initrd that joins Wi-Fi and
+# unlocks the root through tang. See README.md for the stages and the install.
 
 { inputs, pkgs, ... }:
 {
@@ -35,7 +35,10 @@
     technet = {
         platforms = {
             architecture.armv7l.enable = true;
-            devices.glassXe.enable = true;
+            devices.glassXe = {
+                enable = true;
+                encryptedRoot = true;
+            };
         };
         profiles.minimal.enable = true;
 
