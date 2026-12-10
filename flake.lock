@@ -198,11 +198,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1796835413,
-        "narHash": "sha256-0ikAL/pL4vIqM/hTf+tGMEZgr9OGX8raGe1pmEgaJ+s=",
+        "lastModified": 1796862006,
+        "narHash": "sha256-9saaZGlUMDQPWfv73/UQbGsog3nfOMT5oLvycsi6qCg=",
         "owner": "x-tech-laboratories",
         "repo": "CODEX",
-        "rev": "d009439482382e63f862f4e5c573affbbc303b5c",
+        "rev": "7da106026e2aa172b8c3a2dc59bdda59fcdd256e",
         "type": "github"
       },
       "original": {
@@ -992,11 +992,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796585350,
-        "narHash": "sha256-Dk0+iKrFuEIWe8OwbFun2M5pZ5+ddsqcqAa0bO6/alk=",
+        "lastModified": 1796859093,
+        "narHash": "sha256-51FTui4/k5GFl9Zg+sKkLd/wzJeqkpzS8jzzxhT1dms=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "14eac95b1e36fede3d2c7e4f4c659b2ceb5307c1",
+        "rev": "1a1580fdca23cb28a98e75784529a189542ab01e",
         "type": "github"
       },
       "original": {
@@ -1740,11 +1740,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796786207,
-        "narHash": "sha256-QPUFnugnQiu6owHB4sIEsIe5WXBueuAx6d5ViXdgaoE=",
+        "lastModified": 1796861328,
+        "narHash": "sha256-3jdqO6RGmET/sVDUJM80ig3s35lnr3DW2ZZQJDSkNjs=",
         "owner": "WPE-Node",
         "repo": "wpe-node",
-        "rev": "237c2f449f9bad445c7ebb2bc4b06af1c9be151d",
+        "rev": "ece57c0be889b3ef55ae3c8bedff792ae659c354",
         "type": "github"
       },
       "original": {
