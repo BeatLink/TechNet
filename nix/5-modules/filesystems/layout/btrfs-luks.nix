@@ -93,9 +93,10 @@ in
         '';
     };
 
+    # mkIf, not if/else: the module system must see what this defines without reading its own option
     config = lib.mkIf (cfg.backend == "btrfs-luks") (
-        if cfg.existingPartitions == null then
-            {
+        lib.mkMerge [
+            (lib.mkIf (cfg.existingPartitions == null) {
                 disko.devices.disk.root-drive = {
                     type = "disk";
                     content = {
@@ -122,9 +123,8 @@ in
                         };
                     };
                 };
-            }
-        else
-            {
+            })
+            (lib.mkIf (cfg.existingPartitions != null) {
                 disko.devices.disk = {
                     boot-drive = {
                         type = "disk";
@@ -141,6 +141,7 @@ in
                         content = cryptroot;
                     };
                 };
-            }
+            })
+        ]
     );
 }
