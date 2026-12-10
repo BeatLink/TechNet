@@ -1,31 +1,25 @@
-# Google Glass Explorer Edition: stage-1 /data/nixos layout (no initrd/impermanence), BCM4330 2.4 GHz Wi-Fi, sleep, and power button
+# Google Glass Explorer Edition: BCM4330 2.4 GHz Wi-Fi, sleep, and power button, on one of two storage layouts:
+#   stage A: the Glass flake's stage 1 on the /data/nixos layout (no initrd, disko or impermanence)
+#   stage B (encryptedRoot): the flake's kexec loader boots a NixOS initrd that joins Wi-Fi, unlocks a LUKS btrfs root through tang (or a passphrase
+#            over the initrd sshd) and rolls it back like the other hosts; /boot and the root are partitions nixos-boot and nixos-root in userdata
 
 { config, lib, ... }:
 let
     cfg = config.technet.platforms.devices.glassXe;
+    wifiConf = config.sops.templates."wpa_supplicant-initrd.conf".path;
 in
 {
-    options.technet.platforms.devices.glassXe.enable =
-        lib.mkEnableOption "the Google Glass Explorer Edition device platform";
+    options.technet.platforms.devices.glassXe = {
+        enable = lib.mkEnableOption "the Google Glass Explorer Edition device platform";
+        encryptedRoot = lib.mkEnableOption "stage B: the kexec loader with a LUKS btrfs root, unlocked over Wi-Fi in the initrd";
+    };
 
-    config = lib.mkIf cfg.enable {
+    config = lib.mkIf cfg.enable (lib.mkMerge [ {
         # The X-Nix agent fetches and activates systems from the cache, which the Glass flake's own image leaves out
         nix.enable = true;
 
-        # No initrd: stage 1 lives in boot.img, so nothing can be appended to one
-        boot.initrd = {
-            network.ssh.enable = lib.mkForce false;
-            secrets = lib.mkForce { };
-        };
-
-        # Must match the host key below, or sops decrypts nothing
-        sops.age.sshKeyPaths = [ "/var/lib/ssh/ssh_host_ed25519_key" ];
-
         # nix-index-database ships no armv7l database
         programs.nix-index.enable = lib.mkForce false;
-
-        # No impermanence here; without this the X-Backups agent's /persistent bind mount would shadow its cache with an empty tmpfs directory
-        environment.persistence."/persistent".enable = lib.mkForce false;
 
         networking = {
             modemmanager.enable = false;
@@ -40,15 +34,72 @@ in
             };
         };
 
-        services = {
-            # The Glass keeps its host key on /var, which lives on /data; TechNet's /persistent does not exist here
-            openssh.hostKeys = lib.mkForce [
-                {
-                    type = "ed25519";
-                    path = "/var/lib/ssh/ssh_host_ed25519_key";
-                }
-            ];
-            logind.settings.Login.HandlePowerKey = "poweroff";
+        services.logind.settings.Login.HandlePowerKey = "poweroff";
+    }
+
+    # Stage A ----------------------------------------------------------------------------------------------------------------------------------------
+    (lib.mkIf (!cfg.encryptedRoot) {
+        # No initrd: stage 1 lives in boot.img, so nothing can be appended to one
+        boot.initrd = {
+            network.ssh.enable = lib.mkForce false;
+            secrets = lib.mkForce { };
         };
-    };
+
+        # Must match the host key below, or sops decrypts nothing
+        sops.age.sshKeyPaths = [ "/var/lib/ssh/ssh_host_ed25519_key" ];
+
+        # No impermanence here; without this the X-Backups agent's /persistent bind mount would shadow its cache with an empty tmpfs directory
+        environment.persistence."/persistent".enable = lib.mkForce false;
+
+        # The Glass keeps its host key on /var, which lives on /data; TechNet's /persistent does not exist here
+        services.openssh.hostKeys = lib.mkForce [
+            {
+                type = "ed25519";
+                path = "/var/lib/ssh/ssh_host_ed25519_key";
+            }
+        ];
+    })
+
+    # Stage B ----------------------------------------------------------------------------------------------------------------------------------------
+    (lib.mkIf cfg.encryptedRoot {
+        glass = {
+            boot.loader = "kexec";
+            # Wi-Fi in the initrd so clevis reaches tang; the passphrase fallback is the initrd sshd on the same link
+            initrd.wifi = {
+                enable = true;
+                configFile = wifiConf;
+            };
+        };
+
+        technet = {
+            filesystems = {
+                root = {
+                    backend = "btrfs-luks";
+                    # Partitions 1-9 of the eMMC hold the bootloader and its data; userdata is split in two, never the whole disk
+                    existingPartitions = {
+                        boot = "/dev/disk/by-partlabel/nixos-boot";
+                        root = "/dev/disk/by-partlabel/nixos-root";
+                    };
+                };
+                impermanence.enable = true;
+            };
+            security.clevis = {
+                enable = true;
+                tangConnectTimeout = 2; # Mostly unlocked on the home Wi-Fi; elsewhere the passphrase goes in over the initrd sshd
+            };
+        };
+
+        # The BCM4330 firmware, NVRAM and patch RAM came from the stock system partition, which no longer exists
+        environment.persistence."/persistent".directories = [ "/var/lib/glass-firmware" ];
+
+        # The initrd joins the home Wi-Fi only. The PSK sits unencrypted on /boot, as on Thor
+        sops.secrets.technet_wifi_password.sopsFile = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
+        sops.templates."wpa_supplicant-initrd.conf".content = ''
+            network={
+                ssid="TechNet Wi-Fi"
+                psk="${config.sops.placeholder.technet_wifi_password}"
+            }
+        '';
+    })
+    ]);
 }
