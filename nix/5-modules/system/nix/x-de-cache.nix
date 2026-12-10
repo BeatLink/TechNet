@@ -10,7 +10,8 @@
 
     config = lib.mkIf config.technet.system.nix.xDeCache.enable {
         nix.settings = {
-            extra-substituters = [ "https://github.com/x-tech-laboratories/X-DE/releases/download/nix-cache-aarch64" ];
+            # Last (50): it holds only aarch64 paths, so other builds should find theirs before asking it
+            extra-substituters = [ "https://github.com/x-tech-laboratories/X-DE/releases/download/nix-cache-aarch64?priority=50" ];
             extra-trusted-public-keys = [ "x-de-1:oxDooILAYlomMj4pXLlWIdfgqAiMIY6PsXhJR6bmZao=" ];
         };
     };

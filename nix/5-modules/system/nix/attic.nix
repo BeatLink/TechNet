@@ -46,7 +46,9 @@ in
     config = lib.mkMerge [
         (lib.mkIf cfg.substitute.enable {
             nix.settings = {
-                extra-substituters = [ "https://attic.heimdall.technet/technet" ];
+                # Asked before every other cache, so a path any build here has fetched once (and pushed) never goes back to GitHub, which
+                # answers parallel release downloads with 429s
+                extra-substituters = [ "https://attic.heimdall.technet/technet?priority=30" ];
                 extra-trusted-public-keys = [ "technet:jU6BgeS9vVCWnEsIAMqi+Zzs+O7TLBRj64jobErZdVY=" ];
             };
         })
