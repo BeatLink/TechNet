@@ -36,6 +36,19 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        # keras 3.16 pulls grain into Frigate, and grain's logging summary test fails in the build sandbox; drop once nixpkgs skips it
+        nixpkgs.overlays = [
+            (_: prev: {
+                pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+                    (_: pyprev: {
+                        grain = pyprev.grain.overridePythonAttrs (old: {
+                            disabledTests = (old.disabledTests or [ ]) ++ [ "test_execution_summary_with_logging" ];
+                        });
+                    })
+                ];
+            })
+        ];
+
         technet.filesystems.storage.dependents = [ "frigate" ];
         users.users.frigate.uid = 995;
         users.groups.frigate.gid = 995;
