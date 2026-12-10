@@ -74,6 +74,13 @@ let
                 # schedutil rather than performance, which held all four cores at 1152MHz and top voltage whenever the phone was awake, idle or not
                 powerManagement.cpuFreqGovernor = "schedutil";
 
+                # schedutil may change speed every 366us by default, and each change on this A64 stalls the cores; a scrolling
+                # page made 60 changes a second and ran at 27fps against performance's 50. Holding a speed for 200ms took it to
+                # 46fps with 50 changes in 10s. Idle with the screen on, the cores then sit at 648MHz 45% of the time rather than
+                # 78%; with the screen off the phone suspends.
+                systemd.services.cpufreq.serviceConfig.ExecStartPost =
+                    "${pkgs.runtimeShell} -c 'echo 200000 > /sys/devices/system/cpu/cpufreq/schedutil/rate_limit_us'";
+
                 # Raise the passive thermal trip from 75C to 80C.
                 #
                 # Measured idle on this phone, nothing running: 57-59C, throttle state 0 for
