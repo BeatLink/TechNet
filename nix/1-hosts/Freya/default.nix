@@ -1,7 +1,12 @@
 # Freya: the Google Glass, on TechNet's encrypted btrfs root (stage B): the Glass flake's kexec loader boots a NixOS initrd that joins Wi-Fi and
 # unlocks the root through tang. See README.md for the stages and the install.
 
-{ inputs, pkgs, ... }:
+{
+    config,
+    inputs,
+    pkgs,
+    ...
+}:
 {
     imports = [
         ./identity.nix
@@ -21,6 +26,14 @@
             whenRemoved = 10;
         };
         batteryLog.enable = true;
+
+        # Stage B (technet.platforms.devices.glassXe.encryptedRoot): the kexec loader, and Wi-Fi in its initrd so clevis reaches tang; the
+        # passphrase fallback is the initrd sshd on the same link
+        boot.loader = "kexec";
+        initrd.wifi = {
+            enable = true;
+            configFile = config.sops.templates."wpa_supplicant-initrd.conf".path;
+        };
     };
 
     # X-DE's shell (WebKit) needs fontconfig and Noto Sans; only that family of Noto, plus colour emoji

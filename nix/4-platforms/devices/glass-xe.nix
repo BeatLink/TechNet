@@ -11,7 +11,6 @@
 }:
 let
     cfg = config.technet.platforms.devices.glassXe;
-    wifiConf = config.sops.templates."wpa_supplicant-initrd.conf".path;
 in
 {
     options.technet.platforms.devices.glassXe = {
@@ -76,14 +75,8 @@ in
 
     # Stage B ----------------------------------------------------------------------------------------------------------------------------------------
     (lib.mkIf cfg.encryptedRoot {
-        glass = {
-            boot.loader = "kexec";
-            # Wi-Fi in the initrd so clevis reaches tang; the passphrase fallback is the initrd sshd on the same link
-            initrd.wifi = {
-                enable = true;
-                configFile = wifiConf;
-            };
-        };
+        # The glass.* side (kexec loader, initrd Wi-Fi from the template below) is in the host's own config: this module is loaded on every host,
+        # and only one that imports the Glass flake's modules has those options
 
         technet = {
             filesystems = {
