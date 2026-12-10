@@ -3,7 +3,12 @@
 #   stage B (encryptedRoot): the flake's kexec loader boots a NixOS initrd that joins Wi-Fi, unlocks a LUKS btrfs root through tang (or a passphrase
 #            over the initrd sshd) and rolls it back like the other hosts; /boot and the root are partitions nixos-boot and nixos-root in userdata
 
-{ config, lib, ... }:
+{
+    config,
+    lib,
+    pkgs,
+    ...
+}:
 let
     cfg = config.technet.platforms.devices.glassXe;
     wifiConf = config.sops.templates."wpa_supplicant-initrd.conf".path;
@@ -17,6 +22,15 @@ in
     config = lib.mkIf cfg.enable (lib.mkMerge [ {
         # The X-Nix agent fetches and activates systems from the cache, which the Glass flake's own image leaves out
         nix.enable = true;
+
+        # Built on the Glass flake's nixpkgs, not TechNet's (nixpkgs.nix), so the registry and NIX_PATH name that one
+        nix = {
+            registry.nixpkgs.to = lib.mkForce {
+                type = "path";
+                path = pkgs.path;
+            };
+            nixPath = lib.mkForce [ "nixpkgs=${pkgs.path}" ];
+        };
 
         # nix-index-database ships no armv7l database
         programs.nix-index.enable = lib.mkForce false;
