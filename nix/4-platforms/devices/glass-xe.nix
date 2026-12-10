@@ -91,6 +91,9 @@ in
 
     # Stage B ----------------------------------------------------------------------------------------------------------------------------------------
     (lib.mkIf cfg.encryptedRoot {
+        # The scrub service's cancel helper is a checked Python writer, whose check runs the armv7l interpreter on the build host
+        services.btrfs.autoScrub.enable = lib.mkForce false;
+
         # The glass.* side (kexec loader, initrd Wi-Fi from the template below) is in the host's own config: this module is loaded on every host,
         # and only one that imports the Glass flake's modules has those options
 
