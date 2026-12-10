@@ -40,6 +40,34 @@ in
                 # asciidoc (a Python application) is not spliced when cross-compiling, so luksmeta's man pages built it for armv7l, and
                 # with it LilyPond, TeX Live and Inkscape
                 luksmeta = prev.luksmeta.override { asciidoc = final.buildPackages.asciidoc; };
+                # Zig builds ncdu 2 for the build machine (native-native) and finds no soft-float glibc headers; ncdu 1 is plain C
+                ncdu = prev.ncdu_1;
+                # Python's pkgconfig module runs the build machine's plain pkg-config, which finds no armv7l libraries; borg takes each
+                # library's prefix (include/ and lib/) from the environment instead
+                borgbackup = prev.borgbackup.overridePythonAttrs (old: {
+                    env =
+                        (old.env or { })
+                        // lib.mapAttrs
+                            (
+                                name: pkg:
+                                toString (
+                                    final.symlinkJoin {
+                                        name = "${name}-prefix";
+                                        paths = [
+                                            (lib.getDev pkg)
+                                            (lib.getLib pkg)
+                                        ];
+                                    }
+                                )
+                            )
+                            {
+                                BORG_OPENSSL_PREFIX = final.openssl;
+                                BORG_LIBLZ4_PREFIX = final.lz4;
+                                BORG_LIBZSTD_PREFIX = final.zstd;
+                                BORG_LIBXXHASH_PREFIX = final.xxhash;
+                                BORG_LIBACL_PREFIX = final.acl;
+                            };
+                });
             })
         ];
 
