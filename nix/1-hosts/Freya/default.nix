@@ -1,7 +1,7 @@
 # Freya: the Google Glass, booting its own stage 1 from /data/nixos with no initrd, disko, impermanence or bootloader of TechNet's
 # Stage A of the move onto TechNet: today's unencrypted /data layout from the Glass flake, with TechNet's tunnel, secrets, users and agents on top.
 
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
     imports = [
         ./identity.nix
@@ -21,6 +21,15 @@
             whenRemoved = 10;
         };
         batteryLog.enable = true;
+    };
+
+    # X-DE's shell (WebKit) needs fontconfig and Noto Sans; only that family of Noto, plus colour emoji
+    fonts = {
+        fontconfig.enable = true;
+        packages = [
+            (pkgs.noto-fonts.override { variants = [ "NotoSans" ]; })
+            pkgs.noto-fonts-color-emoji
+        ];
     };
 
     technet = {
