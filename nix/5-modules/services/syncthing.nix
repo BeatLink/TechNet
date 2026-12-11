@@ -29,6 +29,8 @@
 let
     cfg = config.technet.services.syncthing;
 
+    areas = import ../../6-lib/areas.nix;
+
     peers = lib.filterAttrs (_: host: host.syncthing.id != null) technetHosts;
 
     # Every host whose identity sets a syncthing.id is a peer, reached by its .technet name, which Pi-hole answers with the LAN address at home
@@ -54,7 +56,13 @@ let
         "(?d)*.pyc"
     ];
 
-    folders = {
+    folders = lib.genAttrs areas (_: { }) // {
+        "0-Inbox".ignorePatterns = [ "(?d)*.parts" ];
+        "15-Fun".ignorePatterns = [
+            ".thumbnails"
+            ".database_uuid"
+            ".nomedia"
+        ];
         # aw-sync's exports, one database per monitored host; Thor's arrives on Heimdall by rsync and travels on from there.
         ActivityWatch = {
             ignorePatterns = [
@@ -63,24 +71,10 @@ let
                 "(?d)*.db-shm"
             ];
         };
-        Documents = { };
-        Downloads = {
-            ignorePatterns = [
-                "(?d)*.parts"
-            ];
-        };
         eBooks = {
             # Heimdall's tree is shared by several service accounts through the ebooks group, and chmod is owner-only, so it must not apply peers' mode bits.
             ignorePerms.Heimdall = true;
         };
-        Music = {
-            ignorePatterns = [
-                ".thumbnails"
-                ".database_uuid"
-                ".nomedia"
-            ];
-        };
-        Pictures = { };
         Projects = {
             # Holds live git repositories, so batch their constant .git rewrites instead of announcing each one.
             fsWatcherDelayS = 60;
@@ -96,7 +90,6 @@ let
                 "(?d)/Downloading"
             ];
         };
-        Videos = { };
         # Frigate on Heimdall owns the tree and prunes it on its own retention schedule; the recordings sit one level down so its
         # pruning of empty directories never reaches the folder marker.
         Frigate = {
@@ -105,17 +98,28 @@ let
         };
     };
     folderIds = {
+        "0-Inbox" = "w17b8-hj52r";
+        "1-Career" = "3ecv3-p1nit";
+        "2-Finances" = "sbmv9-2j7gi";
+        "3-Legal" = "87c9u-lbc6f";
+        "4-Home" = "j0per-vfwqa";
+        "5-Car" = "fylks-zvbw2";
+        "6-Fitness" = "030mj-3m5r2";
+        "7-Grooming" = "d3yrj-szo91";
+        "8-Sexual" = "1kpjo-qizcz";
+        "9-Social" = "s29f9-qp5q1";
+        "10-Health" = "e5kbk-dp7wu";
+        "11-Mental" = "wlqss-0uh05";
+        "12-Identity" = "0li0j-0de50";
+        "13-Tech" = "dxs17-los1v";
+        "14-Productivity" = "dten9-3g4gm";
+        "15-Fun" = "zq0td-y8gd8";
         ActivityWatch = "p5bxq-3be7k";
-        Documents = "hz0k1-egjw9";
-        Downloads = "unmbe-b2iab";
         eBooks = "kj0id-3vcea";
-        Music = "8g86n-1309l";
-        Pictures = "ta09s-b2u0y";
         Projects = "xjtvv-cyqwv";
         Frigate = "1zpxr-recdg";
         Sounds = "kae2q-5740v";
         Torrents = "rsvib-eb6yb";
-        Videos = "4kqye-6dosm";
     };
     # A folder whose path, sync type or permission handling differs per peer keys them by device name; everything else takes the shared default.
     perHost =

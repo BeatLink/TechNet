@@ -60,11 +60,11 @@ in
                     # VLC fetches media over HTTP, and HA only listens on loopback, so this must be a name nginx serves.
                     internal_url = "https://${cfg.domain}";
                     allowlist_external_dirs = [
-                        "/Storage/Files/Music"
+                        "/Storage/Files/15-Fun/Music"
                         "/Storage/Files/Sounds"
                     ];
                     media_dirs = {
-                        music = "/Storage/Files/Music";
+                        music = "/Storage/Files/15-Fun/Music";
                         sounds = "/Storage/Files/Sounds";
                     };
                 };
@@ -184,7 +184,7 @@ in
                     mode = "0750";
                 };
             };
-            "/Storage/Files/Music"."a+".argument = "u:hass:rx";
+            "/Storage/Files/15-Fun/Music"."a+".argument = "u:hass:rx";
             "/Storage/Files/Sounds"."a+".argument = "u:hass:rx";
         };
 

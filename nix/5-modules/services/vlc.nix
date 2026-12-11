@@ -25,7 +25,7 @@ in
         readOnlyPaths = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default = [
-                "/Storage/Files/Music"
+                "/Storage/Files/15-Fun/Music"
                 "/Storage/Files/Sounds"
             ];
             description = "Audio directories exposed read-only to the sandboxed VLC service.";
