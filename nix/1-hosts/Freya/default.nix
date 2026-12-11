@@ -4,6 +4,7 @@
 {
     config,
     inputs,
+    lib,
     pkgs,
     ...
 }:
@@ -36,10 +37,32 @@
         };
     };
 
-    # X-DE's shell (WebKit) needs fontconfig and Noto Sans; only that family of Noto, plus colour emoji
+    # X-DE is the display's session: WPE-Node draws straight to the display (WPE's DRM backend), one fullscreen app at a time. Its packages
+    # come from X-DE's and WPE-Node's armv7l caches (Heimdall's xDeCache and wpeNodeCache).
+    services.x-de = {
+        enable = true;
+        device = "glass";
+        user = "beatlink";
+    };
+
+    # glass-showcase stays installed but no longer starts at boot; `systemctl start glass-showcase` takes the display back from X-DE
+    systemd.services.glass-showcase = {
+        wantedBy = lib.mkForce [ ];
+        conflicts = [ "x-de.service" ];
+    };
+
+    systemd.services.x-de = {
+        # WPE's libgbm (a newer Mesa) loads its backend from gbm/dri_gbm.so, which the Glass's SGX Mesa doesn't ship; the SGX Mesa's own libgbm
+        # loads the SGX driver
+        environment.LD_LIBRARY_PATH = "/run/opengl-driver/lib";
+        # WPE's page flips fail while the display is powered off, so the session starts with it on (as root: the session runs as the user)
+        serviceConfig.ExecStartPre = [ "+${pkgs.runtimeShell} -c 'echo 0 > /sys/class/graphics/fb0/blank'" ];
+    };
+
+    # X-DE's shell (WebKit) needs fontconfig and Noto Sans; only that family of Noto, plus colour emoji (X-DE's module would add all of Noto)
     fonts = {
         fontconfig.enable = true;
-        packages = [
+        packages = lib.mkForce [
             (pkgs.noto-fonts.override { variants = [ "NotoSans" ]; })
             pkgs.noto-fonts-color-emoji
         ];

@@ -35,6 +35,15 @@ PSK (a sops template appended to the initrd, so unencrypted on `/boot`), `filesy
 `existingPartitions` (partlabels `nixos-boot` and `nixos-root`, never a GPT over the whole eMMC), impermanence and clevis.
 `/var/lib/glass-firmware` is persisted: the stock system partition it was copied from is gone.
 
+## Display: X-DE
+
+X-DE's session (`services.x-de`, device `glass`) owns the display on tty1: WPE-Node draws straight to it through WPE's
+DRM backend, one fullscreen app at a time. Heimdall substitutes `x-de-armv7l` and WPE-Node's armv7l WebKit from their
+release caches (`xDeCache`, `wpeNodeCache`). glass-showcase is still installed but not started;
+`systemctl start glass-showcase` takes the display back. The session uses the SGX Mesa's libgbm (`LD_LIBRARY_PATH`), whose
+dma-buf import and fences come from the Glass flake, and starts with the display unblanked: WPE's page flips fail while it is
+powered off. glass-display still blanks it when idle or taken off; backlight-only blanking while X-DE holds the display is open.
+
 ## Install (stage A -> B)
 
 1. Back up `/data` (the Glass flake's `scripts/repartition.py` does this for its own modes) and `/var/lib/glass-firmware`.

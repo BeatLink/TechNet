@@ -644,11 +644,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796953260,
-        "narHash": "sha256-jXO1rcHGjxzUCL9loti65XUnYt7Hkn0YWxf8pTvstUs=",
+        "lastModified": 1796967723,
+        "narHash": "sha256-hyFzv/ZXS/n35I1a2WGDA0NS4EoeZJvVGNszwZnHFLc=",
         "owner": "BeatLink",
         "repo": "glass-xe-nixos",
-        "rev": "82420e4461aba899aaf5da36eade234635307349",
+        "rev": "61c02573434c5d269b3498a04d7ba77514f6322e",
         "type": "github"
       },
       "original": {
