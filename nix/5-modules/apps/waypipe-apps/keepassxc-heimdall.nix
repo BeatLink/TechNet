@@ -39,7 +39,7 @@ let
                         "keepassxc"
                         "--config"
                         "/Storage/PhoneApps/KeePassXC/${cfg.profile}/keepassxc.ini"
-                        "/Storage/Files/Documents/SecurityDatabase.kdbx"
+                        "/Storage/Files/12-Identity/SecurityDatabase.kdbx"
                     ];
 
                     environment = {

@@ -22,7 +22,7 @@ in
 
                 command = [
                     "pix"
-                    "/Storage/Files/Pictures" # A library to open into, because pix otherwise browses whichever folder it was left in
+                    "/Storage/Files/0-Inbox/DCIM" # A library to open into, because pix otherwise browses whichever folder it was left in
                 ];
 
                 # Pinned so the toolkit takes waypipe's display rather than probing for another

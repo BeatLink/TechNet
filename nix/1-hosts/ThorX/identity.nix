@@ -12,14 +12,10 @@
             id = "RF7HAZM-3YMVS35-XDXVMV4-QIVBTY2-MHJTUMI-PYWVRVS-AIII5DI-JOITXA3";
             folders = [
                 "ActivityWatch"
-                "Documents"
-                "Downloads"
                 "eBooks"
-                "Music"
-                "Pictures"
                 "Sounds"
-                "Videos"
-            ];
+            ]
+            ++ import ../../6-lib/areas.nix;
         };
     };
 }
