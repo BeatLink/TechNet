@@ -40,6 +40,17 @@ in
                 # asciidoc (a Python application) is not spliced when cross-compiling, so luksmeta's man pages built it for armv7l, and
                 # with it LilyPond, TeX Live and Inkscape
                 luksmeta = prev.luksmeta.override { asciidoc = final.buildPackages.asciidoc; };
+                # clevis sets strictDeps = false and lists no bash, so patchShebangs points its scripts at the build machine's bash; the
+                # initrd's clevis-luks-askpass then fails with "bad interpreter" and tang never unlocks the root
+                clevis =
+                    if !prev.stdenv.hostPlatform.isArmv7 then prev.clevis else prev.clevis.overrideAttrs (old: {
+                    postFixup = (old.postFixup or "") + ''
+                        find $out/bin $out/libexec -type f -exec \
+                            sed -i '1s|^#! *[^ ]*-bash-[^ /]*/bin/\(ba\)\{0,1\}sh|#!${final.bashNonInteractive}/bin/bash|' {} +
+                        # the build machine's bash has no -armv7l- in its store name
+                        ! grep -rlE '/nix/store/[a-z0-9]{32}-bash-[0-9]' $out
+                    '';
+                });
                 # Zig builds ncdu 2 for the build machine (native-native) and finds no soft-float glibc headers; ncdu 1 is plain C
                 ncdu = prev.ncdu_1;
                 # Python's pkgconfig module runs the build machine's plain pkg-config, which finds no armv7l libraries; borg takes each
