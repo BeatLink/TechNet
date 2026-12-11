@@ -55,7 +55,22 @@ in
             file:///Storage/Files/Music Music
             file:///Storage/Files/Pictures Pictures
             file:///Storage/Files/Sounds Sounds
-            file:///Storage/Files/Videos Videos
+            file:///Storage/Files/0-Inbox Inbox
+            file:///Storage/Files/1-Career Career
+            file:///Storage/Files/2-Finances Finances
+            file:///Storage/Files/3-Legal Legal
+            file:///Storage/Files/4-Home Home
+            file:///Storage/Files/5-Car Car
+            file:///Storage/Files/6-Fitness Fitness
+            file:///Storage/Files/7-Grooming Grooming
+            file:///Storage/Files/8-Sexual Sexual
+            file:///Storage/Files/9-Social Social
+            file:///Storage/Files/10-Health Health
+            file:///Storage/Files/11-Mental Mental
+            file:///Storage/Files/12-Identity Identity
+            file:///Storage/Files/13-Tech Tech
+            file:///Storage/Files/14-Productivity Productivity
+            file:///Storage/Files/15-Fun Fun
             file:///Storage Storage
             ${remoteStorage}
         '';
