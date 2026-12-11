@@ -2273,11 +2273,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1796995558,
-        "narHash": "sha256-ZLm/4aTAWM7qvwRTP8OElFSRV4xeARa2TLmR2FHZBg0=",
+        "lastModified": 1796995832,
+        "narHash": "sha256-I7/v0RQUVdDfB//ZXAjq0GnxAyjW+rSflI8DYuIYeac=",
         "owner": "x-tech-laboratories",
         "repo": "X-Monitor",
-        "rev": "fef12ec9f6df479de0fd8ec5a337e52e3d5b45cb",
+        "rev": "8d7b43ff2597b1cb38e0b2d86dc998144ab21d61",
         "type": "github"
       },
       "original": {
