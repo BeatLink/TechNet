@@ -48,14 +48,9 @@ in
         programs.fuse.userAllowOther = true;
 
         technet.apps.nemo.bookmarks = lib.mkBefore ''
-            file:///Storage/Files/Documents Documents
-            file:///Storage/Files/Downloads Downloads
             file:///Storage/Files/eBooks eBooks
             file:///Storage/Files/Games Games
-            file:///Storage/Files/Music Music
-            file:///Storage/Files/Pictures Pictures
             file:///Storage/Files/Sounds Sounds
-            file:///Storage/Files/Videos Videos
             file:///Storage Storage
             ${remoteStorage}
         '';

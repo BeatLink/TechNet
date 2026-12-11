@@ -1,19 +1,21 @@
 # Storage Directories ################################################################################################################################
 #
-# Creates /Storage, and for the user who opts in, the XDG directories under it, which point at the data pool so saved files survive the rollback.
+# Creates /Storage, and for the user who opts in, the area folders under /Storage/Files, which the XDG directories point into so saved files survive the rollback.
 #
 
 { config, lib, ... }:
 let
     cfg = config.technet.filesystems.storage;
 
+    areas = import ../../6-lib/areas.nix;
+
     xdgDirs = {
-        desktop = "Desktop";
-        documents = "Documents";
-        download = "Downloads";
-        music = "Music";
-        pictures = "Pictures";
-        videos = "Videos";
+        desktop = "0-Inbox";
+        documents = "0-Inbox";
+        download = "0-Inbox";
+        music = "15-Fun/Music";
+        pictures = "0-Inbox";
+        videos = "0-Inbox";
     };
 in
 {
@@ -64,16 +66,15 @@ in
             }
 
             (lib.mkIf (cfg.xdgUser != null) {
-                systemd.tmpfiles.settings."Storage" = lib.mapAttrs' (
-                    _: dir:
-                    lib.nameValuePair "/Storage/Files/${dir}" {
-                        d = {
-                            user = cfg.xdgUser;
-                            group = config.users.users.${cfg.xdgUser}.group;
-                            mode = "0755";
-                        };
-                    }
-                ) xdgDirs;
+                systemd.tmpfiles.settings."Storage" =
+                    lib.genAttrs (map (dir: "/Storage/Files/${dir}") (lib.unique (areas ++ lib.attrValues xdgDirs)))
+                        (_: {
+                            d = {
+                                user = cfg.xdgUser;
+                                group = config.users.users.${cfg.xdgUser}.group;
+                                mode = "0755";
+                            };
+                        });
 
                 home-manager.users.${cfg.xdgUser}.xdg.userDirs = {
                     enable = true;

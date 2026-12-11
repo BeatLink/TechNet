@@ -22,15 +22,11 @@
             id = "FSC6NQO-AS3VEAV-7TDTECF-MHBLG4P-A2SGTKM-E4ZTEBH-5TLLFR2-DMWGNQK";
             folders = [
                 "ActivityWatch"
-                "Documents"
-                "Downloads"
                 "eBooks"
-                "Music"
-                "Pictures"
                 "Sounds"
                 "Torrents"
-                "Videos"
-            ];
+            ]
+            ++ import ../../6-lib/areas.nix;
         };
         # Ragnarok holds the remote repositories, which its agent can read locally
         xBackups.agentKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIWwX835zk3CXBjSgi62Y8covbX0PexYRuGISUy3p23/ x-backups-agent-ragnarok";
