@@ -15,7 +15,7 @@ let
     hostLower = lib.toLower config.networking.hostName;
 
     awServer = pkgs.aw-server-rust;
-    syncDir = "/Storage/Files/ActivityWatch"; # The Syncthing folder of that name, shared with every mesh peer
+    syncDir = "/Storage/Files/ActivityWatch/Storage/Files/14. Productivity/ActivityWatch"; # The Syncthing folder of that name, shared with every mesh peer
     serverPort = 5600;
     pushInterval = "5m";
 
