@@ -1,6 +1,6 @@
 # Calibre-Web-NextGen ################################################################################################################################
 #
-# eBook viewing, OPDS feed, and library management backed by /Storage/Files/eBooks/Calibre/Library.
+# eBook viewing, OPDS feed, and library management backed by /Storage/Files/15-Fun/eBooks/Calibre/Library.
 # https://github.com/new-usemame/Calibre-Web-NextGen
 #
 
@@ -86,7 +86,7 @@ in
             inherit (cfg) port;
             listenAddress = "127.0.0.1"; # Only nginx reaches it; exposed directly over WireGuard it holds half-open requests forever
             configDir = "/Storage/Services/Calibre-Web/config";
-            libraryDir = "/Storage/Files/eBooks/Calibre/Library";
+            libraryDir = "/Storage/Files/15-Fun/eBooks/Calibre/Library";
             ingestDir = "/Storage/Services/Calibre-Web/Uploads";
         };
 
@@ -101,12 +101,12 @@ in
                 group = "calibre-web";
                 mode = "0750";
             };
-            "/Storage/Files/eBooks".d = {
+            "/Storage/Files/15-Fun/eBooks".d = {
                 user = "beatlink";
                 group = "ebooks";
                 mode = "2775";
             };
-            "/Storage/Files/eBooks/Calibre/Library".d = {
+            "/Storage/Files/15-Fun/eBooks/Calibre/Library".d = {
                 user = "calibre-web";
                 group = "ebooks";
                 mode = "2775";
@@ -134,14 +134,14 @@ in
                 ebooks-shared-group = {
                     description = "Fold eBooks back into the shared ebooks group";
                     wantedBy = [ "multi-user.target" ];
-                    unitConfig.RequiresMountsFor = [ "/Storage/Files/eBooks" ];
+                    unitConfig.RequiresMountsFor = [ "/Storage/Files/15-Fun/eBooks" ];
                     serviceConfig.Type = "oneshot";
                     script = ''
-                        ${pkgs.findutils}/bin/find /Storage/Files/eBooks \! -group ebooks \
+                        ${pkgs.findutils}/bin/find /Storage/Files/15-Fun/eBooks \! -group ebooks \
                             -exec ${pkgs.coreutils}/bin/chgrp ebooks {} + 2>/dev/null || true
-                        ${pkgs.findutils}/bin/find /Storage/Files/eBooks -type d \! -perm -g+rwxs \
+                        ${pkgs.findutils}/bin/find /Storage/Files/15-Fun/eBooks -type d \! -perm -g+rwxs \
                             -exec ${pkgs.coreutils}/bin/chmod g+rwxs {} + 2>/dev/null || true
-                        ${pkgs.findutils}/bin/find /Storage/Files/eBooks -type f \! -perm -g+rw \
+                        ${pkgs.findutils}/bin/find /Storage/Files/15-Fun/eBooks -type f \! -perm -g+rw \
                             -exec ${pkgs.coreutils}/bin/chmod g+rw {} + 2>/dev/null || true
                     '';
                 };
