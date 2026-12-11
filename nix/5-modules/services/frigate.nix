@@ -78,7 +78,7 @@ in
         # The recordings live one level inside the Syncthing folder under /Storage/Files, so the folder marker at its root sits outside
         # Frigate's pruning of empty directories, and are mounted where Frigate expects to write them.
         fileSystems."/var/lib/frigate/recordings" = {
-            device = "/Storage/Files/Frigate/Recordings";
+            device = "/Storage/Files/4-Home/Frigate/Recordings";
             fsType = "none";
             options = [
                 "bind"
@@ -100,11 +100,11 @@ in
             before = [ "var-lib-frigate-recordings.mount" ];
             unitConfig = {
                 DefaultDependencies = false; # Default ordering after sysinit.target would put this behind the local mounts it has to precede
-                RequiresMountsFor = [ "/Storage/Files/Frigate" ];
+                RequiresMountsFor = [ "/Storage/Files/4-Home/Frigate" ];
             };
             serviceConfig.Type = "oneshot";
             script = ''
-                ${pkgs.coreutils}/bin/install -d -m 0770 -o frigate -g frigate /Storage/Files/Frigate/Recordings
+                ${pkgs.coreutils}/bin/install -d -m 0770 -o frigate -g frigate /Storage/Files/4-Home/Frigate/Recordings
             '';
         };
 
