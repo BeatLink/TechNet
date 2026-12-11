@@ -26,7 +26,7 @@ in
             type = lib.types.listOf lib.types.str;
             default = [
                 "/Storage/Files/15-Fun/Music"
-                "/Storage/Files/Sounds"
+                "/Storage/Files/15-Fun/Sounds"
             ];
             description = "Audio directories exposed read-only to the sandboxed VLC service.";
         };
