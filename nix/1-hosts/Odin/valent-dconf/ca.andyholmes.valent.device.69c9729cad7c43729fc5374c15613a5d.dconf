@@ -19,4 +19,4 @@ auto-mount=true
 local-allow=true
 
 [plugin/share]
-download-folder='/Storage/Files/Downloads'
+download-folder='/Storage/Files/0-Inbox'

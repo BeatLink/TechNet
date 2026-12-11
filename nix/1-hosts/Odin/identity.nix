@@ -21,17 +21,13 @@
             id = "CSIQ7OW-6MP3FSB-OBDABEA-S53TWYT-N2EFGT6-4FMUV7R-HMXLOF5-GLIW7AD";
             folders = [
                 "ActivityWatch"
-                "Documents"
-                "Downloads"
                 "eBooks"
                 "Frigate"
-                "Music"
-                "Pictures"
                 "Projects"
                 "Sounds"
                 "Torrents"
-                "Videos"
-            ];
+            ]
+            ++ import ../../6-lib/areas.nix;
         };
         borg.publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDhnn5URZ/2Dx4yFz4E2vfKhQGViGSDRgSixehg+wUXj odin-borg-repo-borgmatic";
         xBackups = {

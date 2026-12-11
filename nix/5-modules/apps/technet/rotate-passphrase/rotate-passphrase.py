@@ -471,7 +471,7 @@ def apply_age_key(new):
 
 # KeePassXC ##########################################################################################################################################
 
-KEEPASSXC_DATABASE = "/Storage/Files/Documents/SecurityDatabase.kdbx"
+KEEPASSXC_DATABASE = "/Storage/Files/12-Identity/SecurityDatabase.kdbx"
 KEEPASSXC_BUS = ["busctl", "--user", "--timeout=60", "call", "org.keepassxc.KeePassXC.MainWindow", "/keepassxc"]
 
 
