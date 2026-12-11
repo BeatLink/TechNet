@@ -1,6 +1,8 @@
 # MCP Servers ########################################################################################################################################
 #
 # Every MCP server shared by Odin's coding agents, with the API tokens they send, rendered from sops into each client's user config.
+# No server is on by default. Antigravity lists them all as disabled, so you switch one on in its MCP Servers panel. Claude Code's global
+# list is left empty, and `claude-mcp <server>... [-- claude args]` starts a session with only the servers you name.
 #
 
 {
@@ -93,6 +95,60 @@ let
             env.CONFIG = config.sops.templates."mediawiki-mcp.json".path;
         };
     };
+
+    render =
+        client: server:
+        (if client.stripType then builtins.removeAttrs server [ "type" ] else { type = "http"; } // server)
+        // lib.optionalAttrs (client.mode == "disabled") { disabled = true; };
+
+    # One config file per server for Claude Code, so a session loads only the ones named on its command line
+    claudeServerTemplates = lib.mapAttrs' (
+        name: server:
+        lib.nameValuePair "claude-mcp-${name}.json" {
+            owner = "beatlink";
+            content = builtins.toJSON { mcpServers.${name} = { type = "http"; } // server; };
+        }
+    ) servers;
+
+    claude-mcp = pkgs.writeShellApplication {
+        name = "claude-mcp";
+        text = ''
+            declare -A configs=(
+            ${lib.concatStringsSep "\n" (
+                lib.mapAttrsToList (
+                    name: _: "    [${name}]=${config.sops.templates."claude-mcp-${name}.json".path}"
+                ) servers
+            )}
+            )
+
+            if [ $# -eq 0 ] || [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
+                echo "usage: claude-mcp <server>... [-- claude args]" >&2
+                echo "servers: ''${!configs[*]}" >&2
+                exit 1
+            fi
+
+            paths=()
+            while [ $# -gt 0 ] && [ "$1" != "--" ]; do
+                if [ -z "''${configs[$1]:-}" ]; then
+                    echo "claude-mcp: unknown server '$1' (servers: ''${!configs[*]})" >&2
+                    exit 1
+                fi
+                paths+=("''${configs[$1]}")
+                shift
+            done
+            if [ "''${1:-}" = "--" ]; then
+                shift
+            fi
+
+            if [ ''${#paths[@]} -eq 0 ]; then
+                echo "claude-mcp: specify at least one server" >&2
+                exit 1
+            fi
+
+            # --mcp-config takes every path after it, so it goes last to keep it from swallowing a prompt
+            exec claude "$@" --mcp-config "''${paths[@]}"
+        '';
+    };
 in
 {
     options.technet.mcp = {
@@ -115,6 +171,15 @@ in
                             default = false;
                             description = "Whether to drop the transport type field instead of defaulting HTTP servers to http.";
                         };
+                        mode = lib.mkOption {
+                            type = lib.types.enum [
+                                "enabled"
+                                "disabled"
+                                "none"
+                            ];
+                            default = "disabled";
+                            description = "Write every server as enabled, write them all with disabled = true, or write an empty list (servers then come per session).";
+                        };
                     };
                 }
             );
@@ -127,6 +192,8 @@ in
         technet.mcp.clients.claude = {
             mount = "/home/beatlink/.claude";
             configPath = "/home/beatlink/.claude/.claude.json";
+            # Claude Code can't mark a server disabled, so its global list is empty and claude-mcp hands servers to each session
+            mode = "none";
         };
 
         sops.secrets =
@@ -147,13 +214,13 @@ in
                     owner = "beatlink";
                     restartUnits = [ "${name}-mcp-servers.service" ];
                     content = builtins.toJSON {
-                        mcpServers = builtins.mapAttrs (
-                            _: server:
-                            if client.stripType then builtins.removeAttrs server [ "type" ] else { type = "http"; } // server
-                        ) servers;
+                        mcpServers = lib.optionalAttrs (client.mode != "none") (
+                            builtins.mapAttrs (_: render client) servers
+                        );
                     };
                 }
             ) cfg.clients
+            // claudeServerTemplates
             // {
                 "mediawiki-mcp.json" = {
                     owner = "beatlink";
@@ -236,6 +303,7 @@ in
         };
 
         environment.systemPackages = [
+            claude-mcp
             (pkgs.writeShellApplication {
                 name = "set-mcp-token";
                 runtimeInputs = [
