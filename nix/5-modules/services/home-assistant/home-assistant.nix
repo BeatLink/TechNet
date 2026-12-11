@@ -61,11 +61,11 @@ in
                     internal_url = "https://${cfg.domain}";
                     allowlist_external_dirs = [
                         "/Storage/Files/15-Fun/Music"
-                        "/Storage/Files/Sounds"
+                        "/Storage/Files/15-Fun/Sounds"
                     ];
                     media_dirs = {
                         music = "/Storage/Files/15-Fun/Music";
-                        sounds = "/Storage/Files/Sounds";
+                        sounds = "/Storage/Files/15-Fun/Sounds";
                     };
                 };
 
@@ -185,7 +185,7 @@ in
                 };
             };
             "/Storage/Files/15-Fun/Music"."a+".argument = "u:hass:rx";
-            "/Storage/Files/Sounds"."a+".argument = "u:hass:rx";
+            "/Storage/Files/15-Fun/Sounds"."a+".argument = "u:hass:rx";
         };
 
         technet.services.nginx.vhosts.home-assistant = lib.mkIf config.technet.services.nginx.enable {

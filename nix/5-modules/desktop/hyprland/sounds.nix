@@ -43,7 +43,7 @@ let
                                 pulseaudio
                             ];
                             text = ''
-                                sounds="/Storage/Files/Sounds/Interface Sounds/Orwell"
+                                sounds="/Storage/Files/15-Fun/Sounds/Interface Sounds/Orwell"
 
                                 open="$sounds/system_data_chunk_window_open-sharedassets1.assets-117.wav"
                                 close="$sounds/system_data_chunk_window_close-sharedassets1.assets-132.wav"
@@ -101,10 +101,10 @@ let
                                     Type = "oneshot";
                                     RemainAfterExit = true;
                                     ExecStart = ''
-                                        ${pkgs.pulseaudio}/bin/paplay "/Storage/Files/Sounds/Interface Sounds/Need to Know/CODEX/SignInOut/Zinger Login.ogg"
+                                        ${pkgs.pulseaudio}/bin/paplay "/Storage/Files/15-Fun/Sounds/Interface Sounds/Need to Know/CODEX/SignInOut/Zinger Login.ogg"
                                     '';
                                     ExecStop = ''
-                                        ${pkgs.pulseaudio}/bin/paplay "/Storage/Files/Sounds/Interface Sounds/Need to Know/CODEX/SignInOut/Fixed Logout_001.wav"
+                                        ${pkgs.pulseaudio}/bin/paplay "/Storage/Files/15-Fun/Sounds/Interface Sounds/Need to Know/CODEX/SignInOut/Fixed Logout_001.wav"
                                     '';
                                 };
                                 Install.WantedBy = [ "graphical-session.target" ];
