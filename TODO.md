@@ -25,7 +25,7 @@ failed until both pass; they next run on their own on 2026-12-04 and 2026-12-11.
 ## Finish moving the fleet to X-Backups
 
 - [ ] Remove X-Monitor's borg plugin from its TypeScript port (`src/monitors/borg/`) once that port lands; X-Monitor only
-      checks X-Backups' health now
+  checks X-Backups' health now
 
 ## Confirm the November fixes held
 
@@ -37,11 +37,11 @@ On 2026-11-13 Odin's agent peaked at 3.1 GB of its 11.7 GB cap with no OOM, but 
 ## Install LNXlink on Ragnarok and Thor
 
 - [ ] Add LNXlink to Ragnarok, as a system service like Heimdall's
-      ([`lnxlink.nix`](nix/2-server/3-services/home-automation/lnxlink.nix))
+  ([`lnxlink.nix`](nix/2-server/3-services/home-automation/lnxlink.nix))
 - [ ] Add LNXlink to Thor, as a user service like Odin's
-      ([`lnxlink.nix`](nix/3-laptop/4-apps/technet/lnxlink.nix))
+  ([`lnxlink.nix`](nix/3-laptop/4-apps/technet/lnxlink.nix))
 - [ ] Give each host its own broker account in Heimdall's
-      [`broker.nix`](nix/2-server/3-services/home-automation/mosquitto/broker.nix)
+  [`broker.nix`](nix/2-server/3-services/home-automation/mosquitto/broker.nix)
 - [ ] Confirm both show up in Home Assistant through MQTT discovery
 
 ## Features System Bridge has that LNXlink lacks
@@ -67,11 +67,11 @@ check before deciding LNXlink covers everything.
 - [ ] Find why Thor's aw-server lost its device id twice, and fix what loses it
 - [ ] Confirm the two deleted export folders do not come back from Thor's local sync folder
 
-Thor exported under three device ids: `0e0fb438` on 2026-09-26, `34e53ad4` on 2026-09-29 and
+Thor exported under three device ids: `0e0fb48` on 2026-09-26, `34e53ad4` on 2026-09-29 and
 `1ddd78b2` on 2026-10-03. Each one is a fresh aw-server identity, so the persisted
 `~/.local/share/activitywatch` (backed by `/Storage/Apps/TechNet/ActivityWatch`) is not surviving
 something, whether a reboot or a reinstall. The first two exports were deleted from
-`/Storage/Files/ActivityWatch` on 2026-10-04, after confirming Heimdall already holds their events.
+`/Storage/Files/14. Productivity/ActivityWatch` on 2026-10-04, after confirming Heimdall already holds their events.
 Thor's sync job copies everything in `~/.local/share/activitywatch/sync` to Heimdall, so if either
 folder is still there, it will reappear in the share.
 
@@ -88,7 +88,7 @@ after the device, which Heimdall's import reads through a second pull.
 
 - [ ] Find why each pull re-adds copies of Thor's AFK events, and fix it or report it upstream
 - [ ] Until then, remove the copies now and then by grouping each `-synced-from-` bucket's events on
-      timestamp, duration and data and deleting all but one through aw-server's API
+  timestamp, duration and data and deleting all but one through aw-server's API
 
 On 2026-10-04 Heimdall's `aw-watcher-afk_Thor-synced-from-Thor` held 5,902 events of which 24 were
 distinct, and Odin's AFK and Firefox buckets held smaller numbers of exact copies. After every copy
@@ -98,9 +98,9 @@ was not changing because Thor was offline. Every other bucket stayed clean over 
 ## Give BattleTime Companion the computer's location on Odin
 
 - [ ] Check whether Cinnamon runs a GeoClue agent for beatlink; GeoClue never answers `GetClient`
-      for a user without one
+  for a user without one
 - [ ] Enable `services.geoclue2` on Odin with an `appConfig` entry for `battletime-companion`, the
-      DesktopId the app asks under
+  DesktopId the app asks under
 - [ ] Turn on "Use where this computer is" in the app's Settings and confirm it finds a place
 
 Until then the app's weather uses a place chosen by name, which already works.
@@ -108,7 +108,7 @@ Until then the app's weather uses a place chosen by name, which already works.
 ## Flash the Ragnarok socket with its .technet name
 
 - [ ] Once `socket-ragnarok` is back online, flash it from Heimdall with Device Builder's own ESPHome
-      CLI (`esphome run socket-ragnarok.yaml --device socket-ragnarok.technet`, as the `esphome` user)
+  CLI (`esphome run socket-ragnarok.yaml --device socket-ragnarok.technet`, as the `esphome` user)
 - [ ] Confirm X-Monitor's "Ragnarok Socket" monitor and the "IoT Sensors" group it belongs to show online
 
 It is the only device not flashed since `.lan` was folded into `.technet`. Home Assistant and X-Monitor
@@ -118,7 +118,7 @@ updates the name the firmware reports. Until it is online, X-Monitor's "IoT Sens
 ## Move Claude Code's folder out of the home root
 
 - [ ] Point `CLAUDE_CONFIG_DIR` and `CLAUDE_CODE_TMPDIR` at `~/.config/claude` and persist that path instead of `.claude`
-      ([`vscodium.nix`](nix/3-laptop/4-apps/programming/vscodium.nix))
+  ([`vscodium.nix`](nix/3-laptop/4-apps/programming/vscodium.nix))
 - [ ] Move `/Storage/Apps/Programming/VsCodium/home/beatlink/.claude` to `.config/claude` under the same root before deploying
 - [ ] Update every path that names `~/.claude`: the global `CLAUDE.md`, its memory links, hooks and scripts in `settings.json`
 - [ ] Do the move with no Claude session running, since every open session writes into the old folder
