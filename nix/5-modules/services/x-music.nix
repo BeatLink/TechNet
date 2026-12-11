@@ -1,6 +1,6 @@
 # X-Music ############################################################################################################################################
 #
-# X-Music web app and sync server scanning and streaming /Storage/Files/Music to browsers and paired devices.
+# X-Music web app and sync server scanning and streaming /Storage/Files/15-Fun/Music to browsers and paired devices.
 #
 
 {
@@ -53,7 +53,7 @@ in
                 "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Music"
             ];
             # The music is world-readable (storage.nix), so the service's dynamic user reads it; it never writes there.
-            ReadOnlyPaths = [ "/Storage/Files/Music" ];
+            ReadOnlyPaths = [ "/Storage/Files/15-Fun/Music" ];
         };
 
         technet.services.nginx.vhosts.x-music = lib.mkIf config.technet.services.nginx.enable {

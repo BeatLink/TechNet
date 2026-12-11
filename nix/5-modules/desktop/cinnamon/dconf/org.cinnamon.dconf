@@ -60,11 +60,11 @@ exec-arg=''
 
 [desktop/background]
 picture-options='zoom'
-picture-uri='file:///Storage/Files/Pictures/Wallpapers/variety-copied-wallpaper-47979fc0010c133bd18f3ef0544b893b.jpg'
+picture-uri='file:///Storage/Files/13-Tech/Wallpapers/variety-copied-wallpaper-47979fc0010c133bd18f3ef0544b893b.jpg'
 
 [desktop/background/slideshow]
 delay=15
-image-source='directory:///Storage/Files/Pictures/Wallpapers'
+image-source='directory:///Storage/Files/13-Tech/Wallpapers'
 slideshow-enabled=false
 
 [desktop/input-sources]

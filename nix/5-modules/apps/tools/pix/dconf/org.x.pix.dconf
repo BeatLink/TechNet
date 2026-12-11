@@ -13,7 +13,7 @@ sidebar-visible=true
 sort-inverse=false
 sort-type='file::size'
 startup-current-file=''
-startup-location='file:///Storage/Files/Videos'
+startup-location='file:///Storage/Files/0-Inbox'
 statusbar-visible=true
 use-startup-location=false
 viewer-sidebar='hidden'
@@ -33,7 +33,7 @@ store-metadata-in-files=true
 
 [gstreamer-tools]
 mute=false
-screenshot-location='file:///Storage/Files/Pictures'
+screenshot-location='file:///Storage/Files/0-Inbox'
 use-hardware-acceleration=false
 volume=100
 zoom-to-fit=false

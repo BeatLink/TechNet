@@ -19,17 +19,13 @@
             id = "Q6AIAK4-4PFLB3Z-73QF54Y-EKQ2LC5-5FSVFRZ-RBGWFDI-KZQI45E-JBXXTQY";
             folders = [
                 "ActivityWatch"
-                "Documents"
-                "Downloads"
                 "eBooks"
                 "Frigate"
-                "Music"
-                "Pictures"
                 "Projects"
                 "Sounds"
                 "Torrents"
-                "Videos"
-            ];
+            ]
+            ++ import ../../6-lib/areas.nix;
         };
         borg.publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFdCCw57/UyY1YBTjif2/bMsVDSOVurJ946fKMsBOyoI heimdall-borg-key";
         xBackups = {
