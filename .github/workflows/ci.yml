@@ -40,3 +40,13 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - name: Evaluate ${{ matrix.host }}
         run: nix eval --raw ".#checks.${{ matrix.system }}.${{ matrix.host }}.drvPath"
+
+  # The one check branch protection requires: the matrix's job names change with the hosts, and a skipped or cancelled evaluation must block a merge too
+  flake-evaluates:
+    if: always()
+    needs: [hosts, evaluate]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every host evaluated
+        run: |
+          [ "${{ needs.hosts.result }}" = success ] && [ "${{ needs.evaluate.result }}" = success ]
