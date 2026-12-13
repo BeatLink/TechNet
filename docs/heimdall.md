@@ -383,6 +383,22 @@ jackett, qbittorrent and atuin-web. Their own logins still apply behind it.
   hour. `authelia storage user totp` and `... webauthn` remove a lost device;
   they need the instance's `--config` and its storage encryption key.
 
+### OpenID Connect for the X-apps
+
+X-Tasks, X-Fitness, X-Budget, X-Media-Tracker, X-Music and X-Stream offer "Sign in with Authelia" beside their
+own password, through X-App's `services.<app>.oidc` options. Each registers a client in
+`technet.services.authelia.oidc.clients` with a PBKDF2 digest of its secret; the secrets themselves, Authelia's
+HMAC secret and its issuer key are in `secrets/2-server/authelia-oidc.yaml`.
+
+- **The sign-in name must already be an account in the app**: Authelia's `preferred_username` (`beatlink`) picks
+  the app's user of that name. Every X-app's declared admin is `beatlink`.
+- **A new client** needs a random secret in `authelia-oidc.yaml` and its digest from
+  `nix run nixpkgs#authelia -- crypto hash generate pbkdf2 --variant sha512 --password <secret>`.
+- **X-Nix, X-Backups and X-Monitor** have their own NixOS modules without these options yet.
+- [`x-app-accounts.nix`](../nix/5-modules/services/x-app-accounts.nix) moved the old `admin` account's tokens and
+  sessions to `beatlink` in X-Backups, X-Music, X-Nix and X-Stream; its settings can go once each has started
+  under the new name.
+
 ## Stremio addon
 
 [Comet](../nix/5-modules/services/comet.nix) serves a Stremio
