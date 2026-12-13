@@ -385,8 +385,9 @@ jackett, qbittorrent and atuin-web. Their own logins still apply behind it.
 
 ### OpenID Connect for the X-apps
 
-X-Tasks, X-Fitness, X-Budget, X-Media-Tracker, X-Music and X-Stream offer "Sign in with Authelia" beside their
-own password, through X-App's `services.<app>.oidc` options. Each registers a client in
+X-Tasks, X-Fitness, X-Budget, X-Media-Tracker, X-Music and X-Stream sign in only through Authelia, by X-App's
+`services.<app>.oidc` options with `passwordSignIn = false`; their API and MCP tokens still work, and a device
+pairs from a code made on another device, since a name and password no longer sign in. Each registers a client in
 `technet.services.authelia.oidc.clients` with a PBKDF2 digest of its secret; the secrets themselves, Authelia's
 HMAC secret and its issuer key are in `secrets/2-server/authelia-oidc.yaml`.
 
