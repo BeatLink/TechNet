@@ -176,11 +176,33 @@ in
         # HTTP plugins run `api_password_command` here as the `x-monitor` user, not through the agent, so it needs the same credential group the agent holds.
         users.users.x-monitor.extraGroups = [ "x-monitor-credentials" ];
 
+        sops.secrets.x_monitor_oidc_client_secret = lib.mkIf config.technet.services.authelia.enable {
+            sopsFile = "${config.technet.security.sops.path}/authelia-oidc-admin-apps.yaml";
+        };
+
+        technet.services.authelia.oidc.clients.x-monitor =
+            lib.mkIf config.technet.services.authelia.enable
+                {
+                    redirectUri = "https://${cfg.domain}/api/auth/oidc/callback";
+                    secretDigest = "$pbkdf2-sha512$310000$3dRvwudBiVVXmvSh/SOm6Q$uBl.D1QAIylyitCJIRElZccs7jM2cqb9uDvWiAiqDgv0wD5DNZqLg1NVoKUqvVbhKKc/YyKE26eo/Bk1l7dYlQ";
+                };
+
+        # Moves the old admin's tokens and sessions to beatlink, the name authUsername now gives; tokens of a vanished owner are refused
+        technet.services.xAppAccounts.renames.x-monitor.database =
+            "/Storage/Services/X-Monitor/accounts.db";
+
         services.x-monitor = {
             enable = true;
             inherit (cfg) port;
             dataDir = "/Storage/Services/X-Monitor"; # SQLite database lives here (persisted)
-            authUsername = "admin";
+            authUsername = "beatlink";
+            oidc = lib.mkIf config.technet.services.authelia.enable {
+                issuer = "https://${config.technet.services.authelia.domain}";
+                clientSecretFile = config.sops.secrets.x_monitor_oidc_client_secret.path;
+                redirectUrl = "https://${cfg.domain}/api/auth/oidc/callback";
+                label = "Authelia";
+                passwordSignIn = false;
+            };
             authPasswordFile = config.sops.secrets.x_monitor_dashboard_password.path;
             authSessionSecretFile = config.sops.secrets.x_monitor_session_secret.path;
             settings = {

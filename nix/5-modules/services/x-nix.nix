@@ -242,11 +242,27 @@ in
             # Moves the old admin's tokens and sessions to the name x-nix.yaml now gives; tokens of a vanished owner are refused
             technet.services.xAppAccounts.renames.x-nix.database = "/var/lib/x-nix/accounts.db";
 
+            sops.secrets.x_nix_oidc_client_secret = lib.mkIf config.technet.services.authelia.enable {
+                sopsFile = "${config.technet.security.sops.path}/authelia-oidc-admin-apps.yaml";
+            };
+
+            technet.services.authelia.oidc.clients.x-nix = lib.mkIf config.technet.services.authelia.enable {
+                redirectUri = "https://${cfg.server.domain}/api/auth/oidc/callback";
+                secretDigest = "$pbkdf2-sha512$310000$EHGeT75zbQoe8OcyEdd81Q$3n0.eJk/j/VRUxMx.DgnZd0Pit2vfBiohhwGKoN79fMInxAnWc8sJyt7BlfNCleLZzUw7FCkkaJuaK3bSzqXxA";
+            };
+
             services.x-nix = {
                 enable = true;
                 inherit (cfg.server) port;
                 serverName = hostLower;
-                passwordHashFile = config.sops.secrets.x_nix_password_hash.path;
+                adminsFile = config.sops.secrets.x_nix_password_hash.path;
+                oidc = lib.mkIf config.technet.services.authelia.enable {
+                    issuer = "https://${config.technet.services.authelia.domain}";
+                    clientSecretFile = config.sops.secrets.x_nix_oidc_client_secret.path;
+                    redirectUrl = "https://${cfg.server.domain}/api/auth/oidc/callback";
+                    label = "Authelia";
+                    passwordSignIn = false;
+                };
                 serverKeyFile = config.sops.secrets.x_nix_server_key.path;
                 tokens = [
                     {
