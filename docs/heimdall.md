@@ -395,6 +395,9 @@ HMAC secret and its issuer key are in `secrets/2-server/authelia-oidc.yaml`.
 - **A new client** needs a random secret in `authelia-oidc.yaml` and its digest from
   `nix run nixpkgs#authelia -- crypto hash generate pbkdf2 --variant sha512 --password <secret>`.
 - **X-Nix, X-Backups and X-Monitor** have their own NixOS modules without these options yet.
+- **X-Control** signs in through Authelia alone: its accounts file names `beatlink` with a hash that never verifies.
+  Each host that runs it (Heimdall, Ragnarok) has its own client, `x-control-<host>`, registered by Heimdall's Authelia
+  from [`x-control.nix`](../nix/5-modules/services/x-control.nix), its secret in that host's `x-control.yaml`.
 - [`x-app-accounts.nix`](../nix/5-modules/services/x-app-accounts.nix) moved the old `admin` account's tokens and
   sessions to `beatlink` in X-Backups, X-Music, X-Nix and X-Stream; its settings can go once each has started
   under the new name.

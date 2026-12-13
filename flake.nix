@@ -89,7 +89,10 @@
         };
         x-control = {
             url = "github:x-tech-laboratories/X-Control?dir=nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                x-app.follows = "x-app";
+            };
         };
         x-media-tracker = {
             url = "github:x-tech-laboratories/X-Media-Tracker?dir=nix";
