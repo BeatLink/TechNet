@@ -1548,6 +1548,22 @@ in
                                         ];
                                     }
                                     {
+                                        # Each deployment's drift and each cache target's coverage, as X-Nix last found them; X-Monitor evaluates nothing itself.
+                                        name = "X-Nix";
+                                        id = "heimdall-x-nix";
+                                        type = "group";
+                                        children = [
+                                            {
+                                                name = "Drift and Coverage";
+                                                id = "heimdall-x-nix-drift";
+                                                type = "x_nix";
+                                                interval = "5m";
+                                                url = "http://127.0.0.1:${toString config.technet.services.xNix.server.port}";
+                                                token_file = "/var/lib/x-nix-tokens/x-monitor"; # Made once by x-nix.nix's x-nix-monitor-token unit
+                                            }
+                                        ];
+                                    }
+                                    {
                                         name = "Security";
                                         id = "heimdall-security";
                                         type = "group";
