@@ -48,8 +48,6 @@ in
         programs.fuse.userAllowOther = true;
 
         technet.apps.nemo.bookmarks = lib.mkBefore ''
-            file:///Storage/Files/Games Games
-            file:///Storage/Files/15-Fun/Sounds Sounds
             file:///Storage/Files/0-Inbox Inbox
             file:///Storage/Files/1-Career Career
             file:///Storage/Files/2-Finances Finances
