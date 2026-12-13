@@ -25,6 +25,13 @@ in
             description = "PEM certificate for *.<host>.technet, signed by the TechNet root CA.";
         };
 
+        autheliaEndpoint = lib.mkOption {
+            type = lib.types.str;
+            default = "http://127.0.0.1:${toString config.technet.services.authelia.port}";
+            defaultText = lib.literalExpression ''"http://127.0.0.1:''${toString config.technet.services.authelia.port}"'';
+            description = "Authelia instance that vhosts with `authelia` on ask whether a request is signed in.";
+        };
+
         localNames = lib.mkEnableOption "pinning this host's vhost domains to loopback in its own hosts file, so they keep resolving while Pi-hole is out of reach";
 
         vhosts = lib.mkOption {
@@ -63,6 +70,7 @@ in
                                     Syncthing's GUI does.
                                 '';
                             };
+                            authelia = lib.mkEnableOption "Authelia sign-in in front of this vhost; off for endpoints apps call directly";
                             extraConfig = lib.mkOption {
                                 type = lib.types.attrs;
                                 default = { };
@@ -126,10 +134,37 @@ in
                     inherit (vhost) forceSSL;
                     sslCertificate = cfg.certificate;
                     sslCertificateKey = config.sops.secrets.https_certificate_key.path;
-                    locations."/" = {
-                        proxyPass = "http://${vhost.host}:${toString vhost.port}";
-                        proxyWebsockets = true;
-                        recommendedProxySettings = vhost.proxyHeaders;
+                    locations = {
+                        "/" = {
+                            proxyPass = "http://${vhost.host}:${toString vhost.port}";
+                            proxyWebsockets = true;
+                            recommendedProxySettings = vhost.proxyHeaders;
+                            extraConfig = lib.optionalString vhost.authelia ''
+                                auth_request /internal/authelia/authz;
+                                auth_request_set $authelia_user $upstream_http_remote_user;
+                                auth_request_set $authelia_groups $upstream_http_remote_groups;
+                                auth_request_set $authelia_name $upstream_http_remote_name;
+                                auth_request_set $authelia_email $upstream_http_remote_email;
+                                auth_request_set $authelia_redirect $upstream_http_location;
+                                proxy_set_header Remote-User $authelia_user;
+                                proxy_set_header Remote-Groups $authelia_groups;
+                                proxy_set_header Remote-Name $authelia_name;
+                                proxy_set_header Remote-Email $authelia_email;
+                                error_page 401 =302 $authelia_redirect;
+                            '';
+                        };
+                        "= /internal/authelia/authz" = lib.mkIf vhost.authelia {
+                            proxyPass = "${cfg.autheliaEndpoint}/api/authz/auth-request";
+                            recommendedProxySettings = true;
+                            extraConfig = ''
+                                internal;
+                                proxy_set_header X-Original-Method $request_method;
+                                proxy_set_header X-Original-URL $scheme://$http_host$request_uri;
+                                proxy_set_header Content-Length "";
+                                proxy_set_header Connection "";
+                                proxy_pass_request_body off;
+                            '';
+                        };
                     };
                 }
                 // vhost.extraConfig
