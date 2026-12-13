@@ -44,7 +44,7 @@
             };
             repositories = {
                 on-disk = {
-                    repo = "/Storage/Files/Backups/Heimdall";
+                    repo = "/Storage/Backups/Heimdall";
                     schedule = {
                         weekday = "mon";
                         day = 8;

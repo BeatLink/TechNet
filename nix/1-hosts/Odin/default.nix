@@ -74,7 +74,6 @@
                 arcMax = 2147483648;
                 arcDnodeLimit = 1073741824;
             };
-            storage.extraPlaces = [ "Backups" ];
         };
 
         system = {
@@ -90,6 +89,7 @@
         apps = {
             comms.xChat.enable = true;
             core.codex.localModels.enable = true;
+            nemo.computer = [ "file:///Storage/Backups Backups" ];
             system.nixtool = {
                 enable = true;
                 hosts = [
