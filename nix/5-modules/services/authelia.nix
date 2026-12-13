@@ -118,6 +118,8 @@ in
                                 "::1/128"
                                 "${config.technet.host.addresses.lan}/32"
                                 "${config.technet.host.addresses.wireguard}/32"
+                                # Pi-hole hands out Heimdall's link-local AAAA, so its own requests to its vhosts arrive from this address
+                                "fe80::223:24ff:fedf:10/128"
                             ];
                         }
                     ];
