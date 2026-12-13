@@ -16,6 +16,7 @@
                     resourceProtection.enable = lib.mkDefault true;
                     nixIndex.enable = lib.mkDefault true;
                     githubToken.enable = lib.mkDefault true;
+                    xAppsCache.enable = lib.mkDefault true;
                 };
             };
 
