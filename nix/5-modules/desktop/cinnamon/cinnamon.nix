@@ -29,33 +29,6 @@ let
         substitute ${webGreeter.xgreeters}/web-greeter.desktop "$out/web-greeter.desktop" \
             --replace-fail "${webGreeter}/bin/web-greeter" "${webGreeterWrapped}/bin/web-greeter"
     '';
-
-    alwaysOnTopExtension =
-        let
-            uuid = "always-on-top@technet";
-        in
-        pkgs.runCommand "cinnamon-extension-${uuid}" { } ''
-            install -Dm444 ${./always-on-top/extension.js} "$out/share/cinnamon/extensions/${uuid}/extension.js"
-            install -Dm444 ${./always-on-top/metadata.json} "$out/share/cinnamon/extensions/${uuid}/metadata.json"
-        '';
-
-    tangApplet =
-        let
-            uuid = "tang@technet";
-        in
-        pkgs.runCommand "cinnamon-applet-${uuid}" { } ''
-            install -Dm444 ${./tang/applet.js} "$out/share/cinnamon/applets/${uuid}/applet.js"
-            install -Dm444 ${./tang/metadata.json} "$out/share/cinnamon/applets/${uuid}/metadata.json"
-        '';
-
-    trayDrawerApplet =
-        let
-            uuid = "tray-drawer@beatlink";
-        in
-        pkgs.runCommand "cinnamon-applet-${uuid}" { } ''
-            mkdir -p "$out/share/cinnamon/applets"
-            cp -r ${inputs.tray-drawer}/${uuid}/files/${uuid} "$out/share/cinnamon/applets/${uuid}"
-        '';
 in
 {
     options.technet.desktop.cinnamon = {
@@ -65,6 +38,16 @@ in
             type = lib.types.str;
             default = "beatlink";
             description = "User whose Home Manager Cinnamon session and persistence are configured.";
+        };
+
+        spices = lib.mkOption {
+            type = lib.types.attrsOf lib.types.path;
+            default = { };
+            example = lib.literalExpression ''{ "applets/tang@technet" = ./tang-applet; }'';
+            description = ''
+                Spice directories installed into the user's ~/.local/share/cinnamon, keyed by their
+                path under it (applets/<uuid>, desklets/<uuid> or extensions/<uuid>).
+            '';
         };
     };
 
@@ -76,6 +59,17 @@ in
                 technet.desktop = {
                     displayWait.enable = true;
                     dconf.roots = [ ./dconf ];
+                    cinnamon.spices = {
+                        "extensions/always-on-top@technet" = builtins.path {
+                            path = ./always-on-top;
+                            name = "always-on-top-technet";
+                        };
+                        "applets/tray-drawer@beatlink" =
+                            "${inputs.tray-drawer}/tray-drawer@beatlink/files/tray-drawer@beatlink";
+                        "extensions/battery-guardian@beatlink" = "${
+                            inputs.battery-guardian.packages.${pkgs.stdenv.hostPlatform.system}.default
+                        }/share/cinnamon/extensions/battery-guardian@beatlink";
+                    };
                 };
 
                 environment = {
@@ -111,20 +105,14 @@ in
                         user-image = "${webGreeter}/share/icons/hicolor/scalable/apps/com.github.jezerm.web-greeter.svg"
                     '';
 
-                    systemPackages =
-                        with pkgs;
-                        [
-                            gnome-themes-extra
-                            libnotify
-                            ddcutil
-                            i2c-tools
-                            brightnessctl
-                            bibata-cursors # The greeter resolves its cursor through XCURSOR_PATH, which covers the system profile
-                            alwaysOnTopExtension
-                            trayDrawerApplet
-                            inputs.battery-guardian.packages.${pkgs.stdenv.hostPlatform.system}.default
-                        ]
-                        ++ lib.optional config.technet.security.tang.server.enable tangApplet;
+                    systemPackages = with pkgs; [
+                        gnome-themes-extra
+                        libnotify
+                        ddcutil
+                        i2c-tools
+                        brightnessctl
+                        bibata-cursors # The greeter resolves its cursor through XCURSOR_PATH, which covers the system profile
+                    ];
 
                     cinnamon.excludePackages = with pkgs; [
                         onboard
@@ -182,6 +170,11 @@ in
                 themes.halon.enable = true; # Installs the GTK and Cinnamon theme; the exported dconf is what selects it
 
                 home-manager.users.${cfg.user} = {
+                    # Not the system profile: xlet-settings.py only looks in Cinnamon's own directory and here, until linuxmint/cinnamon#14231 lands
+                    xdg.dataFile = lib.mapAttrs' (
+                        path: source: lib.nameValuePair "cinnamon/${path}" { inherit source; }
+                    ) cfg.spices;
+
                     xsession = {
                         scriptPath = ".local/share/X11/xsession";
                         initExtra = "ERRFILE=$HOME/.local/share/X11/xsession-errors";
@@ -217,28 +210,6 @@ in
                         };
                     };
                 };
-            }
-
-            # System Xlet Settings + Tray Drawer Cleanup + Hot Corner Barriers #######################################################################
-            {
-                nixpkgs.overlays = [
-                    (_: prev: {
-                        cinnamon = prev.cinnamon.overrideAttrs (old: {
-                            # Xorg refuses a client's 33rd pointer barrier, which aborts Cinnamon, and hot corners leaked theirs on every monitor change
-                            patches = old.patches ++ [ ./patches/cinnamon-hot-corner-destroy-barriers.patch ];
-                            preFixup = old.preFixup + ''
-                                gappsWrapperArgs+=(--prefix PYTHONPATH : "$program_PYTHONPATH")
-                            '';
-                            # Remove stock tray applets replaced by tray-drawer, and teach xlet-settings.py to find system-profile spices.
-                            postInstall = (old.postInstall or "") + ''
-                                rm -r "$out/share/cinnamon/applets/systray@cinnamon.org" "$out/share/cinnamon/applets/xapp-status@cinnamon.org"
-                                sed -i '/self.xlet_dir = f"{home}\/.local\/share\/cinnamon\/{self.type}s\/{self.uuid}"/a\        if not os.path.exists(self.xlet_dir):\n            self.xlet_dir = f"/run/current-system/sw/share/cinnamon/{self.type}s/{self.uuid}"' \
-                                    "$out/share/cinnamon/cinnamon-settings/xlet-settings.py"
-                                grep -q "/run/current-system/sw/share/cinnamon/{self.type}s" "$out/share/cinnamon/cinnamon-settings/xlet-settings.py"
-                            '';
-                        });
-                    })
-                ];
             }
         ]
     );
