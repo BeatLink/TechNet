@@ -77,7 +77,6 @@
             storage.extraPlaces = [
                 "Backups"
                 "ISOs"
-                "Projects"
                 "VMs"
             ];
         };
@@ -103,7 +102,7 @@
                     "Ragnarok"
                     "Thor"
                 ];
-                values.TOWBOOT_REPO = "/Storage/Files/Projects/Coding/Pinephone/Tow-Boot";
+                values.TOWBOOT_REPO = "/Storage/Files/13-Tech/Coding/Pinephone/Tow-Boot";
             };
         };
 

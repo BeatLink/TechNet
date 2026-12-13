@@ -58,6 +58,7 @@ let
 
     folders = lib.genAttrs areas (_: { }) // {
         "0-Inbox".ignorePatterns = [ "(?d)*.parts" ];
+        "13-Tech".ignorePatterns = [ "(?d)/**/.claude/worktrees" ];
         "15-Fun".ignorePatterns = [
             ".thumbnails"
             ".database_uuid"
@@ -74,13 +75,6 @@ let
         eBooks = {
             # Heimdall's tree is shared by several service accounts through the ebooks group, and chmod is owner-only, so it must not apply peers' mode bits.
             ignorePerms.Heimdall = true;
-        };
-        Projects = {
-            # Holds live git repositories, so batch their constant .git rewrites instead of announcing each one.
-            fsWatcherDelayS = 60;
-            ignorePatterns = [
-                "(?d)/**/.claude/worktrees"
-            ];
         };
         Sounds = { };
         # Heimdall seeds and Ragnarok keeps a versioned copy; Odin's copy carries a .nobackup marker, so no borg backup takes it. The phone has no use for the tree.
@@ -116,7 +110,6 @@ let
         "15-Fun" = "zq0td-y8gd8";
         ActivityWatch = "p5bxq-3be7k";
         eBooks = "kj0id-3vcea";
-        Projects = "xjtvv-cyqwv";
         Frigate = "1zpxr-recdg";
         Sounds = "kae2q-5740v";
         Torrents = "rsvib-eb6yb";
@@ -132,7 +125,23 @@ let
     # Load-bearing: without it a host configures folders it is not a member of and scans them for nothing.
     hostFolders = lib.filterAttrs (name: _: builtins.elem cfg.self (members name)) folders;
 
-    folderPath = name: folder: perHost folder "paths" "/Storage/Files/${name}";
+    # Folders that live inside an area folder, which must ignore them or both would carry the same files.
+    nested = {
+        ActivityWatch = "14-Productivity";
+        eBooks = "15-Fun";
+        Frigate = "4-Home";
+        Sounds = "15-Fun";
+        Torrents = "0-Inbox";
+    };
+
+    nestedIgnores =
+        area: map (child: "/${child}") (lib.attrNames (lib.filterAttrs (_: parent: parent == area) nested));
+
+    folderPath =
+        name: folder:
+        perHost folder "paths" (
+            if nested ? ${name} then "/Storage/Files/${nested.${name}}/${name}" else "/Storage/Files/${name}"
+        );
 in
 {
     options.technet.services.syncthing = {
@@ -532,7 +541,7 @@ in
                 # Concatenated rather than merged: `//` would let a folder's own
                 # patterns replace the shared list instead of adding to it.
                 // {
-                    ignorePatterns = commonIgnorePatterns ++ (folder.ignorePatterns or [ ]);
+                    ignorePatterns = commonIgnorePatterns ++ (folder.ignorePatterns or [ ]) ++ nestedIgnores name;
                 }
             )
         ) hostFolders;
