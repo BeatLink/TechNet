@@ -87,6 +87,7 @@ job reads the flake's `checks` output to fill the matrix, so a new host joins wi
   check passed on a branch up to date with `main` (`gh pr update-branch` after another merge), and no one, admins
   included, can skip it. Only X-Nix's deploy key pushes straight to `main`, for its lock updates.
 
+- Freya (armv7l) is evaluated on an x86_64 runner, since Heimdall cross-builds it from x86_64.
 - Thor is evaluated on an arm64 runner, because [`gnss.nix`](../nix/4-platforms/devices/pinephone/gnss.nix) reads a file out
   of an aarch64 source at evaluation time.
 - Odin's check stubs Packet Tracer (`ciModules` in `flake.nix`), since its installer is added by hand.
