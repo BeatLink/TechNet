@@ -1,0 +1,36 @@
+# X-Apps Cache #######################################################################################################################################
+#
+# The binary caches each X-app's CI publishes its x86_64 and aarch64 builds to, through X-App's shared nix-cache workflow, so a host fetches the apps
+# instead of compiling them.
+#
+
+{ config, lib, ... }:
+let
+    apps = [
+        "CODEX"
+        "X-Backups"
+        "X-Budget"
+        "X-Chat"
+        "X-Control"
+        "X-Dev"
+        "X-Fitness"
+        "X-Media-Tracker"
+        "X-Monitor"
+        "X-Music"
+        "X-Nix"
+        "X-Stream"
+        "X-Tasks"
+    ];
+in
+{
+    options.technet.system.nix.xAppsCache.enable =
+        lib.mkEnableOption "substituting from the X-apps' release-hosted x86_64 and aarch64 binary caches";
+
+    config = lib.mkIf config.technet.system.nix.xAppsCache.enable {
+        nix.settings = {
+            # Last (50): they hold only the apps' own paths, so other builds should find theirs before asking them
+            extra-substituters = map (app: "https://github.com/x-tech-laboratories/${app}/releases/download/nix-cache?priority=50") apps;
+            extra-trusted-public-keys = [ "x-apps-1:sM/jr7PzzcLe0V9ykoXdqWf4BqtVJq/mkWKa3osFdIY=" ];
+        };
+    };
+}
