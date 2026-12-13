@@ -132,7 +132,23 @@ let
     # Load-bearing: without it a host configures folders it is not a member of and scans them for nothing.
     hostFolders = lib.filterAttrs (name: _: builtins.elem cfg.self (members name)) folders;
 
-    folderPath = name: folder: perHost folder "paths" "/Storage/Files/${name}";
+    # Folders that live inside an area folder, which must ignore them or both would carry the same files.
+    nested = {
+        ActivityWatch = "14-Productivity";
+        eBooks = "15-Fun";
+        Frigate = "4-Home";
+        Sounds = "15-Fun";
+        Torrents = "0-Inbox";
+    };
+
+    nestedIgnores =
+        area: map (child: "/${child}") (lib.attrNames (lib.filterAttrs (_: parent: parent == area) nested));
+
+    folderPath =
+        name: folder:
+        perHost folder "paths" (
+            if nested ? ${name} then "/Storage/Files/${nested.${name}}/${name}" else "/Storage/Files/${name}"
+        );
 in
 {
     options.technet.services.syncthing = {
@@ -532,7 +548,7 @@ in
                 # Concatenated rather than merged: `//` would let a folder's own
                 # patterns replace the shared list instead of adding to it.
                 // {
-                    ignorePatterns = commonIgnorePatterns ++ (folder.ignorePatterns or [ ]);
+                    ignorePatterns = commonIgnorePatterns ++ (folder.ignorePatterns or [ ]) ++ nestedIgnores name;
                 }
             )
         ) hostFolders;
