@@ -73,6 +73,7 @@ in
                     clientSecretFile = config.sops.secrets.x_control_oidc_client_secret.path;
                     redirectUrl = redirectUrl hostLower;
                     label = "Authelia";
+                    passwordSignIn = false;
                 };
                 syncAddress = "https://${cfg.domain}/api/";
                 deviceName = config.networking.hostName;
