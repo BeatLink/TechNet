@@ -70,14 +70,6 @@ in
             "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Fitness"
         ];
 
-        # Until X-App's module allows AF_NETLINK, mDNS peer discovery's os.networkInterfaces() call crashes the server at start
-        systemd.services.x-fitness.serviceConfig.RestrictAddressFamilies = lib.mkForce [
-            "AF_INET"
-            "AF_INET6"
-            "AF_NETLINK"
-            "AF_UNIX"
-        ];
-
         technet.services.nginx.vhosts.x-fitness = lib.mkIf config.technet.services.nginx.enable {
             inherit (cfg) domain port;
             extraConfig = {
