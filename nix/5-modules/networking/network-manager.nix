@@ -71,7 +71,7 @@
                         ipv4 = {
                             method = lib.mkDefault "auto";
                             dns = "192.168.0.2";
-                            dns-priority = "1"; # Ahead of WireGuard's 2, so at home Pi-hole is asked over the LAN and answers with LAN addresses
+                            dns-priority = "3"; # Behind WireGuard's 2, so Pi-hole is asked over the tunnel and answers with addresses that work anywhere
                         };
                         ipv6.method = "disabled";
                     };
