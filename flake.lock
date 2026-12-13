@@ -2322,11 +2322,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797127515,
-        "narHash": "sha256-uz7y0OFNidb2ZRcWTvo8MzOQgYc8seRQ7FeBzAzGKXE=",
+        "lastModified": 1797127942,
+        "narHash": "sha256-8XkxL701uNyC5FalaCj8Ir6KjQGoJGgqKfYD5Gb4sh0=",
         "owner": "x-tech-laboratories",
         "repo": "X-Nix",
-        "rev": "0bc1f68d4f2bd62ffa7ecfedf812f628d2aa23eb",
+        "rev": "4681a323256b8ff4fd06e93c11a2181c5a105e68",
         "type": "github"
       },
       "original": {
