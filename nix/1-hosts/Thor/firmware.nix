@@ -3,7 +3,7 @@
 # installed out-of-band per docs/thor.md:
 #
 #   nix-build nix/1-hosts/Thor/firmware.nix -A pine64-pinephoneA64
-import /Storage/Files/Projects/Coding/Pinephone/Tow-Boot {
+import /Storage/Files/13-Tech/Coding/Pinephone/Tow-Boot {
     configuration = { lib, ... }: {
         Tow-Boot.config = [
             (

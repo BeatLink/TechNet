@@ -31,7 +31,7 @@ in
 
         flakePath = lib.mkOption {
             type = lib.types.str;
-            default = "/Storage/Files/Projects/TechNet";
+            default = "/Storage/Files/13-Tech/TechNet";
             description = "Checkout of this flake that nixtool builds from.";
         };
 
