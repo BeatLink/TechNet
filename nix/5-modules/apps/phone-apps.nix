@@ -225,12 +225,6 @@ in
             }
             (persist "Xed" [ ".config/xed" ])
 
-            # Valent ---------------------------------------------------------------------------------------------------------------------------------
-            {
-                # technet.apps.valent already installs this in beatlink's profile and persists its pairings; system-wide is what the ssh session resolves
-                environment.systemPackages = [ pkgs.valent ];
-            }
-
             # gmusicbrowser --------------------------------------------------------------------------------------------------------------------------
             {
                 programs.gmusicbrowser.enable = true; # The flake's NixOS module, which is the one that installs system-wide

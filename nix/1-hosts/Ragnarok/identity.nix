@@ -9,6 +9,7 @@
         };
         wireguard.publicKey = "rntfoR0iPjL90MhrwIFOVI0hSoZ8hHj8A512Q4+1hk4=";
         dns.subdomains = [
+            "control"
             "ir-blaster"
             "ir-learn"
             "syncthing"

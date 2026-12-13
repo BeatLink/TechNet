@@ -31,6 +31,7 @@
 
             apps = {
                 waypipeApps.enable = lib.mkDefault true;
+                core.xControl.enable = lib.mkDefault true;
                 mobile = {
                     camera.enable = lib.mkDefault true;
                     phone.enable = lib.mkDefault true;

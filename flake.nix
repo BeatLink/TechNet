@@ -77,6 +77,10 @@
             url = "github:x-tech-laboratories/X-Fitness?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        x-control = {
+            url = "github:x-tech-laboratories/X-Control?dir=nix";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
         x-media-tracker = {
             url = "github:x-tech-laboratories/X-Media-Tracker?dir=nix";
             inputs.nixpkgs.follows = "nixpkgs";
