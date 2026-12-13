@@ -92,8 +92,6 @@
             defaultPowerProfile = "power-saver";
         };
 
-        desktop.dconf.roots = [ ./valent-dconf ];
-
         apps = {
             comms.xChat.enable = true;
             core.codex.localModels.enable = true;

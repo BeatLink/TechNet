@@ -50,7 +50,6 @@
 
             apps = {
                 firefox.enable = lib.mkDefault true;
-                valent.enable = lib.mkDefault true;
 
                 comms = {
                     discord.enable = lib.mkDefault true;
@@ -64,6 +63,7 @@
                     keepassxc.enable = lib.mkDefault true;
                     trilium.enable = lib.mkDefault true;
                     xBudget.enable = lib.mkDefault true;
+                    xControl.enable = lib.mkDefault true;
                     xFitness.enable = lib.mkDefault true;
                     xMediaTracker.enable = lib.mkDefault true;
                     xStream.enable = lib.mkDefault true;

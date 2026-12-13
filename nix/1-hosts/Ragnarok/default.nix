@@ -86,6 +86,7 @@
                 root = "/Storage/Backups";
             };
             xBackups.agent.url = "wss://backups.heimdall.technet/api/agent";
+            xControl.enable = true;
         };
     };
 }

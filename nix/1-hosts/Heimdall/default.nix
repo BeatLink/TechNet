@@ -110,7 +110,6 @@
 
         apps = {
             phoneApps.enable = true;
-            valent.enable = true; # Also the copy Thor displays over waypipe
             shell.atuin = {
                 server.enable = true;
                 web.enable = true;
@@ -206,6 +205,7 @@
                 agent.url = "ws://127.0.0.1:7710/api/agent";
             };
             xBudget.enable = true;
+            xControl.enable = true;
             xFitness.enable = true;
             xMediaTracker.enable = true;
             xMonitor = {

@@ -275,6 +275,7 @@ in
                         "waypipe-desktop"
                         "web-greeter"
                         "x-backups"
+                        "x-control"
                         "x-monitor"
                         "x-music"
                         "x-nix"
