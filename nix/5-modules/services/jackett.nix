@@ -61,6 +61,7 @@ in
 
                 technet.services.nginx.vhosts.jackett = lib.mkIf config.technet.services.nginx.enable {
                     inherit (cfg) domain port;
+                    authelia = config.technet.services.authelia.enable;
                 };
             }
 

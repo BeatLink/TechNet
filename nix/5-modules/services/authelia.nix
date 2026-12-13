@@ -81,7 +81,21 @@ in
                     enable_passkey_login = true;
                 };
 
-                access_control.default_policy = cfg.policy;
+                access_control = {
+                    default_policy = cfg.policy;
+                    rules = [
+                        {
+                            domain = "*.${cfg.cookieDomain}";
+                            policy = "bypass";
+                            networks = [
+                                "127.0.0.1/32"
+                                "::1/128"
+                                "${config.technet.host.addresses.lan}/32"
+                                "${config.technet.host.addresses.wireguard}/32"
+                            ];
+                        }
+                    ];
+                };
 
                 session.cookies = [
                     {
