@@ -270,6 +270,28 @@ adapter's TX pin driving a three-wire emitter on 5 V, and keeps its codes in
 card's microphone input. Both answer over WireGuard only, as
 `ir-blaster.ragnarok.technet` and `ir-learn.ragnarok.technet`.
 
+## Media
+
+Ragnarok also serves media on the TV its HDMI port drives.
+
+- **Jellyfin** ([`jellyfin.nix`](../nix/5-modules/services/jellyfin.nix)) keeps its state in
+  `/Storage/Services/Jellyfin` and reads the library from `/Storage/Media`, which carries a `.nobackup` marker.
+  It transcodes through VA-API on the HD 620 (`iHD`, from the `gpu.intel` platform) and answers as
+  `jellyfin.ragnarok.technet`.
+- **Dispatcharr** ([`dispatcharr.nix`](../nix/5-modules/services/dispatcharr.nix)) manages IPTV playlists and EPG
+  and appears to Jellyfin as an HDHomeRun tuner. Upstream ships only a Docker image, so it is built from source in
+  [`nix/6-lib/dispatcharr`](../nix/6-lib/dispatcharr) and the image's processes run as units: `dispatcharr`
+  (uWSGI with gevent, the web app and stream proxy, loopback port 5656), `dispatcharr-daphne` (websockets, 8001),
+  `dispatcharr-celery`, `dispatcharr-celery-dvr` and `dispatcharr-celery-beat`, with `dispatcharr-setup` running the
+  migrations first. Its database is `dispatcharr` in the host's PostgreSQL under `/Storage/Services/PostgreSQL`,
+  reached over the socket by peer auth, and its broker is `redis-dispatcharr` on loopback port 6390. The app
+  hardcodes `/data`, so each unit bind-mounts `/Storage/Services/Dispatcharr` there; the Django secret key is
+  generated into `/data/jwt` on first start. It answers as `dispatcharr.ragnarok.technet`.
+- **The TV** runs Jellyfin Desktop in TV mode under cage on tty1, as the `kiosk` user
+  ([`media-kiosk.nix`](../nix/5-modules/desktop/media-kiosk.nix)), restarting if it exits. The kiosk's home, which
+  holds the signed-in server, is kept in `/Storage/Services/Media-Kiosk`. Audio goes through PipeWire in the kiosk's
+  user session.
+
 ## Planned move
 
 Ragnarok is to move to another house as the off-site backup. The move waits on
