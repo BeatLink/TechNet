@@ -121,6 +121,7 @@
             syncthing = {
                 enable = true;
                 xMonitorApiKey.enable = true;
+                defaultType = "receiveonly"; # Held until the area move settles on every peer
                 umask = "0002"; # Keeps files pulled into eBooks writable by the ebooks group (calibre-web-nextgen.nix); applies to all folders
             };
 
