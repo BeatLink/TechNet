@@ -57,6 +57,8 @@ accessories.
 - [Backup map](docs/backup-map.html) — which data each host backs up to which
   borg repository, today and once Odin's Vorta merge is finished; open it in a
   browser
+- [Upstream audit](docs/upstream-audit.md) — packages built here, overlays,
+  local patches and workarounds, and which ones nixpkgs has caught up with
 - [Tow-Boot](docs/tow-boot.md) — the firmware fork Thor and the Rock64 boot
   through, and how to build and deploy it
 - [Thor — Firefox tuning](docs/thor-firefox.md)
