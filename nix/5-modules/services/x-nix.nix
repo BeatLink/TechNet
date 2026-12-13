@@ -13,6 +13,9 @@
 let
     cfg = config.technet.services.xNix;
     hostLower = lib.toLower config.networking.hostName;
+    # X-Monitor's read-only X-Nix token; x-monitor/server.nix names the same file.
+    xMonitorTokenDir = "/var/lib/x-nix-tokens";
+    xMonitorTokenFile = "${xMonitorTokenDir}/x-monitor";
 
     # The agent flake only builds for x86_64 and aarch64; on armv7l run the x86_64 JS bundle on WPE-Node's cached armv7l Node.js.
     armv7lAgent =
@@ -177,6 +180,35 @@ in
             users.users."x-nix".uid = 973;
             users.groups."x-nix".gid = 964;
 
+            # X-Monitor's read-only X-Nix token, made once on this host and read only by the two services; it never leaves it.
+            users.groups.x-nix-tokens.gid = 949;
+            users.users."x-nix".extraGroups = [ "x-nix-tokens" ];
+            users.users.${config.services.x-monitor.user}.extraGroups =
+                lib.mkIf config.services.x-monitor.enable
+                    [ "x-nix-tokens" ];
+            systemd.services.x-nix-monitor-token = {
+                description = "Make X-Monitor's X-Nix token once";
+                wantedBy = [ "x-nix.service" ] ++ lib.optional config.services.x-monitor.enable "x-monitor.service";
+                before = [ "x-nix.service" ] ++ lib.optional config.services.x-monitor.enable "x-monitor.service";
+                path = [ pkgs.coreutils ];
+                serviceConfig = {
+                    Type = "oneshot";
+                    RemainAfterExit = true;
+                    UMask = "0077";
+                };
+                script = ''
+                    install -d -m 0750 -o root -g x-nix-tokens ${xMonitorTokenDir}
+                    file=${xMonitorTokenFile}
+                    if [ ! -s "$file" ]; then
+                        tmp=$(mktemp "$file.XXXXXX")
+                        printf 'xn_%s\n' "$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')" > "$tmp"
+                        chgrp x-nix-tokens "$tmp"
+                        chmod 0640 "$tmp"
+                        mv "$tmp" "$file"
+                    fi
+                '';
+            };
+
             sops.secrets.x_nix_password_hash.sopsFile = "${config.technet.security.sops.path}/x-nix.yaml";
 
             # The key X-Nix signs its login challenge and every message to the agents with, whose public half the agents list above.
@@ -216,6 +248,13 @@ in
                 serverName = hostLower;
                 passwordHashFile = config.sops.secrets.x_nix_password_hash.path;
                 serverKeyFile = config.sops.secrets.x_nix_server_key.path;
+                tokens = [
+                    {
+                        name = "x-monitor";
+                        scope = "read";
+                        token_file = xMonitorTokenFile;
+                    }
+                ];
                 # Each agent's key, whose private half is in that host's x-nix-agent.yaml.
                 hosts = {
                     heimdall = {
