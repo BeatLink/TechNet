@@ -97,6 +97,11 @@ in
 
         # Server #####################################################################################################################################
         (lib.mkIf tangCfg.server.enable {
+            technet.desktop.cinnamon.spices."applets/tang@technet" = builtins.path {
+                path = ./tang-applet;
+                name = "tang-technet";
+            };
+
             services.tang = {
                 enable = true;
                 ipAddressAllow = [
