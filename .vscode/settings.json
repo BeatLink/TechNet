@@ -24,10 +24,10 @@
             },
             "options": {
                 "nixos": {
-                    "expr": "(builtins.getFlake \"/Storage/Files/13-Tech/TechNet\").nixosConfigurations.Odin.options"
+                    "expr": "(builtins.getFlake \"/Storage/Files/13-Tech/TechNet/Flake\").nixosConfigurations.Odin.options"
                 },
                 "home-manager": {
-                    "expr": "(builtins.getFlake \"/Storage/Files/13-Tech/TechNet\").nixosConfigurations.Odin.options.home-manager.users.type.getSubOptions []"
+                    "expr": "(builtins.getFlake \"/Storage/Files/13-Tech/TechNet/Flake\").nixosConfigurations.Odin.options.home-manager.users.type.getSubOptions []"
                 }
             }
         }
