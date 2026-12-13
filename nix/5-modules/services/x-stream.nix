@@ -46,6 +46,9 @@ in
             secretDigest = "$pbkdf2-sha512$310000$P/CSHU8L7Ow/v.xDHvx9rw$dScX8aU/r3i44SJznpS.XGBrxJbNdknQ8T2N15xlriLL.j2fk1uYWLyiQ6l6V4C0WNAuxolz.mkUazNx6UHs8g";
         };
 
+        # Moves the old admin's tokens and sessions to the name x-stream.yaml now gives; tokens of a vanished owner are refused
+        technet.services.xAppAccounts.renames.x-stream.database = "/var/lib/x-stream/accounts.db";
+
         services.x-stream = {
             enable = true;
             inherit (cfg) port;
