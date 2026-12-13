@@ -44,7 +44,7 @@
             };
             repositories = {
                 on-disk = {
-                    repo = "/Storage/Files/Backups/Odin";
+                    repo = "/Storage/Backups/Odin";
                     schedule = {
                         weekday = "sun";
                         day = 2;
@@ -52,7 +52,7 @@
                     };
                 };
                 heimdall = {
-                    repo = "ssh://borg@heimdall.technet/Storage/Files/Backups/Odin";
+                    repo = "ssh://borg@heimdall.technet/Storage/Backups/Odin";
                     schedule = {
                         weekday = "sun";
                         day = 3;

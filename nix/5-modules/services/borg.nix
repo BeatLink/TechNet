@@ -31,7 +31,7 @@
             description = "Borg exclude patterns, applied to every source directory of every backup.";
             default = [
                 # Fleet Paths ########################################################################################################################
-                "pf:/Storage/Files/Backups"
+                "pf:/Storage/Backups"
                 "pf:/Storage/.pnpm-store"
                 "pf:/Storage/Apps/Fun/Steam/home/beatlink/.local/share/Steam/steamapps/common"
                 "re:^Storage/Apps/Fun/Heroic/home/beatlink/Games/Heroic/(?!Prefixes(/|$))"

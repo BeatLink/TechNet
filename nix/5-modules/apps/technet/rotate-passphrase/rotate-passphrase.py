@@ -353,7 +353,7 @@ def apply_odin(new):
 def apply_server_backups(new):
     """Heimdall's repositories."""
     borg_rotate(
-        [(HEIMDALL, "root", "/Storage/Files/Backups/Heimdall"), (RAGNAROK, "borg", "/Storage/Backups/Heimdall")],
+        [(HEIMDALL, "root", "/Storage/Backups/Heimdall"), (RAGNAROK, "borg", "/Storage/Backups/Heimdall")],
         sops_value("secrets/2-server/borg.yaml", "borg_repo_encryption_key"),
         new,
     )
@@ -363,8 +363,8 @@ def apply_laptop_backups(new):
     """Odin's repositories."""
     borg_rotate(
         [
-            (LOCAL_HOST, "root", "/Storage/Files/Backups/Odin"),
-            (HEIMDALL, "borg", "/Storage/Files/Backups/Odin"),
+            (LOCAL_HOST, "root", "/Storage/Backups/Odin"),
+            (HEIMDALL, "borg", "/Storage/Backups/Odin"),
             (RAGNAROK, "borg", "/Storage/Backups/Odin"),
         ],
         sops_value("secrets/3-laptop/borg.yaml", "borg_repo_encryption_key"),
