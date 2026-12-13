@@ -135,16 +135,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1794782137,
-        "narHash": "sha256-OLRZOsVd6oESyBRB8USB05HjclX9fKqbUyRSBjDHEkQ=",
-        "owner": "BeatLink",
+        "lastModified": 1797121691,
+        "narHash": "sha256-I6lt9amCIi/cX6+zs+d64Fz8T68dZvaxpCSNTxO98n4=",
+        "owner": "new-usemame",
         "repo": "Calibre-Web-NextGen",
-        "rev": "9d39af4c5e089e10ce25b73a0ae30775c6fb7d25",
+        "rev": "841153b44b16a4b269bb0b66a9c7a3fd50b4ef8c",
         "type": "github"
       },
       "original": {
-        "owner": "BeatLink",
-        "ref": "feat/nix-services",
+        "owner": "new-usemame",
         "repo": "Calibre-Web-NextGen",
         "type": "github"
       }

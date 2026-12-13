@@ -132,7 +132,7 @@
             url = "github:sadjow/claude-code-nix";
         };
         calibre-web-nextgen = {
-            url = "github:BeatLink/Calibre-Web-NextGen/feat/nix-services";
+            url = "github:new-usemame/Calibre-Web-NextGen";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         lnxlink = {
