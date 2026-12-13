@@ -76,17 +76,9 @@
 let
     cfg = config.technet.services.xMonitor.server;
 
-    # Every host upgrades from the same flake, so Heimdall's own value is every monitor's.
     haAlertWebhook =
         (builtins.head (builtins.head config.services.home-assistant.config.homeassistant.packages.x_monitor_alerts.automation)
         .triggers).webhook_id;
-    upgradeFlake = config.technet.system.nix.flake;
-
-    # X-Nix's nightly builds link each closure here (x-nix.nix), and keep the closure list of one held only in the cache beside its link.
-    buildRoots = "/var/lib/x-nix-build-roots";
-
-    # Heimdall's Attic cache, where the other hosts' closures are kept once pushed instead of in Heimdall's own store.
-    cacheUrl = "https://attic.heimdall.technet/technet";
 
     # The "By domain" groups, read off the host tree: one per domain, holding each host's copy through a link named after the host.
     domainGroups =
@@ -549,17 +541,6 @@ in
                                         id = "ragnarok-nixos";
                                         type = "group";
                                         children = [
-                                            {
-                                                name = "Deployment";
-                                                id = "ragnarok-nixos-deployment";
-                                                type = "nixos_upgrade";
-                                                interval = "5m";
-                                                flake = upgradeFlake;
-                                                configuration = "Ragnarok";
-                                                eval_agent = "heimdall"; # Evaluating the flake on the 2GB Rock64 swaps it to death within seconds
-                                                eval_interval = "6h";
-                                                agent = "ragnarok";
-                                            }
                                             (journal "Ragnarok")
                                         ];
                                     }
@@ -1531,15 +1512,6 @@ in
                                         id = "heimdall-nixos";
                                         type = "group";
                                         children = [
-                                            {
-                                                name = "Deployment";
-                                                id = "heimdall-nixos-deployment";
-                                                type = "nixos_upgrade";
-                                                interval = "5m";
-                                                flake = upgradeFlake;
-                                                eval_interval = "6h";
-                                                agent = "heimdall";
-                                            }
                                             (journal "Heimdall")
                                             {
                                                 name = "Attic";
@@ -1554,37 +1526,6 @@ in
                                                         interval = "1h";
                                                         service_name = "attic-gc.service";
                                                         max_age = "2d"; # Daily, so two days is the first missed run
-                                                        agent = "heimdall";
-                                                    }
-                                                    {
-                                                        # Every host's closure is built here nightly by X-Nix, so this store is where "built" is true or not.
-                                                        name = "Fleet Closures";
-                                                        id = "heimdall-attic-push";
-                                                        type = "attic_push";
-                                                        interval = "1h";
-                                                        flake = upgradeFlake;
-                                                        configurations = [
-                                                            "Heimdall"
-                                                            "Odin"
-                                                            "Ragnarok"
-                                                            "Thor"
-                                                        ];
-                                                        cache_url = cacheUrl;
-                                                        # X-Nix's build roots, read for the closure lists of the targets it keeps only in the cache.
-                                                        build_root_dir = buildRoots;
-                                                        build_links = lib.genAttrs [
-                                                            "Heimdall"
-                                                            "Odin"
-                                                            "Ragnarok"
-                                                            "Thor"
-                                                        ] lib.toLower;
-                                                        # Once fully pushed these live only in the cache, and their deploys substitute them back from it.
-                                                        drop_pushed = [
-                                                            "Heimdall"
-                                                            "Odin"
-                                                            "Ragnarok"
-                                                            "Thor"
-                                                        ];
                                                         agent = "heimdall";
                                                     }
                                                 ];
@@ -1938,16 +1879,6 @@ in
                                         id = "odin-nixos";
                                         type = "group";
                                         children = [
-                                            {
-                                                name = "Deployment";
-                                                id = "odin-nixos-deployment";
-                                                type = "nixos_upgrade";
-                                                interval = "5m";
-                                                flake = upgradeFlake;
-                                                configuration = "Odin";
-                                                eval_interval = "6h";
-                                                agent = "odin";
-                                            }
                                             (journal "Odin")
                                         ];
                                     }
@@ -2341,18 +2272,6 @@ in
                                         id = "thor-nixos";
                                         type = "group";
                                         children = [
-                                            {
-                                                name = "Deployment";
-                                                id = "thor-nixos-deployment";
-                                                type = "nixos_upgrade";
-                                                interval = "30m";
-                                                offset = "1m"; # Lands in the check-in window Thor wakes for at :00 and :30 on battery
-                                                flake = upgradeFlake;
-                                                configuration = "Thor";
-                                                eval_agent = "heimdall"; # Evaluating the flake on four 1.15GHz A53s takes the phone out of service for the duration
-                                                eval_interval = "6h";
-                                                agent = "thor";
-                                            }
                                             (journal "Thor")
                                             {
                                                 # The 28GB eMMC pool's real failure mode, and the one no other host needs pinned: every generation lands in this dataset.
