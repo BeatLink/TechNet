@@ -48,6 +48,8 @@ in
         programs.fuse.userAllowOther = true;
 
         technet.apps.nemo.bookmarks = lib.mkBefore ''
+            file:///Storage Storage
+            ${remoteStorage}
             file:///Storage/Files/0-Inbox Inbox
             file:///Storage/Files/1-Career Career
             file:///Storage/Files/2-Finances Finances
@@ -64,8 +66,6 @@ in
             file:///Storage/Files/13-Tech Tech
             file:///Storage/Files/14-Productivity Productivity
             file:///Storage/Files/15-Fun Fun
-            file:///Storage Storage
-            ${remoteStorage}
         '';
 
         home-manager.users.beatlink = {

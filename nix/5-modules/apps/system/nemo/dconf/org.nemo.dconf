@@ -39,6 +39,6 @@ selection-menu-open-in-terminal=true
 
 [window-state]
 maximized=true
-sidebar-bookmark-breakpoint=12
+sidebar-bookmark-breakpoint=4
 sidebar-width=373
 start-with-sidebar=true
