@@ -171,6 +171,9 @@ in
             };
         };
 
+        users.users.authelia-main.uid = 939;
+        users.groups.authelia-main.gid = 939;
+
         environment.persistence."/Storage/Services/Authelia".directories = [
             {
                 directory = stateDirectory;
