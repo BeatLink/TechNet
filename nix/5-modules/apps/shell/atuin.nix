@@ -170,6 +170,7 @@ in
             technet.services.nginx.vhosts.atuin-web = lib.mkIf config.technet.services.nginx.enable {
                 inherit (cfg.web) domain;
                 port = config.services.atuin-web.port;
+                authelia = config.technet.services.authelia.enable;
             };
         })
     ];

@@ -12,6 +12,7 @@
 }:
 let
     cfg = config.technet.services.xMediaTracker;
+    authelia = config.technet.services.authelia;
 in
 {
     imports = [ inputs.x-media-tracker.nixosModules.default ];
@@ -33,12 +34,28 @@ in
     };
 
     config = lib.mkIf cfg.enable {
-        sops.secrets.x_media_tracker_password_hash.sopsFile = "${config.technet.security.sops.path}/x-media-tracker.yaml";
+        sops.secrets = {
+            x_media_tracker_password_hash.sopsFile = "${config.technet.security.sops.path}/x-media-tracker.yaml";
+            x_media_tracker_oidc_client_secret = lib.mkIf authelia.enable {
+                sopsFile = "${config.technet.security.sops.path}/authelia-oidc.yaml";
+            };
+        };
+
+        technet.services.authelia.oidc.clients.x-media-tracker = lib.mkIf authelia.enable {
+            redirectUri = "https://${cfg.domain}/api/auth/oidc/callback";
+            secretDigest = "$pbkdf2-sha512$310000$SDgLnIjwyvUrDeRHxknEDg$H5qz.HTLqNIx8b7SYRLJuANgZMcI5fr4kyR/6cDVoktdlweQ.T4.DOyLzQ0kqv81f4ZUyTe3Sbm/pocr2mfLKA";
+        };
 
         services.x-media-tracker = {
             enable = true;
             inherit (cfg) port;
             adminsFile = config.sops.secrets.x_media_tracker_password_hash.path;
+            oidc = lib.mkIf authelia.enable {
+                issuer = "https://${authelia.domain}";
+                clientSecretFile = config.sops.secrets.x_media_tracker_oidc_client_secret.path;
+                redirectUrl = "https://${cfg.domain}/api/auth/oidc/callback";
+                label = "Authelia";
+            };
             # Where paired devices reach this server's sync, through nginx below.
             syncAddress = "https://${cfg.domain}/api/";
         };

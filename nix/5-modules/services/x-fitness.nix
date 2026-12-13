@@ -12,6 +12,7 @@
 }:
 let
     cfg = config.technet.services.xFitness;
+    authelia = config.technet.services.authelia;
 in
 {
     imports = [ inputs.x-fitness.nixosModules.default ];
@@ -33,12 +34,28 @@ in
     };
 
     config = lib.mkIf cfg.enable {
-        sops.secrets.x_fitness_password_hash.sopsFile = "${config.technet.security.sops.path}/x-fitness.yaml";
+        sops.secrets = {
+            x_fitness_password_hash.sopsFile = "${config.technet.security.sops.path}/x-fitness.yaml";
+            x_fitness_oidc_client_secret = lib.mkIf authelia.enable {
+                sopsFile = "${config.technet.security.sops.path}/authelia-oidc.yaml";
+            };
+        };
+
+        technet.services.authelia.oidc.clients.x-fitness = lib.mkIf authelia.enable {
+            redirectUri = "https://${cfg.domain}/api/auth/oidc/callback";
+            secretDigest = "$pbkdf2-sha512$310000$g4tYk8ogmVcayJBcy/8rDw$0NHWUm6Hjv0xROR8Gm5rMIRmSlJ6KVGGvxPe8b0Q8uI2L4SuwhRx/wIyHvjBRzChcyc0.QkhU/THVFEz79fGoA";
+        };
 
         services.x-fitness = {
             enable = true;
             inherit (cfg) port;
             adminsFile = config.sops.secrets.x_fitness_password_hash.path;
+            oidc = lib.mkIf authelia.enable {
+                issuer = "https://${authelia.domain}";
+                clientSecretFile = config.sops.secrets.x_fitness_oidc_client_secret.path;
+                redirectUrl = "https://${cfg.domain}/api/auth/oidc/callback";
+                label = "Authelia";
+            };
             # Where paired devices reach this server's sync, through nginx below.
             syncAddress = "https://${cfg.domain}/api/";
         };
