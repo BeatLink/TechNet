@@ -1,6 +1,6 @@
 # CODEX ##############################################################################################################################################
 #
-# The contexts and assistant app built in /Storage/Files/Projects/X-Tech-Laboratories/CODEX, installed from its GitHub flake, plus its optional
+# The contexts and assistant app built in /Storage/Files/13-Tech/X-Tech-Laboratories/CODEX, installed from its GitHub flake, plus its optional
 # local llama-swap + PolyStrata + llama.cpp model router.
 #
 
@@ -109,7 +109,7 @@ let
             passthru.engine = "${engine}/bin/strata-poly";
         };
 
-    models = "/Storage/Files/Projects/X-Tech-Laboratories/CODEX/models";
+    models = "/Storage/Files/13-Tech/X-Tech-Laboratories/CODEX/models";
 
     # Odin's dGPU is an 8.6 part, so one architecture keeps the CUDA build short
     llama = (pkgs.llama-cpp.override { cudaSupport = true; }).overrideAttrs (previous: {

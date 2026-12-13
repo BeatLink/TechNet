@@ -21,7 +21,6 @@
                 "ActivityWatch"
                 "eBooks"
                 "Frigate"
-                "Projects"
                 "Sounds"
                 "Torrents"
             ]

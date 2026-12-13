@@ -6,7 +6,7 @@
 {
     src ? null,
 }:
-import /Storage/Files/Projects/Coding/Pinephone/Tow-Boot {
+import /Storage/Files/13-Tech/Coding/Pinephone/Tow-Boot {
     inherit src;
     configuration = { lib, ... }: {
         Tow-Boot.config = [
