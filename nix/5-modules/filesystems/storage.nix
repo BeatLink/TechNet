@@ -94,9 +94,7 @@ in
                     }) cfg.extraPlaces
                 );
 
-                technet.apps.nemo.bookmarks = lib.mkAfter (
-                    lib.concatMapStringsSep "\n" (place: "file:///Storage/Files/${place} ${place}") cfg.extraPlaces
-                );
+                technet.apps.nemo.computer = map (place: "file:///Storage/Files/${place} ${place}") cfg.extraPlaces;
             })
         ]
     );
