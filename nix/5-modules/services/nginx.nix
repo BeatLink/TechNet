@@ -155,9 +155,10 @@ in
                         };
                         "= /internal/authelia/authz" = lib.mkIf vhost.authelia {
                             proxyPass = "${cfg.autheliaEndpoint}/api/authz/auth-request";
-                            recommendedProxySettings = true;
                             extraConfig = ''
                                 internal;
+                                # Only the connecting address, never the client's own X-Forwarded-For, or a forged header passes the network bypass
+                                proxy_set_header X-Forwarded-For $remote_addr;
                                 proxy_set_header X-Original-Method $request_method;
                                 proxy_set_header X-Original-URL $scheme://$http_host$request_uri;
                                 proxy_set_header Content-Length "";

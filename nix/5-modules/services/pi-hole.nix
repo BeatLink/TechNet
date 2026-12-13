@@ -96,6 +96,7 @@ in
         technet.services.nginx.vhosts.pi-hole = lib.mkIf config.technet.services.nginx.enable {
             inherit (cfg) domain;
             port = cfg.webPort;
+            authelia = config.technet.services.authelia.enable;
         };
         users.users.pihole.uid = 989;
         users.groups.pihole.gid = 988;

@@ -122,6 +122,7 @@ in
 
         technet.services.nginx.vhosts.esphome = lib.mkIf config.technet.services.nginx.enable {
             inherit (cfg) domain port;
+            authelia = config.technet.services.authelia.enable;
         };
         users.users.esphome.uid = 997;
         users.groups.esphome.gid = 997;
