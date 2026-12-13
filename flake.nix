@@ -206,7 +206,7 @@
                         name: host:
                         (host.extendModules { modules = ciModules.${name} or [ ]; }).config.system.build.toplevel;
                 in
-                lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (
+                lib.genAttrs [ "x86_64-linux" "aarch64-linux" "armv7l-linux" ] (
                     system:
                     lib.mapAttrs ciSystem (
                         lib.filterAttrs (
