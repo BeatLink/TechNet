@@ -190,10 +190,29 @@ in
             # Moves the old admin's tokens and sessions to the name x-backups.yaml now gives; tokens of a vanished owner are refused
             technet.services.xAppAccounts.renames.x-backups.database = "/var/lib/x-backups/accounts.db";
 
+            sops.secrets.x_backups_oidc_client_secret = lib.mkIf config.technet.services.authelia.enable {
+                sopsFile = "${config.technet.security.sops.path}/authelia-oidc-admin-apps.yaml";
+            };
+
+            technet.services.authelia.oidc.clients.x-backups =
+                lib.mkIf config.technet.services.authelia.enable
+                    {
+                        redirectUri = "https://${cfg.server.domain}/api/auth/oidc/callback";
+                        secretDigest = "$pbkdf2-sha512$310000$x7GGFxDNbpoBO9y.JN25yw$OB6yXoi0.XNHAY3wluscqvG1TPoHyhxnxoNhBaMFlUGy26H9PI7XJ60AUFVoMknWzuBZNy4XYEH8H4nkyMutPg";
+                    };
+
             services.x-backups = {
                 enable = true;
                 inherit (cfg.server) port;
-                passwordHashFile = config.sops.secrets.x_backups_password_hash.path;
+                adminsFile = config.sops.secrets.x_backups_password_hash.path;
+                adminName = "beatlink";
+                oidc = lib.mkIf config.technet.services.authelia.enable {
+                    issuer = "https://${config.technet.services.authelia.domain}";
+                    clientSecretFile = config.sops.secrets.x_backups_oidc_client_secret.path;
+                    redirectUrl = "https://${cfg.server.domain}/api/auth/oidc/callback";
+                    label = "Authelia";
+                    passwordSignIn = false;
+                };
 
                 hosts = lib.mapAttrs' (
                     name: host:

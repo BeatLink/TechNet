@@ -171,16 +171,25 @@
         };
         x-monitor = {
             url = "github:x-tech-laboratories/X-Monitor?dir=nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                x-app.follows = "x-app";
+            };
         };
         x-backups = {
             url = "github:x-tech-laboratories/X-Backups?dir=nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                x-app.follows = "x-app";
+            };
         };
         x-nix = {
             # X-Nix's flake lives in nix/ since it runs on X-App's base app.
             url = "github:x-tech-laboratories/X-Nix?dir=nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                x-app.follows = "x-app";
+            };
         };
         context = {
             url = "github:BeatLink/Context";
