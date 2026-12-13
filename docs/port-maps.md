@@ -51,6 +51,7 @@ column, and their service definition lives in that host's own directory.
 | Home Assistant | 8123 | home-assistant.heimdall.technet |
 | Frigate        | 9310 | 127.0.0.1; frigate.heimdall.technet |
 | ESPHome        | 6052 | esphome.heimdall.technet |
+| ESPHome remote build server | 6055 | 127.0.0.1; started by the nixpkgs module, unused |
 <!-- | Traccar        | 9280 | traccar.heimdall.technet | (switched off) -->
 | Mosquitto MQTT | 1883 | 127.0.0.1; broker |
 | Mosquitto (MQTT over TLS) | 8883 | nginx `stream`, proxied to 1883; mqtt.heimdall.technet |

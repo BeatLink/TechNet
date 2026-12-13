@@ -29,16 +29,8 @@ in
                 finegrained = true;
             };
             package = config.boot.kernelPackages.nvidiaPackages.production.overrideAttrs (previous: {
-                # Drop once nixpkgs#576397 lands: patchelf 0.19 breaks these binaries when interpreter and rpath are set in one call.
+                # Drop once nixpkgs gives nvidia_drv.so a runpath: without it Xorg cannot find libnvidia-allocator.so.1 and crashes on start.
                 postInstall = toString (previous.postInstall or "") + ''
-                    for program in nvidia-cuda-mps-control nvidia-cuda-mps-server nvidia-smi nvidia-debugdump nvidia-powerd; do
-                        if [ -e $bin/origBin/$program ]; then
-                            install -m755 $bin/origBin/$program $bin/bin/$program
-                            patchelf --set-rpath $out/lib:$libPath $bin/bin/$program
-                            patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $bin/bin/$program
-                        fi
-                    done
-                    # Drop once nixpkgs gives nvidia_drv.so a runpath: without it Xorg cannot find libnvidia-allocator.so.1 and crashes on start.
                     patchelf --set-rpath "$out/lib:$libPath" $bin/lib/xorg/modules/drivers/nvidia_drv.so
                 '';
             });

@@ -346,9 +346,7 @@ in
                             pkg-config
                             python3
                             black
-                            (poetry.overridePythonAttrs (_: {
-                                doCheck = false;
-                            }))
+                            poetry
                         ];
 
                         persistence."/Storage/Apps/Programming/VsCodium".directories = [
