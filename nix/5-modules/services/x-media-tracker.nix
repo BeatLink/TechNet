@@ -55,6 +55,7 @@ in
                 clientSecretFile = config.sops.secrets.x_media_tracker_oidc_client_secret.path;
                 redirectUrl = "https://${cfg.domain}/api/auth/oidc/callback";
                 label = "Authelia";
+                passwordSignIn = false;
             };
             # Where paired devices reach this server's sync, through nginx below.
             syncAddress = "https://${cfg.domain}/api/";
