@@ -107,7 +107,7 @@ Service modules live under [`5-modules/services`](../nix/5-modules/services):
 
 | Group | Services |
 | --- | --- |
-| `networking` | nginx, pi-hole, unbound |
+| `networking` | authelia, nginx, pi-hole, unbound |
 | `communication` | mail (dovecot, imapsync, roundcube), matrix (synapse, mautrix bridges) |
 | `personal-info-and-files` | blockurl, radicale, syncthing, trilium |
 | `fun-and-media` | calibre-web-automated, comet, freshrss, jackett, qbittorrent, stremio, vlc |
@@ -351,6 +351,37 @@ and never sent to the server.
 Setting `ATUIN_WEB_TOKEN` through the module's `environmentFile` would drop the
 login prompt and show the history to anyone who can reach the vhost; it is
 deliberately left unset.
+
+## Single sign-on
+
+[Authelia](../nix/5-modules/services/authelia.nix) runs at
+`https://auth.heimdall.technet/` (port 9091 on loopback). A vhost opts in with
+`authelia = config.technet.services.authelia.enable;` in its
+`technet.services.nginx.vhosts` entry, and nginx then asks Authelia about every
+request before proxying it. Gated today: homepage, pi-hole, esphome, frigate-web,
+jackett, qbittorrent and atuin-web. Their own logins still apply behind it.
+
+- **Never gate a vhost that apps call directly** (atuin, attic, radicale, matrix,
+  home-assistant, traccar, the X-* sync and `/api/mcp` endpoints, X-Nix,
+  X-Monitor's agent socket, blockurl, comet, stremio-server, calibre-web OPDS,
+  freshrss). They cannot follow a browser sign-in and fail silently.
+- **Requests from Heimdall's own addresses** (loopback, `192.168.0.2`,
+  `10.100.100.1`) bypass the sign-in, so X-Monitor's probes and Homepage's
+  widgets keep working. The waypipe apps on Heimdall bypass it too.
+- **The cookie covers `heimdall.technet` only.** Authelia refuses a bare
+  `technet` cookie domain, so Odin's and Ragnarok's vhosts need a cookie and
+  portal of their own before they can be gated.
+- **Accounts** are `authelia_users` in `secrets/2-server/authelia.yaml`, a
+  `users_database.yml` with argon2id hashes from
+  `nix run nixpkgs#authelia -- crypto hash generate argon2`. Password reset is
+  off. Every gated vhost asks for a password and a second factor (TOTP or a
+  passkey); a passkey alone also signs in.
+- **Enrolment codes** for TOTP and passkeys are not mailed: Authelia writes them
+  to `/var/lib/authelia-main/notifications.txt` on Heimdall. Its state (SQLite
+  database, registered devices) persists under `/Storage/Services/Authelia`.
+- **Locked out**: five failed sign-ins in ten minutes ban the account for an
+  hour. `authelia storage user totp` and `... webauthn` remove a lost device;
+  they need the instance's `--config` and its storage encryption key.
 
 ## Stremio addon
 
