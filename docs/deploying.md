@@ -85,7 +85,8 @@ job reads the flake's `checks` output to fill the matrix, so a new host joins wi
 
 - `main` is protected by the `main` ruleset: nothing lands except through a pull request whose `flake-evaluates`
   check passed on a branch up to date with `main` (`gh pr update-branch` after another merge), and no one, admins
-  included, can skip it. Only X-Nix's deploy key pushes straight to `main`, for its lock updates.
+  included, can skip it. X-Nix lands its lock updates the same way (`land_update = "pull_request"`): it pushes them
+  to `x-nix/flake-update` and opens a pull request, which `flake-update-merge.yml` sets to merge once CI passes.
 
 - Freya (armv7l) is evaluated on an x86_64 runner, since Heimdall cross-builds it from x86_64.
 - Thor is evaluated on an arm64 runner, because [`gnss.nix`](../nix/4-platforms/devices/pinephone/gnss.nix) reads a file out
