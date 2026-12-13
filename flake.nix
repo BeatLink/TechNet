@@ -61,13 +61,20 @@
             url = "github:BeatLink/TrayDrawer";
             flake = false;
         };
+        x-app.url = "github:x-tech-laboratories/X-App";
         x-music = {
             url = "github:x-tech-laboratories/X-Music?dir=nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                x-app.follows = "x-app";
+            };
         };
         x-tasks = {
             url = "github:x-tech-laboratories/X-Tasks?dir=nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                x-app.follows = "x-app";
+            };
         };
         x-chat = {
             url = "github:x-tech-laboratories/X-Chat?dir=nix";
@@ -75,7 +82,10 @@
         };
         x-fitness = {
             url = "github:x-tech-laboratories/X-Fitness?dir=nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                x-app.follows = "x-app";
+            };
         };
         x-control = {
             url = "github:x-tech-laboratories/X-Control?dir=nix";
@@ -83,17 +93,26 @@
         };
         x-media-tracker = {
             url = "github:x-tech-laboratories/X-Media-Tracker?dir=nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                x-app.follows = "x-app";
+            };
         };
         x-budget = {
             url = "github:x-tech-laboratories/X-Budget?dir=nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                x-app.follows = "x-app";
+            };
         };
         # Its own WPE-Node pin, not followed, so X-DE's and WPE-Node's caches hold its closure
         x-de.url = "github:x-tech-laboratories/X-DE";
         x-stream = {
             url = "github:x-tech-laboratories/X-Stream?dir=nix";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                x-app.follows = "x-app";
+            };
         };
         codex = {
             url = "github:x-tech-laboratories/CODEX?dir=nix";

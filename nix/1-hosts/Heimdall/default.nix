@@ -130,6 +130,7 @@
                 zfsDataset = "data-pool-Heimdall/storage/attic";
                 pinephoneKernelMirror.enable = true;
             };
+            authelia.enable = true;
             blockurl = {
                 enable = true;
                 zfsDataset = "data-pool-Heimdall/storage/blockurl";

@@ -289,6 +289,7 @@ in
 
         technet.services.nginx.vhosts."frigate-web" = lib.mkIf config.technet.services.nginx.enable {
             inherit (cfg) domain port;
+            authelia = config.technet.services.authelia.enable;
         };
     };
 }

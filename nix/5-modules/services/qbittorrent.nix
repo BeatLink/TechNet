@@ -126,6 +126,7 @@ in
 
                 technet.services.nginx.vhosts.qbittorrent = lib.mkIf config.technet.services.nginx.enable {
                     inherit (cfg) domain port;
+                    authelia = config.technet.services.authelia.enable;
                 };
 
                 # Torrent data and profile state created while qbittorrent ran under its own

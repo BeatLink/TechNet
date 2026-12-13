@@ -12,6 +12,7 @@
 }:
 let
     cfg = config.technet.services.xBudget;
+    authelia = config.technet.services.authelia;
 in
 {
     imports = [ inputs.x-budget.nixosModules.default ];
@@ -33,12 +34,28 @@ in
     };
 
     config = lib.mkIf cfg.enable {
-        sops.secrets.x_budget_password_hash.sopsFile = "${config.technet.security.sops.path}/x-budget.yaml";
+        sops.secrets = {
+            x_budget_password_hash.sopsFile = "${config.technet.security.sops.path}/x-budget.yaml";
+            x_budget_oidc_client_secret = lib.mkIf authelia.enable {
+                sopsFile = "${config.technet.security.sops.path}/authelia-oidc.yaml";
+            };
+        };
+
+        technet.services.authelia.oidc.clients.x-budget = lib.mkIf authelia.enable {
+            redirectUri = "https://${cfg.domain}/api/auth/oidc/callback";
+            secretDigest = "$pbkdf2-sha512$310000$RM91eUijA1xwEENVQre1TQ$SWq7ii87NVMgq06tx3p0KdSysgJgj3AIoVq21mkAjFCVKWzJfgJixxc0v1XzWvHee/q4hn.aez.9/Tf4X102Sg";
+        };
 
         services.x-budget = {
             enable = true;
             inherit (cfg) port;
             adminsFile = config.sops.secrets.x_budget_password_hash.path;
+            oidc = lib.mkIf authelia.enable {
+                issuer = "https://${authelia.domain}";
+                clientSecretFile = config.sops.secrets.x_budget_oidc_client_secret.path;
+                redirectUrl = "https://${cfg.domain}/api/auth/oidc/callback";
+                label = "Authelia";
+            };
             # Where paired devices reach this server's sync, through nginx below.
             syncAddress = "https://${cfg.domain}/api/";
         };

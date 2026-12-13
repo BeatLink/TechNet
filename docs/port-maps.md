@@ -15,6 +15,7 @@ column, and their service definition lives in that host's own directory.
 |---------|------|-------|
 | Nginx (HTTP)  | 80  | Redirects to HTTPS |
 | Nginx (HTTPS) | 443 | Front door for all `*.heimdall.technet` vhosts |
+| Authelia      | 9091 | 127.0.0.1; auth.heimdall.technet — sign-in for vhosts with `authelia` on |
 
 ## Communication
 
