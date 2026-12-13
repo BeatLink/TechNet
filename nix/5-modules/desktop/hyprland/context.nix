@@ -107,7 +107,7 @@ in
 
         checkout = lib.mkOption {
             type = lib.types.str;
-            default = "/Storage/Files/Projects/Coding/Context";
+            default = "/Storage/Files/13-Tech/Coding/Context";
             description = "Where the working tree is, for `useCheckout`.";
         };
 

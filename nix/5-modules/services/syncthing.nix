@@ -58,6 +58,7 @@ let
 
     folders = lib.genAttrs areas (_: { }) // {
         "0-Inbox".ignorePatterns = [ "(?d)*.parts" ];
+        "13-Tech".ignorePatterns = [ "(?d)/**/.claude/worktrees" ];
         "15-Fun".ignorePatterns = [
             ".thumbnails"
             ".database_uuid"
@@ -74,13 +75,6 @@ let
         eBooks = {
             # Heimdall's tree is shared by several service accounts through the ebooks group, and chmod is owner-only, so it must not apply peers' mode bits.
             ignorePerms.Heimdall = true;
-        };
-        Projects = {
-            # Holds live git repositories, so batch their constant .git rewrites instead of announcing each one.
-            fsWatcherDelayS = 60;
-            ignorePatterns = [
-                "(?d)/**/.claude/worktrees"
-            ];
         };
         Sounds = { };
         # Heimdall seeds and Ragnarok keeps a versioned copy; Odin's copy carries a .nobackup marker, so no borg backup takes it. The phone has no use for the tree.
@@ -116,7 +110,6 @@ let
         "15-Fun" = "zq0td-y8gd8";
         ActivityWatch = "p5bxq-3be7k";
         eBooks = "kj0id-3vcea";
-        Projects = "xjtvv-cyqwv";
         Frigate = "1zpxr-recdg";
         Sounds = "kae2q-5740v";
         Torrents = "rsvib-eb6yb";

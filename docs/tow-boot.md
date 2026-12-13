@@ -17,7 +17,7 @@ the firmware itself, common to both.
 
 `BeatLink/Tow-Boot` forks `Tow-Boot/Tow-Boot`; `BeatLink/U-Boot` forks
 `Tow-Boot/U-Boot`. The working checkout is
-`/Storage/Files/Projects/Coding/Pinephone/Tow-Boot`, with the U-Boot tree beside
+`/Storage/Files/13-Tech/Coding/Pinephone/Tow-Boot`, with the U-Boot tree beside
 it in `tow-boot-uboot`.
 
 ## The U-Boot tree
