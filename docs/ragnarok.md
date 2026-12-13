@@ -111,13 +111,13 @@ drive, 2.3 TiB usable of 4.55 TiB raw, which holds the ~850 GiB stored
 | ------------- | -------------------------------------------------------------------------------------------------- |
 | device        | `ST5000LM000-2U8170`, serial `WCJ9HXR9`, internal SATA bay                                         |
 | partition     | GPT, one partition, partlabel `ragnarok-cryptstorage`                                              |
-| PARTUUID      | `b701e0a4-fa98-467d-afd6-36cbca0f0737`                                                             |
+| PARTUUID      | `099ea4d6-c996-46ac-a625-000a775be450`                                                             |
 | LUKS          | LUKS2, `aes-xts-plain64`, 512-bit key, **4096-byte sectors**                                       |
 | LUKS KDF      | argon2id, 4 passes, ~188 MiB, 4 threads                                                            |
-| LUKS UUID     | `340cfb19-e5bd-479a-a9ee-f04607540e1b`                                                             |
+| LUKS UUID     | `4ec82cef-6acb-4184-bc38-366e548856bb`                                                             |
 | mapper name   | `cryptstorage`                                                                                     |
 | btrfs         | `-d dup -m dup`, label `RagnarokStorage`, crc32c                                                   |
-| btrfs UUID    | `805e41b1-8d1e-4719-a557-0218ea7154ae`                                                             |
+| btrfs UUID    | `e3de3f31-4a71-4226-a12b-d20c0e9e0b44`                                                             |
 | subvolume     | `@storage`                                                                                         |
 | mount options | `compress=zstd,noatime,nofail`                                                                     |
 | discard       | off                                                                                                |
