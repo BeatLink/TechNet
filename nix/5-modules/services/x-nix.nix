@@ -394,6 +394,7 @@ in
                     configurations = fleet;
                     cache_url = cacheUrl;
                     build_at = "04:00"; # The fleet's builds start after attic-gc at 03:00, whose database lock their uploads would contend with
+                    build_pending = true;
                     eval_workers = 2; # Each worker can hold several GB beside the builds and the services; four pushed Odin out of memory when it built
                     # A hand-made build replaces the nightly one's root, so it stays rooted until deployed like that one would.
                     build_root_dir = buildRoots;
