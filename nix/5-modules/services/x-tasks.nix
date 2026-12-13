@@ -12,6 +12,7 @@
 }:
 let
     cfg = config.technet.services.xTasks;
+    authelia = config.technet.services.authelia;
 in
 {
     imports = [ inputs.x-tasks.nixosModules.default ];
@@ -33,12 +34,28 @@ in
     };
 
     config = lib.mkIf cfg.enable {
-        sops.secrets.x_tasks_password_hash.sopsFile = "${config.technet.security.sops.path}/x-tasks.yaml";
+        sops.secrets = {
+            x_tasks_password_hash.sopsFile = "${config.technet.security.sops.path}/x-tasks.yaml";
+            x_tasks_oidc_client_secret = lib.mkIf authelia.enable {
+                sopsFile = "${config.technet.security.sops.path}/authelia-oidc.yaml";
+            };
+        };
+
+        technet.services.authelia.oidc.clients.x-tasks = lib.mkIf authelia.enable {
+            redirectUri = "https://${cfg.domain}/api/auth/oidc/callback";
+            secretDigest = "$pbkdf2-sha512$310000$Qma3hXEBobRo.ebIGCGYIQ$yNAkcc4JDuWBap.vjoLvdOnT2Ah/lN.B9fNIo5BvBGgiQoTwcWCS95SkjQe.xtViBC.1uQxbWMLeUrfDrkMbYw";
+        };
 
         services.x-tasks = {
             enable = true;
             inherit (cfg) port;
             adminsFile = config.sops.secrets.x_tasks_password_hash.path;
+            oidc = lib.mkIf authelia.enable {
+                issuer = "https://${authelia.domain}";
+                clientSecretFile = config.sops.secrets.x_tasks_oidc_client_secret.path;
+                redirectUrl = "https://${cfg.domain}/api/auth/oidc/callback";
+                label = "Authelia";
+            };
             # Where paired devices reach this server's sync, through nginx below.
             syncAddress = "https://${cfg.domain}/api/";
         };

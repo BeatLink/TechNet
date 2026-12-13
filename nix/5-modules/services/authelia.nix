@@ -2,6 +2,7 @@
 #
 # Single sign-on for the host's web UIs. A vhost opts in with `technet.services.nginx.vhosts.<name>.authelia`, and nginx asks Authelia whether
 # each request is signed in. Accounts are users_database.yml in secrets/2-server/authelia.yaml; the session cookie covers <host>.technet.
+# Apps that speak OpenID Connect register under `oidc.clients` instead, with their secrets in authelia-oidc.yaml.
 #
 
 { config, lib, ... }:
@@ -9,6 +10,8 @@ let
     cfg = config.technet.services.authelia;
     hostName = lib.toLower config.networking.hostName;
     secretsFile = "${config.technet.security.sops.path}/authelia.yaml";
+    oidcSecretsFile = "${config.technet.security.sops.path}/authelia-oidc.yaml";
+    oidc = cfg.oidc.clients != { };
     stateDirectory = "/var/lib/authelia-main";
     secret = {
         sopsFile = secretsFile;
@@ -39,6 +42,25 @@ in
             description = "Loopback HTTP port for Authelia.";
         };
 
+        oidc.clients = lib.mkOption {
+            default = { };
+            description = "OpenID Connect clients, keyed by client ID; any client turns the provider on.";
+            type = lib.types.attrsOf (
+                lib.types.submodule {
+                    options = {
+                        redirectUri = lib.mkOption {
+                            type = lib.types.str;
+                            description = "Where the client receives the sign-in's answer.";
+                        };
+                        secretDigest = lib.mkOption {
+                            type = lib.types.str;
+                            description = "PBKDF2 digest of the client's secret, from `authelia crypto hash generate pbkdf2 --variant sha512`.";
+                        };
+                    };
+                }
+            );
+        };
+
         policy = lib.mkOption {
             type = lib.types.enum [
                 "one_factor"
@@ -55,6 +77,8 @@ in
             authelia_session_secret = secret;
             authelia_storage_encryption_key = secret;
             authelia_users = secret;
+            authelia_oidc_hmac_secret = lib.mkIf oidc (secret // { sopsFile = oidcSecretsFile; });
+            authelia_oidc_issuer_key = lib.mkIf oidc (secret // { sopsFile = oidcSecretsFile; });
         };
 
         services.authelia.instances.main = {
@@ -63,6 +87,8 @@ in
                 jwtSecretFile = config.sops.secrets.authelia_jwt_secret.path;
                 sessionSecretFile = config.sops.secrets.authelia_session_secret.path;
                 storageEncryptionKeyFile = config.sops.secrets.authelia_storage_encryption_key.path;
+                oidcHmacSecretFile = lib.mkIf oidc config.sops.secrets.authelia_oidc_hmac_secret.path;
+                oidcIssuerPrivateKeyFile = lib.mkIf oidc config.sops.secrets.authelia_oidc_issuer_key.path;
             };
             settings = {
                 theme = "auto";
@@ -111,6 +137,33 @@ in
                     max_retries = 5;
                     find_time = "10m";
                     ban_time = "1h";
+                };
+
+                identity_providers.oidc = lib.mkIf oidc {
+                    claims_policies.username.id_token = [
+                        "preferred_username"
+                        "email"
+                        "name"
+                    ];
+                    clients = lib.mapAttrsToList (id: client: {
+                        client_id = id;
+                        client_name = id;
+                        client_secret = client.secretDigest;
+                        public = false;
+                        authorization_policy = cfg.policy;
+                        consent_mode = "implicit";
+                        require_pkce = true;
+                        pkce_challenge_method = "S256";
+                        redirect_uris = [ client.redirectUri ];
+                        scopes = [
+                            "openid"
+                            "profile"
+                            "email"
+                        ];
+                        # X-App reads the user name from the ID token, which carries no profile claims without this policy
+                        claims_policy = "username";
+                        token_endpoint_auth_method = "client_secret_basic";
+                    }) cfg.oidc.clients;
                 };
 
                 storage.local.path = "${stateDirectory}/db.sqlite3";

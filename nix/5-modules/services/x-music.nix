@@ -12,6 +12,7 @@
 }:
 let
     cfg = config.technet.services.xMusic;
+    authelia = config.technet.services.authelia;
 in
 {
     imports = [ inputs.x-music.nixosModules.default ];
@@ -33,12 +34,28 @@ in
     };
 
     config = lib.mkIf cfg.enable {
-        sops.secrets.x_music_password_hash.sopsFile = "${config.technet.security.sops.path}/x-music.yaml";
+        sops.secrets = {
+            x_music_password_hash.sopsFile = "${config.technet.security.sops.path}/x-music.yaml";
+            x_music_oidc_client_secret = lib.mkIf authelia.enable {
+                sopsFile = "${config.technet.security.sops.path}/authelia-oidc.yaml";
+            };
+        };
+
+        technet.services.authelia.oidc.clients.x-music = lib.mkIf authelia.enable {
+            redirectUri = "https://${cfg.domain}/api/auth/oidc/callback";
+            secretDigest = "$pbkdf2-sha512$310000$lyBOuvrbrE9NF8BfANBWxA$8IAVfyZMJjWIpu10f7UXrHI8iMt3fc05BRDpAPAf7blJxMyrE6Qa5/R4Sr9jJHtiBYj0mcmTv/M4tx2cgFfeZQ";
+        };
 
         services.x-music = {
             enable = true;
             inherit (cfg) port;
             adminsFile = config.sops.secrets.x_music_password_hash.path;
+            oidc = lib.mkIf authelia.enable {
+                issuer = "https://${authelia.domain}";
+                clientSecretFile = config.sops.secrets.x_music_oidc_client_secret.path;
+                redirectUrl = "https://${cfg.domain}/api/auth/oidc/callback";
+                label = "Authelia";
+            };
             # Where paired devices reach this server's sync, through nginx below.
             syncAddress = "https://${cfg.domain}/api/";
         };
