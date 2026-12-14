@@ -19,6 +19,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
+      - uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-hosts-${{ hashFiles('flake.lock') }}
+          restore-prefixes-first-match: nix-hosts-
       - name: List every host and its platform
         id: list
         run: |
@@ -38,6 +42,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
+      - uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ matrix.host }}-${{ hashFiles('flake.lock') }}
+          restore-prefixes-first-match: nix-${{ matrix.host }}-
       - name: Evaluate ${{ matrix.host }}
         run: nix eval --raw ".#checks.${{ matrix.system }}.${{ matrix.host }}.drvPath"
 
