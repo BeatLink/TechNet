@@ -19,7 +19,7 @@ in
             stripType = true;
         };
 
-        # The extension downloads its backend (~/.gemini/bin/agy) as a generic-linux binary, so it needs a real loader rather than NixOS's stub-ld.
+        # The extension's downloaded ~/.gemini/bin/agy needs a real loader; replace with the nixpkgs antigravity-cli patch once nixpkgs#589441 lands
         programs.nix-ld.enable = true;
 
         home-manager.users.beatlink.home = {
