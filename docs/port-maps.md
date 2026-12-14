@@ -91,7 +91,6 @@ column, and their service definition lives in that host's own directory.
 | Syncthing (transfer) | 22000 | Default sync ports |
 | Syncthing on Odin      | 443 | Odin's own nginx; syncthing.odin.technet |
 | Syncthing on Ragnarok  | 443 | Ragnarok's own nginx; syncthing.ragnarok.technet |
-| ActivityWatch on Odin  | 443 | Odin's own nginx to 5600; activitywatch.odin.technet |
 | Trilium on Odin        | 443 | Odin's own nginx to 37840; trilium.odin.technet |
 | IR Blaster on Ragnarok | 443 | Ragnarok's own nginx to 9620; ir-blaster.ragnarok.technet |
 | IR Learn on Ragnarok   | 443 | Ragnarok's own nginx to 9621; ir-learn.ragnarok.technet |
@@ -100,7 +99,6 @@ column, and their service definition lives in that host's own directory.
 | X-Fitness    | 9003 | fitness.heimdall.technet |
 | X-Media-Tracker | 9004 | media-tracker.heimdall.technet |
 | X-Music      | 9007 | music.heimdall.technet |
-| ActivityWatch | 5600 | 127.0.0.1; activitywatch.heimdall.technet |
 
 ## X-Monitor Reachability Checks
 
