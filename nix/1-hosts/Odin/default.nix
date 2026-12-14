@@ -118,22 +118,6 @@
                     url = "wss://backups.heimdall.technet/api/agent";
                 };
             };
-            lnxlink = {
-                enable = true;
-                mode = "user";
-                mqtt = {
-                    server = "mqtt.heimdall.technet";
-                    port = 8883;
-                    tls = true;
-                };
-                updateInterval = 5;
-                exclude = [
-                    "brightness" # Its DDC/CI poll over the AMD i2c buses blanks the LG HDMI monitor on every update_interval
-                    "gpu"
-                    "speech_recognition"
-                    "webcam"
-                ];
-            };
         };
     };
 }

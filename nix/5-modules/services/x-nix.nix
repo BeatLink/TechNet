@@ -326,7 +326,6 @@ in
                         "halon"
                         "ir-experiments"
                         "linux-sidebar"
-                        "lnxlink"
                         "nixtool"
                         "pinephone-charge"
                         "pinephone-kernel"

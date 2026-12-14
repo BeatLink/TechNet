@@ -34,33 +34,14 @@ failed until both pass; they next run on their own on 2026-12-04 and 2026-12-11.
 
 On 2026-11-13 Odin's agent peaked at 3.1 GB of its 11.7 GB cap with no OOM, but it logged nothing to show a build ran.
 
-## Install LNXlink on Ragnarok and Thor
+## Move LNXlink's sensors and controls to X-Control
 
-- [ ] Add LNXlink to Ragnarok, as a system service like Heimdall's
-  ([`lnxlink.nix`](nix/2-server/3-services/home-automation/lnxlink.nix))
-- [ ] Add LNXlink to Thor, as a user service like Odin's
-  ([`lnxlink.nix`](nix/3-laptop/4-apps/technet/lnxlink.nix))
-- [ ] Give each host its own broker account in Heimdall's
-  [`broker.nix`](nix/2-server/3-services/home-automation/mosquitto/broker.nix)
-- [ ] Confirm both show up in Home Assistant through MQTT discovery
+LNXlink was removed from Heimdall and Odin (its repository is deleted). X-Control takes over what it
+published to Home Assistant over MQTT.
 
-## Features System Bridge has that LNXlink lacks
-
-From a feature comparison of the two in August 2026. Nothing here is needed yet; it is the list to
-check before deciding LNXlink covers everything.
-
-- [ ] Windows support; LNXlink runs on Linux only
-- [ ] A native Home Assistant integration over its own API and WebSocket, with no MQTT broker
-- [ ] A built-in MCP server, so an AI assistant can query and control the machine
-- [ ] An Android companion app
-- [ ] A tray app, a web client and a settings UI
-- [ ] Display sensors: resolution and refresh rate of each monitor
-- [ ] Looking up running processes by PID or name
-- [ ] Power usage as a wattage sensor, for the whole system and the GPU
-- [ ] GPU clock, fan speed, temperature and power sensors
-- [ ] Hibernate, lock and log out as power actions
-- [ ] Notifications with action buttons, images and sound
-- [ ] Browsing media sources, not just controlling playback
+- [ ] List what Home Assistant used from LNXlink on Heimdall and Odin, and build the equivalents in X-Control
+- [ ] Remove the leftover `lnxlink` entities and devices from Home Assistant once X-Control publishes its own
+- [ ] Remove the encrypted `lnxlink.yaml` secrets file (by hand, with sops)
 
 ## Give BattleTime Companion the computer's location on Odin
 
