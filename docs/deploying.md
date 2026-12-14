@@ -84,8 +84,8 @@ is X-Nix's job on Heimdall, so a change that evaluates but fails to build shows 
 job reads the flake's `checks` output to fill the matrix, so a new host joins with no workflow edit.
 
 - `main` is protected by the `main` ruleset: nothing lands except through a pull request whose `flake-evaluates`
-  check passed on a branch up to date with `main` (`gh pr update-branch` after another merge), and no one, admins
-  included, can skip it. X-Nix lands its lock updates the same way (`land_update = "pull_request"`): it pushes them
+  check passed, and no one, admins included, can skip it. The branch need not be up to date with `main`, so two pull
+  requests that each evaluate can still break it together; X-Nix's evaluation after the merge shows it. X-Nix lands its lock updates the same way (`land_update = "pull_request"`): it pushes them
   to `x-nix/flake-update`, opens a pull request as the `x-nix-technet` GitHub App, and sets it to squash-merge once
   CI passes (`merge_pull_request = "squash"`).
 
