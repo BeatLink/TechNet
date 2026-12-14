@@ -233,6 +233,12 @@ in
                 owner = "x-nix-agent";
             };
 
+            # The private key of the x-nix-technet GitHub App, which opens Update Flake's pull requests on TechNet.
+            sops.secrets.x_nix_github_app_key = {
+                sopsFile = "${config.technet.security.sops.path}/x-nix.yaml";
+                owner = "x-nix-agent";
+            };
+
             # The key the Provision page logs in to a machine being installed with, as Heimdall's agent runs the install; its public half goes in that machine's installer.
             sops.secrets.x_nix_provision_key = {
                 sopsFile = "${config.technet.security.sops.path}/x-nix.yaml";
@@ -308,6 +314,8 @@ in
                     commit_signing_key = config.sops.secrets.x_nix_commit_signing_key.path;
                     access_tokens_file = config.sops.secrets.x_nix_github_access_token_conf.path;
                     land_update = "pull_request";
+                    github_app_id = 6203315;
+                    github_app_key_file = config.sops.secrets.x_nix_github_app_key.path;
                     # Only my own repositories update the flake as soon as they move; everything upstream waits for update_at.
                     watch_inputs = [
                         "app-separators"
