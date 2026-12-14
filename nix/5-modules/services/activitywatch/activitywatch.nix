@@ -14,7 +14,16 @@ let
     cfg = config.technet.services.activitywatch;
     hostLower = lib.toLower config.networking.hostName;
 
-    awServer = pkgs.aw-server-rust;
+    # Load-bearing: nixpkgs ships no aw-sync binary, and aw-sync fails to build under the auditable cargo wrapper
+    awServer = pkgs.aw-server-rust.overrideAttrs (old: {
+        nativeBuildInputs = lib.filter (input: !(lib.hasPrefix "auditable-cargo" (input.name or ""))) old.nativeBuildInputs;
+        cargoBuildFlags = [
+            "--package"
+            "aw-server"
+            "--package"
+            "aw-sync"
+        ];
+    });
     syncDir = "/Storage/Files/14-Productivity/ActivityWatch"; # The Syncthing folder of that name, shared with every mesh peer
     serverPort = 5600;
     pushInterval = "5m";
