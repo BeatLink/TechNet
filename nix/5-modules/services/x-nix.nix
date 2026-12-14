@@ -314,6 +314,7 @@ in
                     commit_signing_key = config.sops.secrets.x_nix_commit_signing_key.path;
                     access_tokens_file = config.sops.secrets.x_nix_github_access_token_conf.path;
                     land_update = "pull_request";
+                    merge_pull_request = "squash";
                     github_app_id = 6203315;
                     github_app_key_file = config.sops.secrets.x_nix_github_app_key.path;
                     # Only my own repositories update the flake as soon as they move; everything upstream waits for update_at.

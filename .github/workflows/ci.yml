@@ -23,6 +23,7 @@ jobs:
         with:
           primary-key: nix-hosts-${{ hashFiles('flake.lock') }}
           restore-prefixes-first-match: nix-hosts-
+          save: ${{ github.ref == 'refs/heads/main' }}
       - name: List every host and its platform
         id: list
         run: |
@@ -46,6 +47,7 @@ jobs:
         with:
           primary-key: nix-${{ matrix.host }}-${{ hashFiles('flake.lock') }}
           restore-prefixes-first-match: nix-${{ matrix.host }}-
+          save: ${{ github.ref == 'refs/heads/main' }}
       - name: Evaluate ${{ matrix.host }}
         run: nix eval --raw ".#checks.${{ matrix.system }}.${{ matrix.host }}.drvPath"
 
