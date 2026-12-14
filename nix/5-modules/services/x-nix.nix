@@ -418,6 +418,9 @@ in
                     ];
                     # A check that finds a closure the cache lacks paths of pushes it again (retry_push, on by default).
                     push_command = "env XDG_CONFIG_HOME=${config.technet.system.nix.attic.push.configDir} ${pkgs.attic-client}/bin/attic push --jobs 2 technet";
+                    gc_unit = lib.mkIf config.technet.services.attic.gc.enable "attic-gc.service";
+                    retention = lib.mkIf config.services.atticd.enable config.services.atticd.settings.garbage-collection.default-retention-period;
+                    storage_path = "/Storage/Services/Attic";
                 };
             };
 
