@@ -270,6 +270,11 @@ in
                     passwordSignIn = false;
                 };
                 serverKeyFile = config.sops.secrets.x_nix_server_key.path;
+                # X-Nix reaches GitHub as the x-nix-technet App, minting its tokens itself; systemd hands the server the key, so the secret keeps its owner.
+                githubApp = {
+                    id = 6203315;
+                    keyFile = config.sops.secrets.x_nix_github_app_key.path;
+                };
                 tokens = [
                     {
                         name = "x-monitor";
