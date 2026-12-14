@@ -659,11 +659,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797273870,
-        "narHash": "sha256-ASWS/65yIeip/fH6F2nhekgNELrFvbDhndMmYMvw9zc=",
+        "lastModified": 1797284593,
+        "narHash": "sha256-Jdq3EeL+EPYc2aWvAUmQbLFBYEqi4xSwCPyz+pBrOLk=",
         "owner": "BeatLink",
         "repo": "glass-xe-nixos",
-        "rev": "80d5e54b25a9db51b86638e2d619ed4bba6142f1",
+        "rev": "1a0bbd5252703adda044074064ef7a7c1579cfd3",
         "type": "github"
       },
       "original": {
@@ -700,11 +700,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797282845,
-        "narHash": "sha256-5fseJXpz+fHahv8V6wWOF1VYmdYZxTUsiNwqgrk8nTw=",
+        "lastModified": 1797285126,
+        "narHash": "sha256-XzDsu5aOsZyktSJ6RNK6Qr3HTGqA/MXzw3DgT9Hu8ok=",
         "owner": "x-tech-laboratories",
         "repo": "X-Themes",
-        "rev": "09f01d0d25a311e0c9c8f60229a3bd072f29e757",
+        "rev": "2d2a1496cc258ae286af21a8fe16461a65b9b89d",
         "type": "github"
       },
       "original": {
