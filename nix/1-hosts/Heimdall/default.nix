@@ -150,31 +150,6 @@
                 enable = true;
                 flareSolverr.enable = true;
             };
-            lnxlink = {
-                enable = true;
-                mqtt.passwordSecret = "mosquitto_lnxlink_heimdall_password";
-                exclude = [
-                    "battery"
-                    "bluetooth"
-                    "brightness"
-                    "camera_used"
-                    "display_env"
-                    "gamepad"
-                    "gpu"
-                    "idle"
-                    "media"
-                    "microphone_used"
-                    "mouse"
-                    "notify"
-                    "power_profile"
-                    "speaker_used"
-                    "speech_recognition"
-                    "steam"
-                    "webcam"
-                    "wifi"
-                    "wol"
-                ];
-            };
             mail.enable = true;
             matrix.enable = true;
             mosquitto = {
