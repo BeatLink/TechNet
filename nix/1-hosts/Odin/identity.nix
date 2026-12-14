@@ -8,7 +8,6 @@
         };
         wireguard.publicKey = "WlTdwgmdSvXTGjB+kaOkZEV9vyOk/fKELv3IkRdJOAE=";
         dns.subdomains = [
-            "activitywatch"
             "syncthing"
             "trilium"
         ];
@@ -20,7 +19,6 @@
         syncthing = {
             id = "CSIQ7OW-6MP3FSB-OBDABEA-S53TWYT-N2EFGT6-4FMUV7R-HMXLOF5-GLIW7AD";
             folders = [
-                "ActivityWatch"
                 "eBooks"
                 "Frigate"
                 "Sounds"

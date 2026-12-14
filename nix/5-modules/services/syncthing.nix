@@ -59,19 +59,13 @@ let
     folders = lib.genAttrs areas (_: { }) // {
         "0-Inbox".ignorePatterns = [ "(?d)*.parts" ];
         "13-Tech".ignorePatterns = [ "(?d)/**/.claude/worktrees" ];
+        # Load-bearing: keeps the retired ActivityWatch exports where each host left them, out of this folder's sync
+        "14-Productivity".ignorePatterns = [ "/ActivityWatch" ];
         "15-Fun".ignorePatterns = [
             ".thumbnails"
             ".database_uuid"
             ".nomedia"
         ];
-        # aw-sync's exports, one database per monitored host; Thor's arrives on Heimdall by rsync and travels on from there.
-        ActivityWatch = {
-            ignorePatterns = [
-                "(?d)*.db-journal"
-                "(?d)*.db-wal"
-                "(?d)*.db-shm"
-            ];
-        };
         eBooks = {
             # Heimdall's tree is shared by several service accounts through the ebooks group, and chmod is owner-only, so it must not apply peers' mode bits.
             ignorePerms.Heimdall = true;
@@ -108,7 +102,6 @@ let
         "13-Tech" = "dxs17-los1v";
         "14-Productivity" = "dten9-3g4gm";
         "15-Fun" = "zq0td-y8gd8";
-        ActivityWatch = "p5bxq-3be7k";
         eBooks = "kj0id-3vcea";
         Frigate = "1zpxr-recdg";
         Sounds = "kae2q-5740v";
@@ -127,7 +120,6 @@ let
 
     # Folders that live inside an area folder, which must ignore them or both would carry the same files.
     nested = {
-        ActivityWatch = "14-Productivity";
         eBooks = "15-Fun";
         Frigate = "4-Home";
         Sounds = "15-Fun";
