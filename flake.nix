@@ -57,6 +57,10 @@
             url = "github:BeatLink/claude-chat-manager";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        vscode-llm-manager = {
+            url = "github:BeatLink/vscode-llm-manager";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
         tray-drawer = {
             url = "github:BeatLink/TrayDrawer";
             flake = false;
