@@ -175,6 +175,8 @@ in
                         path: source: lib.nameValuePair "cinnamon/${path}" { inherit source; }
                     ) cfg.spices;
 
+                    programs.bash.shellAliases.cinnamon-restart = "systemd-run --user --setenv=DISPLAY=:0 cinnamon --replace";
+
                     xsession = {
                         scriptPath = ".local/share/X11/xsession";
                         initExtra = "ERRFILE=$HOME/.local/share/X11/xsession-errors";
