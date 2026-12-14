@@ -214,22 +214,9 @@ in
             # The key X-Nix signs its login challenge and every message to the agents with, whose public half the agents list above.
             sops.secrets.x_nix_server_key.sopsFile = "${config.technet.security.sops.path}/x-nix-server-key.yaml";
 
-            # Write deploy key on the TechNet repo that Update Flake pushes the new lock with, as Heimdall's agent runs it.
-            sops.secrets.x_monitor_flake_deploy_key = {
-                sopsFile = "${config.technet.security.sops.path}/x-monitor.yaml";
-                owner = "x-nix-agent";
-            };
-
             # The key Update Flake signs its commits with, listed in allowed-signers, so Odin's pull mode can deploy the heads X-Nix pushes.
             sops.secrets.x_nix_commit_signing_key = {
                 sopsFile = "${config.technet.security.sops.path}/x-nix-signing.yaml";
-                owner = "x-nix-agent";
-            };
-
-            # The GitHub token's nix.conf include again, readable by Heimdall's agent, so updating the flake does not run into the API's rate limit for anonymous callers.
-            sops.secrets.x_nix_github_access_token_conf = {
-                sopsFile = "${config.technet.security.sops.commonPath}/github.yaml";
-                key = "github_access_token_conf";
                 owner = "x-nix-agent";
             };
 
@@ -317,9 +304,8 @@ in
                     name = "TechNet";
                     url = config.technet.system.nix.flake;
                     update_at = "02:00";
-                    push_ssh_key = config.sops.secrets.x_monitor_flake_deploy_key.path; # Lives on Heimdall alone, which updates the flake for the whole fleet
+                    # Fetches, pushes the new lock and opens its pull request as the GitHub App, with a token handed to each run; no deploy key or personal token.
                     commit_signing_key = config.sops.secrets.x_nix_commit_signing_key.path;
-                    access_tokens_file = config.sops.secrets.x_nix_github_access_token_conf.path;
                     land_update = "pull_request";
                     merge_pull_request = "squash";
                     github_app_id = 6203315;
