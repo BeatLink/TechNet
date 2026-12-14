@@ -275,6 +275,8 @@ in
                     id = 6203315;
                     keyFile = config.sops.secrets.x_nix_github_app_key.path;
                 };
+                # A host switched by hand from a checkout is switched to the target like any host behind, rather than held until switched once by hand.
+                unknownSystem = "replace";
                 tokens = [
                     {
                         name = "x-monitor";
