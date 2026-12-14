@@ -117,10 +117,6 @@
             url = "github:new-usemame/Calibre-Web-NextGen";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        lnxlink = {
-            url = "github:BeatLink/lnxlink";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
         nix-vscode-extensions = {
             url = "github:nix-community/nix-vscode-extensions";
             inputs.nixpkgs.follows = "nixpkgs";
