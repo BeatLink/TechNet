@@ -19,6 +19,9 @@ in
             stripType = true;
         };
 
+        # The extension downloads its backend (~/.gemini/bin/agy) as a generic-linux binary, so it needs a real loader rather than NixOS's stub-ld.
+        programs.nix-ld.enable = true;
+
         home-manager.users.beatlink.home = {
             packages = [ pkgs.antigravity-ide ];
             persistence."/Storage/Apps/Programming/Antigravity".directories = [
