@@ -1968,11 +1968,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797213898,
-        "narHash": "sha256-WRD5RWL63tz493aA5qvGwS8cTskYAyS1wPGeGLmJkk0=",
+        "lastModified": 1797219257,
+        "narHash": "sha256-c/nAv4FDZyUNxD3y2dpi1qM8p9WuOuuHS/t+O2v+/7Q=",
         "owner": "BeatLink",
         "repo": "vscode-llm-manager",
-        "rev": "12b3cf1b9afcd422cd3b0267aba76c3f755e1a09",
+        "rev": "b9fd7ab297dced22a86658d6937e37973e6fc66a",
         "type": "github"
       },
       "original": {
