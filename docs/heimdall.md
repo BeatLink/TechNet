@@ -111,7 +111,7 @@ Service modules live under [`5-modules/services`](../nix/5-modules/services):
 | `communication` | mail (dovecot, imapsync, roundcube), matrix (synapse, mautrix bridges) |
 | `personal-info-and-files` | blockurl, radicale, syncthing, trilium |
 | `fun-and-media` | calibre-web-automated, comet, freshrss, jackett, qbittorrent, stremio, vlc |
-| `home-automation` | esphome, frigate, home-assistant, lnxlink, mosquitto |
+| `home-automation` | esphome, frigate, home-assistant, mosquitto |
 | `monitoring` | homepage, x-monitor |
 | `technet` | attic, atuin, atuin-web |
 | `backups` | borg, borgmatic |
@@ -535,8 +535,6 @@ Home Assistant, ESPHome and Frigate have their own page:
   it needs group `x-monitor-credentials` and mode 0440, and a restart after a
   permission fix. A huge `x-monitor.db-wal` can make startup hang: stop the
   service, run `PRAGMA wal_checkpoint(TRUNCATE);` and start it again.
-- **lnxlink** after an input bump: check `systemctl status lnxlink` for "MQTT
-  connection: Success"; a bump can build and still crash-loop on start.
 - **BlockURL** behaviour lives in its own repository; TechNet's `blockurl` input
   takes only the sync server, so a server fix reaches Heimdall only after a
   flake.lock bump.

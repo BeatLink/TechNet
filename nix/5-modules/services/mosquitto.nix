@@ -126,7 +126,7 @@ in
 
             # Broker #################################################################################################################################
             {
-                # X-Monitor and LNXlink get plaintext passwords rather than hashes because the same value has to be handed to the client as well.
+                # X-Monitor gets a plaintext password rather than a hash because the same value has to be handed to the client as well.
                 sops.secrets.mosquitto_x_monitor_password = {
                     sopsFile = "${config.technet.security.sops.path}/mosquitto.yaml";
                     group = "x-monitor-credentials"; # Read by whichever X-Monitor transport runs the `cat` — the agent today, x-monitor-access as fallback
@@ -140,15 +140,6 @@ in
                 sops.secrets.mosquitto_frigate_password_hash = {
                     sopsFile = "${config.technet.security.sops.path}/mosquitto.yaml";
                     key = "frigate_password_hash";
-                };
-
-                sops.secrets.mosquitto_lnxlink_heimdall_password = {
-                    sopsFile = "${config.technet.security.sops.path}/lnxlink.yaml";
-                    key = "heimdall_password";
-                };
-                sops.secrets.mosquitto_lnxlink_odin_password = {
-                    sopsFile = "${config.technet.security.sops.path}/lnxlink.yaml";
-                    key = "odin_password";
                 };
 
                 environment.systemPackages = [
@@ -168,7 +159,6 @@ in
                                     acl = [
                                         "readwrite homeassistant/#"
                                         "readwrite frigate/#"
-                                        "readwrite lnxlink/#"
                                     ];
                                     hashedPasswordFile = config.sops.secrets.mosquitto_homeassistant_password_hash.path;
                                 };
@@ -185,21 +175,6 @@ in
                                     passwordFile = config.sops.secrets.mosquitto_x_monitor_password.path;
                                 };
 
-                                # LNXlink lowercases its own topic prefix, so the ACLs are lnxlink/<clientid> even though clientId is capitalised.
-                                lnxlink-heimdall = {
-                                    acl = [
-                                        "readwrite lnxlink/heimdall/#"
-                                        "readwrite homeassistant/+/lnxlink/#"
-                                    ];
-                                    passwordFile = config.sops.secrets.mosquitto_lnxlink_heimdall_password.path;
-                                };
-                                lnxlink-odin = {
-                                    acl = [
-                                        "readwrite lnxlink/odin/#"
-                                        "readwrite homeassistant/+/lnxlink/#"
-                                    ];
-                                    passwordFile = config.sops.secrets.mosquitto_lnxlink_odin_password.path;
-                                };
                             };
                         }
                     ];
