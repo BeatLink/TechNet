@@ -62,7 +62,6 @@ double-applying.
 | callaudiod 0.1.10 | [`phone.nix`](../nix/5-modules/apps/mobile/phone.nix) | Speaker/earpiece by switching the voice-call profile (upstream master still only switches the sink port); NULL `active_port` guard (upstream `fe87a926`, 2025-11-13, guards two of the four reads and is unreleased: the last tag is 0.1.99, and nixpkgs is still on 0.1.10) |
 | lswt 2.0.0 | [`focus-boost.nix`](../nix/5-modules/mobile/focus-boost.nix) | Prefers the wlr toplevel protocol, which carries focus state |
 | pix 3.4.14 | [`pix.nix`](../nix/5-modules/apps/tools/pix/pix.nix) | Animated WebP through gdk-pixbuf |
-| aw-watcher-vscode | [`vscodium.nix`](../nix/5-modules/apps/programming/vscodium.nix) | Tracks non-editor tabs and focused-idle time |
 | mediawiki-mcp-server | [`mcp-servers.nix`](../nix/5-modules/apps/programming/mcp-servers/mcp-servers.nix) | Sends `maxlag` on write requests |
 
 The phosh, NetworkManager, ModemManager, callaudiod and lswt fixes are general bugs, not TechNet policy, and

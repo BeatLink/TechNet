@@ -42,8 +42,6 @@ let
         "syncthingtray.service"
         "codex.service"
         "variety.service"
-        "aw-server.service"
-        "awatcher.service"
     ];
 in
 {
