@@ -89,6 +89,9 @@ in
         (lib.mkIf serving {
             services.nginx.enable = true;
 
+            # Load-bearing: a restart on switch closes 443 long enough for a concurrent attic push to fail with ECONNREFUSED.
+            services.nginx.enableReload = true;
+
             networking.firewall.allowedTCPPorts = [
                 80
                 443
