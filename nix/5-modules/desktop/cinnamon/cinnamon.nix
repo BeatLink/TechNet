@@ -69,6 +69,15 @@ in
                         "extensions/battery-guardian@beatlink" = "${
                             inputs.battery-guardian.packages.${pkgs.stdenv.hostPlatform.system}.default
                         }/share/cinnamon/extensions/battery-guardian@beatlink";
+                        "extensions/mint-dock@hilyxx" = "${
+                            pkgs.fetchFromGitHub {
+                                owner = "linuxmint";
+                                repo = "cinnamon-spices-extensions";
+                                rev = "020f5bd60f88c9244ef730dbcbc4cd3f3082712f";
+                                sparseCheckout = [ "mint-dock@hilyxx/files" ];
+                                hash = "sha256-KUv9qTUv4qcggXZkCf0fquus/hRnAqn893y3DqdpFiA=";
+                            }
+                        }/mint-dock@hilyxx/files/mint-dock@hilyxx";
                     };
                 };
 
