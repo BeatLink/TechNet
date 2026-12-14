@@ -297,6 +297,8 @@ in
                                     inputs.halon.packages.${pkgs.stdenv.hostPlatform.system}.halon-vscode-theme
                                     # Puts a delete button on a Claude Code conversation's tab; it shells out to the ccm in home.packages above.
                                     inputs.claude-chat-manager.packages.${pkgs.stdenv.hostPlatform.system}.vscode-extension
+                                    # Draws the vscode-llm-manager Claude Code plugin's pane as a view in the right-hand sidebar.
+                                    inputs.vscode-llm-manager.packages.${pkgs.stdenv.hostPlatform.system}.vscode-extension
                                 ];
                         };
                     };

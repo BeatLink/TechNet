@@ -1584,6 +1584,7 @@
         "playitslowly": "playitslowly",
         "sops-nix": "sops-nix",
         "tray-drawer": "tray-drawer",
+        "vscode-llm-manager": "vscode-llm-manager",
         "waypipe-desktop": "waypipe-desktop",
         "web-greeter": "web-greeter",
         "wpe-node": "wpe-node",
@@ -1957,6 +1958,26 @@
       "original": {
         "owner": "BeatLink",
         "repo": "TrayDrawer",
+        "type": "github"
+      }
+    },
+    "vscode-llm-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797212412,
+        "narHash": "sha256-REv/zkX5+zifB7Yhys8eVxNSveqSbOt0drLFqMXK5Ps=",
+        "owner": "BeatLink",
+        "repo": "vscode-llm-manager",
+        "rev": "372dbb34a1b21d4cc205f061c8a17c594926fdeb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "BeatLink",
+        "repo": "vscode-llm-manager",
         "type": "github"
       }
     },
