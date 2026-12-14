@@ -2626,11 +2626,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797246268,
-        "narHash": "sha256-u6iNzC54dOuPhfUPqh5nVK3lMITpjzbu2MemMIcg4go=",
+        "lastModified": 1797265951,
+        "narHash": "sha256-dj6iGR+HZY7xnUaB46F5siD+jQMqsRApN2GHxN+RKJs=",
         "owner": "x-tech-laboratories",
         "repo": "X-Nix",
-        "rev": "d4cbdd8f27d36a54cf21d9f4b6c00de03a6681b7",
+        "rev": "2c852a676fdb6eaec247d0ac77c8043ed4f95b66",
         "type": "github"
       },
       "original": {
