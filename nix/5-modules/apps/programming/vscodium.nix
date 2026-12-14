@@ -48,6 +48,7 @@ in
                 "workbench.tree.indent" = 20;
                 "workbench.enableExperiments" = false;
                 "workbench.editor.enablePreview" = false;
+                "workbench.editor.showTabIndex" = true;
                 "workbench.editorAssociations" = {
                     "*.nix" = "default";
                     "*.svg" = "default";
