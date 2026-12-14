@@ -857,11 +857,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797126999,
-        "narHash": "sha256-Otkjlx2s47VTODaNF+bwJ9BJLoaEgh4XkvCfLeHbFpM=",
+        "lastModified": 1797284498,
+        "narHash": "sha256-n+tCKrz8P1+l2e8aHe8pnN0+x1ti8e90SEMZHeOaEpw=",
         "owner": "BeatLink",
         "repo": "linux-sidebar",
-        "rev": "8d9cc75287b85d3cd55d06f0273f8882841539b1",
+        "rev": "e2115201a09d5084d2dd61dc0da51bb9638d4a9d",
         "type": "github"
       },
       "original": {
@@ -2605,11 +2605,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797279055,
-        "narHash": "sha256-aIgU7+PdqCx1lopz5SitJzEcKX1nsFDnl1Ugb2gX+tk=",
+        "lastModified": 1797284495,
+        "narHash": "sha256-J7Fd2QYzwLPGAdqgFcdF/1Wuzqm9IYVosSfGCfnfxhg=",
         "owner": "x-tech-laboratories",
         "repo": "X-Nix",
-        "rev": "0b455057f1eee6a6fa374ec0c909f81817846dd8",
+        "rev": "a10a09378b8f93851a21ce9971968c817c1ca77a",
         "type": "github"
       },
       "original": {
