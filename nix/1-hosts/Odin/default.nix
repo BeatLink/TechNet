@@ -69,10 +69,10 @@
             root.backend = "zfs";
             data.backend = "zfs";
             # Uncapped the ARC grows to most of RAM, and reclaiming it under a game's sudden allocations stalls the frame loop.
-            # Raising dnode limit to half the cap avoids arc_prune spinning on metadata eviction without growing the ARC cap.
+            # A cap below the metadata borg and Syncthing pin evicts all file data and leaves arc_prune spinning, so do not lower these to save RAM.
             zfs = {
-                arcMax = 2147483648;
-                arcDnodeLimit = 1073741824;
+                arcMax = 8589934592;
+                arcDnodeLimit = 3221225472;
             };
         };
 
