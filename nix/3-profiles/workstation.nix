@@ -99,7 +99,6 @@
                 };
 
                 technet = {
-                    activitywatch.enable = lib.mkDefault true;
                     battletimeCompanion.enable = lib.mkDefault true;
                     rebindClevis.enable = lib.mkDefault true;
                     rotatePassphrase.enable = lib.mkDefault true;

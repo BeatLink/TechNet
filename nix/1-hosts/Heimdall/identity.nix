@@ -18,7 +18,6 @@
         syncthing = {
             id = "Q6AIAK4-4PFLB3Z-73QF54Y-EKQ2LC5-5FSVFRZ-RBGWFDI-KZQI45E-JBXXTQY";
             folders = [
-                "ActivityWatch"
                 "eBooks"
                 "Frigate"
                 "Sounds"
