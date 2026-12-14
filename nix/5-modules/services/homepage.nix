@@ -189,15 +189,6 @@ in
                             };
                         }
                         {
-                            "ActivityWatch" = {
-                                icon = "https://activitywatch.heimdall.technet/logo.png";
-                                description = "Window and Idle Time Tracker for Every Monitored Host";
-                                href = "https://activitywatch.heimdall.technet";
-                                siteMonitor = "https://activitywatch.heimdall.technet";
-                                statusStyle = "dot";
-                            };
-                        }
-                        {
                             "X-Tasks" = {
                                 icon = "/x-app-icons/x-tasks.svg";
                                 description = "Task Manager and Sync Server";

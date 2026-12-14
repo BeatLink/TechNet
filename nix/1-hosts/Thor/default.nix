@@ -44,11 +44,5 @@
                 deviceTimeout = "10s"; # The SD card is removable, so its absence costs 10s of boot rather than 90
             };
         };
-
-        services.activitywatch = {
-            monitor = true;
-            transport = "rsync"; # Thor is not a Syncthing peer
-            serverAddress = "heimdall.technet";
-        };
     };
 }

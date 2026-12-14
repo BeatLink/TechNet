@@ -103,10 +103,6 @@
         };
 
         services = {
-            activitywatch = {
-                monitor = true;
-                sessionTarget = "display.target"; # Cinnamon hands the user manager its display only after graphical-session.target
-            };
             xNix.agent = {
                 enable = true;
                 pull.enable = true; # Deploys from GitHub by itself once Heimdall has been gone half a day

@@ -62,39 +62,6 @@ check before deciding LNXlink covers everything.
 - [ ] Notifications with action buttons, images and sound
 - [ ] Browsing media sources, not just controlling playback
 
-## Find why Thor's ActivityWatch device id keeps changing
-
-- [ ] Find why Thor's aw-server lost its device id twice, and fix what loses it
-- [ ] Confirm the two deleted export folders do not come back from Thor's local sync folder
-
-Thor exported under three device ids: `0e0fb48` on 2026-09-26, `34e53ad4` on 2026-09-29 and
-`1ddd78b2` on 2026-10-03. Each one is a fresh aw-server identity, so the persisted
-`~/.local/share/activitywatch` (backed by `/Storage/Apps/TechNet/ActivityWatch`) is not surviving
-something, whether a reboot or a reinstall. The first two exports were deleted from
-`/Storage/Files/14. Productivity/ActivityWatch` on 2026-10-04, after confirming Heimdall already holds their events.
-Thor's sync job copies everything in `~/.local/share/activitywatch/sync` to Heimdall, so if either
-folder is still there, it will reappear in the share.
-
-## Check why ThorX's ActivityWatch app stopped syncing
-
-- [ ] Open the app's Sync Settings on ThorX and check its last and next sync times
-- [ ] Confirm a newer export reaches `/Storage/Files/ActivityWatch` and shows up on Heimdall
-
-The Android app exported once: its folder in the share last changed on 2026-09-29, and its newest
-event is from 2026-09-30. It writes one level deeper than the other hosts, under a folder named
-after the device, which Heimdall's import reads through a second pull.
-
-## Stop aw-sync duplicating Thor's AFK events on Heimdall
-
-- [ ] Find why each pull re-adds copies of Thor's AFK events, and fix it or report it upstream
-- [ ] Until then, remove the copies now and then by grouping each `-synced-from-` bucket's events on
-  timestamp, duration and data and deleting all but one through aw-server's API
-
-On 2026-10-04 Heimdall's `aw-watcher-afk_Thor-synced-from-Thor` held 5,902 events of which 24 were
-distinct, and Odin's AFK and Firefox buckets held smaller numbers of exact copies. After every copy
-was deleted, two 5-minute pulls added 12 more to Thor's AFK bucket alone, from a single export that
-was not changing because Thor was offline. Every other bucket stayed clean over those two pulls.
-
 ## Give BattleTime Companion the computer's location on Odin
 
 - [ ] Check whether Cinnamon runs a GeoClue agent for beatlink; GeoClue never answers `GetClient`
