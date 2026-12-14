@@ -223,6 +223,9 @@ in
                     };
                 };
 
+                # X-Nix's TechNet cache shows this unit's last run and starts it with Collect now.
+                services.x-nix-agent.hostUnits = [ "attic-gc.service" ];
+
                 systemd.timers.attic-gc = {
                     description = "Daily drain of the Attic cache's garbage";
                     wantedBy = [ "timers.target" ];
