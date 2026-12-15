@@ -10,12 +10,12 @@ let
     areas = import ../../6-lib/areas.nix;
 
     xdgDirs = {
-        desktop = "0-Inbox";
-        documents = "0-Inbox";
-        download = "0-Inbox";
+        desktop = "00-Inbox";
+        documents = "00-Inbox";
+        download = "00-Inbox";
         music = "15-Fun/Music";
-        pictures = "0-Inbox";
-        videos = "0-Inbox";
+        pictures = "00-Inbox";
+        videos = "00-Inbox";
     };
 in
 {

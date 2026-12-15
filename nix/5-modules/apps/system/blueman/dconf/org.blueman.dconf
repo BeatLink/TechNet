@@ -18,4 +18,4 @@ toggle-manager-onclick=true
 
 [transfer]
 opp-accept=true
-shared-path='/Storage/Files/0-Inbox'
+shared-path='/Storage/Files/00-Inbox'

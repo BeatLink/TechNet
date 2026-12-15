@@ -57,7 +57,7 @@ let
     ];
 
     folders = lib.genAttrs areas (_: { }) // {
-        "0-Inbox".ignorePatterns = [
+        "00-Inbox".ignorePatterns = [
             "(?d)*.parts"
             "(?d)*.!qB"
             "(?d)/Torrents/Downloading"
@@ -76,16 +76,16 @@ let
         };
     };
     folderIds = {
-        "0-Inbox" = "w17b8-hj52r";
-        "1-Career" = "3ecv3-p1nit";
-        "2-Finances" = "sbmv9-2j7gi";
-        "3-Legal" = "87c9u-lbc6f";
-        "4-Home" = "j0per-vfwqa";
-        "5-Car" = "fylks-zvbw2";
-        "6-Fitness" = "030mj-3m5r2";
-        "7-Grooming" = "d3yrj-szo91";
-        "8-Sexual" = "1kpjo-qizcz";
-        "9-Social" = "s29f9-qp5q1";
+        "00-Inbox" = "w17b8-hj52r";
+        "01-Career" = "3ecv3-p1nit";
+        "02-Finances" = "sbmv9-2j7gi";
+        "03-Legal" = "87c9u-lbc6f";
+        "04-Home" = "j0per-vfwqa";
+        "05-Car" = "fylks-zvbw2";
+        "06-Fitness" = "030mj-3m5r2";
+        "07-Grooming" = "d3yrj-szo91";
+        "08-Sexual" = "1kpjo-qizcz";
+        "09-Social" = "s29f9-qp5q1";
         "10-Health" = "e5kbk-dp7wu";
         "11-Mental" = "wlqss-0uh05";
         "12-Identity" = "0li0j-0de50";
