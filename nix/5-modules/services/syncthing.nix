@@ -71,7 +71,7 @@ let
             ignorePerms.Heimdall = true;
         };
         Sounds = { };
-        # Heimdall seeds and Ragnarok keeps a versioned copy; Odin's copy carries a .nobackup marker, so no borg backup takes it. The phone has no use for the tree.
+        # Heimdall seeds; Odin's copy carries a .nobackup marker, so no borg backup takes it. The phone has no use for the tree.
         Torrents = {
             ignorePatterns = [
                 "(?d)*.!qB"

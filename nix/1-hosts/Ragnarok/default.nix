@@ -72,11 +72,6 @@
         services = {
             nginx.localNames = true;
             piHole.client.enable = true;
-            syncthing = {
-                enable = true;
-                backupTier.enable = true;
-                nginx.localOnly = true;
-            };
             irBlaster = {
                 enable = true;
                 device = "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0";
