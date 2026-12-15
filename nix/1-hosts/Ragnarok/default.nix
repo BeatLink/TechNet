@@ -36,7 +36,7 @@
             root.backend = "btrfs-luks";
             data = {
                 backend = "btrfs-luks";
-                device = "/dev/disk/by-partuuid/099ea4d6-c996-46ac-a625-000a775be450";
+                device = "/dev/disk/by-partuuid/aab1ed81-fd80-4196-a297-cb29997c6c74";
                 deviceTimeout = "90s"; # Waits on the clevis unlock, not the disk, and that takes ~35s here
             };
             swap = {
