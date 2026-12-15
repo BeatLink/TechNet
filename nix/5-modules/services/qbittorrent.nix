@@ -66,7 +66,7 @@ in
                     enable = true;
                     # Runs as beatlink so completed downloads land already owned by the
                     # account Syncthing runs as. Syncthing syncs permission bits on the
-                    # 0-Inbox folder (ignorePerms = false), and chmod is owner-restricted,
+                    # 00-Inbox folder (ignorePerms = false), and chmod is owner-restricted,
                     # so a separate qbittorrent account would stall that folder no matter
                     # what group memberships were arranged.
                     user = "beatlink";
@@ -98,7 +98,7 @@ in
                         TrustedReverseProxiesList = "127.0.0.1";
                     };
 
-                    # Matches the Downloading/Seeding split under /Storage/Files/0-Inbox/Torrents:
+                    # Matches the Downloading/Seeding split under /Storage/Files/00-Inbox/Torrents:
                     # in-progress torrents go to Downloading, and qBittorrent moves them to
                     # Seeding on completion. Keeping partials out of the completed directory
                     # matters here because Torrents is a sendreceive Syncthing folder --
@@ -108,13 +108,13 @@ in
                     # Both key pairs are set because qBittorrent migrated Downloads\* to
                     # Session\* and reads whichever its config version calls for.
                     serverConfig.BitTorrent.Session = {
-                        DefaultSavePath = "/Storage/Files/0-Inbox/Torrents/Seeding";
-                        TempPath = "/Storage/Files/0-Inbox/Torrents/Downloading";
+                        DefaultSavePath = "/Storage/Files/00-Inbox/Torrents/Seeding";
+                        TempPath = "/Storage/Files/00-Inbox/Torrents/Downloading";
                         TempPathEnabled = true;
                     };
                     serverConfig.Preferences.Downloads = {
-                        SavePath = "/Storage/Files/0-Inbox/Torrents/Seeding";
-                        TempPath = "/Storage/Files/0-Inbox/Torrents/Downloading";
+                        SavePath = "/Storage/Files/00-Inbox/Torrents/Seeding";
+                        TempPath = "/Storage/Files/00-Inbox/Torrents/Downloading";
                         TempPathEnabled = true;
                     };
                 };
@@ -140,7 +140,7 @@ in
                     unitConfig.RequiresMountsFor = [ "/Storage" ];
                     serviceConfig.Type = "oneshot";
                     script = ''
-                        for dir in /Storage/Files/0-Inbox/Torrents /Storage/Services/Qbittorrent; do
+                        for dir in /Storage/Files/00-Inbox/Torrents /Storage/Services/Qbittorrent; do
                             if [ -d "$dir" ]; then
                                 ${pkgs.findutils}/bin/find "$dir" \! -user beatlink \
                                     -exec ${pkgs.coreutils}/bin/chown beatlink:beatlink {} + 2>/dev/null || true
@@ -151,18 +151,18 @@ in
 
                 systemd.tmpfiles.settings."Qbittorrent" = {
                     # Owned by beatlink so Syncthing, which owns this folder in the mesh, can write into it; tmpfiles would otherwise leave the parent root-owned
-                    "/Storage/Files/0-Inbox/Torrents".d = {
+                    "/Storage/Files/00-Inbox/Torrents".d = {
                         user = "beatlink";
                         group = "beatlink";
                         mode = "0755";
                     };
                     # setgid keeps the group on anything created below these, matching both the service and Syncthing
-                    "/Storage/Files/0-Inbox/Torrents/Seeding".d = {
+                    "/Storage/Files/00-Inbox/Torrents/Seeding".d = {
                         user = "beatlink";
                         group = "beatlink";
                         mode = "2775";
                     };
-                    "/Storage/Files/0-Inbox/Torrents/Downloading".d = {
+                    "/Storage/Files/00-Inbox/Torrents/Downloading".d = {
                         user = "beatlink";
                         group = "beatlink";
                         mode = "2775";
@@ -177,7 +177,7 @@ in
                     serviceConfig = {
                         Restart = "on-failure";
 
-                        # Completed downloads land in /Storage/Files/0-Inbox/Torrents, a
+                        # Completed downloads land in /Storage/Files/00-Inbox/Torrents, a
                         # sendreceive Syncthing folder that now syncs permission bits.
                         # Keeping group write on new downloads means the modes qbittorrent
                         # creates already match what the setgid directories above imply, so

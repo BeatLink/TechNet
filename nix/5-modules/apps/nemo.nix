@@ -67,16 +67,16 @@ in
         ];
 
         technet.apps.nemo.bookmarks = lib.mkBefore ''
-            file:///Storage/Files/0-Inbox Inbox
-            file:///Storage/Files/1-Career Career
-            file:///Storage/Files/2-Finances Finances
-            file:///Storage/Files/3-Legal Legal
-            file:///Storage/Files/4-Home Home
-            file:///Storage/Files/5-Car Car
-            file:///Storage/Files/6-Fitness Fitness
-            file:///Storage/Files/7-Grooming Grooming
-            file:///Storage/Files/8-Sexual Sexual
-            file:///Storage/Files/9-Social Social
+            file:///Storage/Files/00-Inbox Inbox
+            file:///Storage/Files/01-Career Career
+            file:///Storage/Files/02-Finances Finances
+            file:///Storage/Files/03-Legal Legal
+            file:///Storage/Files/04-Home Home
+            file:///Storage/Files/05-Car Car
+            file:///Storage/Files/06-Fitness Fitness
+            file:///Storage/Files/07-Grooming Grooming
+            file:///Storage/Files/08-Sexual Sexual
+            file:///Storage/Files/09-Social Social
             file:///Storage/Files/10-Health Health
             file:///Storage/Files/11-Mental Mental
             file:///Storage/Files/12-Identity Identity
