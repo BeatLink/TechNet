@@ -69,7 +69,8 @@ in
         };
 
         networking.firewall.allowedTCPPorts = [ cfg.syncPort ];
-        networking.firewall.allowedUDPPorts = [ cfg.syncPort ];
+        # mDNS (5353) lets devices on the local network find it.
+        networking.firewall.allowedUDPPorts = [ cfg.syncPort 5353 ];
 
         environment.persistence."/Storage/Services/X-Tasks".directories = [
             "/var/lib/private/x-tasks-server"
