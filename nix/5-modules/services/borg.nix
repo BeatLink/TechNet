@@ -81,6 +81,7 @@
                 "fm:*/.Trash-1000"
                 "fm:*/.stversions"
                 "fm:*/.thumbnails"
+                "fm:*.gguf"
 
                 # Vorta Preset: Spotify cache and config files #######################################################################################
                 "fm:*/.cache/spotify"
