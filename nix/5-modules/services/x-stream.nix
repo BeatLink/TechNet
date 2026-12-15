@@ -1,6 +1,6 @@
 # X-Stream ###########################################################################################################################################
 #
-# X-Stream private YouTube web app, proxy, and sync server for subscriptions, playlists, and watch history.
+# X-Stream private YouTube web app and proxy, and an always-on sync device for subscriptions, playlists, and watch history.
 #
 
 {
@@ -18,7 +18,7 @@ in
     imports = [ inputs.x-stream.nixosModules.default ];
 
     options.technet.services.xStream = {
-        enable = lib.mkEnableOption "X-Stream web app and sync server";
+        enable = lib.mkEnableOption "X-Stream web app and sync device";
 
         domain = lib.mkOption {
             type = lib.types.str;
@@ -30,6 +30,12 @@ in
             type = lib.types.port;
             default = 9005;
             description = "Loopback HTTP port for X-Stream.";
+        };
+
+        syncPort = lib.mkOption {
+            type = lib.types.port;
+            default = 27791;
+            description = "Port other devices sync with this one on, over libp2p (TCP and UDP), opened in the firewall.";
         };
     };
 
@@ -60,9 +66,14 @@ in
                 label = "Authelia";
                 passwordSignIn = false;
             };
-            # Where paired devices reach this server's sync, through nginx below.
-            syncAddress = "https://${cfg.domain}/api/";
+            # Devices sync with this one over libp2p on this port, TCP and UDP, opened below. The web UI stays
+            # behind nginx; openFirewall is left off because it would also open the loopback web port.
+            syncPort = cfg.syncPort;
         };
+
+        networking.firewall.allowedTCPPorts = [ cfg.syncPort ];
+        # mDNS (5353) lets devices on the local network find it.
+        networking.firewall.allowedUDPPorts = [ cfg.syncPort 5353 ];
 
         environment.persistence."/Storage/Services/X-Stream".directories = [
             "/var/lib/private/x-stream"
