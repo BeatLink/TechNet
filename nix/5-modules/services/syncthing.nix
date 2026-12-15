@@ -57,32 +57,22 @@ let
     ];
 
     folders = lib.genAttrs areas (_: { }) // {
-        "0-Inbox".ignorePatterns = [ "(?d)*.parts" ];
+        "0-Inbox".ignorePatterns = [
+            "(?d)*.parts"
+            "(?d)*.!qB"
+            "(?d)/Torrents/Downloading"
+        ];
         "13-Tech".ignorePatterns = [ "(?d)/**/.claude/worktrees" ];
         # Load-bearing: keeps the retired ActivityWatch exports where each host left them, out of this folder's sync
         "14-Productivity".ignorePatterns = [ "/ActivityWatch" ];
-        "15-Fun".ignorePatterns = [
-            ".thumbnails"
-            ".database_uuid"
-            ".nomedia"
-        ];
-        eBooks = {
-            # Heimdall's tree is shared by several service accounts through the ebooks group, and chmod is owner-only, so it must not apply peers' mode bits.
-            ignorePerms.Heimdall = true;
-        };
-        Sounds = { };
-        # Heimdall seeds; Odin's copy carries a .nobackup marker, so no borg backup takes it. The phone has no use for the tree.
-        Torrents = {
+        "15-Fun" = {
             ignorePatterns = [
-                "(?d)*.!qB"
-                "(?d)/Downloading"
+                ".thumbnails"
+                ".database_uuid"
+                ".nomedia"
             ];
-        };
-        # Frigate on Heimdall owns the tree and prunes it on its own retention schedule; the recordings sit one level down so its
-        # pruning of empty directories never reaches the folder marker.
-        Frigate = {
-            # No trashcan: a peer mirroring a rolling window would keep every pruned recording for another 30 days.
-            versioning = null;
+            # Heimdall's eBooks tree is shared by several service accounts through the ebooks group, and chmod is owner-only, so it must not apply peers' mode bits.
+            ignorePerms.Heimdall = true;
         };
     };
     folderIds = {
@@ -102,10 +92,6 @@ let
         "13-Tech" = "dxs17-los1v";
         "14-Productivity" = "dten9-3g4gm";
         "15-Fun" = "zq0td-y8gd8";
-        eBooks = "kj0id-3vcea";
-        Frigate = "1zpxr-recdg";
-        Sounds = "kae2q-5740v";
-        Torrents = "rsvib-eb6yb";
     };
     # A folder whose path, sync type or permission handling differs per peer keys them by device name; everything else takes the shared default.
     perHost =
@@ -118,22 +104,7 @@ let
     # Load-bearing: without it a host configures folders it is not a member of and scans them for nothing.
     hostFolders = lib.filterAttrs (name: _: builtins.elem cfg.self (members name)) folders;
 
-    # Folders that live inside an area folder, which must ignore them or both would carry the same files.
-    nested = {
-        eBooks = "15-Fun";
-        Frigate = "4-Home";
-        Sounds = "15-Fun";
-        Torrents = "0-Inbox";
-    };
-
-    nestedIgnores =
-        area: map (child: "/${child}") (lib.attrNames (lib.filterAttrs (_: parent: parent == area) nested));
-
-    folderPath =
-        name: folder:
-        perHost folder "paths" (
-            if nested ? ${name} then "/Storage/Files/${nested.${name}}/${name}" else "/Storage/Files/${name}"
-        );
+    folderPath = name: folder: perHost folder "paths" "/Storage/Files/${name}";
 in
 {
     options.technet.services.syncthing = {
@@ -533,7 +504,7 @@ in
                 # Concatenated rather than merged: `//` would let a folder's own
                 # patterns replace the shared list instead of adding to it.
                 // {
-                    ignorePatterns = commonIgnorePatterns ++ (folder.ignorePatterns or [ ]) ++ nestedIgnores name;
+                    ignorePatterns = commonIgnorePatterns ++ (folder.ignorePatterns or [ ]);
                 }
             )
         ) hostFolders;
