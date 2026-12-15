@@ -425,7 +425,7 @@ in
                                                         id = "ragnarok-disk-io";
                                                         type = "disk_io";
                                                         interval = "30s";
-                                                        device = "/dev/disk/by-id/wwn-0x5000c500e81e231d"; # ST5000LM000, the shingled backup drive
+                                                        device = "/dev/disk/by-id/wwn-0x5000039846201b6d"; # MQ04ABF100, the shingled backup drive
                                                         agent = "ragnarok";
                                                     }
                                                     {

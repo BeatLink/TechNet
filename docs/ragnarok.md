@@ -24,12 +24,12 @@ drive went into the laptop's internal bay, so both disks are now on SATA.
 | Use          | Drive                             | Port                   | Identifier                                  |
 | ------------ | --------------------------------- | ---------------------- | ------------------------------------------- |
 | NixOS        | 64 GB Dogfish M.2 SATA SSD        | `ata3`, M.2, 6.0 Gbps  | `ata-Dogfish_SSD_64GB_5E56255506071556041`  |
-| Backup drive | 5 TB 2.5" SATA HDD, `ST5000LM000` | `ata1`, bay, 3.0 Gbps  | `wwn-0x5000c500e81e231d`                    |
+| Backup drive | 1 TB 2.5" SATA HDD, `MQ04ABF100` | `ata1`, bay, 6.0 Gbps  | `wwn-0x5000039846201b6d`                    |
 
 The laptop has three SATA ports: the internal 2.5" bay, the DVD-bay caddy and
-the M.2 slot, which takes M.2 SATA. The backup drive is 15 mm thick, more than
-the bay is built for, but it fits with some force. 3.0 Gbps is the drive's own
-limit. No USB storage is involved any more, so the enclosure quirks, the
+the M.2 slot, which takes M.2 SATA. The backup drive is a Toshiba MQ04ABF100,
+5400 rpm and drive-managed SMR (`smartctl` reports "Device managed zones").
+No USB storage is involved any more, so the enclosure quirks, the
 `storage-recover` re-probe and the explicit smartd device list from the Rock64
 are gone; smartd's autodetect from the shared module finds both disks.
 
@@ -101,23 +101,22 @@ monthly.
 ## Backup drive
 
 The backup drive is a single LUKS2 container holding one btrfs filesystem with
-`dup` data *and* metadata, and a single subvolume `@storage` mounted at
-`/Storage`. `dup` exists because there is one disk and no redundancy: without a
-second copy a checksum failure is detected and *not* repairable. It halves the
-drive, 2.3 TiB usable of 4.55 TiB raw, which holds the ~850 GiB stored
-(2026-11-21) with room to spare.
+`single` data and `dup` metadata, and a single subvolume `@storage` mounted at
+`/Storage`. Data is not duplicated because the drive is only 931.5 GiB: a data
+checksum failure is detected and *not* repairable, so the borg repositories
+depend on `borg check` and on the source hosts' own copies.
 
 |               |                                                                                                    |
 | ------------- | -------------------------------------------------------------------------------------------------- |
-| device        | `ST5000LM000-2U8170`, serial `WCJ9HXR9`, internal SATA bay                                         |
+| device        | `TOSHIBA MQ04ABF100`, serial `18BPSDNPS`, internal SATA bay                                        |
 | partition     | GPT, one partition, partlabel `ragnarok-cryptstorage`                                              |
-| PARTUUID      | `099ea4d6-c996-46ac-a625-000a775be450`                                                             |
+| PARTUUID      | `aab1ed81-fd80-4196-a297-cb29997c6c74`                                                             |
 | LUKS          | LUKS2, `aes-xts-plain64`, 512-bit key, **4096-byte sectors**                                       |
-| LUKS KDF      | argon2id, 4 passes, ~188 MiB, 4 threads                                                            |
-| LUKS UUID     | `4ec82cef-6acb-4184-bc38-366e548856bb`                                                             |
+| LUKS KDF      | argon2id, 15 passes, 256 MiB, 4 threads                                                            |
+| LUKS UUID     | `b082b5ff-a7b0-4df1-b938-bf2a47933ff2`                                                             |
 | mapper name   | `cryptstorage`                                                                                     |
-| btrfs         | `-d dup -m dup`, label `RagnarokStorage`, crc32c                                                   |
-| btrfs UUID    | `e3de3f31-4a71-4226-a12b-d20c0e9e0b44`                                                             |
+| btrfs         | `-d single -m dup` (mkfs defaults), label `RagnarokStorage`, crc32c                                |
+| btrfs UUID    | `3eb7febe-5dd3-4fbe-b08d-f5c0c0b7dd49`                                                             |
 | subvolume     | `@storage`                                                                                         |
 | mount options | `compress=zstd,noatime,nofail`                                                                     |
 | discard       | off                                                                                                |
@@ -147,41 +146,6 @@ Since then everything that writes under `/Storage` is bound to the mount:
   switch-time `systemd-tmpfiles` runs and applied by `storage-directories`,
   which needs the mount.
 
-### Recovery of 2026-11-21
-
-The filesystem lost writes and its extent tree had to be rebuilt with
-`btrfs check --repair --init-extent-tree`. A full scrub afterwards (started
-10:31, 4 h 11 min) found 13,390 checksum errors: 4,802 corrected from the
-second copy and **8,588 uncorrectable**. Every path the kernel logged for an
-uncorrectable block was a borg segment file under `Backups/Heimdall/data` or
-`Backups/Odin/data`.
-
-As of 2026-11-21 the two borg repositories hold those damaged segments and have
-not been repaired: until a `borg check --repair` has run against each and a
-later check passes, treat the archives in them as unverified. Run
-`btrfs scrub status /Storage` and `btrfs device stats /Storage` for the
-current figures.
-
-On the same day the drive dropped off USB once (`usb 2-2: USB disconnect` at
-14:49), one of the reasons it moved to internal SATA.
-
-### Since the move to SATA
-
-A second full scrub on 2026-11-22 (started 13:37, 6 h 8 min, 1.64 TiB) found
-3,274 checksum errors, **all corrected** from the second copy, none
-uncorrectable.
-
-Corrected checksum errors kept turning up after that scrub: about 230 between
-2026-11-22 19:46 and 2026-11-24 04:10, always on mirror 1, never the same
-sector twice, all in borg segments under `Backups/Odin/data` and
-`Backups/Heimdall/data` written between 2026-10-29 and 2026-11-07. The scrub
-had read and fixed those files, so mirror 1 went bad again after it, or reads
-are coming back wrong intermittently. Whether the drive, the RAM or the read
-path is at fault is not yet known. SMART reports `PASSED` with 104 reallocated
-sectors, no pending or uncorrectable sectors and no CRC errors (2026-11-24).
-`btrfs device stats /Storage` counts `corruption_errs` cumulatively since the
-filesystem was made, so watch its growth rather than its value.
-
 ### Creating it
 
 The passphrase is the host's `ragnarok_encryption_key`, and should stay that way: it is
@@ -193,6 +157,7 @@ typed passphrase open both containers at the console.
 sops -d --extract '["ragnarok_encryption_key"]' secrets/admin/nixtool.yaml | ssh ragnarok.technet sudo install -m 600 /dev/stdin /tmp/dk.key
 
 # Both partition ends must land on 4096-byte boundaries -- see below
+# sgdisk and partprobe are not installed: run these from `sudo nix shell nixpkgs#gptfdisk nixpkgs#parted`
 TOTAL=$(sudo blockdev --getsz /dev/sdX)
 LAST=$((TOTAL - 34)); END=$((LAST - ((LAST - 7) % 8)))
 sudo sgdisk --zap-all /dev/sdX
@@ -205,7 +170,7 @@ sudo cryptsetup luksFormat --type luks2 --sector-size 4096 \
     --batch-mode --key-file /tmp/dk.key /dev/sdX1
 sudo cryptsetup open --key-file /tmp/dk.key /dev/sdX1 cryptstorage
 
-sudo mkfs.btrfs -d dup -m dup -L RagnarokStorage /dev/mapper/cryptstorage
+sudo mkfs.btrfs -L RagnarokStorage /dev/mapper/cryptstorage
 sudo mount /dev/mapper/cryptstorage /mnt/newstorage
 sudo btrfs subvolume create /mnt/newstorage/@storage
 sudo umount /mnt/newstorage
@@ -238,11 +203,6 @@ afterwards.
 tree. Use `rsync -aHAX --numeric-ids`, and `--delete-before` when refreshing a
 stale copy, because borg compacts and the old segments have to go before the
 new ones land.
-
-**`dup` on a shingled drive slows as it fills.** Both copies are written, so
-the logical rate is half the disk rate, and the disk rate fell from about
-90 MB/s to about 34 MB/s as the platter filled. Budget about 11 hours to write
-966 GB.
 
 ## Backups
 
