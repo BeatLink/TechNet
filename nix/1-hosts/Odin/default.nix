@@ -8,6 +8,13 @@
         inputs.nixos-hardware.nixosModules.lenovo-ideapad-15ach6
     ];
 
+    # Odin's own borg repository: copying it into the other repositories duplicates already-encrypted chunks borg cannot dedupe
+    systemd.tmpfiles.settings."Odin-Backups"."/Storage/Backups/.nobackup".f = {
+        user = "root";
+        group = "root";
+        mode = "0644";
+    };
+
     networking = {
         hostName = "Odin";
         hostId = "ee42298c"; # ZFS records pool ownership by host ID; the pools refuse to import if it changes
