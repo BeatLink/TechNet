@@ -28,9 +28,8 @@ drive went into the laptop's internal bay, so both disks are now on SATA.
 
 The laptop has three SATA ports: the internal 2.5" bay, the DVD-bay caddy and
 the M.2 slot, which takes M.2 SATA. The backup drive is a Toshiba MQ04ABF100,
-5400 rpm and drive-managed SMR (`smartctl` reports "Device managed zones"). It
-replaced a 5 TB `ST5000LM000` on 2026-12-14 after that drive's reallocated
-sector count kept growing. No USB storage is involved any more, so the enclosure quirks, the
+5400 rpm and drive-managed SMR (`smartctl` reports "Device managed zones").
+No USB storage is involved any more, so the enclosure quirks, the
 `storage-recover` re-probe and the explicit smartd device list from the Rock64
 are gone; smartd's autodetect from the shared module finds both disks.
 
@@ -146,16 +145,6 @@ Since then everything that writes under `/Storage` is bound to the mount:
 - The tmpfiles rules under `/Storage` are taken out of the boot-time and
   switch-time `systemd-tmpfiles` runs and applied by `storage-directories`,
   which needs the mount.
-
-### Previous drive
-
-The 5 TB `ST5000LM000` (serial `WCJ9HXR9`) it replaced kept returning bad data
-on one copy of `dup`. Two filesystems on it went bad: the first needed
-`btrfs check --repair --init-extent-tree` on 2026-11-21 and then logged
-thousands of checksum errors per scrub, and the one made fresh on 2026-12-13
-counted 2,090 `corruption_errs` within a day, all on mirror 1, while its
-reallocated sector count kept growing. RAM was ruled out by `memtester 9G 2`
-passing on 2026-12-14. Its LUKS keyslots were erased before it was pulled.
 
 ### Creating it
 
