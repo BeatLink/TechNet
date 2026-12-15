@@ -10,11 +10,7 @@
         wireguard.publicKey = "/TCFjby/XxSkAQxuWcL5Kv5ggOlYJtloyU+z1I8wGWs=";
         syncthing = {
             id = "RF7HAZM-3YMVS35-XDXVMV4-QIVBTY2-MHJTUMI-PYWVRVS-AIII5DI-JOITXA3";
-            folders = [
-                "eBooks"
-                "Sounds"
-            ]
-            ++ import ../../6-lib/areas.nix;
+            folders = import ../../6-lib/areas.nix;
         };
     };
 }

@@ -18,13 +18,7 @@
         };
         syncthing = {
             id = "CSIQ7OW-6MP3FSB-OBDABEA-S53TWYT-N2EFGT6-4FMUV7R-HMXLOF5-GLIW7AD";
-            folders = [
-                "eBooks"
-                "Frigate"
-                "Sounds"
-                "Torrents"
-            ]
-            ++ import ../../6-lib/areas.nix;
+            folders = import ../../6-lib/areas.nix;
         };
         borg.publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDhnn5URZ/2Dx4yFz4E2vfKhQGViGSDRgSixehg+wUXj odin-borg-repo-borgmatic";
         xBackups = {
