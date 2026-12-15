@@ -1,6 +1,6 @@
 # Git ################################################################################################################################################
 #
-# Version control system for beatlink, using the full build for its extra commands.
+# Version control system for beatlink, using the plain build (no git gui, gitk or git svn).
 #
 
 {
@@ -26,7 +26,7 @@
                 gpg.ssh.allowedSignersFile = "${../../../6-lib/allowed-signers}";
             };
             signing.format = lib.mkDefault null;
-            package = pkgs.gitFull;
+            package = pkgs.git;
         };
     };
 }
