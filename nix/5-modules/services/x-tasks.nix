@@ -1,6 +1,6 @@
 # X-Tasks ############################################################################################################################################
 #
-# X-Tasks web app and sync server; browsers and devices sign in using the accounts file in secrets/2-server/x-tasks.yaml.
+# X-Tasks web app and an always-on sync device; the web UI signs in with the owner password in secrets/2-server/x-tasks.yaml.
 #
 
 {
@@ -31,6 +31,12 @@ in
             default = 9002;
             description = "Loopback HTTP port for X-Tasks.";
         };
+
+        syncPort = lib.mkOption {
+            type = lib.types.port;
+            default = 23928;
+            description = "Port other devices sync with this one on, over libp2p (TCP and UDP), opened in the firewall.";
+        };
     };
 
     config = lib.mkIf cfg.enable {
@@ -57,9 +63,14 @@ in
                 label = "Authelia";
                 passwordSignIn = false;
             };
-            # Where paired devices reach this server's sync, through nginx below.
-            syncAddress = "https://${cfg.domain}/api/";
+            # Devices sync with this one over libp2p on this port, TCP and UDP, opened below. The web UI stays
+            # behind nginx; openFirewall is left off because it would also open the loopback web port.
+            syncPort = cfg.syncPort;
         };
+
+        networking.firewall.allowedTCPPorts = [ cfg.syncPort ];
+        # mDNS (5353) lets devices on the local network find it.
+        networking.firewall.allowedUDPPorts = [ cfg.syncPort 5353 ];
 
         environment.persistence."/Storage/Services/X-Tasks".directories = [
             "/var/lib/private/x-tasks-server"

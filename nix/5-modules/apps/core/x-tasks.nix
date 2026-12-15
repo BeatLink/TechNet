@@ -22,6 +22,9 @@ in
             socket = "$HOME/.config/x-tasks/SingletonSocket";
         };
 
+        # The desktop daemon syncs with other devices over libp2p on 23928 (TCP and UDP), and they find it by mDNS (5353).
+        networking.firewall.allowedTCPPorts = [ 23928 ];
+        networking.firewall.allowedUDPPorts = [ 23928 5353 ];
         home-manager.users.beatlink.home = {
             packages = [ x-tasks ];
             persistence."/Storage/Apps/Core/X-Tasks".directories = [ ".config/x-tasks" ];
