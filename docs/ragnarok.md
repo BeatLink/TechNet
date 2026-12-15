@@ -8,8 +8,7 @@
 | Address  | `ragnarok.technet`, `10.100.100.6` over WireGuard, `192.168.0.7` on the LAN         |
 
 Ragnarok is the machine whose job is to hold backups. It is a WireGuard client,
-dialling in to Heimdall. It receives borg backups from Heimdall and Odin and
-holds receive-only copies of the Syncthing folders.
+dialling in to Heimdall. It receives borg backups from Heimdall and Odin.
 
 It ran on a Pine64 [Rock64](rock64.md) until 2026-11-21, when the Acer, which
 had been Heimdall, took the role over. The backup drive moved across as it
@@ -121,8 +120,7 @@ depend on `borg check` and on the source hosts' own copies.
 | mount options | `compress=zstd,noatime,nofail`                                                                     |
 | discard       | off                                                                                                |
 
-`/Storage/Backups` holds one borg repository per source host, and
-`/Storage/Services/Syncthing` holds Syncthing's config and data directory.
+`/Storage/Backups` holds one borg repository per source host.
 
 ### Mounting
 
@@ -139,8 +137,7 @@ On 2026-11-21, while `/Storage` was not mounted, Syncthing built a fresh config
 in the empty mountpoint and started syncing every folder onto the root SSD.
 Since then everything that writes under `/Storage` is bound to the mount:
 
-- `syncthing`, `syncthing-init`, `storage-directories` and each
-  `borgbackup-repo-*` unit carry `RequiresMountsFor=/Storage`, so with the
+- `storage-directories` and each `borgbackup-repo-*` unit carry `RequiresMountsFor=/Storage`, so with the
   drive missing they fail instead of writing to the root drive.
 - The tmpfiles rules under `/Storage` are taken out of the boot-time and
   switch-time `systemd-tmpfiles` runs and applied by `storage-directories`,
@@ -293,8 +290,6 @@ wiping it, copy `/persistent` off:
   install can give `borg` another uid, after which the `Z` rule in
   [`borg-server.nix`](../nix/5-modules/services/borg-server.nix) recursively chowns the
   whole backup tree.
-- `var/lib/syncthing-database`, the Syncthing index, which otherwise means
-  rehashing every folder on the shingled drive.
 
 Restore them into `/mnt/persistent/` before `nixos-install`, then bind the new
 container with `rebind-clevis Ragnarok`. The backup drive is untouched by a

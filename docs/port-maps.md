@@ -90,7 +90,6 @@ column, and their service definition lives in that host's own directory.
 | Syncthing (Web UI)   | 8384  | syncthing.heimdall.technet |
 | Syncthing (transfer) | 22000 | Default sync ports |
 | Syncthing on Odin      | 443 | Odin's own nginx; syncthing.odin.technet |
-| Syncthing on Ragnarok  | 443 | Ragnarok's own nginx; syncthing.ragnarok.technet |
 | Trilium on Odin        | 443 | Odin's own nginx to 37840; trilium.odin.technet |
 | IR Blaster on Ragnarok | 443 | Ragnarok's own nginx to 9620; ir-blaster.ragnarok.technet |
 | IR Learn on Ragnarok   | 443 | Ragnarok's own nginx to 9621; ir-learn.ragnarok.technet |
