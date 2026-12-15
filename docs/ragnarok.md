@@ -142,6 +142,10 @@ Since then everything that writes under `/Storage` is bound to the mount:
 - The tmpfiles rules under `/Storage` are taken out of the boot-time and
   switch-time `systemd-tmpfiles` runs and applied by `storage-directories`,
   which needs the mount.
+- Those rules include each Home Manager persistence directory under
+  `/Storage`, owned by its user. Impermanence creates them only at
+  activation, so when `/Storage` mounts later, systemd creates each bind
+  mount's source as root instead and the user cannot write to it.
 
 ### Creating it
 

@@ -8,6 +8,17 @@
 let
     cfg = config.technet.filesystems.storage;
     tmpfiles = "${config.systemd.package}/bin/systemd-tmpfiles";
+
+    # Home Manager persistence directories under /Storage, which impermanence creates with the user's ownership only at activation. When /Storage
+    # mounts after activation, systemd creates each bind mount's missing source as root instead, and the user cannot write to it.
+    homePersistenceDirs = lib.flatten (
+        lib.mapAttrsToList (
+            _: hmUser:
+            map (root: lib.filter (dir: lib.hasPrefix "/Storage/" dir.persistentStoragePath) root.directories) (
+                lib.filter (root: root.enable) (lib.attrValues (hmUser.home.persistence or { }))
+            )
+        ) (config.home-manager.users or { })
+    );
 in
 {
     options.technet.filesystems.storage = {
@@ -50,6 +61,18 @@ in
                     };
                 };
             };
+
+            systemd.tmpfiles.settings."Home-Persistence" = lib.listToAttrs (
+                map (
+                    dir:
+                    lib.nameValuePair "${dir.persistentStoragePath}${dir.dirPath}" {
+                        d = {
+                            inherit (dir) user mode;
+                            group = if dir.group == null then config.users.users.${dir.user}.group else dir.group;
+                        };
+                    }
+                ) homePersistenceDirs
+            );
         })
     ];
 }
