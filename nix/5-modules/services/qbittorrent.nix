@@ -66,7 +66,7 @@ in
                     enable = true;
                     # Runs as beatlink so completed downloads land already owned by the
                     # account Syncthing runs as. Syncthing syncs permission bits on the
-                    # Torrents folder (ignorePerms = false), and chmod is owner-restricted,
+                    # 0-Inbox folder (ignorePerms = false), and chmod is owner-restricted,
                     # so a separate qbittorrent account would stall that folder no matter
                     # what group memberships were arranged.
                     user = "beatlink";
