@@ -10,8 +10,10 @@
         wireguard.publicKey = "rntfoR0iPjL90MhrwIFOVI0hSoZ8hHj8A512Q4+1hk4=";
         dns.subdomains = [
             "control"
+            "dispatcharr"
             "ir-blaster"
             "ir-learn"
+            "jellyfin"
         ];
         ssh = {
             hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIInjkzjQG+KUcN1roAomyDKJiJLaHbiKBd46GjSBTbi1";
