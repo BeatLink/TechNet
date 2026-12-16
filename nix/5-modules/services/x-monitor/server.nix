@@ -152,6 +152,12 @@ in
         };
 
         # Signs the dashboard session cookies, so a X-Monitor restart or redeploy does not sign every browser out.
+        # Read-only API token Homepage's widget sends as a bearer; the server takes no HTTP Basic credentials.
+        sops.secrets.x_monitor_homepage_token = {
+            sopsFile = "${config.technet.security.sops.path}/x-monitor.yaml";
+            owner = "x-monitor";
+        };
+
         sops.secrets.x_monitor_session_secret = {
             sopsFile = "${config.technet.security.sops.path}/x-monitor.yaml";
             owner = "x-monitor";
@@ -206,6 +212,14 @@ in
             authPasswordFile = config.sops.secrets.x_monitor_dashboard_password.path;
             authSessionSecretFile = config.sops.secrets.x_monitor_session_secret.path;
             settings = {
+                tokens = [
+                    {
+                        name = "homepage";
+                        scope = "read";
+                        token_file = config.sops.secrets.x_monitor_homepage_token.path;
+                    }
+                ];
+
                 # Batches queued metric/status/event/log writes into one commit
                 # every N seconds instead of committing each individually, cutting
                 # disk fsyncs under load at the cost of losing up to N seconds of
