@@ -12,8 +12,9 @@
 # ThorX is the Android phone, at thorx.technet / 10.100.100.5. Its Syncthing is configured on the device rather than through Nix, so it
 # has only an identity (nix/1-hosts/ThorX/identity.nix) and no system.
 #
-# ThorX rejoined under a new device ID with a fresh index over stale files, so it can resurrect what the mesh already deleted; versioning
-# on each host is the recovery path, and ThorX's own folder type -- set in the Android app -- is the only place a "hosts win" bias lives.
+# ThorX rejoined under a new device ID with a fresh index over stale files, so it can resurrect what the mesh already deleted; borg backups
+# are the recovery path, as no folder keeps Syncthing versions, and ThorX's own folder type -- set in the Android app -- is the only place
+# a "hosts win" bias lives.
 #
 # Thor, the PinePhone at thor.technet / 10.100.100.4, is not a peer. It ran Syncthing until it was deprovisioned; the config was removed
 # rather than left disabled, so nothing here should grow a Thor entry back without the host module coming with it.
@@ -148,7 +149,7 @@ in
             '';
         };
 
-        backupTier.enable = lib.mkEnableOption "receive-only staggered versioning, single-threaded btrfs scanning, and /persistent SQLite index";
+        backupTier.enable = lib.mkEnableOption "receive-only folders, single-threaded btrfs scanning, and /persistent SQLite index";
 
         xMonitorApiKey.enable = lib.mkEnableOption "extracting Syncthing's API key for X-Monitor and restarting X-Monitor on rotation";
 
@@ -241,13 +242,6 @@ in
                 fsWatcherDelayS = 60;
             }
             // lib.optionalAttrs cfg.backupTier.enable {
-                versioning = {
-                    type = "staggered";
-                    params = {
-                        cleanInterval = "3600";
-                        maxAge = "0";
-                    };
-                };
                 hashers = 1;
                 copiers = 1;
                 copyRangeMethod = "copy_file_range";
@@ -471,23 +465,8 @@ in
         folders = lib.mapAttrs' (
             name: folder:
             lib.nameValuePair (folderPath name folder) (
-                # Three layers, and the order is the point. Defaults a host may
-                # replace come first; folderOptions second, so a host can; the
-                # shared contract last, because a folder id or device list that
-                # differs between two peers does not fail at build time, it
-                # fails at runtime as a folder that will not settle.
-                #
-                # versioning is a default rather than contract. It used to sit
-                # in the contract layer, which silently discarded any host that
-                # set it -- Ragnarok asked for staggered and got trashcan with
-                # no error anywhere.
-                {
-                    versioning = {
-                        type = "trashcan";
-                        params.cleanoutDays = "7";
-                    };
-                }
-                // cfg.folderOptions
+                # The shared contract goes last, as a folder that differs between peers fails only at runtime.
+                cfg.folderOptions
                 // {
                     label = name;
                     id = folderIds.${name};
