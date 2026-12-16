@@ -193,10 +193,6 @@ in
                     secretDigest = "$pbkdf2-sha512$310000$3dRvwudBiVVXmvSh/SOm6Q$uBl.D1QAIylyitCJIRElZccs7jM2cqb9uDvWiAiqDgv0wD5DNZqLg1NVoKUqvVbhKKc/YyKE26eo/Bk1l7dYlQ";
                 };
 
-        # Moves the old admin's tokens and sessions to beatlink, the name authUsername now gives; tokens of a vanished owner are refused
-        technet.services.xAppAccounts.renames.x-monitor.database =
-            "/Storage/Services/X-Monitor/accounts.db";
-
         services.x-monitor = {
             enable = true;
             inherit (cfg) port;

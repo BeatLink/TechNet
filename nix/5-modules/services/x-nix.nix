@@ -232,9 +232,6 @@ in
                 owner = "x-nix-agent";
             };
 
-            # Moves the old admin's tokens and sessions to the name x-nix.yaml now gives; tokens of a vanished owner are refused
-            technet.services.xAppAccounts.renames.x-nix.database = "/var/lib/x-nix/accounts.db";
-
             sops.secrets.x_nix_oidc_client_secret = lib.mkIf config.technet.services.authelia.enable {
                 sopsFile = "${config.technet.security.sops.path}/authelia-oidc-admin-apps.yaml";
             };
