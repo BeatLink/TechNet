@@ -288,9 +288,10 @@ Ragnarok also serves media on the TV its HDMI port drives.
   hardcodes `/data`, so each unit bind-mounts `/Storage/Services/Dispatcharr` there; the Django secret key is
   generated into `/data/jwt` on first start. It answers as `dispatcharr.ragnarok.technet`.
 - **The TV** runs Jellyfin Desktop in TV mode under cage on tty1, as the `kiosk` user
-  ([`media-kiosk.nix`](../nix/5-modules/desktop/media-kiosk.nix)), restarting if it exits. The kiosk's home, which
-  holds the signed-in server, is kept in `/Storage/Services/Media-Kiosk`. Audio goes through PipeWire in the kiosk's
-  user session.
+  ([`media-kiosk.nix`](../nix/5-modules/desktop/media-kiosk.nix)), restarting if it exits. Before each start the
+  default profile's `main.userWebClient` is set to `http://127.0.0.1:8096`, so it connects straight to the local
+  server instead of asking for an address. The kiosk's home, which holds the signed-in session, is kept in
+  `/Storage/Services/Media-Kiosk`. Audio goes through PipeWire in the kiosk's user session.
 
 ## Planned move
 
