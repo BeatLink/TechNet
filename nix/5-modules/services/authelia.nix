@@ -107,23 +107,7 @@ in
                     enable_passkey_login = true;
                 };
 
-                access_control = {
-                    default_policy = cfg.policy;
-                    rules = [
-                        {
-                            domain = "*.${cfg.cookieDomain}";
-                            policy = "bypass";
-                            networks = [
-                                "127.0.0.1/32"
-                                "::1/128"
-                                "${config.technet.host.addresses.lan}/32"
-                                "${config.technet.host.addresses.wireguard}/32"
-                                # Pi-hole hands out Heimdall's link-local AAAA, so its own requests to its vhosts arrive from this address
-                                "fe80::223:24ff:fedf:10/128"
-                            ];
-                        }
-                    ];
-                };
+                access_control.default_policy = cfg.policy;
 
                 session.cookies = [
                     {
