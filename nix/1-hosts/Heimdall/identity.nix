@@ -46,6 +46,10 @@
                 };
                 ragnarok = {
                     repo = "ssh://borg@ragnarok.technet/Storage/Backups/Heimdall";
+                    keep_daily = 30;
+                    keep_weekly = 4;
+                    keep_monthly = 12;
+                    keep_yearly = 2;
                     schedule = {
                         weekday = "tue";
                         day = 9;

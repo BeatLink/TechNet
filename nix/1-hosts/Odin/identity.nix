@@ -31,7 +31,7 @@
                 keep_daily = 7;
                 keep_weekly = 4;
                 keep_monthly = 12;
-                keep_yearly = 3;
+                keep_yearly = 2;
                 skip_while_active = [ "gamemode-quiet.service" ];
             };
             repositories = {
@@ -55,8 +55,8 @@
                     repo = "ssh://borg@ragnarok.technet/Storage/Backups/Odin";
                     # The long-term copy keeps Vorta's longer history.
                     keep_daily = 30;
-                    keep_weekly = 8;
-                    keep_monthly = 24;
+                    keep_weekly = 4;
+                    keep_monthly = 12;
                     schedule = {
                         weekday = "sun";
                         day = 4;
