@@ -841,7 +841,7 @@ in
                                                             }
                                                             {
                                                                 name = "Pi-hole";
-                                                                url = "http://127.0.0.1:9018";
+                                                                url = "http://127.0.0.1:9018/login";
                                                             }
                                                             {
                                                                 name = "Homepage";
@@ -849,7 +849,7 @@ in
                                                             }
                                                             {
                                                                 name = "Jackett";
-                                                                url = "http://127.0.0.1:9117";
+                                                                url = "http://127.0.0.1:9117/health";
                                                             }
                                                             {
                                                                 name = "Comet";

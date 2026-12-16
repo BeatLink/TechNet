@@ -452,7 +452,7 @@ in
                                 icon = "pi-hole.png";
                                 href = "https://pi-hole.heimdall.technet";
                                 description = "Ad Blocking and DNS Server";
-                                siteMonitor = "http://127.0.0.1:9018";
+                                siteMonitor = "http://127.0.0.1:9018/login";
                                 statusStyle = "dot";
                                 widget = {
                                     type = "pihole";
@@ -512,7 +512,7 @@ in
                                 icon = "jackett.png";
                                 href = "https://jackett.heimdall.technet";
                                 description = "Torrent Indexer Proxy";
-                                siteMonitor = "http://127.0.0.1:9117";
+                                siteMonitor = "http://127.0.0.1:9117/health";
                                 statusStyle = "dot";
                                 widget = {
                                     type = "jackett";
