@@ -17,7 +17,7 @@ in
             packages = [ pkgs.heroic ];
             persistence."/Storage/Apps/Fun/Heroic".directories = [
                 ".config/heroic"
-                "Games/Heroic"
+                ".local/share/heroic/games" # Hidden, so the bind mount stays out of Nemo's sidebar
             ];
         };
     };
