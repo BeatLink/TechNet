@@ -106,9 +106,9 @@ from Heimdall to confirm the web stack is reachable:
 
 * Nginx (front door) - localhost:443
 * Home Assistant - https://home-assistant.heimdall.technet
-* Pi-hole - http://127.0.0.1:9018
+* Pi-hole - http://127.0.0.1:9018/login
 * Homepage - https://dashboard.heimdall.technet
-* Jackett - http://127.0.0.1:9117
+* Jackett - http://127.0.0.1:9117/health
 * Comet - https://comet.heimdall.technet/health
 * Stremio - https://stremio.heimdall.technet
 * Stremio Server - https://stremio-server.heimdall.technet/heartbeat
