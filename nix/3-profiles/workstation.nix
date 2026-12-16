@@ -72,7 +72,6 @@
 
                 fun = {
                     calibreWeb.enable = lib.mkDefault true;
-                    freetube.enable = lib.mkDefault true;
                     gmusicbrowser.enable = lib.mkDefault true;
                     lmms.enable = lib.mkDefault true;
                     newsflash.enable = lib.mkDefault true;
