@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Makes a new X-Monitor agent key for a host and saves its private half, encrypted, as x_monitor_agent_key in the host's
 # secrets/<folder>/x-monitor-agent.yaml. The private half only passes through a private temporary folder that is removed
-# on exit; only the public line, for the agents list in nix/2-server/3-services/monitoring/x-monitor.nix, is printed.
+# on exit; only the public line, for the agents list in nix/5-modules/services/x-monitor/server.nix, is printed.
 #
 # Usage, from the repository's root: scripts/new-x-monitor-agent-key.sh <host> <secrets folder>, such as freya 7-freya
 
