@@ -110,6 +110,8 @@
         };
 
         services = {
+            authelia.portal.enable = true;
+            nginx.vhosts.syncthing.authelia = true;
             xNix.agent = {
                 enable = true;
                 pull.enable = true; # Deploys from GitHub by itself once Heimdall has been gone half a day

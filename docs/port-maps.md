@@ -106,14 +106,14 @@ from Heimdall to confirm the web stack is reachable:
 
 * Nginx (front door) - localhost:443
 * Home Assistant - https://home-assistant.heimdall.technet
-* Pi-hole - https://pi-hole.heimdall.technet
+* Pi-hole - http://127.0.0.1:9018/login
 * Homepage - https://dashboard.heimdall.technet
-* Jackett - https://jackett.heimdall.technet
+* Jackett - http://127.0.0.1:9117/health
 * Comet - https://comet.heimdall.technet/health
 * Stremio - https://stremio.heimdall.technet
 * Stremio Server - https://stremio-server.heimdall.technet/heartbeat
 * Atuin - https://atuin.heimdall.technet/healthz
-* Atuin Web - https://atuin-web.heimdall.technet/healthz
+* Atuin Web - http://127.0.0.1:9411/healthz
 
 Beyond that generic reachability probe, a few services get a dedicated
 app-aware X-Monitor plugin that checks the service is actually doing its job, not
