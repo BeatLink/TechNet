@@ -34,7 +34,7 @@
                 "pf:/Storage/Backups"
                 "pf:/Storage/.pnpm-store"
                 "pf:/Storage/Apps/Fun/Steam/home/beatlink/.local/share/Steam/steamapps/common"
-                "re:^Storage/Apps/Fun/Heroic/home/beatlink/Games/Heroic/(?!Prefixes(/|$))"
+                "re:^Storage/Apps/Fun/Heroic/home/beatlink/.local/share/heroic/games/(?!Prefixes(/|$))"
                 "pf:/Storage/Apps/Fun/Heroic/home/beatlink/.config/heroic/tools"
                 "pf:/Storage/Services/X-Nix/var/lib/x-nix-agent/runs"
 
