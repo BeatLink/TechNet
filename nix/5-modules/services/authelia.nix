@@ -5,7 +5,12 @@
 # Apps that speak OpenID Connect register under `oidc.clients` instead, with their secrets in authelia-oidc.yaml.
 #
 
-{ config, lib, ... }:
+{
+    config,
+    lib,
+    technetHosts,
+    ...
+}:
 let
     cfg = config.technet.services.authelia;
     hostName = lib.toLower config.networking.hostName;
@@ -39,7 +44,27 @@ in
         port = lib.mkOption {
             type = lib.types.port;
             default = 9091;
-            description = "Loopback HTTP port for Authelia.";
+            description = "HTTP port for Authelia: loopback only, or the WireGuard tunnel too when it signs in other hosts.";
+        };
+
+        portalHosts = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
+            default = [ ];
+            example = [ "odin" ];
+            description = ''
+                Other hosts whose gated vhosts this Authelia signs in, each with its own session cookie for <host>.technet and a
+                portal at auth.<host>.technet that the host's nginx serves (`portal.enable` there).
+            '';
+        };
+
+        portal = {
+            enable = lib.mkEnableOption "a sign-in portal on this host for the Authelia that `portal.server` runs";
+
+            server = lib.mkOption {
+                type = lib.types.str;
+                default = "Heimdall";
+                description = "Host running Authelia, reached over WireGuard.";
+            };
         };
 
         oidc.clients = lib.mkOption {
@@ -71,107 +96,127 @@ in
         };
     };
 
-    config = lib.mkIf cfg.enable {
-        sops.secrets = {
-            authelia_jwt_secret = secret;
-            authelia_session_secret = secret;
-            authelia_storage_encryption_key = secret;
-            authelia_users = secret;
-            authelia_oidc_hmac_secret = lib.mkIf oidc (secret // { sopsFile = oidcSecretsFile; });
-            authelia_oidc_issuer_key = lib.mkIf oidc (secret // { sopsFile = oidcSecretsFile; });
-        };
-
-        services.authelia.instances.main = {
-            enable = true;
-            secrets = {
-                jwtSecretFile = config.sops.secrets.authelia_jwt_secret.path;
-                sessionSecretFile = config.sops.secrets.authelia_session_secret.path;
-                storageEncryptionKeyFile = config.sops.secrets.authelia_storage_encryption_key.path;
-                oidcHmacSecretFile = lib.mkIf oidc config.sops.secrets.authelia_oidc_hmac_secret.path;
-                oidcIssuerPrivateKeyFile = lib.mkIf oidc config.sops.secrets.authelia_oidc_issuer_key.path;
+    config = lib.mkMerge [
+        # Server #####################################################################################################################################
+        (lib.mkIf cfg.enable {
+            sops.secrets = {
+                authelia_jwt_secret = secret;
+                authelia_session_secret = secret;
+                authelia_storage_encryption_key = secret;
+                authelia_users = secret;
+                authelia_oidc_hmac_secret = lib.mkIf oidc (secret // { sopsFile = oidcSecretsFile; });
+                authelia_oidc_issuer_key = lib.mkIf oidc (secret // { sopsFile = oidcSecretsFile; });
             };
-            settings = {
-                theme = "auto";
-                server.address = "tcp://127.0.0.1:${toString cfg.port}/";
-                log.level = "info";
 
-                authentication_backend = {
-                    password_reset.disable = true;
-                    file.path = config.sops.secrets.authelia_users.path;
+            services.authelia.instances.main = {
+                enable = true;
+                secrets = {
+                    jwtSecretFile = config.sops.secrets.authelia_jwt_secret.path;
+                    sessionSecretFile = config.sops.secrets.authelia_session_secret.path;
+                    storageEncryptionKeyFile = config.sops.secrets.authelia_storage_encryption_key.path;
+                    oidcHmacSecretFile = lib.mkIf oidc config.sops.secrets.authelia_oidc_hmac_secret.path;
+                    oidcIssuerPrivateKeyFile = lib.mkIf oidc config.sops.secrets.authelia_oidc_issuer_key.path;
                 };
+                settings = {
+                    theme = "auto";
+                    # Other hosts' nginx asks over the trusted WireGuard tunnel; the LAN stays closed by the firewall
+                    server.address =
+                        if cfg.portalHosts == [ ] then
+                            "tcp://127.0.0.1:${toString cfg.port}/"
+                        else
+                            "tcp://:${toString cfg.port}/";
+                    log.level = "info";
 
-                totp.issuer = cfg.cookieDomain;
-                webauthn = {
-                    disable = false;
-                    display_name = "TechNet";
-                    enable_passkey_login = true;
-                };
+                    authentication_backend = {
+                        password_reset.disable = true;
+                        file.path = config.sops.secrets.authelia_users.path;
+                    };
 
-                access_control.default_policy = cfg.policy;
+                    totp.issuer = cfg.cookieDomain;
+                    webauthn = {
+                        disable = false;
+                        display_name = "TechNet";
+                        enable_passkey_login = true;
+                    };
 
-                session.cookies = [
-                    {
-                        domain = cfg.cookieDomain;
-                        authelia_url = "https://${cfg.domain}";
+                    access_control.default_policy = cfg.policy;
+
+                    session.cookies = map (domain: {
+                        inherit domain;
+                        authelia_url = "https://auth.${domain}";
                         inactivity = "1d";
                         expiration = "1w";
                         remember_me = "1M";
-                    }
-                ];
+                    }) ([ cfg.cookieDomain ] ++ map (host: "${host}.technet") cfg.portalHosts);
 
-                regulation = {
-                    max_retries = 5;
-                    find_time = "10m";
-                    ban_time = "1h";
-                };
+                    regulation = {
+                        max_retries = 5;
+                        find_time = "10m";
+                        ban_time = "1h";
+                    };
 
-                identity_providers.oidc = lib.mkIf oidc {
-                    claims_policies.username.id_token = [
-                        "preferred_username"
-                        "email"
-                        "name"
-                    ];
-                    clients = lib.mapAttrsToList (id: client: {
-                        client_id = id;
-                        client_name = id;
-                        client_secret = client.secretDigest;
-                        public = false;
-                        authorization_policy = cfg.policy;
-                        consent_mode = "implicit";
-                        require_pkce = true;
-                        pkce_challenge_method = "S256";
-                        redirect_uris = [ client.redirectUri ];
-                        scopes = [
-                            "openid"
-                            "profile"
+                    identity_providers.oidc = lib.mkIf oidc {
+                        claims_policies.username.id_token = [
+                            "preferred_username"
                             "email"
+                            "name"
                         ];
-                        # X-App reads the user name from the ID token, which carries no profile claims without this policy
-                        claims_policy = "username";
-                        token_endpoint_auth_method = "client_secret_basic";
-                    }) cfg.oidc.clients;
+                        clients = lib.mapAttrsToList (id: client: {
+                            client_id = id;
+                            client_name = id;
+                            client_secret = client.secretDigest;
+                            public = false;
+                            authorization_policy = cfg.policy;
+                            consent_mode = "implicit";
+                            require_pkce = true;
+                            pkce_challenge_method = "S256";
+                            redirect_uris = [ client.redirectUri ];
+                            scopes = [
+                                "openid"
+                                "profile"
+                                "email"
+                            ];
+                            # X-App reads the user name from the ID token, which carries no profile claims without this policy
+                            claims_policy = "username";
+                            token_endpoint_auth_method = "client_secret_basic";
+                        }) cfg.oidc.clients;
+                    };
+
+                    storage.local.path = "${stateDirectory}/db.sqlite3";
+                    notifier.filesystem.filename = "${stateDirectory}/notifications.txt";
                 };
-
-                storage.local.path = "${stateDirectory}/db.sqlite3";
-                notifier.filesystem.filename = "${stateDirectory}/notifications.txt";
             };
-        };
 
-        users.users.authelia-main.uid = 939;
-        users.groups.authelia-main.gid = 939;
+            users.users.authelia-main.uid = 939;
+            users.groups.authelia-main.gid = 939;
 
-        environment.persistence."/Storage/Services/Authelia".directories = [
-            {
-                directory = stateDirectory;
-                user = "authelia-main";
-                group = "authelia-main";
-                mode = "0700";
-            }
-        ];
+            environment.persistence."/Storage/Services/Authelia".directories = [
+                {
+                    directory = stateDirectory;
+                    user = "authelia-main";
+                    group = "authelia-main";
+                    mode = "0700";
+                }
+            ];
 
-        technet.services.nginx.vhosts.auth = lib.mkIf config.technet.services.nginx.enable {
-            inherit (cfg) domain port;
-            forceSSL = true;
-        };
-    };
+            technet.services.nginx.vhosts.auth = lib.mkIf config.technet.services.nginx.enable {
+                inherit (cfg) domain port;
+                forceSSL = true;
+            };
+        })
+
+        # Portal #####################################################################################################################################
+        (lib.mkIf cfg.portal.enable {
+            technet.services.nginx = {
+                autheliaEndpoint = "http://${
+                    technetHosts.${cfg.portal.server}.addresses.wireguard
+                }:${toString cfg.port}";
+                vhosts.auth = {
+                    inherit (cfg) port;
+                    host = technetHosts.${cfg.portal.server}.addresses.wireguard;
+                    forceSSL = true;
+                };
+            };
+        })
+    ];
 }
