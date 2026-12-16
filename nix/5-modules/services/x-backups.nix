@@ -187,9 +187,6 @@ in
             # The login's password hash is its own, in the host's x-backups.yaml, written by X-Backups' `npm run hash-password`.
             sops.secrets.x_backups_password_hash.sopsFile = "${config.technet.security.sops.path}/x-backups.yaml";
 
-            # Moves the old admin's tokens and sessions to the name x-backups.yaml now gives; tokens of a vanished owner are refused
-            technet.services.xAppAccounts.renames.x-backups.database = "/var/lib/x-backups/accounts.db";
-
             sops.secrets.x_backups_oidc_client_secret = lib.mkIf config.technet.services.authelia.enable {
                 sopsFile = "${config.technet.security.sops.path}/authelia-oidc-admin-apps.yaml";
             };
