@@ -11,6 +11,7 @@
 }:
 let
     cfg = config.technet.services.trilium;
+    authelia = config.technet.services.authelia;
 
     triliumServerPackage = pkgs.trilium-server.overrideAttrs (previous: {
         preFixup = (previous.preFixup or "") + ''
@@ -82,6 +83,28 @@ in
                     mv -f "$cfg" "$cfg.pre-nix-backup"
                 fi
             '';
+        };
+
+        sops.secrets.trilium_oidc_client_secret = lib.mkIf authelia.enable {
+            sopsFile = "${config.technet.security.sops.path}/authelia-oidc-trilium.yaml";
+        };
+        sops.templates."trilium-oidc.env" = lib.mkIf authelia.enable {
+            content = "TRILIUM_OAUTH_CLIENT_SECRET=${config.sops.placeholder.trilium_oidc_client_secret}";
+        };
+        technet.services.authelia.oidc.clients.trilium = lib.mkIf authelia.enable {
+            redirectUri = "https://${cfg.domain}/callback";
+            secretDigest = "$pbkdf2-sha512$310000$Ts0k.BwmyMELZpJf5oa6DA$4.MH8LZnpkSASzvIvJp1btX63007t56OdPYnd5oJOaZJwBzAH6lNW1zIlM0XWmIRXjJT5CiJ/o2M/UeohlDUuA";
+        };
+        systemd.services.trilium-server = lib.mkIf authelia.enable {
+            environment = {
+                TRILIUM_OAUTH_BASE_URL = "https://${cfg.domain}";
+                TRILIUM_OAUTH_CLIENT_ID = "trilium";
+                TRILIUM_OAUTH_ISSUER_BASE_URL = "https://${authelia.domain}";
+                TRILIUM_OAUTH_ISSUER_NAME = "Authelia";
+                # Node trusts only its bundled roots, so Authelia's TechNet-signed certificate fails without the system bundle
+                NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt";
+            };
+            serviceConfig.EnvironmentFile = config.sops.templates."trilium-oidc.env".path;
         };
 
         technet.services.nginx.vhosts.trilium = lib.mkIf config.technet.services.nginx.enable {
