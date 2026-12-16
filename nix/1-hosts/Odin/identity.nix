@@ -8,6 +8,7 @@
         };
         wireguard.publicKey = "WlTdwgmdSvXTGjB+kaOkZEV9vyOk/fKELv3IkRdJOAE=";
         dns.subdomains = [
+            "auth"
             "syncthing"
             "trilium"
         ];

@@ -22,6 +22,8 @@ in
             default = 8096;
             description = "Jellyfin's own HTTP port, which the vhost proxies to.";
         };
+
+        openFirewall = lib.mkEnableOption "Jellyfin's own port on every interface, for players and apps, which skip the gated vhost";
     };
 
     config = lib.mkIf cfg.enable (
@@ -29,6 +31,8 @@ in
 
             # Server #################################################################################################################################
             {
+                networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+
                 services.jellyfin = {
                     enable = true;
                     dataDir = "/Storage/Services/Jellyfin";
