@@ -36,6 +36,7 @@
                 "pf:/Storage/Apps/Fun/Steam/home/beatlink/.local/share/Steam/steamapps/common"
                 "re:^Storage/Apps/Fun/Heroic/home/beatlink/Games/Heroic/(?!Prefixes(/|$))"
                 "pf:/Storage/Apps/Fun/Heroic/home/beatlink/.config/heroic/tools"
+                "pf:/Storage/Services/X-Nix/var/lib/x-nix-agent/runs"
 
                 # Regenerable App Data ###############################################################################################################
                 "fm:*/.stremio-server/stremio-cache"
