@@ -334,11 +334,17 @@ in
                         "waypipe-desktop"
                         "web-greeter"
                         "x-backups"
+                        "x-budget"
+                        "x-chat"
                         "x-control"
+                        "x-de"
+                        "x-fitness"
+                        "x-media-tracker"
                         "x-monitor"
                         "x-music"
                         "x-nix"
                         "x-plymouth"
+                        "x-stream"
                         "x-tasks"
                     ];
                 };
