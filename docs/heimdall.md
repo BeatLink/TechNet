@@ -358,8 +358,10 @@ deliberately left unset.
 `https://auth.heimdall.technet/` (port 9091 on loopback). A vhost opts in with
 `authelia = config.technet.services.authelia.enable;` in its
 `technet.services.nginx.vhosts` entry, and nginx then asks Authelia about every
-request before proxying it. Gated today: homepage, pi-hole, esphome, frigate-web,
-jackett, qbittorrent and atuin-web. Their own logins still apply behind it.
+request before proxying it. Gated today: pi-hole, esphome, frigate-web, jackett,
+qbittorrent and atuin-web. Their own logins still apply behind it. Homepage stays
+ungated: it is the browser's new-tab page in an iframe, where Authelia's portal
+refuses to be framed and its cookie is not sent.
 
 - **Never gate a vhost that apps call directly** (atuin, attic, radicale, matrix,
   home-assistant, traccar, the X-* sync and `/api/mcp` endpoints, X-Nix,

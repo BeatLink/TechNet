@@ -625,7 +625,6 @@ in
 
         technet.services.nginx.vhosts.homepage = lib.mkIf config.technet.services.nginx.enable {
             inherit (cfg) domain port;
-            authelia = config.technet.services.authelia.enable;
         };
         services.nginx.virtualHosts.homepage = lib.mkIf config.technet.services.nginx.enable {
             locations."/x-app-icons/".alias = "${xAppIcons}/";
