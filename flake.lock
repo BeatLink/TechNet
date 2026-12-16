@@ -837,11 +837,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796454933,
-        "narHash": "sha256-KIJE59gyO2SkWFAEvXpGHolJKVEuairdtkeoTqtlHss=",
+        "lastModified": 1797429271,
+        "narHash": "sha256-THIdEu2S4AyXRIJECrT7c7ijdiA2pvjUCvpfA2A3w5w=",
         "owner": "BeatLink",
         "repo": "IR-Experiments",
-        "rev": "73299b9d63b4335a3ab16d3fcb08c90a072c1c7e",
+        "rev": "403c44eddffada92d7ef330ba998aa40feebd091",
         "type": "github"
       },
       "original": {
