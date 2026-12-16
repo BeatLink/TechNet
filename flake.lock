@@ -2538,11 +2538,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797455423,
-        "narHash": "sha256-NRiCnFO2JyyLYxe2HetBXYavOprMo5q8KMZPhwjSf0Q=",
+        "lastModified": 1797457032,
+        "narHash": "sha256-E/oAlbQrxFYUsqI+aiRSBi5DfWDi8UYE+tpuf3l+59g=",
         "owner": "x-tech-laboratories",
         "repo": "X-Media-Tracker",
-        "rev": "c847dc68bbb5cfa4bd10ef07b5bd3121b3f63d99",
+        "rev": "f3a2b118d2f658dda5a843591dc7275ec721e165",
         "type": "github"
       },
       "original": {
