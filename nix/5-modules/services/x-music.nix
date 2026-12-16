@@ -46,9 +46,6 @@ in
             secretDigest = "$pbkdf2-sha512$310000$lyBOuvrbrE9NF8BfANBWxA$8IAVfyZMJjWIpu10f7UXrHI8iMt3fc05BRDpAPAf7blJxMyrE6Qa5/R4Sr9jJHtiBYj0mcmTv/M4tx2cgFfeZQ";
         };
 
-        # Moves the old admin's tokens and sessions to the name x-music.yaml now gives; tokens of a vanished owner are refused
-        technet.services.xAppAccounts.renames.x-music.database = "/var/lib/x-music/accounts.db";
-
         services.x-music = {
             enable = true;
             inherit (cfg) port;
