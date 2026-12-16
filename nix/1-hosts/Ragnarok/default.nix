@@ -19,6 +19,7 @@
             architecture.x86_64.enable = true;
             boot.uefi.enable = true;
             cpu.intel.enable = true;
+            gpu.intel.enable = true;
             network.realtekEthernet.enable = true;
             storage.sata.enable = true;
         };
@@ -72,6 +73,8 @@
 
         networking.ethernet.initrdWaitOnline = true;
 
+        desktop.mediaKiosk.enable = true;
+
         services = {
             nginx.localNames = true;
             piHole.client.enable = true;
@@ -85,6 +88,8 @@
             };
             xBackups.agent.url = "wss://backups.heimdall.technet/api/agent";
             xControl.enable = true;
+            jellyfin.enable = true;
+            dispatcharr.enable = true;
         };
     };
 }
