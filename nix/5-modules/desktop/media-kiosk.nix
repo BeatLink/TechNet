@@ -27,8 +27,9 @@ in
 
     config = lib.mkIf cfg.enable {
         users = {
-            groups.${cfg.user} = { };
+            groups.${cfg.user}.gid = 1001;
             users.${cfg.user} = {
+                uid = 1001;
                 isNormalUser = true;
                 group = cfg.user;
                 inherit home;

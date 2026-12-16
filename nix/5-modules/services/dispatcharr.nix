@@ -129,8 +129,11 @@ in
             # Backing Services #######################################################################################################################
             {
                 users = {
-                    groups.dispatcharr = { };
+                    groups.dispatcharr.gid = 938;
+                    groups.redis-dispatcharr.gid = 937;
+                    users.redis-dispatcharr.uid = 937;
                     users.dispatcharr = {
+                        uid = 938;
                         isSystemUser = true;
                         group = "dispatcharr";
                         extraGroups = [
