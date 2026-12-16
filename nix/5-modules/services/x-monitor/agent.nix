@@ -3,8 +3,11 @@
 # Everything X-Monitor needs on a monitored host: the agent it collects through, the SSH login it falls back to, and the sudo rules both run under.
 #
 # The agent dials outward to Heimdall and holds one WebSocket open, carrying both the commands X-Monitor's monitors run here and the events it watches
-# locally (journal follow, fast local sampling) and pushes the moment they happen. Nothing listens on this host: the agent opens no port and needs no
-# key of its own.
+# locally (journal follow, fast local sampling) and pushes the moment they happen. Nothing listens on this host: the agent opens no port, and signs in
+# with this host's own key.
+#
+# The agent allows plain ws:// only to its own machine, so other hosts dial wss:// through Heimdall's nginx. That certificate is signed by the TechNet
+# root CA, which Node does not read from the system store unless NODE_EXTRA_CA_CERTS points at it.
 #
 # The `x-monitor-access` SSH login is no longer on the collection path. It stays configured as a fallback — an agent that cannot connect takes its host's
 # monitors down with it, and re-adding SSH access to a host you can no longer see is the wrong order of operations. Remove it once the agents have
@@ -22,6 +25,8 @@
 }:
 let
     cfg = config.technet.services.xMonitor;
+
+    caBundle = "/etc/ssl/certs/ca-certificates.crt"; # The system bundle, which carries the TechNet root CA
 
     armv7lAgent =
         pkgs.runCommand "x-monitor-agent-armv7l"
@@ -65,7 +70,7 @@ in
 
             url = lib.mkOption {
                 type = lib.types.str;
-                default = "ws://heimdall.technet:9611/api/agent/ws";
+                default = "wss://monitor.heimdall.technet/api/agent/ws";
                 description = "WebSocket URL of the X-Monitor server's agent endpoint.";
             };
 
@@ -119,6 +124,8 @@ in
                 owner = "beatlink";
             };
 
+            systemd.user.services.x-monitor-agent-desktop.environment.NODE_EXTRA_CA_CERTS = lib.mkIf cfg.agent.desktop.enable caBundle;
+
             services.x-monitor-agent.desktop = lib.mkIf cfg.agent.desktop.enable {
                 enable = true;
                 id = "${lib.toLower config.networking.hostName}-desktop";
@@ -127,6 +134,7 @@ in
 
             systemd.services.x-monitor-agent = {
                 environment.HOME = "/var/lib/x-monitor-agent"; # nix and the detached job workdirs write under $HOME; the default /var/empty is immutable
+                environment.NODE_EXTRA_CA_CERTS = caBundle;
                 serviceConfig = {
                     StateDirectory = "x-monitor-agent";
                     ProtectHome = lib.mkForce false; # true hides /home from borg source paths and makes /root read-only for the rebuild's nix cache
