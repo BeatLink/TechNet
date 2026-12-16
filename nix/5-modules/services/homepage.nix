@@ -290,7 +290,7 @@ in
                                 icon = "esphome.png";
                                 description = "IoT Management Dashboard";
                                 href = "https://esphome.heimdall.technet";
-                                siteMonitor = "https://esphome.heimdall.technet";
+                                siteMonitor = "http://127.0.0.1:6052";
                                 statusStyle = "dot";
                                 widget = {
                                     type = "esphome";
@@ -310,7 +310,7 @@ in
                                 icon = "frigate.png";
                                 description = "CCTV Management Platform";
                                 href = "https://frigate.heimdall.technet";
-                                siteMonitor = "https://frigate.heimdall.technet";
+                                siteMonitor = "http://127.0.0.1:9310";
                                 statusStyle = "dot";
                                 widget = {
                                     type = "frigate";
@@ -452,7 +452,7 @@ in
                                 icon = "pi-hole.png";
                                 href = "https://pi-hole.heimdall.technet";
                                 description = "Ad Blocking and DNS Server";
-                                siteMonitor = "https://pi-hole.heimdall.technet";
+                                siteMonitor = "http://127.0.0.1:9018";
                                 statusStyle = "dot";
                                 widget = {
                                     type = "pihole";
@@ -499,7 +499,7 @@ in
                                 icon = "qbittorrent.png";
                                 href = "https://qbittorrent.heimdall.technet";
                                 description = "Torrent Manager";
-                                siteMonitor = "https://qbittorrent.heimdall.technet";
+                                siteMonitor = "http://127.0.0.1:9050";
                                 statusStyle = "dot";
                                 widget = {
                                     type = "qbittorrent";
@@ -512,7 +512,7 @@ in
                                 icon = "jackett.png";
                                 href = "https://jackett.heimdall.technet";
                                 description = "Torrent Indexer Proxy";
-                                siteMonitor = "https://jackett.heimdall.technet";
+                                siteMonitor = "http://127.0.0.1:9117";
                                 statusStyle = "dot";
                                 widget = {
                                     type = "jackett";
@@ -552,7 +552,7 @@ in
                                 icon = "mdi-history";
                                 href = "https://atuin-web.heimdall.technet";
                                 description = "Shell History Browser";
-                                siteMonitor = "https://atuin-web.heimdall.technet/healthz";
+                                siteMonitor = "http://127.0.0.1:9411/healthz";
                                 statusStyle = "dot";
                             };
                         }

@@ -367,9 +367,11 @@ refuses to be framed and its cookie is not sent.
   home-assistant, traccar, the X-* sync and `/api/mcp` endpoints, X-Nix,
   X-Monitor's agent socket, blockurl, comet, stremio-server, calibre-web OPDS,
   freshrss). They cannot follow a browser sign-in and fail silently.
-- **Requests from Heimdall's own addresses** (loopback, `192.168.0.2`,
-  `10.100.100.1`) bypass the sign-in, so X-Monitor's probes and Homepage's
-  widgets keep working. The waypipe apps on Heimdall bypass it too.
+- **Nothing bypasses the sign-in by address.** Programs never go through a gated
+  vhost: they call the service on its own port with its own credentials, as
+  X-Monitor's probes and Homepage's widgets and status dots do
+  (`http://127.0.0.1:<port>`). Apps with OpenID Connect sign people in through
+  Authelia themselves and get no gate.
 - **The cookie covers `heimdall.technet` only.** Authelia refuses a bare
   `technet` cookie domain, so Odin's and Ragnarok's vhosts need a cookie and
   portal of their own before they can be gated.
