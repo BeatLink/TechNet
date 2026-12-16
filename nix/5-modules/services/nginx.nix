@@ -160,7 +160,7 @@ in
                             proxyPass = "${cfg.autheliaEndpoint}/api/authz/auth-request";
                             extraConfig = ''
                                 internal;
-                                # Only the connecting address, never the client's own X-Forwarded-For, or a forged header passes the network bypass
+                                # Only the connecting address, never the client's own X-Forwarded-For, so Authelia's sign-in limits count the real client
                                 proxy_set_header X-Forwarded-For $remote_addr;
                                 proxy_set_header X-Original-Method $request_method;
                                 proxy_set_header X-Original-URL $scheme://$http_host$request_uri;

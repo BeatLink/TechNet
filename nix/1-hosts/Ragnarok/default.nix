@@ -76,7 +76,16 @@
         desktop.mediaKiosk.enable = true;
 
         services = {
-            nginx.localNames = true;
+            authelia.portal.enable = true;
+            nginx = {
+                localNames = true;
+                vhosts = {
+                    ir-blaster.authelia = true;
+                    ir-learn.authelia = true;
+                    jellyfin.authelia = true;
+                    dispatcharr.authelia = true;
+                };
+            };
             piHole.client.enable = true;
             irBlaster = {
                 enable = true;
@@ -88,7 +97,10 @@
             };
             xBackups.agent.url = "wss://backups.heimdall.technet/api/agent";
             xControl.enable = true;
-            jellyfin.enable = true;
+            jellyfin = {
+                enable = true;
+                openFirewall = true;
+            };
             dispatcharr.enable = true;
         };
     };

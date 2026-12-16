@@ -841,7 +841,7 @@ in
                                                             }
                                                             {
                                                                 name = "Pi-hole";
-                                                                url = "https://pi-hole.heimdall.technet";
+                                                                url = "http://127.0.0.1:9018/login";
                                                             }
                                                             {
                                                                 name = "Homepage";
@@ -849,7 +849,7 @@ in
                                                             }
                                                             {
                                                                 name = "Jackett";
-                                                                url = "https://jackett.heimdall.technet";
+                                                                url = "http://127.0.0.1:9117/health";
                                                             }
                                                             {
                                                                 name = "Comet";
@@ -869,7 +869,7 @@ in
                                                             }
                                                             {
                                                                 name = "Atuin Web";
-                                                                url = "https://atuin-web.heimdall.technet/healthz";
+                                                                url = "http://127.0.0.1:9411/healthz";
                                                             }
                                                         ];
                                                         agent = "heimdall";
