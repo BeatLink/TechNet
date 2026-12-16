@@ -39,7 +39,9 @@ in
                     };
                 };
 
-                users.groups.media = { };
+                users.groups.jellyfin.gid = 936;
+                users.groups.media.gid = 935;
+                users.users.jellyfin.uid = 936;
                 users.users.jellyfin.extraGroups = [
                     "media"
                     "render"
