@@ -68,6 +68,7 @@ in
             host = "127.0.0.1";
             dataDir = "/Storage/Services/Trilium/data";
             package = triliumServerPackage;
+            environmentFile = lib.mkIf authelia.enable config.sops.templates."trilium-oidc.env".path;
         };
 
         systemd.services.trilium-stale-config-ini = {
@@ -104,7 +105,6 @@ in
                 # Node trusts only its bundled roots, so Authelia's TechNet-signed certificate fails without the system bundle
                 NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt";
             };
-            serviceConfig.EnvironmentFile = config.sops.templates."trilium-oidc.env".path;
         };
 
         technet.services.nginx.vhosts.trilium = lib.mkIf config.technet.services.nginx.enable {
