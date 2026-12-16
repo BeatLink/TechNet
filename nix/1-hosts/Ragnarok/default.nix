@@ -43,7 +43,10 @@
                 type = "zswap";
                 swapfile.enable = true;
             };
-            storage.deferTmpfiles.enable = true;
+            storage = {
+                deferTmpfiles.enable = true;
+                files.enable = false; # Backups only; Ragnarok holds no synced files
+            };
         };
 
         system = {
