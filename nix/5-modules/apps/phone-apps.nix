@@ -123,15 +123,6 @@ in
                 ];
             }
 
-            # FreeTube -------------------------------------------------------------------------------------------------------------------------------
-            {
-                environment.systemPackages = [ pkgs.freetube ];
-                systemd.tmpfiles.settings.PhoneApps = dirs [
-                    "/Storage/PhoneApps/FreeTube"
-                    "/Storage/PhoneApps/FreeTube/Thor"
-                ];
-            }
-
             # VSCodium -------------------------------------------------------------------------------------------------------------------------------
             (
                 let
