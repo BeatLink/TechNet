@@ -22,6 +22,12 @@ in
     options.technet.filesystems.storage = {
         enable = lib.mkEnableOption "the /Storage tree";
 
+        files.enable = lib.mkOption {
+            type = lib.types.bool;
+            default = true;
+            description = "Whether to create /Storage/Files and the area folders; off on hosts that hold no synced files.";
+        };
+
         xdgUser = lib.mkOption {
             type = lib.types.nullOr lib.types.str;
             default = null;
@@ -51,12 +57,6 @@ in
                         group = "root";
                         mode = "0755";
                     };
-                    # Root-owned for the same reason as /Storage above, so the backup rules below it apply; 1777 keeps Syncthing able to make new folder roots here.
-                    "/Storage/Files".d = {
-                        user = "root";
-                        group = "root";
-                        mode = "1777";
-                    };
                     "/Storage/Services".d = {
                         user = "root"; # Root-owned so per-service tmpfiles rules beneath it are not skipped
                         group = "root";
@@ -65,7 +65,16 @@ in
                 };
             }
 
-            (lib.mkIf (cfg.xdgUser != null) {
+            (lib.mkIf cfg.files.enable {
+                # Root-owned for the same reason as /Storage above, so the backup rules below it apply; 1777 keeps Syncthing able to make new folder roots here.
+                systemd.tmpfiles.settings."Storage"."/Storage/Files".d = {
+                    user = "root";
+                    group = "root";
+                    mode = "1777";
+                };
+            })
+
+            (lib.mkIf (cfg.files.enable && cfg.xdgUser != null) {
                 systemd.tmpfiles.settings."Storage" =
                     lib.genAttrs (map (dir: "/Storage/Files/${dir}") (lib.unique (areas ++ lib.attrValues xdgDirs)))
                         (_: {
@@ -82,7 +91,7 @@ in
                 // lib.mapAttrs (_: dir: "/Storage/Files/${dir}") xdgDirs;
             })
 
-            (lib.mkIf (cfg.xdgUser != null && cfg.extraPlaces != [ ]) {
+            (lib.mkIf (cfg.files.enable && cfg.xdgUser != null && cfg.extraPlaces != [ ]) {
                 systemd.tmpfiles.settings."Storage-Extra" = lib.listToAttrs (
                     map (place: {
                         name = "/Storage/Files/${place}";
