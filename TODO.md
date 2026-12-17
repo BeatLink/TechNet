@@ -13,14 +13,13 @@ the `vigil-self` monitor id and the Home Assistant automation and webhook ids, w
 
 - [ ] Point the X-Tasks desktop and Android apps' sync server at `tasks.heimdall.technet`; `x-tasks.heimdall.technet` no longer resolves
 
-## Confirm Odin's Ragnarok repository passes its monthly checks
+## Get Odin's Ragnarok repository through a data check
 
-- [ ] Confirm X-Backups' data check of `odin-ragnarok`, started 2026-11-13 09:57 as run #1924, passed
-- [ ] Start its extract check through X-Backups once that run ends, and confirm it passes
+- [ ] Run X-Backups' data check of `odin-ragnarok` to the end, and confirm it passes
 
-Both last failed while the Vorta replay held that repository: the extract check on 2026-11-04 exited 2, and the
-data check on 2026-11-11 timed out on the lock of its repository. Its weekly check has passed. The target shows
-failed until both pass; they next run on their own on 2026-12-04 and 2026-12-11.
+Its extract check passed on 2026-12-04, but no data check has passed since 2026-11-23, so the target shows critical.
+The one on 2026-12-11 was refused (`Permission denied (publickey)`), and the retry on 2026-12-16 ran 5.5 hours and
+died at 98.5% when Odin's Wi-Fi dropped at 10:12. The next scheduled one is 2027-01-11 at 13:00.
 
 ## Confirm the November fixes held
 
