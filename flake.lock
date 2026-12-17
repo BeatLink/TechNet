@@ -2429,11 +2429,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797521549,
-        "narHash": "sha256-s6EW1PqxxAokzpmNB7RTrcu6ziQvN+EpNuwgj92WGwE=",
+        "lastModified": 1797543742,
+        "narHash": "sha256-FrrlVRDmBWGHBbLWuVmWDIVAr/9f+CPJ0xplu3iZBa8=",
         "owner": "x-tech-laboratories",
         "repo": "X-Budget",
-        "rev": "7cdb49c8d623f2304f9395a3dde496e0408ce02f",
+        "rev": "51ec11ef6ab1d3a2db2694b2c93c2d1a9ae426a8",
         "type": "github"
       },
       "original": {
