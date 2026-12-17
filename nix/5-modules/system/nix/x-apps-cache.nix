@@ -9,11 +9,13 @@ let
     apps = [
         "CODEX"
         "X-Backups"
+        "X-Books"
         "X-Budget"
         "X-Chat"
         "X-Control"
         "X-Dev"
         "X-Fitness"
+        "X-Games"
         "X-Media-Tracker"
         "X-Monitor"
         "X-Music"
@@ -30,7 +32,11 @@ in
         nix.settings = {
             # Last (50): they hold only the apps' own paths, so other builds should find theirs before asking them
             extra-substituters = map (app: "https://github.com/x-tech-laboratories/${app}/releases/download/nix-cache?priority=50") apps;
-            extra-trusted-public-keys = [ "x-apps-1:sM/jr7PzzcLe0V9ykoXdqWf4BqtVJq/mkWKa3osFdIY=" ];
+            extra-trusted-public-keys = [
+                "x-apps-2:kUrwnRenKvETykNXzrH0nsKULkydJltliI8Nv7AeK7U="
+                # Signs the builds published before x-apps-2; drop it once the releases have pruned them
+                "x-apps-1:sM/jr7PzzcLe0V9ykoXdqWf4BqtVJq/mkWKa3osFdIY="
+            ];
         };
     };
 }

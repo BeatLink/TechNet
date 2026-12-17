@@ -62,9 +62,11 @@
                     codex.enable = lib.mkDefault true;
                     keepassxc.enable = lib.mkDefault true;
                     trilium.enable = lib.mkDefault true;
+                    xBooks.enable = lib.mkDefault true;
                     xBudget.enable = lib.mkDefault true;
                     xControl.enable = lib.mkDefault true;
                     xFitness.enable = lib.mkDefault true;
+                    xGames.enable = lib.mkDefault true;
                     xMediaTracker.enable = lib.mkDefault true;
                     xStream.enable = lib.mkDefault true;
                     xTasks.enable = lib.mkDefault true;
