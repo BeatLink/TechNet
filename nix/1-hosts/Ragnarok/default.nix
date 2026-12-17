@@ -65,7 +65,7 @@
 
         hardware = {
             spinningDisks = {
-                bfq.enable = true; # Lets Syncthing's low IOWeight yield the backup drive to borg
+                bfq.enable = true;
                 writeCacheOff.enable = true;
             };
             lidClosedServer.enable = true;
