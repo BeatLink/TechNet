@@ -14,6 +14,30 @@ in
         lib.mkEnableOption "user-session Syncthing, tray applet, API key sync, and local nginx vhost";
 
     config = lib.mkIf cfg.enable {
+        # TEMPORARY: nixpkgs ships qtutilities 6.24.0's fix-quick-controls-style-module-name.patch with a wrong hash, which fails the tray's build.
+        # Fixed upstream by NixOS/nixpkgs#603194; remove this overlay once the flake's nixos-unstable includes it.
+        nixpkgs.overlays = [
+            (_: prev: {
+                qt6Packages = prev.qt6Packages.overrideScope (
+                    _: qprev: {
+                        qtutilities = qprev.qtutilities.overrideAttrs (old: {
+                            patches = map (
+                                patch:
+                                if (patch.name or "") == "fix-quick-controls-style-module-name.patch" then
+                                    prev.fetchpatch {
+                                        name = "fix-quick-controls-style-module-name.patch";
+                                        url = "https://github.com/Martchus/qtutilities/commit/4ab34adf6d8ab95cce2c49bf4ee3478eb9981fae.diff";
+                                        hash = "sha256-Sk1ecwlQ69jtEO1rU3oUD9qK2YQ/rPCKzpUg7iROrsk=";
+                                    }
+                                else
+                                    patch
+                            ) (old.patches or [ ]);
+                        });
+                    }
+                );
+            })
+        ];
+
         technet.desktop.apps.syncthingtray = {
             description = "Syncthing Tray";
             command = "${pkgs.syncthingtray-minimal}/bin/syncthingtray";
