@@ -1292,11 +1292,11 @@
     },
     "nixpkgs_22": {
       "locked": {
-        "lastModified": 1796431218,
-        "narHash": "sha256-nIh1le/huM9rqkC69rqSsnJnAj7zz/p2dMZjNruy3t0=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "8406a1d9dff38ff2786f24009b623a28cbcc8313",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -1308,11 +1308,11 @@
     },
     "nixpkgs_23": {
       "locked": {
-        "lastModified": 1797333387,
-        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
+        "lastModified": 1796431218,
+        "narHash": "sha256-nIh1le/huM9rqkC69rqSsnJnAj7zz/p2dMZjNruy3t0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "rev": "8406a1d9dff38ff2786f24009b623a28cbcc8313",
         "type": "github"
       },
       "original": {
@@ -1675,8 +1675,8 @@
         "x-de": "x-de",
         "x-fitness": "x-fitness",
         "x-games": "x-games",
-        "x-media-tracker": "x-media-tracker",
         "x-monitor": "x-monitor",
+        "x-movies": "x-movies",
         "x-music": "x-music",
         "x-nix": "x-nix",
         "x-plymouth": "x-plymouth",
@@ -2374,10 +2374,10 @@
     "wpe-node_9": {
       "inputs": {
         "flake-utils": [
-          "x-media-tracker",
+          "x-movies",
           "flake-utils"
         ],
-        "nixpkgs": "nixpkgs_22"
+        "nixpkgs": "nixpkgs_23"
       },
       "locked": {
         "lastModified": 1796884591,
@@ -2410,11 +2410,11 @@
     },
     "x-app_10": {
       "locked": {
-        "lastModified": 1797519140,
-        "narHash": "sha256-4BME+n53+j9mkiFwZ69lVladsG6nKMxO6vCmOD2wqgg=",
+        "lastModified": 1797544918,
+        "narHash": "sha256-m6GZRZm7pzQ6UrxMT4poaysXesOevkkKOB2Nj5feM7w=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "b13ca80880a1d20cee5c0b18c18562c46efad9f6",
+        "rev": "02cc28de1790f091f7d5cd2154562fc8f43b473a",
         "type": "github"
       },
       "original": {
@@ -2781,34 +2781,11 @@
         "type": "github"
       }
     },
-    "x-media-tracker": {
+    "x-monitor": {
       "inputs": {
         "flake-utils": "flake-utils_16",
         "nixpkgs": "nixpkgs_21",
-        "wpe-node": "wpe-node_9",
         "x-app": "x-app_9"
-      },
-      "locked": {
-        "dir": "nix",
-        "lastModified": 1797522364,
-        "narHash": "sha256-jcEhcn1guOvxe9BoY60ojQGAzYjRbBOtD9LmWZ8AKjo=",
-        "owner": "x-tech-laboratories",
-        "repo": "X-Media-Tracker",
-        "rev": "312c58c058467f830f4253c674c0960999fb98b4",
-        "type": "github"
-      },
-      "original": {
-        "dir": "nix",
-        "owner": "x-tech-laboratories",
-        "repo": "X-Media-Tracker",
-        "type": "github"
-      }
-    },
-    "x-monitor": {
-      "inputs": {
-        "flake-utils": "flake-utils_17",
-        "nixpkgs": "nixpkgs_23",
-        "x-app": "x-app_10"
       },
       "locked": {
         "dir": "nix",
@@ -2823,6 +2800,29 @@
         "dir": "nix",
         "owner": "x-tech-laboratories",
         "repo": "X-Monitor",
+        "type": "github"
+      }
+    },
+    "x-movies": {
+      "inputs": {
+        "flake-utils": "flake-utils_17",
+        "nixpkgs": "nixpkgs_22",
+        "wpe-node": "wpe-node_9",
+        "x-app": "x-app_10"
+      },
+      "locked": {
+        "dir": "nix",
+        "lastModified": 1797547971,
+        "narHash": "sha256-sWGbP2wqozO2oINw1O90vcR9bxd01NVbnQgtL5J8FhM=",
+        "owner": "x-tech-laboratories",
+        "repo": "X-Movies",
+        "rev": "8e4f3320c9be2d877f58b6a8ab4210e1a3df3b24",
+        "type": "github"
+      },
+      "original": {
+        "dir": "nix",
+        "owner": "x-tech-laboratories",
+        "repo": "X-Movies",
         "type": "github"
       }
     },
