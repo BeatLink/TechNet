@@ -2451,11 +2451,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797521959,
-        "narHash": "sha256-u+0wSfdH2uZ/0Pz/L6pzyPf9I+CysWyWlyuRNKv7W0I=",
+        "lastModified": 1797544997,
+        "narHash": "sha256-+t91vv5hvMx11kcdUOR8Ki1DQFO4HYHWWSSwv7k8Rgw=",
         "owner": "x-tech-laboratories",
         "repo": "X-Chat",
-        "rev": "d4f0a8ac4d1fbdbaebb59799d60de81d7d91cd96",
+        "rev": "ff4ac6af94143bb53f1294ca91bbf5a3c56b08ab",
         "type": "github"
       },
       "original": {
