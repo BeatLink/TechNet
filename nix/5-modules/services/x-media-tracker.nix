@@ -31,6 +31,12 @@ in
             default = 9004;
             description = "Loopback HTTP port for X-Media-Tracker.";
         };
+
+        syncPort = lib.mkOption {
+            type = lib.types.port;
+            default = 27751;
+            description = "Port other devices sync with this one on, over libp2p (TCP and UDP), opened in the firewall.";
+        };
     };
 
     config = lib.mkIf cfg.enable {
@@ -57,9 +63,11 @@ in
                 label = "Authelia";
                 passwordSignIn = false;
             };
-            # Where paired devices reach this server's sync, through nginx below.
-            syncAddress = "https://${cfg.domain}/api/";
+            syncPort = cfg.syncPort;
         };
+
+        networking.firewall.allowedTCPPorts = [ cfg.syncPort ];
+        networking.firewall.allowedUDPPorts = [ cfg.syncPort 5353 ];
 
         environment.persistence."/Storage/Services/X-Media-Tracker".directories = [
             "/var/lib/private/x-media-tracker"

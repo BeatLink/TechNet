@@ -197,9 +197,11 @@
                 };
                 agent.url = "ws://127.0.0.1:7710/api/agent";
             };
+            xBooks.enable = true;
             xBudget.enable = true;
             xControl.enable = true;
             xFitness.enable = true;
+            xGames.enable = true;
             xMediaTracker.enable = true;
             xMonitor = {
                 server.enable = true;

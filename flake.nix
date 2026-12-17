@@ -72,6 +72,8 @@
         x-fitness.url = "github:x-tech-laboratories/X-Fitness?dir=nix";
         x-control.url = "github:x-tech-laboratories/X-Control?dir=nix";
         x-media-tracker.url = "github:x-tech-laboratories/X-Media-Tracker?dir=nix";
+        x-books.url = "github:x-tech-laboratories/X-Books?dir=nix";
+        x-games.url = "github:x-tech-laboratories/X-Games?dir=nix";
         x-budget.url = "github:x-tech-laboratories/X-Budget?dir=nix";
         # Its own WPE-Node pin, not followed, so X-DE's and WPE-Node's caches hold its closure
         x-de.url = "github:x-tech-laboratories/X-DE";
