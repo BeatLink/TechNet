@@ -25,6 +25,8 @@ let
                 "x-fitness"
                 "x-budget"
                 "x-media-tracker"
+                "x-books"
+                "x-games"
                 "x-nix"
                 "x-backups"
                 "x-monitor"
@@ -414,6 +416,24 @@ in
                                 description = "Movie and TV Tracker and Sync Server";
                                 href = "https://media-tracker.heimdall.technet";
                                 siteMonitor = "https://media-tracker.heimdall.technet"; # The page itself; sign-in happens within it
+                                statusStyle = "dot";
+                            };
+                        }
+                        {
+                            "X-Books" = {
+                                icon = "/x-app-icons/x-books.svg";
+                                description = "Book Tracker and Sync Server";
+                                href = "https://books.heimdall.technet";
+                                siteMonitor = "https://books.heimdall.technet";
+                                statusStyle = "dot";
+                            };
+                        }
+                        {
+                            "X-Games" = {
+                                icon = "/x-app-icons/x-games.svg";
+                                description = "Game Tracker and Sync Server";
+                                href = "https://games.heimdall.technet";
+                                siteMonitor = "https://games.heimdall.technet";
                                 statusStyle = "dot";
                             };
                         }

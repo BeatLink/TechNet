@@ -36,8 +36,10 @@
                     camera.enable = lib.mkDefault true;
                     phone.enable = lib.mkDefault true;
                     sms.enable = lib.mkDefault true;
+                    xBooks.enable = lib.mkDefault true;
                     xBudget.enable = lib.mkDefault true;
                     xFitness.enable = lib.mkDefault true;
+                    xGames.enable = lib.mkDefault true;
                     xMediaTracker.enable = lib.mkDefault true;
                     xTasks.enable = lib.mkDefault true;
                 };

@@ -393,11 +393,12 @@ refuses to be framed and its cookie is not sent.
 
 ### OpenID Connect for the X-apps
 
-X-Tasks, X-Fitness, X-Budget, X-Media-Tracker, X-Music and X-Stream sign in only through Authelia, by X-App's
+X-Tasks, X-Fitness, X-Budget, X-Media-Tracker, X-Books, X-Games, X-Music and X-Stream sign in only through Authelia, by X-App's
 `services.<app>.oidc` options with `passwordSignIn = false`; their API and MCP tokens still work, and a device
 pairs from a code made on another device, since a name and password no longer sign in. Each registers a client in
 `technet.services.authelia.oidc.clients` with a PBKDF2 digest of its secret; the secrets themselves, Authelia's
-HMAC secret and its issuer key are in `secrets/2-server/authelia-oidc.yaml`.
+HMAC secret and its issuer key are in `secrets/2-server/authelia-oidc.yaml`. X-Books and X-Games, split out of
+X-Media-Tracker, reuse its client secret and owner password hash rather than holding their own.
 
 - **The sign-in name must already be an account in the app**: Authelia's `preferred_username` (`beatlink`) picks
   the app's user of that name. Every X-app's declared admin is `beatlink`.
