@@ -180,7 +180,7 @@ sudo mount -o subvol=@storage,compress=zstd,noatime /dev/mapper/cryptstorage /mn
 
 A new container gets a new PARTUUID, which
 Ragnarok's [host module](../nix/1-hosts/Ragnarok/default.nix) names, and
-its tang binding from `rebind-clevis Ragnarok` on Odin.
+its tang binding from `rebind-clevis-fleet Ragnarok` on Odin.
 
 Things that are not obvious:
 
@@ -227,7 +227,7 @@ from 2026-09-06 until a borg check found it.
 
 Both containers are made with the same passphrase, `ragnarok_encryption_key`
 in `secrets/admin/nixtool.yaml`, and each carries a clevis binding to Odin's
-tang server in its LUKS2 header, written by `rebind-clevis Ragnarok` on Odin
+tang server in its LUKS2 header, written by `rebind-clevis-fleet Ragnarok` on Odin
 through [`clevis.nix`](../nix/5-modules/security/clevis.nix). At boot,
 systemd-cryptsetup puts up a password prompt for each container as its disk
 appears, and three things can answer it:
@@ -254,7 +254,7 @@ into the initrd if the tunnel is not carrying traffic, so a tunnel that came up
 before DNS did is not a dead end. A backup drive that missed the initrd stays
 locked until someone unlocks it.
 
-`rebind-clevis Ragnarok` on Odin rebinds both headers against the current tang
+`rebind-clevis-fleet Ragnarok` on Odin rebinds both headers against the current tang
 keys and is also how a fresh container gets its first binding; it needs tang
 reachable. `clevis luks list -d <device>` shows the binding, and
 `journalctl -b -u clevis-luks-askpass` shows what askpass did during the boot.
@@ -319,7 +319,7 @@ wiping it, copy `/persistent` off:
   whole backup tree.
 
 Restore them into `/mnt/persistent/` before `nixos-install`, then bind the new
-container with `rebind-clevis Ragnarok`. The backup drive is untouched by a
+container with `rebind-clevis-fleet Ragnarok`. The backup drive is untouched by a
 root reinstall.
 
 ## Rebuilding
