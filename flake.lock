@@ -2474,11 +2474,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797516732,
-        "narHash": "sha256-R9HiAhNlK6YSLHR7gleTy+GW6+NrAXMDTFi0ePJQqpU=",
+        "lastModified": 1797518715,
+        "narHash": "sha256-AuDn6P+OM7eOVUPhlpFy2Nb9doqaY0mwGURlRM4/EEg=",
         "owner": "x-tech-laboratories",
         "repo": "X-Control",
-        "rev": "7fce8b0eca1222c1c11f212526dd9335ccf3c97c",
+        "rev": "0b42e32c887866bd293779f79b876ad47586a8f9",
         "type": "github"
       },
       "original": {
