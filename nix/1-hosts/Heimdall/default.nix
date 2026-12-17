@@ -74,6 +74,17 @@
                 xDeCache.enable = true;
             };
             serialConsole.enable = true;
+            journal.frequentSync.enable = true;
+            watchdog = {
+                enable = true;
+                panic = true;
+            };
+            lockupPanic = {
+                enable = true;
+                # Not panic: ZFS txg_sync stalls past 120 s here and recovers on its own
+                hungTask = "log";
+            };
+            memoryTrail.enable = true;
         };
 
         networking = {
