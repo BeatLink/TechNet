@@ -137,7 +137,7 @@ machine unable to decrypt its own secrets.
 nixtool decrypts every credential itself with your own age key, so no host key
 can read them. Every host's disk passphrase lives as `<host>_encryption_key` in
 [`nixtool.yaml`](../secrets/admin/nixtool.yaml), beside every host's SSH host
-and initrd keys. No host holds a copy of its own: `rebind-clevis <host>` on Odin
+and initrd keys. No host holds a copy of its own: `rebind-clevis-fleet <host>` on Odin
 pipes it over SSH into the host's `rebind-clevis` when its bindings need
 renewing.
 
