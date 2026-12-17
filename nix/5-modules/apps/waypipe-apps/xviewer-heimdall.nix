@@ -22,7 +22,7 @@ in
 
                 command = [
                     "xviewer"
-                    "/Storage/Files/00-Inbox/DCIM" # A collection to open into, because a launch with no argument lands on an empty window
+                    "/Storage/Files/00-Inbox" # A collection to open into, because a launch with no argument lands on an empty window
                 ];
 
                 # Pinned so the toolkit takes waypipe's display rather than probing for another
