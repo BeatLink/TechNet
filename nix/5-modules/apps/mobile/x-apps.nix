@@ -1,6 +1,6 @@
 # Mobile X-* WebView Apps ############################################################################################################################
 #
-# X-Books, X-Budget, X-Fitness, X-Games, X-Media-Tracker, and X-Tasks webview builds for mobile devices (WebKit via X-WebView).
+# X-Books, X-Budget, X-Fitness, X-Games, X-Movies, and X-Tasks webview builds for mobile devices (WebKit via X-WebView).
 #
 
 {
@@ -39,11 +39,11 @@ let
             persist = "/Storage/Apps/Core/X-Games";
             slug = "x-games";
         };
-        xMediaTracker = {
-            desc = "X-Media-Tracker mobile webview app";
-            pkg = inputs.x-media-tracker.packages.${sys}.webview;
-            persist = "/Storage/Apps/Core/X-Media-Tracker";
-            slug = "x-media-tracker";
+        xMovies = {
+            desc = "X-Movies mobile webview app";
+            pkg = inputs.x-movies.packages.${sys}.webview;
+            persist = "/Storage/Apps/Core/X-Movies";
+            slug = "x-movies";
         };
         xTasks = {
             desc = "X-Tasks mobile webview app";

@@ -96,7 +96,7 @@ column, and their service definition lives in that host's own directory.
 | BlockURL     | 9001 | blockurl.heimdall.technet |
 | X-Tasks      | 9002 | tasks.heimdall.technet |
 | X-Fitness    | 9003 | fitness.heimdall.technet |
-| X-Media-Tracker | 9004 | media-tracker.heimdall.technet; sync 27751 TCP and UDP |
+| X-Movies     | 9004 | movies.heimdall.technet; sync 27751 TCP and UDP |
 | X-Music      | 9007 | music.heimdall.technet |
 | X-Books      | 9009 | books.heimdall.technet; sync 27811 TCP and UDP |
 | X-Games      | 9010 | games.heimdall.technet; sync 27821 TCP and UDP |
