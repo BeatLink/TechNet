@@ -90,21 +90,6 @@ in
                     };
                 };
 
-                nixpkgs.overlays = [
-                    (final: prev: {
-                        cinnamon = prev.cinnamon.overrideAttrs (old: {
-                            # Drop once nixpkgs ships a Cinnamon release with this commit, or the patch stops applying
-                            patches = (old.patches or [ ]) ++ [
-                                (final.fetchpatch {
-                                    name = "hotcorner-destroy-barriers.patch";
-                                    url = "https://github.com/linuxmint/cinnamon/commit/acd8a700067486c4f63765952a9b2c12bf134b18.patch";
-                                    hash = "sha256-JYyXa27Gzts8ke4aRgoBeXwkFWdZsHAEJEx7FIbBgw4=";
-                                })
-                            ];
-                        });
-                    })
-                ];
-
                 environment = {
                     sessionVariables = {
                         NIXOS_OZONE_WL = "1"; # Read by the nixpkgs Chromium and Electron wrappers, which add their Wayland flags only when WAYLAND_DISPLAY is set too
