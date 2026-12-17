@@ -149,8 +149,6 @@ in
             '';
         };
 
-        backupTier.enable = lib.mkEnableOption "receive-only folders, single-threaded btrfs scanning, and /persistent SQLite index";
-
         xMonitorApiKey.enable = lib.mkEnableOption "extracting Syncthing's API key for X-Monitor and restarting X-Monitor on rotation";
 
         umask = lib.mkOption {
@@ -226,28 +224,17 @@ in
         };
     };
 
-    config.technet.services.syncthing.defaultType = lib.mkIf (cfg.enable && cfg.backupTier.enable) (
-        lib.mkDefault "receiveonly"
-    );
     config.technet.services.syncthing.apiKeyOnChange =
         lib.mkIf (cfg.enable && cfg.xMonitorApiKey.enable)
             (
                 lib.mkDefault "systemctl start syncthing-x-monitor-api-key.service && systemctl try-restart --no-block x-monitor.service"
             );
     config.technet.services.syncthing.folderOptions = lib.mkIf cfg.enable (
-        lib.mkDefault (
-            {
-                rescanIntervalS = 86400;
-                fsWatcherEnabled = true;
-                fsWatcherDelayS = 60;
-            }
-            // lib.optionalAttrs cfg.backupTier.enable {
-                hashers = 1;
-                copiers = 1;
-                copyRangeMethod = "copy_file_range";
-                caseSensitiveFS = true;
-            }
-        )
+        lib.mkDefault {
+            rescanIntervalS = 86400;
+            fsWatcherEnabled = true;
+            fsWatcherDelayS = 60;
+        }
     );
 
     config.technet.filesystems.storage.dependents = lib.mkIf cfg.enable [
@@ -303,12 +290,7 @@ in
         openDefaultPorts = true;
         user = "beatlink";
         group = "beatlink";
-        databaseDir = lib.mkDefault (
-            if cfg.backupTier.enable then
-                "/var/lib/syncthing-database"
-            else
-                "/Storage/Services/Syncthing/Database"
-        );
+        databaseDir = lib.mkDefault "/Storage/Services/Syncthing/Database";
         dataDir = lib.mkDefault "/Storage/Services/Syncthing/Data";
         configDir = lib.mkDefault "/Storage/Services/Syncthing/Config";
         cert = config.sops.secrets.syncthing_cert.path;
@@ -327,30 +309,6 @@ in
             // lib.optionalAttrs (!cfg.nginx.localOnly) {
                 insecureSkipHostcheck = true;
             };
-        };
-    };
-
-    config.environment.persistence."/persistent".directories =
-        lib.mkIf (cfg.enable && cfg.backupTier.enable)
-            [
-                {
-                    directory = "/var/lib/syncthing-database";
-                    user = "beatlink";
-                    group = "beatlink";
-                    mode = "0700";
-                }
-            ];
-
-    config.systemd.tmpfiles.settings."Syncthing" = lib.mkIf (cfg.enable && cfg.backupTier.enable) {
-        "/Storage/Services".d = {
-            user = "beatlink";
-            group = "beatlink";
-            mode = "0755";
-        };
-        "/Storage/Services/Syncthing".d = {
-            user = "beatlink";
-            group = "beatlink";
-            mode = "0755";
         };
     };
 
