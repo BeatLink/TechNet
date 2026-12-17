@@ -22,11 +22,6 @@ Both last failed while the Vorta replay held that repository: the extract check 
 data check on 2026-11-11 timed out on the lock of its repository. Its weekly check has passed. The target shows
 failed until both pass; they next run on their own on 2026-12-04 and 2026-12-11.
 
-## Finish moving the fleet to X-Backups
-
-- [ ] Remove X-Monitor's borg plugin from its TypeScript port (`src/monitors/borg/`) once that port lands; X-Monitor only
-  checks X-Backups' health now
-
 ## Confirm the November fixes held
 
 - [ ] Confirm X-Nix's nightly build on Heimdall finishes, now that Odin no longer builds

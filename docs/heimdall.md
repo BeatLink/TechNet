@@ -534,7 +534,8 @@ Home Assistant, ESPHome and Frigate have their own page:
   the service. A folder whose `markerName` changed goes to `folder marker
   missing` and stops; create the marker in its root by hand.
 - **X-Monitor.** Read its state through the API, not SQLite (`statushistory`
-  scans take minutes): `/metrics` with Basic auth on `127.0.0.1:9611`, after the
+  scans take minutes): `/metrics` on `127.0.0.1:9611` with a bearer token
+  (Homepage's `x_monitor_homepage_token` will do), after the
   roughly five minutes of startup during which it answers "starting". A plugin's
   secret is read once, at construction, on the X-Monitor host as `x-monitor`, so
   it needs group `x-monitor-credentials` and mode 0440, and a restart after a

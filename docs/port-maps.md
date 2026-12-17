@@ -35,7 +35,7 @@ column, and their service definition lives in that host's own directory.
 | Service | Port | Vhost |
 |---------|------|-------|
 | Homepage     | 9610 | dashboard.heimdall.technet |
-| X-Monitor        | 9611 | monitor.heimdall.technet — also serves the agent WebSocket at `/api/agent/ws`, reachable over WireGuard so Odin and Ragnarok's agents can dial in |
+| X-Monitor        | 9611 | monitor.heimdall.technet — also serves the agent WebSocket at `/api/agent/ws`; Heimdall's own agent dials `ws://127.0.0.1:9611`, every other host `wss://monitor.heimdall.technet` through nginx |
 | X-Backups        | 7710 | backups.heimdall.technet |
 
 ## Networking / DNS
