@@ -155,7 +155,7 @@ exist before the first boot. Until the binding is written the phone prompts on
 the console and boots on the typed passphrase. Once Thor boots:
 
 ```sh
-rebind-clevis Thor                        # on Odin, from the TechNet checkout; binds both containers
+rebind-clevis-fleet Thor                  # on Odin, from the TechNet checkout; binds both containers
 ```
 
 From the next boot on, clevis-luks-askpass answers the prompts from those
