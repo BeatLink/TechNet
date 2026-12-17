@@ -285,9 +285,9 @@ in
                             tokenFile = secret "x_budget_mcp_token";
                         }
                         {
-                            id = "x-media-tracker";
-                            name = "X-Media-Tracker";
-                            address = "https://media-tracker.heimdall.technet/api/mcp";
+                            id = "x-movies";
+                            name = "X-Movies";
+                            address = "https://movies.heimdall.technet/api/mcp";
                             tokenFile = secret "x_media_tracker_mcp_token";
                         }
                         {

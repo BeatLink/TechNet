@@ -202,11 +202,11 @@
             xControl.enable = true;
             xFitness.enable = true;
             xGames.enable = true;
-            xMediaTracker.enable = true;
             xMonitor = {
                 server.enable = true;
                 agent.url = "ws://127.0.0.1:9611/api/agent/ws";
             };
+            xMovies.enable = true;
             xMusic.enable = true;
             xNix = {
                 server.enable = true;

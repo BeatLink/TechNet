@@ -1,6 +1,6 @@
-# X-Media-Tracker ####################################################################################################################################
+# X-Movies ###########################################################################################################################################
 #
-# X-Media-Tracker web app and sync server; browsers and devices sign in using the accounts file in secrets/2-server/x-media-tracker.yaml.
+# X-Movies web app and sync server; the web UI signs in with the owner password in secrets/2-server/x-media-tracker.yaml, kept from X-Media-Tracker.
 #
 
 {
@@ -11,25 +11,25 @@
     ...
 }:
 let
-    cfg = config.technet.services.xMediaTracker;
+    cfg = config.technet.services.xMovies;
     authelia = config.technet.services.authelia;
 in
 {
-    imports = [ inputs.x-media-tracker.nixosModules.default ];
+    imports = [ inputs.x-movies.nixosModules.default ];
 
-    options.technet.services.xMediaTracker = {
-        enable = lib.mkEnableOption "X-Media-Tracker web app and sync server";
+    options.technet.services.xMovies = {
+        enable = lib.mkEnableOption "X-Movies web app and sync server";
 
         domain = lib.mkOption {
             type = lib.types.str;
-            default = "media-tracker.${lib.toLower config.networking.hostName}.technet";
+            default = "movies.${lib.toLower config.networking.hostName}.technet";
             description = "HTTPS hostname for nginx.";
         };
 
         port = lib.mkOption {
             type = lib.types.port;
             default = 9004;
-            description = "Loopback HTTP port for X-Media-Tracker.";
+            description = "Loopback HTTP port for X-Movies.";
         };
 
         syncPort = lib.mkOption {
@@ -41,24 +41,29 @@ in
 
     config = lib.mkIf cfg.enable {
         sops.secrets = {
-            x_media_tracker_password_hash.sopsFile = "${config.technet.security.sops.path}/x-media-tracker.yaml";
-            x_media_tracker_oidc_client_secret = lib.mkIf authelia.enable {
+            # X-Media-Tracker's own secrets, kept by the app it became; X-Books and X-Games reuse them too
+            x_movies_password_hash = {
+                sopsFile = "${config.technet.security.sops.path}/x-media-tracker.yaml";
+                key = "x_media_tracker_password_hash";
+            };
+            x_movies_oidc_client_secret = lib.mkIf authelia.enable {
                 sopsFile = "${config.technet.security.sops.path}/authelia-oidc.yaml";
+                key = "x_media_tracker_oidc_client_secret";
             };
         };
 
-        technet.services.authelia.oidc.clients.x-media-tracker = lib.mkIf authelia.enable {
+        technet.services.authelia.oidc.clients.x-movies = lib.mkIf authelia.enable {
             redirectUri = "https://${cfg.domain}/api/auth/oidc/callback";
             secretDigest = "$pbkdf2-sha512$310000$SDgLnIjwyvUrDeRHxknEDg$H5qz.HTLqNIx8b7SYRLJuANgZMcI5fr4kyR/6cDVoktdlweQ.T4.DOyLzQ0kqv81f4ZUyTe3Sbm/pocr2mfLKA";
         };
 
-        services.x-media-tracker = {
+        services.x-movies = {
             enable = true;
             inherit (cfg) port;
-            adminsFile = config.sops.secrets.x_media_tracker_password_hash.path;
+            adminsFile = config.sops.secrets.x_movies_password_hash.path;
             oidc = lib.mkIf authelia.enable {
                 issuer = "https://${authelia.domain}";
-                clientSecretFile = config.sops.secrets.x_media_tracker_oidc_client_secret.path;
+                clientSecretFile = config.sops.secrets.x_movies_oidc_client_secret.path;
                 redirectUrl = "https://${cfg.domain}/api/auth/oidc/callback";
                 label = "Authelia";
                 passwordSignIn = false;
@@ -69,16 +74,16 @@ in
         networking.firewall.allowedTCPPorts = [ cfg.syncPort ];
         networking.firewall.allowedUDPPorts = [ cfg.syncPort 5353 ];
 
-        environment.persistence."/Storage/Services/X-Media-Tracker".directories = [
-            "/var/lib/private/x-media-tracker"
+        environment.persistence."/Storage/Services/X-Movies".directories = [
+            "/var/lib/private/x-movies"
         ];
 
         # Impermanence leaves the persisted copy world-readable, exposing the library and its Trakt tokens to every local account
-        systemd.services.x-media-tracker.serviceConfig.ExecStartPre = [
-            "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Media-Tracker"
+        systemd.services.x-movies.serviceConfig.ExecStartPre = [
+            "+${pkgs.coreutils}/bin/chmod 0700 /Storage/Services/X-Movies"
         ];
 
-        technet.services.nginx.vhosts.x-media-tracker = lib.mkIf config.technet.services.nginx.enable {
+        technet.services.nginx.vhosts.x-movies = lib.mkIf config.technet.services.nginx.enable {
             inherit (cfg) domain port;
             extraConfig = {
                 # A large library's refresh or Trakt import can pass nginx's 60s default, and a device's first sync its 10M one.

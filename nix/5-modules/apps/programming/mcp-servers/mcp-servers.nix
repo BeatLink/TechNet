@@ -43,8 +43,8 @@ let
             url = "https://backups.heimdall.technet/api/mcp";
             headers = bearer "x_backups_mcp_token";
         };
-        x-media-tracker = {
-            url = "https://media-tracker.heimdall.technet/api/mcp";
+        x-movies = {
+            url = "https://movies.heimdall.technet/api/mcp";
             headers = bearer "x_media_tracker_mcp_token";
         };
         x-budget = {
