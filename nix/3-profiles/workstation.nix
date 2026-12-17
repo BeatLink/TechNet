@@ -123,6 +123,7 @@
                     virtManager.enable = lib.mkDefault true;
                     wmctrl.enable = lib.mkDefault true;
                     xed.enable = lib.mkDefault true;
+                    xreader.enable = lib.mkDefault true;
                     xviewer.enable = lib.mkDefault true;
                 };
             };
