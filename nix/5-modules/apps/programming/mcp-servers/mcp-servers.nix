@@ -17,7 +17,9 @@ let
     tokens = [
         "x_nix_mcp_token"
         "x_backups_mcp_token"
-        "x_media_tracker_mcp_token"
+        "x_movies_mcp_token"
+        "x_books_mcp_token"
+        "x_games_mcp_token"
         "x_budget_mcp_token"
         "trilium_mcp_token"
         "wikidata_mcp_token"
@@ -45,7 +47,15 @@ let
         };
         x-movies = {
             url = "https://movies.heimdall.technet/api/mcp";
-            headers = bearer "x_media_tracker_mcp_token";
+            headers = bearer "x_movies_mcp_token";
+        };
+        x-books = {
+            url = "https://books.heimdall.technet/api/mcp";
+            headers = bearer "x_books_mcp_token";
+        };
+        x-games = {
+            url = "https://games.heimdall.technet/api/mcp";
+            headers = bearer "x_games_mcp_token";
         };
         x-budget = {
             url = "https://budget.heimdall.technet/api/mcp";

@@ -233,7 +233,9 @@ in
                 sops.secrets = {
                     # Claude Code still gets these through its managed MCP file, which sops-nix renders as root whoever owns them
                     x_budget_mcp_token.owner = "beatlink";
-                    x_media_tracker_mcp_token.owner = "beatlink";
+                    x_movies_mcp_token.owner = "beatlink";
+                    x_books_mcp_token.owner = "beatlink";
+                    x_games_mcp_token.owner = "beatlink";
 
                     anthropic_api_key = lib.mkIf hasAnthropicKey {
                         sopsFile = keysFile;
@@ -288,7 +290,19 @@ in
                             id = "x-movies";
                             name = "X-Movies";
                             address = "https://movies.heimdall.technet/api/mcp";
-                            tokenFile = secret "x_media_tracker_mcp_token";
+                            tokenFile = secret "x_movies_mcp_token";
+                        }
+                        {
+                            id = "x-books";
+                            name = "X-Books";
+                            address = "https://books.heimdall.technet/api/mcp";
+                            tokenFile = secret "x_books_mcp_token";
+                        }
+                        {
+                            id = "x-games";
+                            name = "X-Games";
+                            address = "https://games.heimdall.technet/api/mcp";
+                            tokenFile = secret "x_games_mcp_token";
                         }
                         {
                             id = "x-tasks";
