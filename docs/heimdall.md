@@ -110,8 +110,8 @@ Service modules live under [`5-modules/services`](../nix/5-modules/services):
 | `networking` | authelia, nginx, pi-hole, unbound |
 | `communication` | mail (dovecot, imapsync, roundcube), matrix (synapse, mautrix bridges) |
 | `personal-info-and-files` | blockurl, radicale, syncthing, trilium |
-| `fun-and-media` | calibre-web-automated, comet, freshrss, jackett, music-assistant, qbittorrent, stremio, vlc |
-| `home-automation` | esphome, frigate, home-assistant, mosquitto |
+| `fun-and-media` | calibre-web-automated, comet, freshrss, jackett, qbittorrent, stremio, vlc |
+| `home-automation` | esphome, frigate, home-assistant (with home-assistant-sound, an idle mpv), mosquitto |
 | `monitoring` | homepage, x-monitor |
 | `technet` | attic, atuin, atuin-web |
 | `backups` | borg, borgmatic |

@@ -152,7 +152,6 @@ in
                 "mqtt"
                 "open_meteo"
                 "vlc_telnet"
-                "music_assistant"
                 "motioneye"
                 "bluetooth"
                 "bluetooth_le_tracker"
