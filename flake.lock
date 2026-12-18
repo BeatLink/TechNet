@@ -2812,11 +2812,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797547971,
-        "narHash": "sha256-sWGbP2wqozO2oINw1O90vcR9bxd01NVbnQgtL5J8FhM=",
+        "lastModified": 1797561468,
+        "narHash": "sha256-LjDEbE5x2gcpG5IQWanPIDpNF5laTKgTt/KCCCATNpY=",
         "owner": "x-tech-laboratories",
         "repo": "X-Movies",
-        "rev": "8e4f3320c9be2d877f58b6a8ab4210e1a3df3b24",
+        "rev": "54f160ed0ee2eb70735b5cceb350bcf27aa540ec",
         "type": "github"
       },
       "original": {
