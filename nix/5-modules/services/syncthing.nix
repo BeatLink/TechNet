@@ -252,17 +252,22 @@ in
                 && (config.technet.services.nginx.enable || config.technet.services.nginx.localNames)
             )
             (
-                if cfg.nginx.localOnly then
-                    {
-                        port = 8384;
-                        forceSSL = true;
-                        proxyHeaders = false;
-                    }
-                else
-                    {
-                        domain = "syncthing.${lib.toLower config.networking.hostName}.technet";
-                        port = 8384;
-                    }
+                {
+                    port = 8384;
+                    # Above the 60s default, which a deprioritised Syncthing's API outlasts under load and the GUI then reports as down.
+                    extraConfig.extraConfig = "proxy_read_timeout 5m;";
+                }
+                // (
+                    if cfg.nginx.localOnly then
+                        {
+                            forceSSL = true;
+                            proxyHeaders = false;
+                        }
+                    else
+                        {
+                            domain = "syncthing.${lib.toLower config.networking.hostName}.technet";
+                        }
+                )
             );
 
     config.sops.secrets = lib.mkIf cfg.enable {
