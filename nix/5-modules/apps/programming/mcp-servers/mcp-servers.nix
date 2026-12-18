@@ -192,8 +192,8 @@ in
         technet.mcp.clients.claude = {
             mount = "/home/beatlink/.claude";
             configPath = "/home/beatlink/.claude/.claude.json";
-            # Claude Code can't mark a server disabled, so its global list is empty and claude-mcp hands servers to each session
-            mode = "none";
+            # Every server is listed; the vscode-llm-manager plugin holds them at each session's start (0.54.0)
+            mode = "enabled";
         };
 
         sops.secrets =
