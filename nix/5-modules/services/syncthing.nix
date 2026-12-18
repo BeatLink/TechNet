@@ -63,6 +63,8 @@ let
             "(?d)*.!qB"
             "(?d)/Torrents/Downloading"
         ];
+        # Load-bearing: Frigate's recordings stay on Heimdall, out of this folder's sync
+        "04-Home".ignorePatterns = [ "/Frigate" ];
         "13-Tech".ignorePatterns = [ "(?d)/**/.claude/worktrees" ];
         # Load-bearing: keeps the retired ActivityWatch exports where each host left them, out of this folder's sync
         "14-Productivity".ignorePatterns = [ "/ActivityWatch" ];
