@@ -1,8 +1,8 @@
 # MCP Servers ########################################################################################################################################
 #
 # Every MCP server shared by Odin's coding agents, with the API tokens they send, rendered from sops into each client's user config.
-# No server is on by default. Antigravity lists them all as disabled, and Claude Code lists them all in /mcp, switched off in each project the
-# first time a session starts there; switch one on in /mcp. `claude-mcp <server>... [-- claude args]` still starts a session with only those.
+# No server is on by default. Antigravity lists them all as disabled, so you switch one on in its MCP Servers panel. Claude Code's global
+# list is left empty, and `claude-mcp <server>... [-- claude args]` starts a session with only the servers you name.
 #
 
 {
@@ -110,44 +110,6 @@ let
         }
     ) servers;
 
-    # Adds every server to disabledMcpServers in each project not yet seen: the hook's cwd, or with --existing every project in the config
-    mcp-default-off = pkgs.writeShellApplication {
-        name = "mcp-default-off";
-        runtimeInputs = [
-            pkgs.coreutils
-            pkgs.gnugrep
-            pkgs.jq
-        ];
-        text = ''
-            config=${lib.escapeShellArg cfg.clients.claude.configPath}
-            seen="$(dirname "$config")/mcp-default-off.seen"
-            [ -s "$config" ] || exit 0
-            touch "$seen"
-
-            if [ "''${1:-}" = "--existing" ]; then
-                mapfile -t dirs < <(jq -r '.projects // {} | keys[]' "$config")
-            else
-                dirs=("$(jq -r '.cwd // empty')")
-            fi
-
-            new=()
-            for dir in "''${dirs[@]}"; do
-                if [ -n "$dir" ] && ! grep -Fxq -- "$dir" "$seen"; then
-                    new+=("$dir")
-                fi
-            done
-            [ ''${#new[@]} -gt 0 ] || exit 0
-
-            next=$(mktemp "$config.XXXXXX")
-            jq --argjson servers ${lib.escapeShellArg (builtins.toJSON (builtins.attrNames servers))} '
-                reduce $ARGS.positional[] as $dir (.;
-                    .projects[$dir].disabledMcpServers = ((.projects[$dir].disabledMcpServers // []) + $servers | unique))
-            ' "$config" --args "''${new[@]}" > "$next"
-            mv "$next" "$config"
-            printf '%s\n' "''${new[@]}" >> "$seen"
-        '';
-    };
-
     claude-mcp = pkgs.writeShellApplication {
         name = "claude-mcp";
         text = ''
@@ -230,7 +192,8 @@ in
         technet.mcp.clients.claude = {
             mount = "/home/beatlink/.claude";
             configPath = "/home/beatlink/.claude/.claude.json";
-            mode = "enabled";
+            # Claude Code can't mark a server disabled, so its global list is empty and claude-mcp hands servers to each session
+            mode = "none";
         };
 
         sops.secrets =
@@ -304,25 +267,12 @@ in
                         config.sops.templates."${name}-mcp-servers.json".path
                     } '.mcpServers = $servers[0].mcpServers' "$config" > "$next"
                     mv "$next" "$config"
-                ''
-                + lib.optionalString (name == "claude") ''
-                    ${lib.getExe mcp-default-off} --existing
                 '';
             }
         ) cfg.clients;
 
         environment.etc."claude-code/managed-settings.json" = {
             text = builtins.toJSON {
-                hooks.SessionStart = [
-                    {
-                        hooks = [
-                            {
-                                type = "command";
-                                command = lib.getExe mcp-default-off;
-                            }
-                        ];
-                    }
-                ];
                 permissions.ask = [
                     "mcp__npm"
                 ]
