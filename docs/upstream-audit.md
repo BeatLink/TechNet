@@ -56,7 +56,6 @@ double-applying.
 
 | Package | Site | Fix |
 | --- | --- | --- |
-| phosh 0.59.0 | [`phosh-patches.nix`](../nix/5-modules/mobile/phosh-patches.nix) | Startup-timeout use-after-free; app tracker dropping the launch pid; lock screen keeping the orientation lock |
 | NetworkManager 1.58.1 | [`network-manager.nix`](../nix/5-modules/mobile/network-manager.nix) | Leaves a WoWLAN Wi-Fi link up on resume |
 | ModemManager 1.24.2 | [`modem.nix`](../nix/4-platforms/devices/pinephone/modem.nix) | A missing SIM no longer fails the modem |
 | callaudiod 0.1.10 | [`phone.nix`](../nix/5-modules/apps/mobile/phone.nix) | Speaker/earpiece by switching the voice-call profile (upstream master still only switches the sink port); NULL `active_port` guard (upstream `fe87a926`, 2025-11-13, guards two of the four reads and is unreleased: the last tag is 0.1.99, and nixpkgs is still on 0.1.10) |
@@ -64,7 +63,7 @@ double-applying.
 | pix 3.4.14 | [`pix.nix`](../nix/5-modules/apps/tools/pix/pix.nix) | Animated WebP through gdk-pixbuf |
 | mediawiki-mcp-server | [`mcp-servers.nix`](../nix/5-modules/apps/programming/mcp-servers/mcp-servers.nix) | Sends `maxlag` on write requests |
 
-The phosh, NetworkManager, ModemManager, callaudiod and lswt fixes are general bugs, not TechNet policy, and
+The NetworkManager, ModemManager, callaudiod and lswt fixes are general bugs, not TechNet policy, and
 are candidates to send upstream; once merged and packaged, each patch drops.
 
 ### Build and platform workarounds
