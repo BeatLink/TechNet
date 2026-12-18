@@ -161,7 +161,10 @@
                 enable = true;
                 usbReplugId = "1-1";
             };
-            homeAssistant.enable = true;
+            homeAssistant = {
+                enable = true;
+                soundPlayer.enable = true;
+            };
             homepage.enable = true;
             jackett = {
                 enable = true;
@@ -174,7 +177,6 @@
                 remoteAccess.enable = true;
                 webUi.enable = true;
             };
-            musicAssistant.enable = true;
             piHole.enable = true;
             postgresql = {
                 enable = true;
