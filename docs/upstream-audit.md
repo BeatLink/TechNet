@@ -47,6 +47,7 @@ linuxmint/cinnamon#14231). The stock tray applets are no longer deleted; dconf k
 | [`modem.nix`](../nix/4-platforms/devices/pinephone/modem.nix) | Fetches QFirehose from the Wayback Machine first | mobile-nixos at the locked revision still points at `universe2.us`, which did not answer within 15s |
 | [`sms.nix`](../nix/5-modules/apps/mobile/sms.nix), [`matrix.nix`](../nix/5-modules/services/matrix.nix) | Permit `olm-3.2.16` | nixpkgs still lists `knownVulnerabilities` for olm |
 | [`atuin.nix`](../nix/5-modules/apps/shell/atuin.nix), `nixpkgs-atuin` in [`flake.nix`](../flake.nix) | Holds aarch64 hosts on an older atuin | Deliberate until the aarch64 hosts can take the newer history schema |
+| [`phosh-pin.nix`](../nix/5-modules/mobile/phosh-pin.nix), `nixpkgs-phosh` in [`flake.nix`](../flake.nix) | Takes phosh and phosh-mobile-settings 0.59.0 from a fixed nixos-unstable revision | Deliberate: cache.nixos.org has their aarch64 builds, so deploys never compile them |
 
 ### Local patches not sent upstream
 

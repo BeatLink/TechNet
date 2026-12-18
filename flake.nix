@@ -9,6 +9,10 @@
         nixpkgs-atuin = {
             url = "github:NixOS/nixpkgs/02c087f3fe673c9e317f206a627cb6b910336dbe";
         };
+        # The unstable revision Thor's phosh comes from, since cache.nixos.org has its aarch64 build and a deploy never compiles it
+        nixpkgs-phosh = {
+            url = "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575";
+        };
         nix-index-database = {
             url = "github:nix-community/nix-index-database";
             inputs.nixpkgs.follows = "nixpkgs";
