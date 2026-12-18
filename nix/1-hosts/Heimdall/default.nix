@@ -174,6 +174,7 @@
                 remoteAccess.enable = true;
                 webUi.enable = true;
             };
+            musicAssistant.enable = true;
             piHole.enable = true;
             postgresql = {
                 enable = true;
