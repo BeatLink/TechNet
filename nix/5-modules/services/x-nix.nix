@@ -272,6 +272,7 @@ in
                 hosts = {
                     heimdall = {
                         agent_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJBLvJeqLMrvGVmcrJH5bMVBQkt9TEIS+jfEGGNrLhD/ x-nix-agent-heimdall";
+                        max_concurrent_builds = 2; # So an emulated aarch64 build, which takes hours, does not hold every other host's build behind it
                         inherit gc;
                     };
                     odin = {
