@@ -2675,11 +2675,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797595808,
-        "narHash": "sha256-h5TF09V7zgFqZSiaB2TMz1fqfb6cX6tDSqdRBYhLs0Q=",
+        "lastModified": 1797616575,
+        "narHash": "sha256-OhWfVOzmTvGAqaLNu9991Mwd6VrOkUmqovVQi7aHhpU=",
         "owner": "x-tech-laboratories",
         "repo": "X-Budget",
-        "rev": "ef46bb35cc67fe3a98493b0e9158dfc4bae52e83",
+        "rev": "1d6aebcba877fede325ae138e3cdb53484f2b259",
         "type": "github"
       },
       "original": {
