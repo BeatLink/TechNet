@@ -11,6 +11,9 @@ no `nixos-rebuild`, `nixtool` or `switch-to-configuration` from a shell.
 - The cache builds on Heimdall only (`caches.technet.host`); Odin never builds. A Thor build that takes four
   minutes on Odin takes about twenty on Heimdall, and that is accepted.
 - One unbuildable package anywhere in a closure blocks that host's switch.
+- Heimdall builds two systems at once (`max_concurrent_builds`). A waiting build takes a free slot by its
+  deployment's `build_priority`: Odin 40, Heimdall 30, Ragnarok 20, Thor 10, Freya 0. Thor's aarch64 builds run
+  under QEMU and can take hours, so they wait behind every other host's.
 - X-Nix can lag a merge by a few minutes; `refresh_flake` on `technet-config` makes it read the new revision.
 - X-Nix's switch watchdog gives up after 240 s (`activation_timeout`), but the switch keeps running and usually
   completes, and on Odin build time counts against the limit. Read `get_deployment` or the host's

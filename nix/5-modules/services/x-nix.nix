@@ -77,6 +77,7 @@ let
             eval_agent = "heimdall"; # Evaluating the flake on the phone takes it out of service, so Heimdall evaluates for every remote host
             auto_switch = true;
             auto_switch_after = "0";
+            build_priority = 0;
             host_health_commands = [ "sshd" ];
         }
         // safety;
@@ -272,7 +273,7 @@ in
                 hosts = {
                     heimdall = {
                         agent_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJBLvJeqLMrvGVmcrJH5bMVBQkt9TEIS+jfEGGNrLhD/ x-nix-agent-heimdall";
-                        max_concurrent_builds = 2; # So an emulated aarch64 build, which takes hours, does not hold every other host's build behind it
+                        max_concurrent_builds = 2;
                         inherit gc;
                     };
                     odin = {
@@ -360,6 +361,7 @@ in
                     ];
                     auto_switch = true;
                     auto_switch_after = "0";
+                    build_priority = 30;
                     host_pre_switch_checks = [ "boot-space" ];
                     host_health_commands = [
                         "nginx"
@@ -369,9 +371,14 @@ in
                 }
                 // safety;
                 deployments.freya = remote "Freya" [ "arm" ];
-                deployments.odin = remote "Odin" [ "desktop" ];
-                deployments.ragnarok = remote "Ragnarok" [ "backup" ];
+                deployments.odin = remote "Odin" [ "desktop" ] // {
+                    build_priority = 40;
+                };
+                deployments.ragnarok = remote "Ragnarok" [ "backup" ] // {
+                    build_priority = 20;
+                };
                 deployments.thor = remote "Thor" [ "arm" ] // {
+                    build_priority = 10;
                     interval = "30m"; # The phone wakes on battery only every half hour
                     host_post_switch = [ "shell" ]; # A switch that touches the shell stops it and leaves the screen dark
                     host_health_commands = [
