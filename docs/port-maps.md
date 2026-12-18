@@ -72,6 +72,9 @@ column, and their service definition lives in that host's own directory.
 | qBittorrent (Web UI)   | 9050 | qbittorrent.heimdall.technet |
 | qBittorrent (torrents) | 6881 | TCP + UDP |
 | VLC (telnet)  | 4212 | 127.0.0.1; headless audio control for Home Assistant |
+| Music Assistant (Web UI/API) | 8095 | music-assistant.heimdall.technet; Home Assistant audio playback |
+| Music Assistant (stream) | 8097 | squeezelite pulls audio here over loopback |
+| Music Assistant (slimproto) | 3483, 9000, 9090 | squeezelite control; firewall closed |
 
 ## TechNet
 
