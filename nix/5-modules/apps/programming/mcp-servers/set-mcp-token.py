@@ -62,7 +62,9 @@ def run(argv, data=None):
 APPS = {
     "x-nix": dict(title="X-Nix", page="Your account", file="secrets/3-laptop/claude-mcp.yaml", key="x_nix_mcp_token"),
     "x-backups": dict(title="X-Backups", page="Your account", file="secrets/3-laptop/claude-mcp.yaml", key="x_backups_mcp_token"),
-    "x-media-tracker": dict(title="X-Media-Tracker", page="Your account", file="secrets/3-laptop/claude-mcp.yaml", key="x_media_tracker_mcp_token"),
+    "x-movies": dict(title="X-Movies", page="Your account", file="secrets/3-laptop/claude-mcp.yaml", key="x_movies_mcp_token"),
+    "x-books": dict(title="X-Books", page="Your account", file="secrets/3-laptop/claude-mcp.yaml", key="x_books_mcp_token"),
+    "x-games": dict(title="X-Games", page="Your account", file="secrets/3-laptop/claude-mcp.yaml", key="x_games_mcp_token"),
     "x-budget": dict(title="X-Budget", page="Your account", file="secrets/3-laptop/claude-mcp.yaml", key="x_budget_mcp_token"),
     "trilium": dict(title="Trilium", page="Options > ETAPI", file="secrets/3-laptop/claude-mcp.yaml", key="trilium_mcp_token"),
     "wikidata": dict(title="Wikidata", page="Meta-Wiki Special:OAuthConsumerRegistration", file="secrets/3-laptop/claude-mcp.yaml", key="wikidata_mcp_token"),
