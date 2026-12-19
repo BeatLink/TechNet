@@ -52,8 +52,10 @@ let
                         all) loopFile=no loopPlaylist=inf ;;
                         *) echo "repeat must be off, one or all: $repeat" >&2; exit 2 ;;
                     esac
+                    # mpv's volume is cubic, so 5 is -78 dB; the cube root makes the percentage a linear gain
+                    mpvVolume=$(jq -n --argjson v "$volume" '100 * pow($v / 100; 1 / 3)')
                     send 4 \
-                        "$(jq -nc --argjson v "$volume" '{command: ["set_property", "volume", $v]}')" \
+                        "$(jq -nc --argjson v "$mpvVolume" '{command: ["set_property", "volume", $v]}')" \
                         "$(jq -nc --arg l "$loopFile" '{command: ["set_property", "loop-file", $l]}')" \
                         "$(jq -nc --arg l "$loopPlaylist" '{command: ["set_property", "loop-playlist", $l]}')" \
                         "$(jq -nc --arg p "$path" '{command: ["loadfile", $p, "replace"]}')"
