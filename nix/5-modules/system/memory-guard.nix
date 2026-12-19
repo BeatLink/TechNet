@@ -12,13 +12,32 @@ in
         lib.mkEnableOption "cgroup memory ceilings, systemd-oomd, and earlyoom desktop protection";
 
     config = lib.mkIf cfg.enable {
-        # User Session Ceiling #######################################################################################################################
-        # A process that grows past this cgroup limit is killed alone, and the swap cap stops it filling swap before the limit is ever reached.
-        systemd.slices.user.sliceConfig = {
+        # User Apps Ceiling ##########################################################################################################################
+        # On user@, not user.slice: memory.high throttles every task below it, and the Cinnamon session scope sits beside the user manager
+        systemd.services."user@".serviceConfig = {
             MemoryHigh = "78%";
             MemoryMax = "85%";
             MemorySwapMax = "6G";
-            ManagedOOMSwap = "kill";
+        };
+
+        systemd.slices.user.sliceConfig.ManagedOOMSwap = "kill";
+
+        # Desktop Floor ##############################################################################################################################
+        # Each ancestor's floor is the desktop's plus the login path's from core/resource-protection.nix, or the child's floor is capped to it
+        systemd.slices.user.sliceConfig.MemoryMin = lib.mkForce "896M";
+        systemd.units."user-.slice" = {
+            overrideStrategy = "asDropin";
+            text = ''
+                [Slice]
+                MemoryMin=896M
+            '';
+        };
+
+        systemd.slices.system.sliceConfig.MemoryMin = lib.mkForce "576M";
+        systemd.services.display-manager.serviceConfig = {
+            MemoryMin = "384M";
+            CPUWeight = 1000;
+            IOWeight = 1000;
         };
 
         # Nix Work Ceiling ###########################################################################################################################
@@ -56,6 +75,9 @@ in
             text = ''
                 [Scope]
                 ManagedOOMPreference=omit
+                MemoryMin=768M
+                CPUWeight=1000
+                IOWeight=1000
             '';
         };
 
@@ -75,6 +97,9 @@ in
                 "--ignore-root-user"
                 "--ignore"
                 "(^|/)(borg|syncthing|rsync|sshd|systemd.*)$"
+                # Killing the shell or a settings daemon ends the whole session
+                "--avoid"
+                "(^|/)[.]?(cinnamon|csd-|xapp-|muffin|lightdm|X$|Xorg)"
                 # Without this, Chromium's raised score makes every editor window die before a leaking agent or compiler.
                 "--prefer"
                 "(^|/)(claude|nix|rustc|ld|cc1plus)$"
