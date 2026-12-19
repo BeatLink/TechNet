@@ -1053,16 +1053,16 @@ in
                                                 ];
                                             }
                                             {
-                                                name = "VLC";
-                                                id = "heimdall-svc-vlc";
+                                                name = "Home Assistant Sound";
+                                                id = "heimdall-svc-home-assistant-sound";
                                                 type = "group";
                                                 children = [
                                                     {
                                                         name = "Service";
-                                                        id = "heimdall-vlc";
+                                                        id = "heimdall-home-assistant-sound";
                                                         type = "systemd_service";
                                                         interval = "1m";
-                                                        service_name = "vlc-audio.service";
+                                                        service_name = "home-assistant-sound.service";
                                                         agent = "heimdall";
                                                     }
                                                 ];

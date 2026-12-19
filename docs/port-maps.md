@@ -71,7 +71,6 @@ column, and their service definition lives in that host's own directory.
 | Stremio Server         | 11470 | stremio-server.heimdall.technet |
 | qBittorrent (Web UI)   | 9050 | qbittorrent.heimdall.technet |
 | qBittorrent (torrents) | 6881 | TCP + UDP |
-| VLC (telnet)  | 4212 | 127.0.0.1; headless audio control for Home Assistant |
 
 ## TechNet
 
