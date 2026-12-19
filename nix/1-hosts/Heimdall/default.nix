@@ -188,7 +188,6 @@
             traccar.enable = true;
             trilium.enable = true;
             unbound.enable = true;
-            vlc.enable = true;
             waypipe.server.enable = true;
 
             # Heimdall runs the X-Backups, X-Monitor, and X-Nix servers itself, so its agents take loopback rather than depending on WireGuard
