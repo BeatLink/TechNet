@@ -26,11 +26,13 @@ let
             hash = "sha256-YXmkt5R31FTvepaGoaUvS/8PMWPZAOoOlyXmjD9h83o=";
         };
 
-        # Home Assistant made MediaSourceItem.async_media_source private and async; without this proxy_media = false raises
+        # Upstream breaks on HA's now private, async MediaSourceItem._async_media_source and on mpv's null duration when idle
         postPatch = ''
             substituteInPlace custom_components/mpv/media_player.py \
                 --replace-fail "item.async_media_source()  # contrary to its name, this function is not async" \
-                "await item._async_media_source()"
+                "await item._async_media_source()" \
+                --replace-fail "self._attr_media_duration = round(value)" \
+                "self._attr_media_duration = None if value is None else round(value)"
         '';
     };
 in
