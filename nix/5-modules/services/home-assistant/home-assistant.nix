@@ -57,7 +57,6 @@ in
                 scene = "!include scenes.yaml";
 
                 homeassistant = {
-                    # VLC fetches media over HTTP, and HA only listens on loopback, so this must be a name nginx serves.
                     internal_url = "https://${cfg.domain}";
                     allowlist_external_dirs = [
                         "/Storage/Files/15-Fun/Music"
@@ -151,7 +150,6 @@ in
                 "dhcp"
                 "mqtt"
                 "open_meteo"
-                "vlc_telnet"
                 "motioneye"
                 "bluetooth"
                 "bluetooth_le_tracker"
