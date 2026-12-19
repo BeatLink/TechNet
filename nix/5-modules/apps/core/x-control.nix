@@ -42,15 +42,21 @@ in
             displayWait.enable = true;
             apps.x-control = {
                 description = "X-Control";
-                command = "${x-control}/bin/x-control-desktop";
+                command = "/run/current-system/sw/bin/x-control-desktop";
                 args = [ "--hidden" ];
                 desktopFile = "${x-control}/share/applications/x-control.desktop";
                 inherit socket;
             };
         };
 
+        # X-App's programs.x-control installs the app (WPE-Node on phones) set to sync on its port (23933) and opens it, with mDNS
+        programs.x-control = {
+            enable = true;
+            package = x-control;
+            openFirewall = true;
+        };
+
         home-manager.users.beatlink.home = {
-            packages = [ x-control ];
             persistence."/Storage/Apps/Core/X-Control".directories = [ ".config/x-control" ];
         };
     };

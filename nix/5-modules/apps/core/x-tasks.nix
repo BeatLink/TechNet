@@ -17,16 +17,18 @@ in
     config = lib.mkIf cfg.enable {
         technet.desktop.apps.x-tasks = {
             description = "X-Tasks";
-            command = "${x-tasks}/bin/x-tasks-desktop";
+            command = "/run/current-system/sw/bin/x-tasks-desktop";
             desktopFile = "${x-tasks}/share/applications/x-tasks.desktop";
             socket = "$HOME/.config/x-tasks/SingletonSocket";
         };
 
-        # The desktop daemon syncs with other devices over libp2p on 23928 (TCP and UDP), and they find it by mDNS (5353).
-        networking.firewall.allowedTCPPorts = [ 23928 ];
-        networking.firewall.allowedUDPPorts = [ 23928 5353 ];
+        # X-App's programs.x-tasks installs the app set to sync on its port (23928) and opens it on TCP and UDP, with mDNS
+        programs.x-tasks = {
+            enable = true;
+            openFirewall = true;
+        };
+
         home-manager.users.beatlink.home = {
-            packages = [ x-tasks ];
             persistence."/Storage/Apps/Core/X-Tasks".directories = [ ".config/x-tasks" ];
         };
     };

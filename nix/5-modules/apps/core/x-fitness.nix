@@ -23,14 +23,19 @@ in
 
         technet.desktop.apps.x-fitness = {
             description = "X-Fitness";
-            command = "${x-fitness}/bin/x-fitness-desktop";
+            command = "/run/current-system/sw/bin/x-fitness-desktop";
             args = [ "--hidden" ];
             desktopFile = "${x-fitness}/share/applications/x-fitness.desktop";
             socket = "$HOME/.config/x-fitness/SingletonSocket";
         };
 
+        # X-App's programs.x-fitness installs the app set to sync on its port (23931) and opens it on TCP and UDP, with mDNS
+        programs.x-fitness = {
+            enable = true;
+            openFirewall = true;
+        };
+
         home-manager.users.beatlink.home = {
-            packages = [ x-fitness ];
             persistence."/Storage/Apps/Core/X-Fitness".directories = [ ".config/x-fitness" ];
         };
     };

@@ -14,7 +14,6 @@
 let
     cfg = config.technet.apps.core.codex;
 
-    codex = inputs.codex.packages.${pkgs.stdenv.hostPlatform.system}.desktop;
     secret = name: config.sops.secrets.${name}.path;
 
     # scripts/set-codex-api-key.sh writes the engine keys here; a key is declared only once the file names it, since sops-nix fails on a missing one
@@ -321,8 +320,13 @@ in
                     ];
                 };
 
+                # X-App's programs.codex installs the app set to sync on its port (27771) and opens it on TCP and UDP, with mDNS
+                programs.codex = {
+                    enable = true;
+                    openFirewall = true;
+                };
+
                 home-manager.users.beatlink.home = {
-                    packages = [ codex ];
                     persistence."/Storage/Apps/Core/CODEX".directories = [ ".config/codex" ];
                 };
             }
