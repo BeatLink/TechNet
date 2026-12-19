@@ -14,6 +14,9 @@ no `nixos-rebuild`, `nixtool` or `switch-to-configuration` from a shell.
 - Heimdall builds two systems at once (`max_concurrent_builds`). A waiting build takes a free slot by its
   deployment's `build_priority`: Odin 40, Heimdall 30, Ragnarok 20, Thor 10, Freya 0. Thor's aarch64 builds run
   under QEMU and can take hours, so they wait behind every other host's.
+- A watched input moves into the lock only once its repository's `nix-cache.yml` or `cross.yml` run for the new commit
+  has passed (`wait_for_cache`), so hosts download its packages instead of building them. A failed run holds the
+  input; X-Nix takes it anyway after 6 hours, or after 10 minutes when no such run appears.
 - X-Nix can lag a merge by a few minutes; `refresh_flake` on `technet-config` makes it read the new revision.
 - X-Nix's switch watchdog gives up after 240 s (`activation_timeout`), but the switch keeps running and usually
   completes, and on Odin build time counts against the limit. Read `get_deployment` or the host's
