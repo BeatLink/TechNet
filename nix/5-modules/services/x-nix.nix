@@ -309,6 +309,14 @@ in
                     merge_pull_request = "squash";
                     github_app_id = 6203315;
                     github_app_key_file = config.sops.secrets.x_nix_github_app_key.path;
+                    wait_for_cache = {
+                        workflows = [
+                            "nix-cache.yml"
+                            "cross.yml"
+                        ];
+                        max_wait = "6h";
+                        grace = "10m";
+                    };
                     # Only my own repositories update the flake as soon as they move; everything upstream waits for update_at.
                     watch_inputs = [
                         "app-separators"
