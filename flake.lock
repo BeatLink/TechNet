@@ -135,11 +135,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797788266,
-        "narHash": "sha256-ux4frtHAOwsCnFDJqlvSBr4ZQm2IizV569AKhO42NN0=",
+        "lastModified": 1797790633,
+        "narHash": "sha256-id6mx4YzlzrbfIMYN4FPD8R5mb3tiMEYhWGxHWlqbpk=",
         "owner": "new-usemame",
         "repo": "Calibre-Web-NextGen",
-        "rev": "840137c4caf7290625ef442f04424a03dd00b829",
+        "rev": "26a63448c4ecc28d8c5529dfef3b154eb9f06500",
         "type": "github"
       },
       "original": {
@@ -2592,11 +2592,11 @@
     },
     "x-app_8": {
       "locked": {
-        "lastModified": 1797703597,
-        "narHash": "sha256-XpWAMwf8mzQqIZelY2pETeDXs6IXdYtj1akfWomCQME=",
+        "lastModified": 1797781401,
+        "narHash": "sha256-X1SQeVmn6ApU4FLwhvKN9B+tITxTvrqo3xkf7gb1uzk=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "f4eb13a96d4cdd080a425683f80cc4ee55d58fdf",
+        "rev": "af6960f8768302bef1b4914df5ead1097c6a1ab5",
         "type": "github"
       },
       "original": {
@@ -2784,11 +2784,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797704483,
-        "narHash": "sha256-5a8ZNyEUgp6ajuChWl2HG1dJlAQEWvufcQyFdLPbflw=",
+        "lastModified": 1797782288,
+        "narHash": "sha256-z4DAFO18bekI9BU8vkZjo/RFuKF/W2BOVHkA/W5kzbs=",
         "owner": "x-tech-laboratories",
         "repo": "X-Games",
-        "rev": "0052fadd6625d90115d47d96269ed2a056371c5e",
+        "rev": "764f1298ebc52bd928477fc75c7effc56a00a6a0",
         "type": "github"
       },
       "original": {
