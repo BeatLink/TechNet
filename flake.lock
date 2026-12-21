@@ -736,11 +736,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797808430,
-        "narHash": "sha256-VYER9hs/ruoMf00Zoo1lyfEpKS4Rczj686zGeDcNwiQ=",
+        "lastModified": 1797812276,
+        "narHash": "sha256-CvHHs0v3iizuRxRsGUc0BAqpqo37cLT2VqcKx0pqvyg=",
         "owner": "x-tech-laboratories",
         "repo": "X-Themes",
-        "rev": "ea6d1f0b4be26de4b6560c3dcc7e600275f77ca7",
+        "rev": "5328f15d51280b3008235e1debe90844cc759714",
         "type": "github"
       },
       "original": {
