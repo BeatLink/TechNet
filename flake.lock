@@ -135,11 +135,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797801193,
-        "narHash": "sha256-+i28U37ujXVKO+nzog4W2O6I1rMukdGjCs4g0m03mjs=",
+        "lastModified": 1797818947,
+        "narHash": "sha256-Lk3CiTodNHw12YGJiTn2g8QaFWhK3vw0WY+lSt7ejy0=",
         "owner": "new-usemame",
         "repo": "Calibre-Web-NextGen",
-        "rev": "b1f24a9a13c59f19d85b1f8a693e3a227cbeb3d6",
+        "rev": "792e7e813d376f564630336236bace4e0fa3d38b",
         "type": "github"
       },
       "original": {
@@ -195,11 +195,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797806247,
-        "narHash": "sha256-fHDUyUCHVsDiLLLEwFjH/0FCawGaeiBEkcZeMQZOqn0=",
+        "lastModified": 1797816943,
+        "narHash": "sha256-Fr13MnmmZwAhq4PO5dKzYRGdzZO2iRjB4jwn2VWA15w=",
         "owner": "x-tech-laboratories",
         "repo": "CODEX",
-        "rev": "4f166f7f404bdb0d70e1429f57ff57d84d312e1e",
+        "rev": "d407a01f670121da1a3110aa39c209e734782f98",
         "type": "github"
       },
       "original": {
@@ -736,11 +736,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797815127,
-        "narHash": "sha256-pISHyXJ4/3IPegyDaqaEaSDz6c2PyUteSd2uMr/11U0=",
+        "lastModified": 1797817883,
+        "narHash": "sha256-+942JIhFMubpKf8fQALtPtFhnnWZMW0ucQD7jiO3ri0=",
         "owner": "x-tech-laboratories",
         "repo": "X-Themes",
-        "rev": "d3f2f5724409f61737736feb05a02388c6e34448",
+        "rev": "29541c70d8b88ede8d67cdce1b9e72248d190bae",
         "type": "github"
       },
       "original": {
@@ -2412,11 +2412,11 @@
     },
     "x-app": {
       "locked": {
-        "lastModified": 1797805695,
-        "narHash": "sha256-vQMvAXpabAeNt9LXeoI4f6sW5eqZbvbWbHFjqddvxxE=",
+        "lastModified": 1797816354,
+        "narHash": "sha256-l2vaUMAlvAttLsPIRslWYQZIzrFmgldeaXE/wbCSflo=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "485cd1dfa66eca4360da0884571f4df416eec0f5",
+        "rev": "10d2e3534a4d76a7e03193798ae1a65769b9a702",
         "type": "github"
       },
       "original": {
@@ -2457,11 +2457,11 @@
     },
     "x-app_12": {
       "locked": {
-        "lastModified": 1797808855,
-        "narHash": "sha256-YA7uzERf3wQVUhWWorQLP+ROhNYTfmBLvfl0JSckbDk=",
+        "lastModified": 1797816354,
+        "narHash": "sha256-l2vaUMAlvAttLsPIRslWYQZIzrFmgldeaXE/wbCSflo=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "1839cfbd589cd241ccb3d56416d669309c1a26c0",
+        "rev": "10d2e3534a4d76a7e03193798ae1a65769b9a702",
         "type": "github"
       },
       "original": {
@@ -2487,11 +2487,11 @@
     },
     "x-app_14": {
       "locked": {
-        "lastModified": 1797797854,
-        "narHash": "sha256-kSJ41zVkI1F+50byoqbunVa3eiO/K+CCMRYSeKNoi9I=",
+        "lastModified": 1797808855,
+        "narHash": "sha256-YA7uzERf3wQVUhWWorQLP+ROhNYTfmBLvfl0JSckbDk=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "c93acaabaacf2b909764c367cb1f4f1e619f9bf7",
+        "rev": "1839cfbd589cd241ccb3d56416d669309c1a26c0",
         "type": "github"
       },
       "original": {
@@ -2874,11 +2874,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797809452,
-        "narHash": "sha256-SqArgoQ1EzTsjlwcQTKcuNE6Kau5nkX40hrCyXz9Mw4=",
+        "lastModified": 1797817125,
+        "narHash": "sha256-34u86NvuSAy9JKRLjtFhG2ORag4hbvdIHyhpaWV96hI=",
         "owner": "x-tech-laboratories",
         "repo": "X-Nix",
-        "rev": "fd8ae632bf4a4de273d818c409e62d686b948d15",
+        "rev": "c6c0a0ba698d765f22b9a633ab3471c258ac287b",
         "type": "github"
       },
       "original": {
@@ -2935,11 +2935,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1797807584,
-        "narHash": "sha256-rhBiw4noQFQppRonNK6v0niDYcYoUNJg088M0FgQO70=",
+        "lastModified": 1797818580,
+        "narHash": "sha256-fHwXZ/fEFpJQJJdSybPsa0zdXF5bXgDs4cMNCmeHna4=",
         "owner": "x-tech-laboratories",
         "repo": "X-Tasks",
-        "rev": "f16536488ccd21f977f45004cc7bad5355b52781",
+        "rev": "9f333de9c9663235db67b4a7a7d067008bb7cd55",
         "type": "github"
       },
       "original": {
