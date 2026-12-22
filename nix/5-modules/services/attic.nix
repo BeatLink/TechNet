@@ -114,6 +114,8 @@ in
                             # atticd answers only once a NAR is compressed and chunked onto the pool, which for a large CUDA library takes minutes, not 60s.
                             proxy_read_timeout 30m;
                             proxy_send_timeout 30m;
+                            # Load-bearing: at nginx's default 60s, a client that pauses reading while it writes to slow storage gets a truncated NAR.
+                            send_timeout 30m;
                         '';
                     };
                 };
