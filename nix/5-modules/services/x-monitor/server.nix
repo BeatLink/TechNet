@@ -1679,10 +1679,12 @@ in
                                                         # uninterruptibly when it does. The module suspends its own probe
                                                         # after `timeout_trip` timeouts rather than stranding a process per
                                                         # cycle, and reports unavailable (not failed) while suspended.
+                                                        # Every nvidia-smi run wakes the dGPU from runtime D3, and its re-suspend needs contiguous RAM
+                                                        # that fragmentation denies (NV_ERR_NO_MEMORY each cycle), so poll rarely.
                                                         name = "GPU";
                                                         id = "odin-gpu";
                                                         type = "gpu";
-                                                        interval = "1m";
+                                                        interval = "10m";
                                                         util_warning = 85;
                                                         util_threshold = 95;
                                                         mem_warning = 85;
