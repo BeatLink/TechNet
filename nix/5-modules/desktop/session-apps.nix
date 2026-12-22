@@ -81,6 +81,11 @@ in
                         default = null;
                         description = "The package's desktop entry, shadowed by a copy that launches through the service.";
                     };
+                    autostart = lib.mkOption {
+                        type = lib.types.bool;
+                        default = true;
+                        description = "Whether the service starts with the display; without it the app runs only once its launcher starts it.";
+                    };
                     socket = lib.mkOption {
                         type = lib.types.nullOr lib.types.str;
                         default = null;
@@ -101,7 +106,7 @@ in
                     After = [ "display.target" ];
                 };
                 Service.ExecStart = lib.escapeShellArgs ([ app.command ] ++ app.args);
-                Install.WantedBy = [ "display.target" ];
+                Install.WantedBy = lib.optional app.autostart "display.target";
             }) cfg;
 
             xdg.dataFile = lib.mapAttrs' (
