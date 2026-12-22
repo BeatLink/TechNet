@@ -176,7 +176,7 @@ Antigravity as a second `technet.mcp.clients` target so `antigravity-mcp-servers
 writes the same servers (with `type` stripped) into `~/.gemini/config/mcp_config.json`.
 The list is user scope, not `/etc/claude-code/managed-mcp.json`: a managed MCP
 file makes Claude Code refuse `--strict-mcp-config` and `--mcp-config`, which
-every Agent SDK app (Trilium's Claude Agent chat, claude-chat-manager) passes.
+every Agent SDK app (Trilium's Claude Agent chat) passes.
 Add a token with `set-mcp-token <server>` after adding the server to its `APPS`. Trilium's servers
 take the raw ETAPI token as `Authorization`, the X-apps `Bearer <token>`.
 

@@ -12,7 +12,6 @@
                 programming = {
                     antigravity.enable = lib.mkDefault true;
                     battletimeAppbuilder.enable = lib.mkDefault true;
-                    claudeChatManager.enable = lib.mkDefault true;
                     gh.enable = lib.mkDefault true;
                     nodejs.enable = lib.mkDefault true;
                     sqlitebrowser.enable = lib.mkDefault true;

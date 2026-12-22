@@ -247,11 +247,6 @@ in
             home-manager.users.beatlink =
                 { pkgs, ... }:
                 {
-                    # The tab delete button runs ccm, so the tool travels with the editor rather than only with Odin's own package list.
-                    home.packages = [
-                        inputs.claude-chat-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
-                    ];
-
                     programs.vscodium = {
                         enable = true;
                         mutableExtensionsDir = false;
@@ -297,8 +292,6 @@ in
                                 ])
                                 ++ [
                                     inputs.halon.packages.${pkgs.stdenv.hostPlatform.system}.halon-vscode-theme
-                                    # Puts a delete button on a Claude Code conversation's tab; it shells out to the ccm in home.packages above.
-                                    inputs.claude-chat-manager.packages.${pkgs.stdenv.hostPlatform.system}.vscode-extension
                                     # Draws the vscode-llm-manager Claude Code plugin's pane as a view in the right-hand sidebar.
                                     inputs.vscode-llm-manager.packages.${pkgs.stdenv.hostPlatform.system}.vscode-extension
                                 ];
@@ -359,6 +352,8 @@ in
                             ".vscode-oss"
                             ".vscode-oss-shared"
                             ".claude"
+                            # the vscode-llm-manager plugin's trash of deleted conversations
+                            ".local/share/vscode-llm-manager"
                         ];
                     };
                 };
