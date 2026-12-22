@@ -65,10 +65,17 @@ in
                     "**/*.pyc" = true;
                     "**/*.pyo" = true;
                 };
+                # Recursive watcher (inotify) was crawling ~200k dirs in X-Tech-Laboratories, mostly node_modules, and grew past 2 GiB.
                 "files.watcherExclude" = {
                     "**/.direnv/**" = true;
                     "**/result" = true;
                     "**/flake.lock" = true;
+                    "**/.git/objects/**" = true;
+                    "**/.git/subtree-cache/**" = true;
+                    "**/node_modules/**" = true;
+                    "**/target/**" = true;
+                    "**/dist/**" = true;
+                    "**/.venv/**" = true;
                 };
                 "explorer.confirmDelete" = false;
                 "explorer.confirmDragAndDrop" = false;
