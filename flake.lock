@@ -148,26 +148,6 @@
         "type": "github"
       }
     },
-    "claude-chat-manager": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794675456,
-        "narHash": "sha256-FP2GeDF4vo/qhxwk9VVh88ST52DDqtLVR4kJEioaihs=",
-        "owner": "BeatLink",
-        "repo": "claude-chat-manager",
-        "rev": "13bf63d773f4aeab4641830bdeb284c1e11813b2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "BeatLink",
-        "repo": "claude-chat-manager",
-        "type": "github"
-      }
-    },
     "claude-code": {
       "inputs": {
         "nixpkgs": "nixpkgs",
@@ -1652,7 +1632,6 @@
         "battletime": "battletime",
         "blockurl": "blockurl",
         "calibre-web-nextgen": "calibre-web-nextgen",
-        "claude-chat-manager": "claude-chat-manager",
         "claude-code": "claude-code",
         "codex": "codex",
         "comet": "comet",
@@ -2096,11 +2075,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797795960,
-        "narHash": "sha256-INjfDctPsZrr8x2PiI6Vtu6fcI7VNW12ZCS156lGLmU=",
+        "lastModified": 1797974562,
+        "narHash": "sha256-IDUNolEVo6/GaeDPg8vhAwzIc7Ai9YcWDYi4JUo2UWA=",
         "owner": "BeatLink",
         "repo": "vscode-llm-manager",
-        "rev": "06854d592fbcbef047767467067203eaabbba5fb",
+        "rev": "6d32120e3198a5f1ee1e5b1345971863422d0d01",
         "type": "github"
       },
       "original": {

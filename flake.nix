@@ -57,10 +57,6 @@
             url = "github:x-tech-laboratories/X-Themes";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        claude-chat-manager = {
-            url = "github:BeatLink/claude-chat-manager";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
         vscode-llm-manager = {
             url = "github:BeatLink/vscode-llm-manager";
             inputs.nixpkgs.follows = "nixpkgs";
