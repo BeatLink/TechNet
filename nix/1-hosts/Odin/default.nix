@@ -109,6 +109,15 @@
             };
         };
 
+        # Started from their launchers here rather than with the session
+        desktop.apps = {
+            trilium.autostart = false;
+            x-chat.autostart = false;
+            x-control.autostart = false;
+            x-fitness.autostart = false;
+            x-tasks.autostart = false;
+        };
+
         services = {
             authelia.portal.enable = true;
             nginx.vhosts.syncthing.authelia = true;
