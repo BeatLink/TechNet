@@ -1,6 +1,6 @@
 # GitHub Access Token ################################################################################################################################
 #
-# Mints the token flake fetching authenticates with from the read-only TechNet Nix GitHub App, renewed every 30 minutes since each lasts an hour.
+# Mints the token flake fetching authenticates with from the permissionless TechNet-Nix GitHub App, renewed every 30 minutes since each lasts an hour.
 #
 
 {
@@ -21,11 +21,13 @@ in
 
         appId = lib.mkOption {
             type = lib.types.ints.positive;
+            default = 6363722;
             description = "ID of the GitHub App the token is minted from.";
         };
 
         installationId = lib.mkOption {
             type = lib.types.ints.positive;
+            default = 196584713;
             description = "ID of the App's installation the token is minted for.";
         };
     };
@@ -45,7 +47,7 @@ in
         '';
 
         # Mint ---------------------------------------------------------------------------------------------------------------------------------------
-        # Signs a JWT as the App, trades it for an installation token limited to metadata, and swaps it in for the last one.
+        # Signs a JWT as the App, trades it for an installation token, and swaps it in for the last one.
         systemd.services.nix-github-token = {
             description = "Mint the GitHub token Nix fetches flakes with";
             after = [ "network-online.target" ];
@@ -74,7 +76,6 @@ in
                 token=$(curl -fsS --retry 3 -X POST \
                     -H "Authorization: Bearer $header.$payload.$signature" \
                     -H "Accept: application/vnd.github+json" \
-                    -d '{"permissions":{"metadata":"read"}}' \
                     https://api.github.com/app/installations/${toString cfg.installationId}/access_tokens | jq -er .token)
 
                 tmp=$(mktemp ${dir}/.conf.XXXXXX)
