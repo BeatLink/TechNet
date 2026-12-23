@@ -135,11 +135,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798057162,
-        "narHash": "sha256-JYTfBAQyw05v+p8z8EvlOqmCdeLIO6AwoOYVJMnv5Uw=",
+        "lastModified": 1798062588,
+        "narHash": "sha256-cDcL5ZmnWeed7a3J36n0fug1rbb2VaZZyBGThoz3w/Q=",
         "owner": "new-usemame",
         "repo": "Calibre-Web-NextGen",
-        "rev": "273c45b5ded3f529a1a578326b9a73b1f4e287f4",
+        "rev": "4c4f3decd475ba1bbe46e77cc8a64ed341b7b3b1",
         "type": "github"
       },
       "original": {
