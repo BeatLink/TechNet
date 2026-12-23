@@ -65,7 +65,12 @@ let
         ];
         # Load-bearing: Frigate's recordings stay on Heimdall, out of this folder's sync
         "04-Home".ignorePatterns = [ "/Frigate" ];
-        "13-Tech".ignorePatterns = [ "(?d)/**/.claude/worktrees" ];
+        "13-Tech" = {
+            ignorePatterns = [ "(?d)/**/.claude/worktrees" ];
+            # Load-bearing: a watch per directory pins ZFS metadata the ARC then cannot evict, so this tree is scanned on a timer instead
+            fsWatcherEnabled = false;
+            rescanIntervalS = 900;
+        };
         # Load-bearing: keeps the retired ActivityWatch exports where each host left them, out of this folder's sync
         "14-Productivity".ignorePatterns = [ "/ActivityWatch" ];
         "15-Fun" = {
