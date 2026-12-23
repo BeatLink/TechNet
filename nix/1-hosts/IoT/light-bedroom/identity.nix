@@ -4,7 +4,7 @@
     technet.host = {
         addresses = {
             lan = "192.168.0.9";
-            mac = "8c:ce:4e:4d:6e:44";
+            mac = "80:64:6f:9e:31:00";
         };
         esphome.config = ./esphome.nix;
     };

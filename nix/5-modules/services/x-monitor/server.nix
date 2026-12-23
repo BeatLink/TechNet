@@ -2416,12 +2416,6 @@ in
                                         target_host = "light-bathroom.technet";
                                     }
                                     {
-                                        name = "Outside Light";
-                                        id = "outside-light";
-                                        type = "uptime";
-                                        target_host = "light-outside.technet";
-                                    }
-                                    {
                                         name = "Fan Socket";
                                         id = "fan-socket";
                                         type = "uptime";
