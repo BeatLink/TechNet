@@ -281,7 +281,6 @@ in
                                     yzhang.markdown-all-in-one
                                     cweijan.vscode-office
                                     ms-playwright.playwright
-                                    vitest.explorer
                                     tomoki1207.pdf
                                     vivaxy.vscode-conventional-commits
                                     jackiotyu.git-worktree-manager
