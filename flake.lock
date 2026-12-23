@@ -2676,11 +2676,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798052903,
-        "narHash": "sha256-jzW6h2UzV1+hJ+83zkiQ15VGqNLhtuXEReXXpj2SuPw=",
+        "lastModified": 1798054961,
+        "narHash": "sha256-QA08Rer2ciIRSeGi3SZqriyp7rmQ9DwtMb5aXnA7NqE=",
         "owner": "x-tech-laboratories",
         "repo": "X-Chat",
-        "rev": "913f72dce58c762f23124b0a575b79cd84c2ddf0",
+        "rev": "3ea4f9acf4c229e77a990d19581ca4997baf2bb0",
         "type": "github"
       },
       "original": {
