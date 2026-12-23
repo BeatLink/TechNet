@@ -281,36 +281,30 @@ in
             }
         ) cfg.clients;
 
-        environment.etc."claude-code/managed-settings.json" = {
-            text = builtins.toJSON {
-                permissions.ask = [
-                    "mcp__npm"
-                ]
-                ++ map (tool: "mcp__mediawiki__${tool}") [
-                    "add-wiki"
-                    "create-page"
-                    "delete-page"
-                    "move-page"
-                    "neowiki-create-subject"
-                    "neowiki-delete-subject"
-                    "neowiki-set-main-subject"
-                    "neowiki-update-subject"
-                    "oauth-logout"
-                    "protect-page"
-                    "remove-wiki"
-                    "undelete-page"
-                    "update-file"
-                    "update-file-from-url"
-                    "update-page"
-                    "upload-file"
-                    "upload-file-from-url"
-                    "wikibase-add-statement"
-                    "wikibase-edit-entity"
-                ];
-            };
-            # A symlink makes Claude Code watch /nix/store and balloon to gigabytes on every store change (anthropics/claude-code#98701).
-            mode = "0444";
-        };
+        technet.apps.programming.vscodium.claudeManagedSettings.permissions.ask = [
+            "mcp__npm"
+        ]
+        ++ map (tool: "mcp__mediawiki__${tool}") [
+            "add-wiki"
+            "create-page"
+            "delete-page"
+            "move-page"
+            "neowiki-create-subject"
+            "neowiki-delete-subject"
+            "neowiki-set-main-subject"
+            "neowiki-update-subject"
+            "oauth-logout"
+            "protect-page"
+            "remove-wiki"
+            "undelete-page"
+            "update-file"
+            "update-file-from-url"
+            "update-page"
+            "upload-file"
+            "upload-file-from-url"
+            "wikibase-add-statement"
+            "wikibase-edit-entity"
+        ];
 
         environment.systemPackages = [
             claude-mcp

@@ -29,6 +29,12 @@ in
             type = lib.types.attrsOf lib.types.anything;
             description = "Editor settings shared by every VSCodium instance in the TechNet, written as a profile's userSettings.";
         };
+
+        claudeManagedSettings = lib.mkOption {
+            type = (pkgs.formats.json { }).type;
+            default = { };
+            description = "Claude Code's managed settings, written to /etc/claude-code/managed-settings.json. Any module may add to them.";
+        };
     };
 
     config = lib.mkMerge [
@@ -302,8 +308,26 @@ in
                 };
         })
 
+        # Claude Code Managed Settings ---------------------------------------------------------------------------------------------------------------
+        (lib.mkIf (cfg.claudeManagedSettings != { }) {
+            environment.etc."claude-code/managed-settings.json" = {
+                text = builtins.toJSON cfg.claudeManagedSettings;
+                # A symlink makes Claude Code watch /nix/store and balloon to gigabytes on every store change (anthropics/claude-code#98701).
+                mode = "0444";
+            };
+        })
+
         # Workstation Toolchains & Claude Code -------------------------------------------------------------------------------------------------------
         (lib.mkIf (cfg.enable && cfg.workstation.enable) {
+            # The conversation pane's Claude Code plugin, from the same repository as its VSCodium extension above.
+            technet.apps.programming.vscodium.claudeManagedSettings = {
+                extraKnownMarketplaces.vscode-llm-manager.source = {
+                    source = "github";
+                    repo = "BeatLink/vscode-llm-manager";
+                };
+                enabledPlugins."vscode-llm-manager@vscode-llm-manager" = true;
+            };
+
             home-manager.users.beatlink =
                 { config, pkgs, ... }:
                 {
