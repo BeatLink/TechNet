@@ -85,6 +85,8 @@ in
                     # .claude holds agent worktrees, each a full checkout. VSCodium held 108k inotify watches on Odin without this, and
                     # every watch pins its inode's ZFS metadata in RAM where the ARC cannot evict it.
                     "**/.claude/**" = true;
+                    "**/Thor-SD-Card-*/**" = true;
+                    "**/X-Data/**" = true;
                 };
                 "explorer.confirmDelete" = false;
                 "explorer.confirmDragAndDrop" = false;
