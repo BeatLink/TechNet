@@ -62,6 +62,14 @@ The firmware breaks if EFI variables are written, which is why
 `boot.loader.efi.canTouchEfiVariables` stays false and the machine boots the
 loader from the drive's fallback path.
 
+### Wake-on-LAN
+
+`technet.networking.ethernet.wakeOnLan` turns on waking by magic packet at
+every boot, because the setting does not survive one. A packet to the MAC above
+starts the machine after a clean shutdown with mains power still on, tested on
+2026-12-24. It does not start the machine after a power cut, even with waking on
+beforehand.
+
 ### Opening the BIOS Advanced menu
 
 The BIOS (V1.47) hides its Advanced menu. To show it:
