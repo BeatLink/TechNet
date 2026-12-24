@@ -62,6 +62,16 @@ The firmware breaks if EFI variables are written, which is why
 `boot.loader.efi.canTouchEfiVariables` stays false and the machine boots the
 loader from the drive's fallback path.
 
+### Opening the BIOS Advanced menu
+
+The BIOS (V1.47) hides its Advanced menu. To show it:
+
+1. Power off the system.
+2. Hold `Fn`+`Tab`.
+3. Power on the system while releasing `Fn`+`Tab`. Let go of `Fn`+`Tab` just
+   before the power button, with both released within 1–2 seconds.
+4. Immediately press `F2` repeatedly until the BIOS opens.
+
 ## Freeze recovery
 
 [`watchdog.nix`](../nix/5-modules/system/watchdog.nix)
