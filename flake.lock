@@ -2451,11 +2451,11 @@
     },
     "x-app_13": {
       "locked": {
-        "lastModified": 1798049518,
-        "narHash": "sha256-bQImIwhiCNaGBdgSLFz+cFzjs02WYfjgQrCQ7uQV4Co=",
+        "lastModified": 1798074547,
+        "narHash": "sha256-afIYQRfF2WAN0gIyjxpHX38wHtMLOIATw8nfyn2XmNA=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "d4c606d1b82b4965c3872205de704e3b66365d5d",
+        "rev": "fd7ac52bdcab6e35c3d231d6e75a595aa92b3567",
         "type": "github"
       },
       "original": {
@@ -2556,11 +2556,11 @@
     },
     "x-app_7": {
       "locked": {
-        "lastModified": 1798049518,
-        "narHash": "sha256-bQImIwhiCNaGBdgSLFz+cFzjs02WYfjgQrCQ7uQV4Co=",
+        "lastModified": 1798074547,
+        "narHash": "sha256-afIYQRfF2WAN0gIyjxpHX38wHtMLOIATw8nfyn2XmNA=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "d4c606d1b82b4965c3872205de704e3b66365d5d",
+        "rev": "fd7ac52bdcab6e35c3d231d6e75a595aa92b3567",
         "type": "github"
       },
       "original": {
@@ -2740,11 +2740,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798056403,
-        "narHash": "sha256-ECYsPeqc/F2W6uuHX6/KlRmTdZ89geXLKjldXusHv7k=",
+        "lastModified": 1798075664,
+        "narHash": "sha256-RX821QKef5PkyAEt57cfUwD3Eqr7rm29VTUUsRBOM54=",
         "owner": "x-tech-laboratories",
         "repo": "X-Fitness",
-        "rev": "902269837587f873c6765c234a8822478fa5bd72",
+        "rev": "113f9b48e233c59b631729b2482f5285c81c80cb",
         "type": "github"
       },
       "original": {
@@ -2891,11 +2891,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798053416,
-        "narHash": "sha256-TiJeu7mzK+IlleYizjfDHHsUrBEmnGqxAO4UrQCajrE=",
+        "lastModified": 1798075534,
+        "narHash": "sha256-FvIPr61Y7rsPcVPzaGcsX8xGGkg3KF59XLBh5Jn1d1I=",
         "owner": "x-tech-laboratories",
         "repo": "X-Stream",
-        "rev": "481f0ccdd83753f2237416bfe5837a3a41d17fa4",
+        "rev": "22de9d35402980111029fb898ab9de74d3a541fb",
         "type": "github"
       },
       "original": {
