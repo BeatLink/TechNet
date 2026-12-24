@@ -40,6 +40,8 @@ in
             description = "Metric of the default route through the gateway.";
         };
 
+        wakeOnLan = lib.mkEnableOption "waking from off by a magic packet, which the driver otherwise turns off at every boot";
+
         initrdWaitOnline = lib.mkEnableOption "holding the initrd's network-online until lan0 is routable, for a host unlocked over the network";
     };
 
@@ -57,7 +59,10 @@ in
                             Type = "ether";
                             Kind = "!*";
                         };
-                linkConfig.Name = "lan0";
+                linkConfig = {
+                    Name = "lan0";
+                    WakeOnLan = lib.mkIf cfg.wakeOnLan "magic";
+                };
             };
 
             networks."01-lan0" = {
