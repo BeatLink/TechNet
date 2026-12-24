@@ -71,7 +71,10 @@
             lidClosedServer.enable = true;
         };
 
-        networking.ethernet.initrdWaitOnline = true;
+        networking.ethernet = {
+            initrdWaitOnline = true;
+            wakeOnLan = true;
+        };
 
         desktop.mediaKiosk.enable = true;
 
