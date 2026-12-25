@@ -135,11 +135,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798152452,
-        "narHash": "sha256-NCPweB0XCdvJhkOhPcv+wYeMWD9k3fosubcpRHbtJus=",
+        "lastModified": 1798171328,
+        "narHash": "sha256-qhJ86gcfDzBXHeQEqVHlSdPam/obb/pCcS7j0uTS/2c=",
         "owner": "new-usemame",
         "repo": "Calibre-Web-NextGen",
-        "rev": "32c546f72b225d90b9801b5db08eb740c2e59e2e",
+        "rev": "9b133038b16e9f218b9f6c5e9b5a454d1f2c004c",
         "type": "github"
       },
       "original": {
@@ -154,11 +154,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1798084898,
-        "narHash": "sha256-Ztv4tcifZcam+a2qGNeJLWXaCfAYe+FKeMT93eXHAXs=",
+        "lastModified": 1798133110,
+        "narHash": "sha256-qrPO6CJqIOCipTU0kNxZoFE9YNwmC+EI1GQHPbYUCCQ=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "474379da59b9ff0a2cdeadc64eabdc738071cfd0",
+        "rev": "72d81fd7fd858478ac46857caa01696ffc5c88d7",
         "type": "github"
       },
       "original": {
@@ -2075,11 +2075,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797976676,
-        "narHash": "sha256-Ghy4FZcSn7Ey98AgrRJpDbhWdXAOfuUoy9wk1+D0I08=",
+        "lastModified": 1798128931,
+        "narHash": "sha256-IkjEG8Mj17nAeCKtr4V4SMkvWkYyQVMFww4HuNlh11U=",
         "owner": "BeatLink",
         "repo": "vscode-llm-manager",
-        "rev": "32d9d8888a79f9db6eab0d3be173e8712b940975",
+        "rev": "93724b84460ad096dd72a0ee8bc4fa4cb080b3d2",
         "type": "github"
       },
       "original": {
