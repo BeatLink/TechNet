@@ -5,6 +5,7 @@
         addresses = {
             lan = "192.168.0.7";
             wireguard = "10.100.100.6";
+            mac = "02:18:e7:69:35:b4";
         };
         wireguard.publicKey = "rntfoR0iPjL90MhrwIFOVI0hSoZ8hHj8A512Q4+1hk4=";
         dns.subdomains = [ "control" ];
