@@ -4,8 +4,6 @@
 #
 
 {
-    boot.initrd.availableKernelModules = [ "xhci_pci" ];
-
     services.udev.extraRules = ''
         # Give the drive three minutes to answer: it pauses for long stretches while rewriting, and a timeout would disconnect it mid-write
         ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ENV{ID_SERIAL_SHORT}=="18BPSDNPS", ATTR{device/timeout}="180"
