@@ -24,6 +24,7 @@ in
         wireguard = {
             publicKey = optionalString;
             server = lib.mkEnableOption "this host as the WireGuard hub every other peer dials in to";
+            isolated = lib.mkEnableOption "answering only on the tunnel: the hub drops every connection this peer opens to it or to another peer";
             keepalive = mkOption {
                 type = types.bool;
                 default = true;
