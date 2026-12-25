@@ -71,6 +71,37 @@ let
         + ''
             ip46tables -${action} FORWARD -i ${interface} -j ACCEPT
         '';
+
+    # Ahead of the trusted-interface and relay rules, so an isolated peer can be reached but cannot reach out. Each is removed before it is added,
+    # since a firewall reload runs the start commands again without the stop commands.
+    isolationRules =
+        action:
+        lib.concatStrings (
+            lib.mapAttrsToList
+                (
+                    _: host:
+                    lib.concatMapStrings
+                        (
+                            chain:
+                            let
+                                rule = "${chain} -i ${interface} -s ${host.addresses.wireguard} -m conntrack ! --ctstate ESTABLISHED,RELATED -j DROP";
+                            in
+                            ''
+                                iptables -D ${rule} 2> /dev/null || true
+                            ''
+                            + lib.optionalString (action == "A") ''
+                                iptables -I ${rule}
+                            ''
+                        )
+                        [
+                            "INPUT"
+                            "FORWARD"
+                        ]
+                )
+                (
+                    lib.filterAttrs (_: host: host.wireguard.isolated && host.addresses.wireguard != null) technetHosts
+                )
+        );
 in
 {
     options.technet.networking.wireguard.networkd = {
@@ -175,8 +206,8 @@ in
                 networking.firewall = {
                     allowedUDPPorts = [ port ];
                     checkReversePath = false; # Relayed peer traffic arrives on the tunnel for addresses routed elsewhere, which the check drops
-                    extraCommands = relayRules "A";
-                    extraStopCommands = relayRules "D";
+                    extraCommands = relayRules "A" + isolationRules "A";
+                    extraStopCommands = relayRules "D" + isolationRules "D";
                 };
             })
 

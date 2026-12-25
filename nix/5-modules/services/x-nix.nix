@@ -330,7 +330,6 @@ in
                         "glass"
                         "gmusicbrowser"
                         "halon"
-                        "ir-experiments"
                         "linux-sidebar"
                         "nixtool"
                         "pinephone-charge"

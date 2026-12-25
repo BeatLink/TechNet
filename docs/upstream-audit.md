@@ -110,4 +110,4 @@ None of these is in nixpkgs at the pinned revision (searched `pkgs/by-name` and 
 | `web-greeter` | none (no `web-greeter` or `nody-greeter`) | `BeatLink/web-greeter` `nix-flake` branch; JezerM/web-greeter has no flake |
 | `lnxlink`, `atuin-web`, `gmusicbrowser`, `playitslowly`, `nemo-trilium`, `linux-sidebar`, `app-separators`, `waypipe-desktop`, `tray-drawer` | none | — |
 | `nixos-plymouth` | — | Pinned to `33b308bf` for the phone theme's throbber frames; permanent |
-| `x-*`, `codex`, `context`, `nixtool`, `battletime`, `pinephone-*`, `battery-guardian`, `ir-experiments`, `glass`, `wpe-node` | — | First-party or device-specific |
+| `x-*`, `codex`, `context`, `nixtool`, `battletime`, `pinephone-*`, `battery-guardian`, `glass`, `wpe-node` | — | First-party or device-specific |

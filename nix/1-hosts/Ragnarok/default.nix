@@ -16,7 +16,7 @@
     disko.devices.disk.root-drive.device = "/dev/disk/by-id/ata-Dogfish_SSD_64GB_5E56255506071556041";
 
     technet = {
-        platforms.devices.thinkcentreM710q.enable = true; # aspireE5575 instead puts the standby Acer back
+        platforms.devices.thinkcentreM710q.enable = true;
 
         profiles = {
             standard.enable = true;

@@ -10,12 +10,14 @@
 Ragnarok is the machine whose job is to hold backups. It is a WireGuard client,
 dialling in to Heimdall. It receives borg backups from Heimdall and Odin.
 
-It ran on a Pine64 [Rock64](rock64.md) until 2026-11-21, when the Acer, which
+It ran on a Pine64 [Rock64](rock64.md) until 2026-11-21, when an Acer laptop, which
 had been Heimdall, took the role over. The backup drive moved across as it
 was, so its layout and much of the history on this page come from the Rock64.
 On 2026-11-22 the root moved to Heimdall's old 64 GB Dogfish SSD and the backup
 drive went into the laptop's internal bay. On 2026-12-24 a ThinkCentre M710q
-took over, and the Acer went on [standby](#standby-machine-acer-aspire-e5-575).
+took over. The Acer became a media center with its own repository, outside the
+TechNet, and took Jellyfin, Dispatcharr and the IR blaster with it. Their old
+state stays on the backup drive under `/Storage/Services` and `/Storage/Media`.
 
 ## Hardware
 
@@ -71,52 +73,7 @@ and adding it back with its allowed address and keepalive clears the old date.
 
 `technet.networking.ethernet.wakeOnLan` turns on waking by magic packet at
 every boot, because the setting does not survive one. It is untested on the
-M710q; the Acer's results are [below](#standby-machine-acer-aspire-e5-575).
-
-### Standby machine: Acer Aspire E5-575
-
-The Acer ran as Ragnarok from 2026-11-21 to 2026-12-24 and is on standby, to
-become a [media center](#media-services-moving-to-the-acer).
-Its configuration is the `aspireE5575` platform,
-[`aspire-e5-575.nix`](../nix/4-platforms/devices/aspire-e5-575.nix), which no
-host enables while it is on standby. To put it back, move the drives across,
-enable `platforms.devices.aspireE5575` in place of `thinkcentreM710q` in
-[`default.nix`](../nix/1-hosts/Ragnarok/default.nix), and set
-`addresses.mac` in [`identity.nix`](../nix/1-hosts/Ragnarok/identity.nix) to
-the MAC below.
-
-| Part     | Device                                | Driver             |
-| -------- | ------------------------------------- | ------------------ |
-| CPU      | Intel Core i3-7100U, 12 GB RAM        |                    |
-| Ethernet | Realtek RTL8411B, `a8:1e:84:32:4d:ca` | `r8169`            |
-| Watchdog | Intel PCH TCO timer                   | `iTCO_wdt`, unused |
-| Clock    | CMOS clock with its own battery       | `rtc_cmos`         |
-
-It has three SATA ports, all 6.0 Gbps: the internal 2.5" bay (`ata1`), which
-held the backup drive, the M.2 slot (`ata3`), which takes M.2 SATA and held the
-Dogfish, and the DVD-bay caddy.
-
-It runs with its lid shut: logind ignores the lid switch, so closing it does not
-suspend the machine, and the console blanks the built-in panel after a minute.
-There is no battery fitted, so a power cut is a hard power-off.
-
-The firmware breaks if EFI variables are written, which is why
-`boot.loader.efi.canTouchEfiVariables` stays false and the machine boots the
-loader from the drive's fallback path.
-
-A Wake-on-LAN packet starts it after a clean shutdown with mains power still on,
-tested on 2026-12-24. It does not start it after a power cut, even with waking
-on beforehand.
-
-#### Opening the BIOS Advanced menu
-
-The Acer's BIOS (V1.47) hides its Advanced menu. To show it:
-
-1. Power off the system.
-2. Hold `Fn`+`Tab`.
-3. Power on the system while releasing `Fn`+`Tab`. Let go of `Fn`+`Tab` just
-   before the power button, with both released within 1–2 seconds.
-4. Immediately press `F2` repeatedly until the BIOS opens.
+M710q.
 
 ## Freeze recovery
 
@@ -314,44 +271,6 @@ locked until someone unlocks it.
 keys and is also how a fresh container gets its first binding; it needs tang
 reachable. `clevis luks list -d <device>` shows the binding, and
 `journalctl -b -u clevis-luks-askpass` shows what askpass did during the boot.
-
-## Media services, moving to the Acer
-
-Ragnarok holds backups only since 2026-12-25. The media services and the IR
-blaster it ran until then are off and are to run on the Acer Aspire, as a media
-center that depends on nothing else in the TechNet. The modules stay in the
-tree, and the old state stays on the backup drive under `/Storage/Services` and
-`/Storage/Media`. The `ragnarok.technet` names below no longer answer.
-
-- **Jellyfin** ([`jellyfin.nix`](../nix/5-modules/services/jellyfin.nix)) keeps its state in
-  `/Storage/Services/Jellyfin` and reads the library from `/Storage/Media`, which carries a `.nobackup` marker.
-  It transcodes through VA-API on the Intel GPU (`iHD`, from the `gpu.intel` platform) and answers as
-  `jellyfin.ragnarok.technet`.
-- **Dispatcharr** ([`dispatcharr.nix`](../nix/5-modules/services/dispatcharr.nix)) manages IPTV playlists and EPG
-  and appears to Jellyfin as an HDHomeRun tuner. Upstream ships only a Docker image, so it is built from source in
-  [`nix/6-lib/dispatcharr`](../nix/6-lib/dispatcharr) and the image's processes run as units: `dispatcharr`
-  (uWSGI with gevent, the web app and stream proxy, loopback port 5656), `dispatcharr-daphne` (websockets, 8001),
-  `dispatcharr-celery`, `dispatcharr-celery-dvr` and `dispatcharr-celery-beat`, with `dispatcharr-setup` running the
-  migrations first. Its database is `dispatcharr` in the host's PostgreSQL under `/Storage/Services/PostgreSQL`,
-  reached over the socket by peer auth, and its broker is `redis-dispatcharr` on loopback port 6390. The app
-  hardcodes `/data`, so each unit bind-mounts `/Storage/Services/Dispatcharr` there; the Django secret key is
-  generated into `/data/jwt` on first start. It answers as `dispatcharr.ragnarok.technet`.
-- **The TV** runs Jellyfin Desktop in TV mode under cage on tty1, as the `kiosk` user
-  ([`media-kiosk.nix`](../nix/5-modules/desktop/media-kiosk.nix)), restarting if it exits. Before each start the
-  default profile's `main.userWebClient` is set to `http://127.0.0.1:8096`, so it connects straight to the local
-  server instead of asking for an address. The kiosk's home, which holds the signed-in session, is kept in
-  `/Storage/Services/Media-Kiosk`. Audio goes through PipeWire in the kiosk's user session.
-
-### IR blaster
-
-[`ir-blaster.nix`](../nix/5-modules/services/ir-blaster.nix) runs
-`ir-blaster` and `ir-learn` from
-[IR-Experiments](https://github.com/BeatLink/IR-Experiments), whose README covers
-the wiring and the API. `ir-blaster` sends from a CH340 (`1a86:7523`) USB serial
-adapter's TX pin driving a three-wire emitter on 5 V, and keeps its codes in
-`/Storage/Services/IR-Blaster`. `ir-learn` hears a receiver eye on the USB sound
-card's microphone input. Both answer over WireGuard only, as
-`ir-blaster.ragnarok.technet` and `ir-learn.ragnarok.technet`.
 
 ## Planned move
 

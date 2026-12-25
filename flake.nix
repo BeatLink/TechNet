@@ -125,7 +125,7 @@
         };
         x-monitor.url = "github:x-tech-laboratories/X-Monitor?dir=nix";
         x-backups.url = "github:x-tech-laboratories/X-Backups?dir=nix";
-            # X-Nix's flake lives in nix/ since it runs on X-App's base app.
+        # X-Nix's flake lives in nix/ since it runs on X-App's base app.
         x-nix.url = "github:x-tech-laboratories/X-Nix?dir=nix";
         context = {
             url = "github:BeatLink/Context";
@@ -171,10 +171,6 @@
         };
         battery-guardian = {
             url = "github:BeatLink/BatteryGuardian";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
-        ir-experiments = {
-            url = "github:BeatLink/IR-Experiments";
             inputs.nixpkgs.follows = "nixpkgs";
         };
     };
