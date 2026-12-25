@@ -23,8 +23,7 @@ The machine's own settings are the `thinkcentreM710q` platform,
 [`thinkcentre-m710q.nix`](../nix/4-platforms/devices/thinkcentre-m710q.nix).
 Settings that belong to the drives stay in the host folder.
 
-The new machine has not been reached over the network yet, so its MAC, CPU and
-RAM are unverified. Its drives:
+It has an Intel Core i3-7100T, 16 GB of RAM and two drives:
 
 | Use          | Drive                            | Identifier                                 |
 | ------------ | -------------------------------- | ------------------------------------------ |
@@ -50,11 +49,17 @@ Writes are slower without the cache.
 wired NIC to `lan0` by type and takes its address by DHCP. `e1000e`, the driver
 of Heimdall's Intel I219-V, is in the initrd so the tunnel has a link to run
 over. Pi-hole on Heimdall serves DHCP for the LAN and reserves `192.168.0.7` for
-the MAC in [`identity.nix`](../nix/1-hosts/Ragnarok/identity.nix). That is unset
-until the new machine's is known, so for now it takes an address from the pool;
-the WireGuard address does not depend on it. The initrd and the booted system
-each ask for a lease under a different client ID; a reservation matches on the
+the MAC in [`identity.nix`](../nix/1-hosts/Ragnarok/identity.nix). The initrd
+and the booted system each ask for a lease under a different client ID; a reservation matches on the
 MAC, so both get the same address.
+
+That MAC is made up, and `technet.networking.ethernet.assignMac` puts it on the
+NIC at boot. The one stored in the NIC, `00:23:24:df:00:10`, is also Heimdall's,
+as are the serial number and the product UUID, all read from both machines on
+2026-12-25. With the same MAC on one LAN, both would lose their connection.
+
+The CMOS clock read 2016-01-01 at the first boot on 2026-12-25, so its battery
+is suspect. timesyncd sets the time once the network is up.
 
 ### Wake-on-LAN
 

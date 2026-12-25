@@ -21,6 +21,12 @@ in
             '';
         };
 
+        assignMac = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+            description = "MAC address to give the NIC in place of its own, for a machine whose NIC shares one with another host. Applied at boot.";
+        };
+
         address = lib.mkOption {
             type = lib.types.nullOr lib.types.str;
             default = null;
@@ -62,6 +68,7 @@ in
                 linkConfig = {
                     Name = "lan0";
                     WakeOnLan = lib.mkIf cfg.wakeOnLan "magic";
+                    MACAddress = lib.mkIf (cfg.assignMac != null) cfg.assignMac;
                 };
             };
 
