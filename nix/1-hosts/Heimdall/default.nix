@@ -143,10 +143,7 @@
             };
             authelia = {
                 enable = true;
-                portalHosts = [
-                    "odin"
-                    "ragnarok"
-                ];
+                portalHosts = [ "odin" ];
             };
             blockurl = {
                 enable = true;

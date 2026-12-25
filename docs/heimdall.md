@@ -372,13 +372,12 @@ refuses to be framed and its cookie is not sent.
   X-Monitor's probes and Homepage's widgets and status dots do
   (`http://127.0.0.1:<port>`). Apps with OpenID Connect sign people in through
   Authelia themselves and get no gate.
-- **Odin and Ragnarok sign in through it too** (`portalHosts`): each has its own
-  session cookie for `<host>.technet` and a portal at `auth.<host>.technet`, which
+- **Odin signs in through it too** (`portalHosts`), with its own
+  session cookie for `odin.technet` and a portal at `auth.odin.technet`, which
   that host's nginx serves (`technet.services.authelia.portal.enable`) and proxies
   over WireGuard to Authelia here, listening on all interfaces with the LAN closed
   by the firewall. Authelia refuses a bare `technet` cookie domain, so a sign-in
-  holds per host. Gated there: Odin's Syncthing; Ragnarok's IR pages, Jellyfin and
-  Dispatcharr. Jellyfin's players use `http://ragnarok.technet:8096` directly.
+  holds per host. Gated there: Odin's Syncthing.
 - **Accounts** are `authelia_users` in `secrets/2-server/authelia.yaml`, a
   `users_database.yml` with argon2id hashes from
   `nix run nixpkgs#authelia -- crypto hash generate argon2`. Password reset is

@@ -66,35 +66,15 @@
             wakeOnLan = true;
         };
 
-        desktop.mediaKiosk.enable = true;
-
         services = {
-            authelia.portal.enable = true;
-            nginx = {
-                localNames = true;
-                vhosts = {
-                    ir-blaster.authelia = true;
-                    ir-learn.authelia = true;
-                    jellyfin.authelia = true;
-                    dispatcharr.authelia = true;
-                };
-            };
+            nginx.localNames = true;
             piHole.client.enable = true;
-            irBlaster = {
-                enable = true;
-                device = "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0";
-            };
             borgServer = {
                 enable = true;
                 root = "/Storage/Backups";
             };
             xBackups.agent.url = "wss://backups.heimdall.technet/api/agent";
             xControl.enable = true;
-            jellyfin = {
-                enable = true;
-                openFirewall = true;
-            };
-            dispatcharr.enable = true;
         };
     };
 }

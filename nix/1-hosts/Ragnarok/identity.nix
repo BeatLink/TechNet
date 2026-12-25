@@ -7,14 +7,7 @@
             wireguard = "10.100.100.6";
         };
         wireguard.publicKey = "rntfoR0iPjL90MhrwIFOVI0hSoZ8hHj8A512Q4+1hk4=";
-        dns.subdomains = [
-            "auth"
-            "control"
-            "dispatcharr"
-            "ir-blaster"
-            "ir-learn"
-            "jellyfin"
-        ];
+        dns.subdomains = [ "control" ];
         ssh = {
             hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIInjkzjQG+KUcN1roAomyDKJiJLaHbiKBd46GjSBTbi1";
             initrdHostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINtSfkBwSLxZxsjO/cvDpeY6j3DA95qOMsapWBAjv2hu";
