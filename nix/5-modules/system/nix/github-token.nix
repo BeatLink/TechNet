@@ -73,7 +73,7 @@ in
                 payload=$(printf '{"iat":%d,"exp":%d,"iss":"%d"}' $((now - 60)) $((now + 540)) ${toString cfg.appId} | b64)
                 signature=$(printf '%s.%s' "$header" "$payload" | openssl dgst -sha256 -binary -sign "$CREDENTIALS_DIRECTORY/key" | b64)
 
-                token=$(curl -fsS --retry 3 -X POST \
+                token=$(curl -fsS --retry 6 --retry-all-errors --retry-max-time 90 -X POST \
                     -H "Authorization: Bearer $header.$payload.$signature" \
                     -H "Accept: application/vnd.github+json" \
                     https://api.github.com/app/installations/${toString cfg.installationId}/access_tokens | jq -er .token)
