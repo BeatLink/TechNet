@@ -15,14 +15,7 @@
     disko.devices.disk.root-drive.device = "/dev/disk/by-id/ata-Dogfish_SSD_64GB_5E56255506071556041";
 
     technet = {
-        platforms = {
-            architecture.x86_64.enable = true;
-            boot.uefi.enable = true;
-            cpu.intel.enable = true;
-            gpu.intel.enable = true;
-            network.realtekEthernet.enable = true;
-            storage.sata.enable = true;
-        };
+        platforms.devices.thinkcentreM710q.enable = true; # aspireE5575 instead puts the standby Acer back
 
         profiles = {
             standard.enable = true;
@@ -63,12 +56,9 @@
             memoryTrail.enable = true;
         };
 
-        hardware = {
-            spinningDisks = {
-                bfq.enable = true;
-                writeCacheOff.enable = true;
-            };
-            lidClosedServer.enable = true;
+        hardware.spinningDisks = {
+            bfq.enable = true;
+            writeCacheOff.enable = true;
         };
 
         networking.ethernet = {

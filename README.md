@@ -14,7 +14,7 @@ Configured by this repo, one flake output each:
 | --------------------------- | ---------------------------------------------------- | ----------------- | ---------------------------------------- |
 | [Heimdall](docs/heimdall.md) | Server — WireGuard hub, DNS, services, binary cache | `x86_64-linux`  | [`Heimdall`](nix/1-hosts/Heimdall)       |
 | [Odin](docs/odin.md)         | Laptop — workstation, deploy host, tang server      | `x86_64-linux`  | [`Odin`](nix/1-hosts/Odin)               |
-| [Ragnarok](docs/ragnarok.md) | Backup server — Acer Aspire E5-575, off site        | `x86_64-linux`  | [`Ragnarok`](nix/1-hosts/Ragnarok)       |
+| [Ragnarok](docs/ragnarok.md) | Backup server — ThinkCentre M710q, off site         | `x86_64-linux`  | [`Ragnarok`](nix/1-hosts/Ragnarok)       |
 | [Thor](docs/thor.md)         | PinePhone                                            | `aarch64-linux` | [`Thor`](nix/1-hosts/Thor)               |
 | [Rock64](docs/rock64.md)     | Spare SBC — basic system, not deployed               | `aarch64-linux` | [`Rock64`](nix/1-hosts/Rock64)           |
 | [Freya](docs/glass.md)       | Google Glass Explorer Edition                        | `armv7l-linux`  | [`Freya`](nix/1-hosts/Freya)             |
