@@ -68,8 +68,8 @@ in
                 linkConfig = {
                     Name = "lan0";
                     WakeOnLan = lib.mkIf cfg.wakeOnLan "magic";
-                    MACAddress = lib.mkIf (cfg.assignMac != null) cfg.assignMac;
-                };
+                }
+                // lib.optionalAttrs (cfg.assignMac != null) { MACAddress = cfg.assignMac; };
             };
 
             networks."01-lan0" = {
