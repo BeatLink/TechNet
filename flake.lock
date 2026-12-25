@@ -2808,11 +2808,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798134098,
-        "narHash": "sha256-RggoALI47a2+wtfXgM31GL8jTKFWZe9I1RjBItp5fgg=",
+        "lastModified": 1798178664,
+        "narHash": "sha256-33keni/GodqUNlKBbnj62VHY8YI2e8WpAcogQHkIH7M=",
         "owner": "x-tech-laboratories",
         "repo": "X-Movies",
-        "rev": "8684327223730bdc09dd0abf5a53455e01107c85",
+        "rev": "fbcc85c09d93fe1472d39d484eb9f8122d283859",
         "type": "github"
       },
       "original": {
@@ -2831,11 +2831,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798132845,
-        "narHash": "sha256-9abGoxlNYAYiuIRZV79VFUdmGsVv+qqoGjHwzPFZ1yQ=",
+        "lastModified": 1798178664,
+        "narHash": "sha256-gGUxHIf///lKpsTrhmkm3aszG4WtJiW81Cc7cm9Vz28=",
         "owner": "x-tech-laboratories",
         "repo": "X-Music",
-        "rev": "deae8e2d0b8216ce20680fcb468cc61c933ba4c0",
+        "rev": "4fd7efd0bcdfb12278c17a052e661fd12dab6fff",
         "type": "github"
       },
       "original": {
