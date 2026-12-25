@@ -23,9 +23,8 @@ The machine's own settings are the `thinkcentreM710q` platform,
 [`thinkcentre-m710q.nix`](../nix/4-platforms/devices/thinkcentre-m710q.nix).
 Settings that belong to the drives stay in the host folder.
 
-The new machine has not been reached over the network yet, so its MAC, CPU, RAM
-and the way its drives are attached are unverified. What the configuration
-expects:
+The new machine has not been reached over the network yet, so its MAC, CPU and
+RAM are unverified. Its drives:
 
 | Use          | Drive                            | Identifier                                 |
 | ------------ | -------------------------------- | ------------------------------------------ |
@@ -33,7 +32,8 @@ expects:
 | Backup drive | 1 TB 2.5" SATA HDD, `MQ04ABF100` | `wwn-0x5000039846201b6d`                   |
 
 The M710q has one 2.5" SATA bay, and its M.2 slot takes NVMe only
-([Heimdall](heimdall.md#hardware)), so the Dogfish fits only in a USB enclosure.
+([Heimdall](heimdall.md#hardware)), so the Dogfish
+is in a USB enclosure until an NVMe drive replaces it.
 The AHCI, NVMe and USB storage drivers are all in the initrd, so the root drive
 can be on any of them. The backup drive is a Toshiba MQ04ABF100, 5400 rpm and
 drive-managed SMR (`smartctl` reports "Device managed zones").
@@ -64,7 +64,8 @@ M710q; the Acer's results are [below](#standby-machine-acer-aspire-e5-575).
 
 ### Standby machine: Acer Aspire E5-575
 
-The Acer ran as Ragnarok from 2026-11-21 to 2026-12-24 and is kept as its spare.
+The Acer ran as Ragnarok from 2026-11-21 to 2026-12-24 and is on standby, to
+become a [media center](#media-services-moving-to-the-acer).
 Its configuration is the `aspireE5575` platform,
 [`aspire-e5-575.nix`](../nix/4-platforms/devices/aspire-e5-575.nix), which no
 host enables while it is on standby. To put it back, move the drives across,
@@ -303,20 +304,13 @@ keys and is also how a fresh container gets its first binding; it needs tang
 reachable. `clevis luks list -d <device>` shows the binding, and
 `journalctl -b -u clevis-luks-askpass` shows what askpass did during the boot.
 
-## IR blaster
+## Media services, moving to the Acer
 
-[`ir-blaster.nix`](../nix/5-modules/services/ir-blaster.nix) runs
-`ir-blaster` and `ir-learn` from
-[IR-Experiments](https://github.com/BeatLink/IR-Experiments), whose README covers
-the wiring and the API. `ir-blaster` sends from a CH340 (`1a86:7523`) USB serial
-adapter's TX pin driving a three-wire emitter on 5 V, and keeps its codes in
-`/Storage/Services/IR-Blaster`. `ir-learn` hears a receiver eye on the USB sound
-card's microphone input. Both answer over WireGuard only, as
-`ir-blaster.ragnarok.technet` and `ir-learn.ragnarok.technet`.
-
-## Media
-
-Ragnarok also serves media on the TV its HDMI port drives.
+Ragnarok holds backups only since 2026-12-25. The media services and the IR
+blaster it ran until then are off and are to run on the Acer Aspire, as a media
+center that depends on nothing else in the TechNet. The modules stay in the
+tree, and the old state stays on the backup drive under `/Storage/Services` and
+`/Storage/Media`. The `ragnarok.technet` names below no longer answer.
 
 - **Jellyfin** ([`jellyfin.nix`](../nix/5-modules/services/jellyfin.nix)) keeps its state in
   `/Storage/Services/Jellyfin` and reads the library from `/Storage/Media`, which carries a `.nobackup` marker.
@@ -336,6 +330,17 @@ Ragnarok also serves media on the TV its HDMI port drives.
   default profile's `main.userWebClient` is set to `http://127.0.0.1:8096`, so it connects straight to the local
   server instead of asking for an address. The kiosk's home, which holds the signed-in session, is kept in
   `/Storage/Services/Media-Kiosk`. Audio goes through PipeWire in the kiosk's user session.
+
+### IR blaster
+
+[`ir-blaster.nix`](../nix/5-modules/services/ir-blaster.nix) runs
+`ir-blaster` and `ir-learn` from
+[IR-Experiments](https://github.com/BeatLink/IR-Experiments), whose README covers
+the wiring and the API. `ir-blaster` sends from a CH340 (`1a86:7523`) USB serial
+adapter's TX pin driving a three-wire emitter on 5 V, and keeps its codes in
+`/Storage/Services/IR-Blaster`. `ir-learn` hears a receiver eye on the USB sound
+card's microphone input. Both answer over WireGuard only, as
+`ir-blaster.ragnarok.technet` and `ir-learn.ragnarok.technet`.
 
 ## Planned move
 
