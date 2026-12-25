@@ -36,20 +36,9 @@
 
     technet = {
         platforms = {
-            architecture.x86_64.enable = true;
-            boot.uefi.enable = true;
-            cpu.intel.enable = true;
-            gpu.intel.enable = true;
-            network = {
-                intelEthernet.enable = true;
-                realtekEthernet.enable = true;
-            };
-            storage = {
-                sata.enable = true;
-                nvme.enable = true;
-                usb.enable = true;
-                sdCard.enable = true;
-            };
+            devices.thinkcentreM710q.enable = true;
+            network.realtekEthernet.enable = true;
+            storage.sdCard.enable = true;
         };
 
         profiles = {
