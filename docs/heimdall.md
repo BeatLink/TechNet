@@ -13,6 +13,12 @@ services in [`5-modules/services`](../nix/5-modules/services).
 
 ## Hardware
 
+The settings it shares with [Ragnarok](ragnarok.md), the same model, are the
+`thinkcentreM710q` platform,
+[`thinkcentre-m710q.nix`](../nix/4-platforms/devices/thinkcentre-m710q.nix). It
+keeps fwupd off the Secure Boot KEK, because this firmware refused its 2023
+update on both machines in December 2026. Secure Boot is off on both.
+
 Heimdall moved from an Acer Aspire E5-575 to the M710q on 2026-11-20. It has
 32 GB of RAM and two drives:
 

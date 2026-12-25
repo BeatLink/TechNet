@@ -6,6 +6,9 @@
         lib.mkEnableOption "the Lenovo ThinkCentre M710q Tiny platform";
 
     config = lib.mkIf config.technet.platforms.devices.thinkcentreM710q.enable {
+        # The Secure Boot KEK, whose 2023 update this firmware refuses, which would fail fwupd-auto-update every week
+        services.fwupd.daemonSettings.DisabledDevices = [ "dfa66406-6568-5bdf-bb8e-b53ddb4be4cf" ];
+
         technet.platforms = {
             architecture.x86_64.enable = lib.mkDefault true;
             boot.uefi.enable = lib.mkDefault true;
