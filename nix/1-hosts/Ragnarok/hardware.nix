@@ -16,11 +16,9 @@
         enable = true;
         drives = [
             "/dev/disk/by-id/ata-TOSHIBA_MQ04ABF100_18BPSDNPS"
-            "/dev/disk/by-id/ata-Dogfish_SSD_64GB_5E56255506071556041"
         ];
         dbEntries = [
             "\"TOSHIBA MQ04ABF100\" 194 C \"Toshiba MQ04ABF100\""
-            "\"Dogfish SSD 64GB\" 194 C \"Dogfish SSD 64GB\""
         ];
     };
 }
