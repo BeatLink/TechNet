@@ -58,8 +58,14 @@ NIC at boot. The one stored in the NIC, `00:23:24:df:00:10`, is also Heimdall's,
 as are the serial number and the product UUID, all read from both machines on
 2026-12-25. With the same MAC on one LAN, both would lose their connection.
 
-The CMOS clock read 2016-01-01 at the first boot on 2026-12-25, so its battery
-is suspect. timesyncd sets the time once the network is up.
+The CMOS battery was replaced on 2026-12-25. The reset clock that came with it
+stopped the unlock: the initrd ran on systemd's built-in date, 2026-11-05, and
+WireGuard refuses a handshake dated before the last one it took from that peer,
+so Heimdall ignored Ragnarok and Tang was out of reach.
+[`initrd-clock.nix`](../nix/5-modules/networking/initrd-clock.nix) now sets the
+clock over NTP in the initrd. If the tunnel is ever refused this way again,
+removing Ragnarok's peer on Heimdall with `wg set wireguard0 peer <key> remove`
+and adding it back with its allowed address and keepalive clears the old date.
 
 ### Wake-on-LAN
 
