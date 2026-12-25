@@ -19,6 +19,21 @@ let
             )
         ) (config.home-manager.users or { })
     );
+
+    # The folders from the user's home down to a persistence directory's parent; impermanence copies their owner onto the home itself at each switch.
+    homeParents =
+        dir:
+        let
+            home = config.users.users.${dir.user}.home;
+            below = lib.filter (part: part != "") (lib.splitString "/" (lib.removePrefix home dir.dirPath));
+        in
+        lib.optionals (lib.hasPrefix "${home}/" dir.dirPath) (
+            lib.genList (n: {
+                path = lib.concatStringsSep "/" ([ "${dir.persistentStoragePath}${home}" ] ++ lib.take n below);
+                mode = if n == 0 then "0700" else "0755";
+                inherit (dir) user;
+            }) (lib.length below)
+        );
 in
 {
     options.technet.filesystems.storage = {
@@ -61,6 +76,18 @@ in
                     };
                 };
             };
+
+            systemd.tmpfiles.settings."Home-Persistence-Parents" = lib.listToAttrs (
+                map (
+                    parent:
+                    lib.nameValuePair parent.path {
+                        d = {
+                            inherit (parent) user mode;
+                            group = config.users.users.${parent.user}.group;
+                        };
+                    }
+                ) (lib.concatMap homeParents homePersistenceDirs)
+            );
 
             systemd.tmpfiles.settings."Home-Persistence" = lib.listToAttrs (
                 map (

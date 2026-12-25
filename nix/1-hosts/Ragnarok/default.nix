@@ -1,5 +1,6 @@
 # Ragnarok: the backup server
 
+{ config, ... }:
 {
     imports = [
         ./identity.nix
@@ -64,6 +65,7 @@
         networking.ethernet = {
             initrdWaitOnline = true;
             wakeOnLan = true;
+            assignMac = config.technet.host.addresses.mac; # The NIC's own MAC is also Heimdall's, and two of one MAC on a LAN break both
         };
 
         services = {

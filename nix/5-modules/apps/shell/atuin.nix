@@ -48,6 +48,7 @@ let
             "home-manager-${user}.service"
         ];
         path = [ pkgs.atuin ];
+        environment.ATUIN_SYNC_ADDRESS = clientSettings.settings.sync_address; # Without a linked config.toml, the login goes to api.atuin.sh
         script = ''
             # Atuin keeps the session in meta.db, not a session file, so its exit code is the only login check
             if atuin status >/dev/null 2>&1; then exit 0; fi
