@@ -2,7 +2,7 @@
 
 |          |                                                                                     |
 | -------- | ----------------------------------------------------------------------------------- |
-| Device   | Acer Aspire E5-575 laptop, Intel Core i3-7100U                                      |
+| Device   | Lenovo ThinkCentre M710q Tiny, the same model as [Heimdall](heimdall.md)            |
 | Platform | `x86_64-linux`                                                                      |
 | Modules  | [`nix/1-hosts/Ragnarok`](../nix/1-hosts/Ragnarok) |
 | Address  | `ragnarok.technet`, `10.100.100.6` over WireGuard, `192.168.0.7` on the LAN         |
@@ -14,23 +14,29 @@ It ran on a Pine64 [Rock64](rock64.md) until 2026-11-21, when the Acer, which
 had been Heimdall, took the role over. The backup drive moved across as it
 was, so its layout and much of the history on this page come from the Rock64.
 On 2026-11-22 the root moved to Heimdall's old 64 GB Dogfish SSD and the backup
-drive went into the laptop's internal bay, so both disks are now on SATA.
+drive went into the laptop's internal bay. On 2026-12-24 a ThinkCentre M710q
+took over, and the Acer went on [standby](#standby-machine-acer-aspire-e5-575).
 
 ## Hardware
 
-12 GB RAM and two drives, both on the chipset's AHCI controller:
+The machine's own settings are the `thinkcentreM710q` platform,
+[`thinkcentre-m710q.nix`](../nix/4-platforms/devices/thinkcentre-m710q.nix).
+Settings that belong to the drives stay in the host folder.
 
-| Use          | Drive                             | Port                   | Identifier                                  |
-| ------------ | --------------------------------- | ---------------------- | ------------------------------------------- |
-| NixOS        | 64 GB Dogfish M.2 SATA SSD        | `ata3`, M.2, 6.0 Gbps  | `ata-Dogfish_SSD_64GB_5E56255506071556041`  |
-| Backup drive | 1 TB 2.5" SATA HDD, `MQ04ABF100` | `ata1`, bay, 6.0 Gbps  | `wwn-0x5000039846201b6d`                    |
+The new machine has not been reached over the network yet, so its MAC, CPU, RAM
+and the way its drives are attached are unverified. What the configuration
+expects:
 
-The laptop has three SATA ports: the internal 2.5" bay, the DVD-bay caddy and
-the M.2 slot, which takes M.2 SATA. The backup drive is a Toshiba MQ04ABF100,
-5400 rpm and drive-managed SMR (`smartctl` reports "Device managed zones").
-No USB storage is involved any more, so the enclosure quirks, the
-`storage-recover` re-probe and the explicit smartd device list from the Rock64
-are gone; smartd's autodetect from the shared module finds both disks.
+| Use          | Drive                            | Identifier                                 |
+| ------------ | -------------------------------- | ------------------------------------------ |
+| NixOS        | 64 GB Dogfish M.2 SATA SSD       | `ata-Dogfish_SSD_64GB_5E56255506071556041` |
+| Backup drive | 1 TB 2.5" SATA HDD, `MQ04ABF100` | `wwn-0x5000039846201b6d`                   |
+
+The M710q has one 2.5" SATA bay, and its M.2 slot takes NVMe only
+([Heimdall](heimdall.md#hardware)), so the Dogfish fits only in a USB enclosure.
+The AHCI, NVMe and USB storage drivers are all in the initrd, so the root drive
+can be on any of them. The backup drive is a Toshiba MQ04ABF100, 5400 rpm and
+drive-managed SMR (`smartctl` reports "Device managed zones").
 
 [`hardware.nix`](../nix/1-hosts/Ragnarok/hardware.nix)
 matches the backup drive by serial and gives it a three-minute command timeout,
@@ -40,39 +46,59 @@ cannot lose writes the drive has acknowledged. Drives turn the cache back on at
 each power-up, which is why this is a udev rule rather than a one-off setting.
 Writes are slower without the cache.
 
-| Part     | Device                        | Driver  |
-| -------- | ----------------------------- | ------- |
-| Ethernet | Realtek RTL8411B, `a8:1e:84:32:4d:ca` | `r8169` |
-| Watchdog | Intel PCH TCO timer           | `iTCO_wdt`, unused |
-| Clock    | CMOS clock with its own battery | `rtc_cmos` |
-
 [`ethernet.nix`](../nix/5-modules/networking/ethernet.nix) renames the
-wired NIC to `lan0` by type and takes its address by DHCP. Pi-hole on Heimdall
-serves DHCP for the LAN and reserves `192.168.0.7` for the MAC above. The
-initrd and the booted system each ask for a lease under a different client ID;
-the reservation matches on the MAC, so both get `.7` and Pi-hole drops the
-initrd's lease when the system asks. `r8169` is in the initrd so the tunnel has
-a link to run over.
+wired NIC to `lan0` by type and takes its address by DHCP. `e1000e`, the driver
+of Heimdall's Intel I219-V, is in the initrd so the tunnel has a link to run
+over. Pi-hole on Heimdall serves DHCP for the LAN and reserves `192.168.0.7` for
+the MAC in [`identity.nix`](../nix/1-hosts/Ragnarok/identity.nix). That is unset
+until the new machine's is known, so for now it takes an address from the pool;
+the WireGuard address does not depend on it. The initrd and the booted system
+each ask for a lease under a different client ID; a reservation matches on the
+MAC, so both get the same address.
 
-The laptop runs with its lid shut. logind ignores the lid switch, so closing it
-does not suspend the machine, and the console blanks the built-in panel after
-a minute. There is no battery fitted, so a power cut is a hard power-off.
+### Wake-on-LAN
+
+`technet.networking.ethernet.wakeOnLan` turns on waking by magic packet at
+every boot, because the setting does not survive one. It is untested on the
+M710q; the Acer's results are [below](#standby-machine-acer-aspire-e5-575).
+
+### Standby machine: Acer Aspire E5-575
+
+The Acer ran as Ragnarok from 2026-11-21 to 2026-12-24 and is kept as its spare.
+Its configuration is the `aspireE5575` platform,
+[`aspire-e5-575.nix`](../nix/4-platforms/devices/aspire-e5-575.nix), which no
+host enables while it is on standby. To put it back, move the drives across,
+enable `platforms.devices.aspireE5575` in place of `thinkcentreM710q` in
+[`default.nix`](../nix/1-hosts/Ragnarok/default.nix), and set
+`addresses.mac` in [`identity.nix`](../nix/1-hosts/Ragnarok/identity.nix) to
+the MAC below.
+
+| Part     | Device                                | Driver             |
+| -------- | ------------------------------------- | ------------------ |
+| CPU      | Intel Core i3-7100U, 12 GB RAM        |                    |
+| Ethernet | Realtek RTL8411B, `a8:1e:84:32:4d:ca` | `r8169`            |
+| Watchdog | Intel PCH TCO timer                   | `iTCO_wdt`, unused |
+| Clock    | CMOS clock with its own battery       | `rtc_cmos`         |
+
+It has three SATA ports, all 6.0 Gbps: the internal 2.5" bay (`ata1`), which
+held the backup drive, the M.2 slot (`ata3`), which takes M.2 SATA and held the
+Dogfish, and the DVD-bay caddy.
+
+It runs with its lid shut: logind ignores the lid switch, so closing it does not
+suspend the machine, and the console blanks the built-in panel after a minute.
+There is no battery fitted, so a power cut is a hard power-off.
 
 The firmware breaks if EFI variables are written, which is why
 `boot.loader.efi.canTouchEfiVariables` stays false and the machine boots the
 loader from the drive's fallback path.
 
-### Wake-on-LAN
+A Wake-on-LAN packet starts it after a clean shutdown with mains power still on,
+tested on 2026-12-24. It does not start it after a power cut, even with waking
+on beforehand.
 
-`technet.networking.ethernet.wakeOnLan` turns on waking by magic packet at
-every boot, because the setting does not survive one. A packet to the MAC above
-starts the machine after a clean shutdown with mains power still on, tested on
-2026-12-24. It does not start the machine after a power cut, even with waking on
-beforehand.
+#### Opening the BIOS Advanced menu
 
-### Opening the BIOS Advanced menu
-
-The BIOS (V1.47) hides its Advanced menu. To show it:
+The Acer's BIOS (V1.47) hides its Advanced menu. To show it:
 
 1. Power off the system.
 2. Hold `Fn`+`Tab`.
@@ -125,7 +151,7 @@ depend on `borg check` and on the source hosts' own copies.
 
 |               |                                                                                                    |
 | ------------- | -------------------------------------------------------------------------------------------------- |
-| device        | `TOSHIBA MQ04ABF100`, serial `18BPSDNPS`, internal SATA bay                                        |
+| device        | `TOSHIBA MQ04ABF100`, serial `18BPSDNPS`                                                           |
 | partition     | GPT, one partition, partlabel `ragnarok-cryptstorage`                                              |
 | PARTUUID      | `aab1ed81-fd80-4196-a297-cb29997c6c74`                                                             |
 | LUKS          | LUKS2, `aes-xts-plain64`, 512-bit key, **4096-byte sectors**                                       |
@@ -250,7 +276,7 @@ through [`clevis.nix`](../nix/5-modules/security/clevis.nix). At boot,
 systemd-cryptsetup puts up a password prompt for each container as its disk
 appears, and three things can answer it:
 
-- **The console.** Plymouth shows the prompt on the laptop's screen.
+- **The console.** Plymouth shows the prompt on the attached screen.
 - **The initrd sshd.** `ssh ragnarok-boot` reaches it over WireGuard at
   `10.100.100.6`, or on the LAN at `192.168.0.7`; logging in runs the password
   agent first and drops to bash once nothing is pending.
@@ -294,7 +320,7 @@ Ragnarok also serves media on the TV its HDMI port drives.
 
 - **Jellyfin** ([`jellyfin.nix`](../nix/5-modules/services/jellyfin.nix)) keeps its state in
   `/Storage/Services/Jellyfin` and reads the library from `/Storage/Media`, which carries a `.nobackup` marker.
-  It transcodes through VA-API on the HD 620 (`iHD`, from the `gpu.intel` platform) and answers as
+  It transcodes through VA-API on the Intel GPU (`iHD`, from the `gpu.intel` platform) and answers as
   `jellyfin.ragnarok.technet`.
 - **Dispatcharr** ([`dispatcharr.nix`](../nix/5-modules/services/dispatcharr.nix)) manages IPTV playlists and EPG
   and appears to Jellyfin as an HDHomeRun tuner. Upstream ships only a Docker image, so it is built from source in
