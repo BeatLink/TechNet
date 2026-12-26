@@ -140,6 +140,7 @@ in
                 sops.secrets.mosquitto_frigate_password_hash = {
                     sopsFile = "${config.technet.security.sops.path}/mosquitto.yaml";
                     key = "frigate_password_hash";
+                    restartUnits = [ "mosquitto.service" ];
                 };
 
                 environment.systemPackages = [

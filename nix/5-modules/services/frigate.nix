@@ -57,6 +57,7 @@ in
             sopsFile = "${config.technet.security.sops.path}/frigate.yaml";
             owner = "frigate";
             group = "frigate";
+            restartUnits = [ "frigate.service" ];
         };
 
         systemd.tmpfiles.settings."Frigate" = {
