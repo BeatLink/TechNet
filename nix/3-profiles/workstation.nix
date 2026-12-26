@@ -68,6 +68,7 @@
                     xFitness.enable = lib.mkDefault true;
                     xGames.enable = lib.mkDefault true;
                     xMovies.enable = lib.mkDefault true;
+                    xPad.enable = lib.mkDefault true;
                     xStream.enable = lib.mkDefault true;
                     xTasks.enable = lib.mkDefault true;
                 };
