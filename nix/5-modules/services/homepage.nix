@@ -68,6 +68,7 @@ in
         };
 
         # Widget credentials that already exist as their own secrets, rendered into Homepage's variable names instead of being copied into homepage.yaml.
+        sops.templates."homepage-widgets.env".restartUnits = [ "homepage-dashboard.service" ];
         sops.templates."homepage-widgets.env".content = ''
             HOMEPAGE_VAR_TRILIUM_KEY=${config.sops.placeholder.trilium_etapi_token}
             HOMEPAGE_VAR_FRESHRSS_PASS=${config.sops.placeholder.freshrss_api_password}
