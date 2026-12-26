@@ -175,11 +175,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798248501,
-        "narHash": "sha256-qWOWC/t44nYV+rsOi5IJpSHa9MsM2i2qgfvU8iKnHWc=",
+        "lastModified": 1798304446,
+        "narHash": "sha256-SRzRLXsmC4ZgwW1tbGmlKSIfl5tScRungcAbYOvAYp0=",
         "owner": "x-tech-laboratories",
         "repo": "CODEX",
-        "rev": "02406b6458db757262b98e9c8ae9d8a7fc3f55b9",
+        "rev": "e00504dd1ada919b1aeb14ccfc18301f9c5c8f6e",
         "type": "github"
       },
       "original": {
@@ -2420,11 +2420,11 @@
     },
     "x-app": {
       "locked": {
-        "lastModified": 1798247609,
-        "narHash": "sha256-m+w7l8pv+5nWLqYT8wF5SUS4FaOHpjTYop0EeL95T0E=",
+        "lastModified": 1798303525,
+        "narHash": "sha256-izo3DHnc5r5ujkWEBHkZabfix06+EWju+nB9LGaj1ew=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "6e8953f31efa178202ba8e9397c11d737f94f9ca",
+        "rev": "b1259998bafc42446af94d929beda3ba40fd832d",
         "type": "github"
       },
       "original": {
@@ -2510,11 +2510,11 @@
     },
     "x-app_15": {
       "locked": {
-        "lastModified": 1798247609,
-        "narHash": "sha256-m+w7l8pv+5nWLqYT8wF5SUS4FaOHpjTYop0EeL95T0E=",
+        "lastModified": 1798303525,
+        "narHash": "sha256-izo3DHnc5r5ujkWEBHkZabfix06+EWju+nB9LGaj1ew=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "6e8953f31efa178202ba8e9397c11d737f94f9ca",
+        "rev": "b1259998bafc42446af94d929beda3ba40fd832d",
         "type": "github"
       },
       "original": {
@@ -2570,11 +2570,11 @@
     },
     "x-app_5": {
       "locked": {
-        "lastModified": 1798247609,
-        "narHash": "sha256-m+w7l8pv+5nWLqYT8wF5SUS4FaOHpjTYop0EeL95T0E=",
+        "lastModified": 1798303525,
+        "narHash": "sha256-izo3DHnc5r5ujkWEBHkZabfix06+EWju+nB9LGaj1ew=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "6e8953f31efa178202ba8e9397c11d737f94f9ca",
+        "rev": "b1259998bafc42446af94d929beda3ba40fd832d",
         "type": "github"
       },
       "original": {
@@ -2585,11 +2585,11 @@
     },
     "x-app_6": {
       "locked": {
-        "lastModified": 1798247609,
-        "narHash": "sha256-m+w7l8pv+5nWLqYT8wF5SUS4FaOHpjTYop0EeL95T0E=",
+        "lastModified": 1798303525,
+        "narHash": "sha256-izo3DHnc5r5ujkWEBHkZabfix06+EWju+nB9LGaj1ew=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "6e8953f31efa178202ba8e9397c11d737f94f9ca",
+        "rev": "b1259998bafc42446af94d929beda3ba40fd832d",
         "type": "github"
       },
       "original": {
@@ -2600,11 +2600,11 @@
     },
     "x-app_7": {
       "locked": {
-        "lastModified": 1798247609,
-        "narHash": "sha256-m+w7l8pv+5nWLqYT8wF5SUS4FaOHpjTYop0EeL95T0E=",
+        "lastModified": 1798303525,
+        "narHash": "sha256-izo3DHnc5r5ujkWEBHkZabfix06+EWju+nB9LGaj1ew=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "6e8953f31efa178202ba8e9397c11d737f94f9ca",
+        "rev": "b1259998bafc42446af94d929beda3ba40fd832d",
         "type": "github"
       },
       "original": {
@@ -2615,11 +2615,11 @@
     },
     "x-app_8": {
       "locked": {
-        "lastModified": 1798247609,
-        "narHash": "sha256-m+w7l8pv+5nWLqYT8wF5SUS4FaOHpjTYop0EeL95T0E=",
+        "lastModified": 1798303525,
+        "narHash": "sha256-izo3DHnc5r5ujkWEBHkZabfix06+EWju+nB9LGaj1ew=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "6e8953f31efa178202ba8e9397c11d737f94f9ca",
+        "rev": "b1259998bafc42446af94d929beda3ba40fd832d",
         "type": "github"
       },
       "original": {
@@ -2630,11 +2630,11 @@
     },
     "x-app_9": {
       "locked": {
-        "lastModified": 1798247609,
-        "narHash": "sha256-m+w7l8pv+5nWLqYT8wF5SUS4FaOHpjTYop0EeL95T0E=",
+        "lastModified": 1798303525,
+        "narHash": "sha256-izo3DHnc5r5ujkWEBHkZabfix06+EWju+nB9LGaj1ew=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "6e8953f31efa178202ba8e9397c11d737f94f9ca",
+        "rev": "b1259998bafc42446af94d929beda3ba40fd832d",
         "type": "github"
       },
       "original": {
@@ -2720,11 +2720,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798248729,
-        "narHash": "sha256-lxH8bL1kht6ElXfeQMFhGy0jopg/7swdU+t145Ka+gs=",
+        "lastModified": 1798304802,
+        "narHash": "sha256-ohba+OxGoHUDGH9G9zCPEW4aoi5PF+zfReD9Jatqlas=",
         "owner": "x-tech-laboratories",
         "repo": "X-Chat",
-        "rev": "db27abaae7e06a239665d0bc9bdfd92507b6010f",
+        "rev": "1d162f956e5f5c517088a6df67f918270a60368c",
         "type": "github"
       },
       "original": {
@@ -2743,11 +2743,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798248818,
-        "narHash": "sha256-lQ1KRi71KrEJWT8I+PjZPSW8UbbMeM6I7/bUrx6SeSg=",
+        "lastModified": 1798304668,
+        "narHash": "sha256-zdV9RUKPkXv1Wi7OJk0pZgpShKPYXEEwi2CmfvSMwUc=",
         "owner": "x-tech-laboratories",
         "repo": "X-Control",
-        "rev": "4ea1bed65d4134514a0baf680e25b6f7455ba733",
+        "rev": "198495c2e675fda2bc91455657535ff5b34b51e8",
         "type": "github"
       },
       "original": {
@@ -2784,11 +2784,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798248471,
-        "narHash": "sha256-OM9/cuX33z7Ekc2YCa4IJA3pRXoL6TL+FLbGCj5Inyg=",
+        "lastModified": 1798304631,
+        "narHash": "sha256-MMdLhFjumISmFaQwYQrXPL9ygVVllqmy3aHhHdgxp8c=",
         "owner": "x-tech-laboratories",
         "repo": "X-Fitness",
-        "rev": "1115dbabbba201fad87d7b5bed319f9d7124b091",
+        "rev": "78c9e9d06ccfdb1195d66f0157b07a26a38985d7",
         "type": "github"
       },
       "original": {
@@ -2807,11 +2807,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798248631,
-        "narHash": "sha256-bkAHJHZUggrFnmxq+TTw3oYxajizYAJKYlQot/Zq0HQ=",
+        "lastModified": 1798304352,
+        "narHash": "sha256-iX3FpFqAXMehKdzzX776iEuLCvpiIJzUoJilTBG2XNE=",
         "owner": "x-tech-laboratories",
         "repo": "X-Games",
-        "rev": "530f076d1569dea5eedddd38e409bfb30156275c",
+        "rev": "990a88da730effce479659308ecbacea7ff2cbab",
         "type": "github"
       },
       "original": {
@@ -2829,11 +2829,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798248403,
-        "narHash": "sha256-jvkpHL6L9o4GTXaSU+P5SKBsEEeCSTNvuzO2izwlBzE=",
+        "lastModified": 1798305170,
+        "narHash": "sha256-82pTShCH18WZi0k8SnKXGVwnQVuiAPffQzmBc1IV7oI=",
         "owner": "x-tech-laboratories",
         "repo": "X-Monitor",
-        "rev": "4edf6f5d6c168c40187a727bddb3e1c520297718",
+        "rev": "11344e0bd2f432fb99a0ac3d7d73015cee4a10ac",
         "type": "github"
       },
       "original": {
@@ -2980,11 +2980,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798248586,
-        "narHash": "sha256-Es7sR5mwwRsqDZxeCn4eR3afYX3mRXfzcmE/SM3C+Bk=",
+        "lastModified": 1798304740,
+        "narHash": "sha256-8NOPTA4c6lauEudfSxGbYTAMWCPP6bCYDx4atyqgrKg=",
         "owner": "x-tech-laboratories",
         "repo": "X-Tasks",
-        "rev": "26966b376e7baa9637f62c8ff65cd3c3d5400154",
+        "rev": "534d0fe524daa9cb40230695197d386582b4de9f",
         "type": "github"
       },
       "original": {
