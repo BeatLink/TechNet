@@ -76,10 +76,11 @@
             root.backend = "zfs";
             data.backend = "zfs";
             # Uncapped the ARC grows to most of RAM, and reclaiming it under a game's sudden allocations stalls the frame loop.
-            # A cap below the metadata borg and Syncthing pin evicts all file data and leaves arc_prune spinning, so do not lower these to save RAM.
+            # A cap below the metadata borg and Syncthing pin evicts all file data and leaves arc_prune spinning, so do not lower arcMax to save RAM.
             zfs = {
                 arcMax = 8589934592;
-                arcDnodeLimit = 3221225472;
+                # Load-bearing: above this ZFS drops cached inodes nobody has open; set higher, they pin the metadata and fragment RAM until the cursor vanishes
+                arcDnodeLimit = 536870912;
             };
         };
 
