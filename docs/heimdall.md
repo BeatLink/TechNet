@@ -398,7 +398,7 @@ refuses to be framed and its cookie is not sent.
 
 ### OpenID Connect for the X-apps
 
-X-Tasks, X-Fitness, X-Budget, X-Movies, X-Books, X-Games, X-Music and X-Stream sign in only through Authelia, by X-App's
+X-Tasks, X-Fitness, X-Budget, X-Movies, X-Books, X-Games, X-Music, X-Stream and X-Pad sign in only through Authelia, by X-App's
 `services.<app>.oidc` options with `passwordSignIn = false`; their API and MCP tokens still work, and a device
 pairs from a code made on another device, since a name and password no longer sign in. Each registers a client in
 `technet.services.authelia.oidc.clients` with a PBKDF2 digest of its secret; the secrets themselves, Authelia's
