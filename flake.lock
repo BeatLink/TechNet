@@ -2807,11 +2807,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798304352,
-        "narHash": "sha256-iX3FpFqAXMehKdzzX776iEuLCvpiIJzUoJilTBG2XNE=",
+        "lastModified": 1798308696,
+        "narHash": "sha256-qxmbCBs/3PQknCQkt2R6gBlgZ2M8pJVpTUM+VfLfC84=",
         "owner": "x-tech-laboratories",
         "repo": "X-Games",
-        "rev": "990a88da730effce479659308ecbacea7ff2cbab",
+        "rev": "dcf1f967841b047a1b98351bf8da80e46f7b7d7d",
         "type": "github"
       },
       "original": {
