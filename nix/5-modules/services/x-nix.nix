@@ -350,6 +350,7 @@ in
                         "x-movies"
                         "x-music"
                         "x-nix"
+                        "x-pad"
                         "x-plymouth"
                         "x-stream"
                         "x-tasks"

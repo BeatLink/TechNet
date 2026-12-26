@@ -20,6 +20,7 @@ let
         "X-Movies"
         "X-Music"
         "X-Nix"
+        "X-Pad"
         "X-Stream"
         "X-Tasks"
     ];
