@@ -116,6 +116,9 @@ banners off 150 columns, so check them afterwards.
   all of its secrets. The running system keeps its old `/run/secrets` and looks fine until the next boot. Before
   a host consumes a secret, add it to the file's `creation_rules` in `.sops.yaml` and run `sops updatekeys`.
   Land a new sops key before or with the Nix change that references it.
+- `sops updatekeys` keeps a file's data key, and git history keeps every removed recipient's copy of it. After removing
+  a recipient, run `sops rotate -i <file>` too, then change the secrets themselves: rotating protects only values
+  written afterwards.
 - `boot.initrd.secrets` values must be string paths; a path literal is copied into the store at eval. They stay out
   of the store only while `boot.loader.supportsInitrdSecrets` is true; otherwise NixOS bakes them into the initrd
   store path. That is why the WireGuard peer endpoint is a sops-rendered `.netdev.d` drop-in
