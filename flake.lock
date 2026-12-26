@@ -2762,11 +2762,11 @@
         "wpe-node": "wpe-node_6"
       },
       "locked": {
-        "lastModified": 1798043913,
-        "narHash": "sha256-D92arJ7NI9+KJIa45AJQGVfaKYxFcXKokAZ92C03Ocs=",
+        "lastModified": 1798308709,
+        "narHash": "sha256-OoeIwPW8H9gv/InRwlAC9hek1bGAh7zQanhl6zbDPnI=",
         "owner": "x-tech-laboratories",
         "repo": "X-DE",
-        "rev": "06d25066fa25221f48e8225fe2331dc958505b78",
+        "rev": "3b5c480bbd00fdbea727e17606a176b837708913",
         "type": "github"
       },
       "original": {
