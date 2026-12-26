@@ -97,6 +97,7 @@ column, and their service definition lives in that host's own directory.
 | X-Music      | 9007 | music.heimdall.technet |
 | X-Books      | 9009 | books.heimdall.technet; sync 27811 TCP and UDP |
 | X-Games      | 9010 | games.heimdall.technet; sync 27821 TCP and UDP |
+| X-Pad        | 9011 | pad.heimdall.technet; sync 27831 TCP and UDP |
 
 ## X-Monitor Reachability Checks
 

@@ -27,6 +27,7 @@ let
                 "x-movies"
                 "x-books"
                 "x-games"
+                "x-pad"
                 "x-nix"
                 "x-backups"
                 "x-monitor"
@@ -435,6 +436,15 @@ in
                                 description = "Game Tracker and Sync Server";
                                 href = "https://games.heimdall.technet";
                                 siteMonitor = "https://games.heimdall.technet";
+                                statusStyle = "dot";
+                            };
+                        }
+                        {
+                            "X-Pad" = {
+                                icon = "/x-app-icons/x-pad.svg";
+                                description = "Scratchpad and Sync Server";
+                                href = "https://pad.heimdall.technet";
+                                siteMonitor = "https://pad.heimdall.technet";
                                 statusStyle = "dot";
                             };
                         }
