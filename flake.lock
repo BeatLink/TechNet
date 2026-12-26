@@ -2762,11 +2762,11 @@
         "wpe-node": "wpe-node_6"
       },
       "locked": {
-        "lastModified": 1798043913,
-        "narHash": "sha256-D92arJ7NI9+KJIa45AJQGVfaKYxFcXKokAZ92C03Ocs=",
+        "lastModified": 1798308709,
+        "narHash": "sha256-OoeIwPW8H9gv/InRwlAC9hek1bGAh7zQanhl6zbDPnI=",
         "owner": "x-tech-laboratories",
         "repo": "X-DE",
-        "rev": "06d25066fa25221f48e8225fe2331dc958505b78",
+        "rev": "3b5c480bbd00fdbea727e17606a176b837708913",
         "type": "github"
       },
       "original": {
@@ -2807,11 +2807,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798304352,
-        "narHash": "sha256-iX3FpFqAXMehKdzzX776iEuLCvpiIJzUoJilTBG2XNE=",
+        "lastModified": 1798308696,
+        "narHash": "sha256-qxmbCBs/3PQknCQkt2R6gBlgZ2M8pJVpTUM+VfLfC84=",
         "owner": "x-tech-laboratories",
         "repo": "X-Games",
-        "rev": "990a88da730effce479659308ecbacea7ff2cbab",
+        "rev": "dcf1f967841b047a1b98351bf8da80e46f7b7d7d",
         "type": "github"
       },
       "original": {
