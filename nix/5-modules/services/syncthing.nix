@@ -49,6 +49,7 @@ let
 
     # Merged into every folder's patterns; (?d) lets peers delete what they already hold
     commonIgnorePatterns = [
+        "(?d).git"
         "(?d)node_modules"
         "(?d)/**/target/debug"
         "(?d)/**/target/release"
