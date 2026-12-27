@@ -11,9 +11,10 @@ no `nixos-rebuild`, `nixtool` or `switch-to-configuration` from a shell.
 - The cache builds on Heimdall only (`caches.technet.host`); Odin never builds. A Thor build that takes four
   minutes on Odin takes about twenty on Heimdall, and that is accepted.
 - One unbuildable package anywhere in a closure blocks that host's switch.
-- Heimdall builds two systems at once (`max_concurrent_builds`). A waiting build takes a free slot by its
-  deployment's `build_priority`: Odin 40, Heimdall 30, Ragnarok 20, Thor 10, Freya 0. Thor's aarch64 builds run
-  under QEMU and can take hours, so they wait behind every other host's.
+- Heimdall builds one system at a time (X-Nix's default for `max_concurrent_builds`). Two at once ran its `nix-work`
+  slice out of memory: systemd-oomd killed nix-daemon 22 times on 2026-12-25 and 26, ending both builds each time.
+  A waiting build takes the free slot by its deployment's `build_priority`: Odin 40, Heimdall 30, Ragnarok 20,
+  Thor 10, Freya 0. Thor's aarch64 builds run under QEMU and can take hours, so they wait behind every other host's.
 - A watched input moves into the lock only once its repository's `nix-cache.yml` or `cross.yml` run for the new commit
   has passed (`wait_for_cache`), so hosts download its packages instead of building them. A failed run holds the
   input; X-Nix takes it anyway after 6 hours, or after 10 minutes when no such run appears.
