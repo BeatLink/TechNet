@@ -135,11 +135,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798345822,
-        "narHash": "sha256-RWZRxfiJiYGcmXvTMHffcWn5v+DW0bx0qVdRq0wt5PQ=",
+        "lastModified": 1798363651,
+        "narHash": "sha256-GgevwcwKeMcSnZr7SrUbIkeeKn7IC7x6c5SJeA6dWaA=",
         "owner": "new-usemame",
         "repo": "Calibre-Web-NextGen",
-        "rev": "385b5f834ace46c36b80bb2f2246c80d39a3442a",
+        "rev": "df1f9c5b1c32e70b1165be7493ed30cb7a147251",
         "type": "github"
       },
       "original": {
@@ -2814,11 +2814,11 @@
         "wpe-node": "wpe-node_6"
       },
       "locked": {
-        "lastModified": 1798311890,
-        "narHash": "sha256-YFKtVoztm0ZzGaSy6dpvJANj/4CSXcJzlDQ+7pm+Eeo=",
+        "lastModified": 1798365199,
+        "narHash": "sha256-5BJMRQ1RczxvDpEzH2ntZLxYjYBR5+xQbDBwflhxtJE=",
         "owner": "x-tech-laboratories",
         "repo": "X-DE",
-        "rev": "420b7925db6af82f77825ea02d1728791127f4d8",
+        "rev": "5a20a6efebd72b5076fa1454b1ec327cd081ca9e",
         "type": "github"
       },
       "original": {
