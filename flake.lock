@@ -2502,11 +2502,11 @@
     },
     "x-app_11": {
       "locked": {
-        "lastModified": 1798350702,
-        "narHash": "sha256-iJ+WTv84aDypdpJglJ1wqCXIIom9c9sWwVpct0fvOqU=",
+        "lastModified": 1798365123,
+        "narHash": "sha256-keWkqDqKMWLmpJjSK5Vj2Iuu1jL66YmPMCVmpKEJccM=",
         "owner": "x-tech-laboratories",
         "repo": "X-App",
-        "rev": "5165e1816d5f608493716566ab561260bca01fc4",
+        "rev": "45e511a0197290548f6a7a90180692dd069aaf1c",
         "type": "github"
       },
       "original": {
@@ -2927,11 +2927,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798351917,
-        "narHash": "sha256-ZKNwbKmcOKdSHOnyl08a1TsMhFNnR0ifB0VyJYDk+FE=",
+        "lastModified": 1798374003,
+        "narHash": "sha256-QGswAC9O3Tcnp/6LQH5yUbx2OWsTZYVNYowS+Ri/ZV4=",
         "owner": "x-tech-laboratories",
         "repo": "X-Music",
-        "rev": "02bef4f2da3d867ea14e8cd0c06a08d17239f05f",
+        "rev": "c176e37cf75f459b2ae92b599a1b8344d8193091",
         "type": "github"
       },
       "original": {
