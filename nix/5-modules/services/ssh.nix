@@ -129,6 +129,7 @@ in
             };
         };
         programs.ssh = {
+            enableAskPassword = false; # NixOS turns this on with X11, and its password window takes the keyboard from every other window
             knownHosts = lib.concatMapAttrs hostKnownHosts hosts // {
                 "github.com" = {
                     publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
