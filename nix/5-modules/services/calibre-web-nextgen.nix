@@ -57,6 +57,13 @@ in
                         comicapi = pyprev.comicapi.overridePythonAttrs (old: {
                             pythonRelaxDeps = old.pythonRelaxDeps ++ [ "importlib-metadata" ];
                         });
+                        # These fail on a busy builder: a job more than a second late counts as missed.
+                        apscheduler = pyprev.apscheduler.overridePythonAttrs (old: {
+                            disabledTests = old.disabledTests ++ [
+                                "test_max_instances"
+                                "test_submit_job"
+                            ];
+                        });
                     })
                 ];
             })
