@@ -40,6 +40,14 @@
         MemoryMax = "75%";
     };
 
+    # gixy's advice fails the build. A module that sets its own skips replaces nixpkgs' defaults, so the ones needed here are named again.
+    # Set here and not in nginx.nix: hosts pinned to an older nixpkgs have no such option, and every host's evaluation reads theirs.
+    services.nginx.checkConfig.skips = [
+        "try_files_is_evil_too" # Asks for open_file_cache, which only saves stat calls
+        "proxy_buffering_off" # Streams and large uploads are passed through unbuffered on purpose
+        "add_header_redefinition" # nixpkgs' Frigate vhost sets headers per location, which drops the inherited HSTS header there
+    ];
+
     technet = {
         platforms = {
             devices.thinkcentreM710q.enable = true;
