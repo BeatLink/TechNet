@@ -118,6 +118,20 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        # TEMPORARY: platformio's own marshmallow 3 does not build with flit-core 4; remove once nixos-unstable has NixOS/nixpkgs#607168.
+        nixpkgs.overlays = [
+            (final: prev: {
+                platformio-core = lib.makeOverridable (
+                    { python3 }:
+                    prev.platformio-core.override {
+                        python3 = python3 // {
+                            override = _: python3;
+                        };
+                    }
+                ) { inherit (final) python3; };
+            })
+        ];
+
         technet.filesystems.storage.dependents = [ "esphome" ];
 
         technet.services.nginx.vhosts.esphome = lib.mkIf config.technet.services.nginx.enable {
