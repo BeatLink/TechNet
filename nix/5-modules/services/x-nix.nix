@@ -273,7 +273,6 @@ in
                 hosts = {
                     heimdall = {
                         agent_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJBLvJeqLMrvGVmcrJH5bMVBQkt9TEIS+jfEGGNrLhD/ x-nix-agent-heimdall";
-                        max_concurrent_builds = 2;
                         inherit gc;
                     };
                     odin = {
