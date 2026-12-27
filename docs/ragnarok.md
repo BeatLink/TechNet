@@ -80,11 +80,16 @@ M710q.
 [`watchdog.nix`](../nix/5-modules/system/watchdog.nix)
 reboots a frozen machine through softdog, the kernel's software watchdog, which
 systemd feeds every 30s. Softdog loads from the initrd and so is
-`/dev/watchdog0`, ahead of the chipset's own TCO timer, which is left unused.
+`/dev/watchdog0`, ahead of the chipset's own timers.
 
-Softdog runs on a kernel timer, so a lockup hard enough to stop timers is not
-recovered. The `hung_task`, `softlockup` and `hardlockup` panic sysctls and
-`panic=10` cover what they can of that gap.
+Softdog runs on a kernel timer, so a lockup hard enough to stop timers is out of
+its reach. `hardware-watchdog.service` covers that gap by feeding a chipset
+timer, `intel_oc_wdt`, which resets the machine 120 s after the last feed.
+Left unfed on 2026-12-27, with its default 60 s, it reset the machine, which
+came back, unlocked through Tang and was up again 50 s later. `iTCO_wdt`, the
+other chipset timer, is no use here: it loads, but its countdown stays at 30.
+The `hung_task`, `softlockup` and `hardlockup` panic sysctls and `panic=10` are
+also set.
 
 Nothing is sent over the network, since log lines can carry sensitive detail.
 Everything goes to the persistent journal, which syncs to disk every five
