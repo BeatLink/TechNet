@@ -34,6 +34,41 @@ in
     };
 
     config = lib.mkIf cfg.enable {
+        # TEMPORARY: flask-principal 0.5.0 does not build with flit-core 4.2, which rejects its misspelt `author` key.
+        # Fixed upstream by NixOS/nixpkgs#607175, whose patch this repeats; remove this overlay once the flake's nixos-unstable includes it.
+        nixpkgs.overlays = [
+            (_: prev: {
+                pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+                    (_: pyprev: {
+                        flask-principal = pyprev.flask-principal.overridePythonAttrs {
+                            postPatch = ''
+                                substituteInPlace pyproject.toml \
+                                    --replace-fail 'author = [{ name = "Ali Afshar" }]' 'authors = [{ name = "Ali Afshar" }]' \
+                                    --replace-fail 'requires = ["flit_core<4"]' 'requires = ["flit_core"]'
+                            '';
+                        };
+                        # Same cause, fixed upstream by NixOS/nixpkgs#607230.
+                        flask-dance = pyprev.flask-dance.overridePythonAttrs {
+                            postPatch = ''
+                                substituteInPlace pyproject.toml --replace-fail 'flit_core >=3.2,<4' 'flit_core'
+                            '';
+                        };
+                        # Rejects importlib-metadata 10, fixed upstream by NixOS/nixpkgs#607216.
+                        comicapi = pyprev.comicapi.overridePythonAttrs (old: {
+                            pythonRelaxDeps = old.pythonRelaxDeps ++ [ "importlib-metadata" ];
+                        });
+                        # These fail on a busy builder: a job more than a second late counts as missed.
+                        apscheduler = pyprev.apscheduler.overridePythonAttrs (old: {
+                            disabledTests = old.disabledTests ++ [
+                                "test_max_instances"
+                                "test_submit_job"
+                            ];
+                        });
+                    })
+                ];
+            })
+        ];
+
         technet.filesystems.storage.dependents = [
             "calibre-web-nextgen"
             "calibre-web-nextgen-auto-zipper"

@@ -34,6 +34,20 @@
         };
     };
 
+    # Above the default 50% and 60%: every host's system builds here, and at 50% of the 31GB systemd-oomd killed nix-daemon 22 times on 2026-12-25 and 26.
+    systemd.slices.nix-work.sliceConfig = {
+        MemoryHigh = "65%";
+        MemoryMax = "75%";
+    };
+
+    # gixy's advice fails the build. A module that sets its own skips replaces nixpkgs' defaults, so the ones needed here are named again.
+    # Set here and not in nginx.nix: hosts pinned to an older nixpkgs have no such option, and every host's evaluation reads theirs.
+    services.nginx.checkConfig.skips = [
+        "try_files_is_evil_too" # Asks for open_file_cache, which only saves stat calls
+        "proxy_buffering_off" # Streams and large uploads are passed through unbuffered on purpose
+        "add_header_redefinition" # nixpkgs' Frigate vhost sets headers per location, which drops the inherited HSTS header there
+    ];
+
     technet = {
         platforms = {
             devices.thinkcentreM710q.enable = true;

@@ -10,6 +10,21 @@
         lib.mkEnableOption "building aarch64-linux derivations under qemu emulation";
 
     config = lib.mkIf config.technet.system.nix.aarch64Emulation.enable {
+        # TEMPORARY: static gnutls does not build and takes 9GB per link; remove once nixos-unstable has NixOS/nixpkgs#607815.
+        nixpkgs.overlays = [
+            (_: prev: {
+                qemu-user =
+                    if !prev.stdenv.hostPlatform.isStatic then
+                        prev.qemu-user
+                    else
+                        (prev.qemu-user.override { gnutls = null; }).overrideAttrs (old: {
+                            configureFlags = map (
+                                flag: if flag == "--enable-gnutls" then "--disable-gnutls" else flag
+                            ) old.configureFlags;
+                        });
+            })
+        ];
+
         boot.binfmt = {
             emulatedSystems = [ "aarch64-linux" ];
             preferStaticEmulators = true;
