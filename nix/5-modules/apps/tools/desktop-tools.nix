@@ -107,6 +107,17 @@ in
     }) simpleApps;
 
     config = lib.mkIf (enabledApps != { }) {
+        # TEMPORARY: drawio's npm-lockfile-fix declares the wrong version; remove once nixos-unstable has NixOS/nixpkgs#607248.
+        nixpkgs.overlays = [
+            (_: prev: {
+                npm-lockfile-fix = prev.npm-lockfile-fix.overridePythonAttrs {
+                    postPatch = ''
+                        substituteInPlace setup.py --replace-fail 'version="0.1.0"' 'version="0.1.1"'
+                    '';
+                };
+            })
+        ];
+
         home-manager.users.beatlink.home = {
             packages = lib.mapAttrsToList (_: app: app.pkg) enabledApps;
             persistence = lib.listToAttrs (

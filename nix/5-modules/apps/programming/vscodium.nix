@@ -253,7 +253,15 @@ in
             # home-manager.useGlobalPkgs is enabled in nix/2-users/common.nix, so the extension overlay is applied to the system package set rather than
             # a per-user one. allowUnfree is set by technet.system.packages.unfree in nix/5-modules/system/packages.nix, which covers the unfree
             # extensions here.
-            nixpkgs.overlays = [ inputs.nix-vscode-extensions.overlays.default ];
+            nixpkgs.overlays = [
+                inputs.nix-vscode-extensions.overlays.default
+                # TEMPORARY: poetry rejects findpython 0.9; remove once nixos-unstable has NixOS/nixpkgs#607300.
+                (_: prev: {
+                    poetry = prev.poetry.overridePythonAttrs (old: {
+                        pythonRelaxDeps = old.pythonRelaxDeps ++ [ "findpython" ];
+                    });
+                })
+            ];
 
             home-manager.users.beatlink =
                 { pkgs, ... }:
