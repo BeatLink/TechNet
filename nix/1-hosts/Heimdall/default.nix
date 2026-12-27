@@ -34,6 +34,12 @@
         };
     };
 
+    # Above the default 50% and 60%: every host's system builds here, and at 50% of the 31GB systemd-oomd killed nix-daemon 22 times on 2026-12-25 and 26.
+    systemd.slices.nix-work.sliceConfig = {
+        MemoryHigh = "65%";
+        MemoryMax = "75%";
+    };
+
     technet = {
         platforms = {
             devices.thinkcentreM710q.enable = true;
