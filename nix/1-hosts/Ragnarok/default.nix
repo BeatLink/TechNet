@@ -49,6 +49,7 @@
             watchdog = {
                 enable = true;
                 panic = true;
+                hardwareDriver = "intel_oc_wdt"; # The M710q's iTCO_wdt loads but its countdown stays stuck
             };
             lockupPanic = {
                 enable = true;
