@@ -53,6 +53,10 @@ in
                                 substituteInPlace pyproject.toml --replace-fail 'flit_core >=3.2,<4' 'flit_core'
                             '';
                         };
+                        # Rejects importlib-metadata 10, fixed upstream by NixOS/nixpkgs#607216.
+                        comicapi = pyprev.comicapi.overridePythonAttrs (old: {
+                            pythonRelaxDeps = old.pythonRelaxDeps ++ [ "importlib-metadata" ];
+                        });
                     })
                 ];
             })
