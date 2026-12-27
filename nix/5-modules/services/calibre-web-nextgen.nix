@@ -47,6 +47,12 @@ in
                                     --replace-fail 'requires = ["flit_core<4"]' 'requires = ["flit_core"]'
                             '';
                         };
+                        # Same cause, fixed upstream by NixOS/nixpkgs#607230.
+                        flask-dance = pyprev.flask-dance.overridePythonAttrs {
+                            postPatch = ''
+                                substituteInPlace pyproject.toml --replace-fail 'flit_core >=3.2,<4' 'flit_core'
+                            '';
+                        };
                     })
                 ];
             })
