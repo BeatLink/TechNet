@@ -320,6 +320,8 @@ def prepare(settings, work_folder=WORK_FOLDER):
     mounts.flags += ["--timezone=off", "--resolv-conf=off"]
     for name, path in settings["credentials"].items():
         mounts.flags.append(f"--load-credential={name}:{path}")
+    if settings.get("githubTokenDir"):
+        mounts.flags.append(f"--bind-ro={settings['githubTokenDir']}:/run/agent-github-tokens")
     return mounts.flags
 
 

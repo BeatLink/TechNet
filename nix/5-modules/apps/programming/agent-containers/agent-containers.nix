@@ -25,6 +25,8 @@ let
     window_target = "/run/window";
     window_folder = name: "/run/user/${toString owner.uid}/agent-containers/${name}";
     credentials_folder = "/run/agent-credentials";
+    github_tokens_target = "/run/agent-github-tokens";
+    github_tokens_dir = name: "${github_tokens_target}/${name}";
 
     # Programs on this host ##########################################################################################################################
 
@@ -189,8 +191,9 @@ let
 
     start_settings =
         name: container:
-        pkgs.writers.writeJSON "agent-container-${name}.json" {
-            owner = owner_ids;
+        pkgs.writers.writeJSON "agent-container-${name}.json" (
+            {
+                owner = owner_ids;
             inherit (container) userRangeStart projects hiddenNames;
             root = "/var/lib/nixos-containers/${name}";
             home = owner.home;
@@ -203,12 +206,21 @@ let
                 // lib.optionalAttrs (container.githubTokenFile != null) {
                     github_token = container.githubTokenFile;
                 };
-        };
+        }
+        // lib.optionalAttrs container.githubApp.enable {
+            githubTokenDir = github_tokens_dir name;
+        });
 
     container_unit = name: container: {
         path = [ pkgs.iptables ];
-        wants = [ "agent-containers-firewall.service" ];
-        after = [ "agent-containers-firewall.service" ];
+        wants = [
+            "agent-containers-firewall.service"
+        ]
+        ++ lib.optional container.githubApp.enable "agent-github-tokens-${name}.service";
+        after = [
+            "agent-containers-firewall.service"
+        ]
+        ++ lib.optional container.githubApp.enable "agent-github-tokens-${name}.service";
 
         # The module declares the same array further down without emptying it, and passes it to systemd-nspawn quoted, unlike its own bind mounts
         script = lib.mkBefore ''
@@ -258,12 +270,119 @@ let
             --text="Use \"take its clipboard out\" in the desktop's menu, then paste the link into the browser there: $1"
     '';
 
-    git_credential_helper = pkgs.writeShellScript "agent-git-credential" ''
-        [ "$1" = get ] || exit 0
-        echo username=x-access-token
-        printf 'password='
-        cat ${credentials_folder}/github_token
-    '';
+    git_credential_helper =
+        container:
+        pkgs.writeShellScript "agent-git-credential" (
+            if container.githubApp.enable then
+                ''
+                    [ "$1" = get ] || exit 0
+                    owner=""
+                    while IFS='=' read -r k v; do
+                        [ -z "$k" ] && break
+                        if [ "$k" = path ]; then
+                            owner=$(printf '%s' "$v" | cut -d/ -f1 | tr '[:upper:]' '[:lower:]')
+                        fi
+                    done
+                    token_file="${github_tokens_target}/$owner"
+                    if [ -z "$owner" ] || [ ! -r "$token_file" ]; then
+                        token_file="${github_tokens_target}/${lib.toLower container.githubApp.defaultOwner}"
+                    fi
+                    [ -r "$token_file" ] || exit 1
+                    echo username=x-access-token
+                    printf 'password='
+                    cat "$token_file"
+                ''
+            else
+                ''
+                    [ "$1" = get ] || exit 0
+                    echo username=x-access-token
+                    printf 'password='
+                    cat ${credentials_folder}/github_token
+                ''
+        );
+
+    gh_package =
+        container:
+        if container.githubApp.enable then
+            pkgs.writeShellScriptBin "gh" ''
+                if [ -z "''${GH_TOKEN-}" ] && [ -z "''${GITHUB_TOKEN-}" ]; then
+                    owner=""
+                    prev=""
+                    for arg in "$@"; do
+                        case "$prev" in
+                            -R|--repo)
+                                owner=$(printf '%s' "$arg" | sed -E 's#^(https?://github\.com/|github\.com/)##' | cut -d/ -f1 | tr '[:upper:]' '[:lower:]')
+                                break
+                                ;;
+                        esac
+                        case "$arg" in
+                            --repo=*)
+                                owner=$(printf '%s' "''${arg#--repo=}" | sed -E 's#^(https?://github\.com/|github\.com/)##' | cut -d/ -f1 | tr '[:upper:]' '[:lower:]')
+                                break
+                                ;;
+                        esac
+                        prev="$arg"
+                    done
+                    if [ -z "$owner" ] && url=$(${pkgs.git}/bin/git remote get-url origin 2>/dev/null); then
+                        owner=$(printf '%s' "$url" | sed -E 's#^(https?://github\.com/|ssh://git@github\.com/|git@github\.com:)##' | cut -d/ -f1 | tr '[:upper:]' '[:lower:]')
+                    fi
+                    token_file="${github_tokens_target}/$owner"
+                    if [ -z "$owner" ] || [ ! -r "$token_file" ]; then
+                        token_file="${github_tokens_target}/${lib.toLower container.githubApp.defaultOwner}"
+                    fi
+                    if [ -r "$token_file" ]; then
+                        GH_TOKEN=$(tr -d '\r\n' < "$token_file")
+                        export GH_TOKEN
+                    fi
+                fi
+                exec ${pkgs.gh}/bin/gh "$@"
+            ''
+        else
+            pkgs.gh;
+
+    github_token_service =
+        name: container:
+        let
+            dir = github_tokens_dir name;
+        in
+        {
+            description = "Mint GitHub App installation tokens for the ${name} container";
+            after = [ "network-online.target" ];
+            wants = [ "network-online.target" ];
+            path = with pkgs; [
+                coreutils
+                curl
+                jq
+                openssl
+            ];
+            serviceConfig = {
+                Type = "oneshot";
+                LoadCredential = "key:${container.githubApp.privateKeyFile}";
+            };
+            script = ''
+                mkdir -p ${dir}
+                chmod 0755 ${dir}
+
+                b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+                now=$(date +%s)
+                header=$(printf '{"alg":"RS256","typ":"JWT"}' | b64)
+                payload=$(printf '{"iat":%d,"exp":%d,"iss":"%d"}' $((now - 60)) $((now + 540)) ${toString container.githubApp.appId} | b64)
+                signature=$(printf '%s.%s' "$header" "$payload" | openssl dgst -sha256 -binary -sign "$CREDENTIALS_DIRECTORY/key" | b64)
+
+                ${lib.concatStringsSep "\n" (
+                    lib.mapAttrsToList (ownerName: instId: ''
+                        token=$(curl -fsS --retry 6 --retry-all-errors --retry-max-time 90 -X POST \
+                            -H "Authorization: Bearer $header.$payload.$signature" \
+                            -H "Accept: application/vnd.github+json" \
+                            https://api.github.com/app/installations/${toString instId}/access_tokens | jq -er .token)
+                        tmp=$(mktemp ${dir}/.${lib.toLower ownerName}.XXXXXX)
+                        printf '%s\n' "$token" > "$tmp"
+                        chmod 0444 "$tmp"
+                        mv -f "$tmp" ${dir}/${lib.toLower ownerName}
+                    '') container.githubApp.installations
+                )}
+            '';
+        };
 
     inside =
         container:
@@ -313,7 +432,7 @@ let
                 pkgs.curl
                 pkgs.fd
                 pkgs.file
-                pkgs.gh
+                (gh_package container)
                 pkgs.jq
                 pkgs.nixfmt
                 pkgs.nodejs
@@ -344,8 +463,11 @@ let
                     };
                     commit.gpgSign = true;
                 }
-                // lib.optionalAttrs (container.githubTokenFile != null) {
-                    credential."https://github.com".helper = "${git_credential_helper}";
+                // lib.optionalAttrs (container.githubTokenFile != null || container.githubApp.enable) {
+                    credential = {
+                        useHttpPath = true;
+                        "https://github.com".helper = "${git_credential_helper container}";
+                    };
                 };
             };
 
@@ -513,6 +635,30 @@ in
                             description = "Path on this host of a GitHub token for the container alone, used by git over HTTPS and by gh.";
                         };
 
+                        githubApp = {
+                            enable = lib.mkEnableOption "minting short-lived GitHub App installation tokens on the host for this container";
+                            appId = lib.mkOption {
+                                type = lib.types.ints.positive;
+                                default = 1;
+                                description = "ID of the GitHub App.";
+                            };
+                            privateKeyFile = lib.mkOption {
+                                type = lib.types.str;
+                                default = "";
+                                description = "Path on this host of the GitHub App PEM private key (kept on the host; never enters the container).";
+                            };
+                            defaultOwner = lib.mkOption {
+                                type = lib.types.str;
+                                default = "";
+                                description = "Fallback owner key from installations when a repository owner cannot be determined.";
+                            };
+                            installations = lib.mkOption {
+                                type = lib.types.attrsOf lib.types.ints.positive;
+                                default = { };
+                                description = "Map of GitHub owner/org name to GitHub App installation ID.";
+                            };
+                        };
+
                         memoryHigh = lib.mkOption {
                             type = lib.types.str;
                             description = "Memory use above which the container is slowed down.";
@@ -595,6 +741,9 @@ in
             lib.mapAttrs' (
                 name: container: lib.nameValuePair "container@${name}" (container_unit name container)
             ) containers
+            // lib.mapAttrs' (
+                name: container: lib.nameValuePair "agent-github-tokens-${name}" (github_token_service name container)
+            ) (lib.filterAttrs (_: c: c.githubApp.enable) containers)
             // {
                 # A unit of its own, since the host's firewall is only reloaded when this module goes, which would leave the rules behind
                 agent-containers-firewall = {
@@ -616,6 +765,18 @@ in
                     preStop = ip46tables + firewall_stop_commands;
                 };
             };
+
+        systemd.timers = lib.mapAttrs' (
+            name: _:
+            lib.nameValuePair "agent-github-tokens-${name}" {
+                description = "Renew GitHub App installation tokens for the ${name} container";
+                wantedBy = [ "timers.target" ];
+                timerConfig = {
+                    OnBootSec = "1m";
+                    OnUnitActiveSec = "30m";
+                };
+            }
+        ) (lib.filterAttrs (_: c: c.githubApp.enable) containers);
 
         environment.systemPackages = [
             agent_container
