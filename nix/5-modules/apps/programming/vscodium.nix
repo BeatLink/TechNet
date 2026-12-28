@@ -25,6 +25,12 @@ in
 
         workstation.enable = lib.mkEnableOption "workstation dev toolchains, Claude Code, URL handlers, and persistence for VSCodium";
 
+        claudeCode.enable =
+            lib.mkEnableOption "Claude Code on this host itself, in the editor and as a command"
+            // {
+                default = true;
+            };
+
         userSettings = lib.mkOption {
             type = lib.types.attrsOf lib.types.anything;
             description = "Editor settings shared by every VSCodium instance in the TechNet, written as a profile's userSettings.";
@@ -276,7 +282,6 @@ in
                                 with pkgs.nix-vscode-extensions.open-vsx;
                                 [
                                     hediet.vscode-drawio
-                                    anthropic.claude-code
                                     ms-python.python
                                     ms-python.black-formatter
                                     detachhead.basedpyright
@@ -310,6 +315,9 @@ in
                                 ])
                                 ++ [
                                     inputs.halon.packages.${pkgs.stdenv.hostPlatform.system}.halon-vscode-theme
+                                ]
+                                ++ lib.optionals cfg.claudeCode.enable [
+                                    pkgs.nix-vscode-extensions.open-vsx.anthropic.claude-code
                                     # Draws the vscode-llm-manager Claude Code plugin's pane as a view in the right-hand sidebar.
                                     inputs.vscode-llm-manager.packages.${pkgs.stdenv.hostPlatform.system}.vscode-extension
                                 ];
@@ -330,7 +338,7 @@ in
         # Workstation Toolchains & Claude Code -------------------------------------------------------------------------------------------------------
         (lib.mkIf (cfg.enable && cfg.workstation.enable) {
             # The conversation pane's Claude Code plugin, from the same repository as its VSCodium extension above.
-            technet.apps.programming.vscodium.claudeManagedSettings = {
+            technet.apps.programming.vscodium.claudeManagedSettings = lib.mkIf cfg.claudeCode.enable {
                 extraKnownMarketplaces.vscode-llm-manager.source = {
                     source = "github";
                     repo = "BeatLink/vscode-llm-manager";
@@ -357,12 +365,14 @@ in
                 ];
             };
 
-            technet.apps.programming.mcpRemoval.files = [ "/home/beatlink/.claude/.claude.json" ];
+            technet.apps.programming.mcpRemoval.files = lib.mkIf cfg.claudeCode.enable [
+                "/home/beatlink/.claude/.claude.json"
+            ];
 
             home-manager.users.beatlink =
                 { config, pkgs, ... }:
                 {
-                    programs.claude-code.enable = true;
+                    programs.claude-code.enable = cfg.claudeCode.enable;
 
                     xdg.desktopEntries = {
                         codium-vscode-url-handler = {
@@ -373,7 +383,7 @@ in
                             mimeType = [ "x-scheme-handler/vscode" ];
                         };
 
-                        claude-cli-url-handler = {
+                        claude-cli-url-handler = lib.mkIf cfg.claudeCode.enable {
                             name = "Claude Code - claude-cli:// URL Handler";
                             exec = "claude --handle-uri %u";
                             type = "Application";
@@ -383,7 +393,7 @@ in
                     };
 
                     home = {
-                        sessionVariables = {
+                        sessionVariables = lib.mkIf cfg.claudeCode.enable {
                             CLAUDE_CODE_TMPDIR = "${config.home.homeDirectory}/.claude/tmp";
                             CLAUDE_CONFIG_DIR = "${config.home.homeDirectory}/.claude";
                         };

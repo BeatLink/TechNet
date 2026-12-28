@@ -97,6 +97,10 @@
         apps = {
             comms.xChat.enable = true;
             core.codex.localModels.enable = true;
+            programming.agentContainers = {
+                claude.enable = true;
+                antigravity.enable = true;
+            };
             nemo.computer = [ "file:///Storage/Backups Backups" ];
             system.nixtool = {
                 enable = true;
