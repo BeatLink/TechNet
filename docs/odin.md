@@ -175,26 +175,39 @@ architecture note in [thor.md](thor.md#3-run-the-install).
 
 ## Claude Code
 
-Every MCP server Claude Code uses is declared in
-[`mcp-servers`](../nix/5-modules/apps/programming/mcp-servers/mcp-servers.nix). Tokens
-live in `secrets/3-laptop/claude-mcp.yaml`, and the `claude-mcp-servers` unit
-writes the rendered list over `mcpServers` in `~/.claude/.claude.json` at boot
-and whenever it changes, so a server added with `claude mcp add` is dropped.
-[`antigravity.nix`](../nix/5-modules/apps/programming/antigravity.nix) registers
-Antigravity as a second `technet.mcp.clients` target so `antigravity-mcp-servers`
-writes the same servers (with `type` stripped) into `~/.gemini/config/mcp_config.json`.
-The list is user scope, not `/etc/claude-code/managed-mcp.json`: a managed MCP
-file makes Claude Code refuse `--strict-mcp-config` and `--mcp-config`, which
-every Agent SDK app (Trilium's Claude Agent chat) passes.
-Add a token with `set-mcp-token <server>` after adding the server to its `APPS`. Trilium's servers
-take the raw ETAPI token as `Authorization`, the X-apps `Bearer <token>`.
-
 [`app-slices.nix`](../nix/5-modules/desktop/app-slices.nix) places desktop apps
 in user slices through prefix drop-ins on the transient `app-<id>-<pid>.scope`
 units GLib creates. An app started outside GLib, such as one restored by the
 session, stays in `session-N.scope`. The VS Code extension's
 `claudeProcessWrapper` gives each Claude session its own scope in
 `agents.slice`, capped by [`memory-guard.nix`](../nix/5-modules/system/memory-guard.nix).
+
+## MCP servers
+
+Claude Code and Antigravity get no MCP servers. The `mcp-removal` unit
+([`mcp-removal.nix`](../nix/5-modules/apps/programming/mcp-removal/mcp-removal.nix))
+empties every `mcpServers` list, the user's and each project's, in
+`~/.claude/.claude.json` and `~/.gemini/config/mcp_config.json` at boot and
+whenever the unit changes. An app that is open keeps its connections until it is
+restarted. If a list comes back, run `sudo systemctl restart mcp-removal`.
+Antigravity still loads servers that its own plugins bring, such as the
+conversation pane's.
+
+Claude Code's managed settings ([`vscodium.nix`](../nix/5-modules/apps/programming/vscodium.nix))
+also allow no server from any other source: `claude mcp add`, a project's
+`.mcp.json`, a plugin or a claude.ai connector. Servers an app registers inside
+its own session are not covered, so the VSCodium extension's and Trilium's
+Claude Agent chat keep theirs. The conversation pane is a plugin whose tool is
+named like an MCP tool: its name, `vscode-llm-manager`, is on the allowed list,
+and a deny rule for `mcp__*` would block it.
+
+Do not block servers with `/etc/claude-code/managed-mcp.json` instead: with that
+file Claude Code refuses `--strict-mcp-config` and `--mcp-config`, which every
+Agent SDK app (Trilium's Claude Agent chat) passes.
+
+CODEX has its own servers, declared in [`codex.nix`](../nix/5-modules/apps/core/codex.nix).
+Their tokens are in `secrets/3-laptop/claude-mcp.yaml`, `codex.yaml`,
+`trilium.yaml` and `x-fitness.yaml`.
 
 ## Troubleshooting
 

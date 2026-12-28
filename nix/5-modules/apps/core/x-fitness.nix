@@ -15,7 +15,7 @@ in
     options.technet.apps.core.xFitness.enable = lib.mkEnableOption "X-Fitness desktop app";
 
     config = lib.mkIf cfg.enable {
-        # The API token Claude Code sends to the X-Fitness server's MCP endpoint, made on the server's Your account page.
+        # The API token CODEX sends to the X-Fitness server's MCP endpoint, made on the server's Your account page.
         sops.secrets.x_fitness_mcp_token = {
             sopsFile = "${config.technet.security.sops.path}/x-fitness.yaml";
             owner = "beatlink";

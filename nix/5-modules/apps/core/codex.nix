@@ -16,6 +16,11 @@ let
 
     secret = name: config.sops.secrets.${name}.path;
 
+    mcpToken = {
+        sopsFile = "${config.technet.security.sops.path}/claude-mcp.yaml";
+        owner = "beatlink";
+    };
+
     # scripts/set-codex-api-key.sh writes the engine keys here; a key is declared only once the file names it, since sops-nix fails on a missing one
     keysFile = "${config.technet.security.sops.path}/codex.yaml";
     hasKey =
@@ -230,11 +235,10 @@ in
         lib.mkMerge [
             {
                 sops.secrets = {
-                    # Claude Code still gets these through its managed MCP file, which sops-nix renders as root whoever owns them
-                    x_budget_mcp_token.owner = "beatlink";
-                    x_movies_mcp_token.owner = "beatlink";
-                    x_books_mcp_token.owner = "beatlink";
-                    x_games_mcp_token.owner = "beatlink";
+                    x_budget_mcp_token = mcpToken;
+                    x_movies_mcp_token = mcpToken;
+                    x_books_mcp_token = mcpToken;
+                    x_games_mcp_token = mcpToken;
 
                     anthropic_api_key = lib.mkIf hasAnthropicKey {
                         sopsFile = keysFile;
