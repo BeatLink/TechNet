@@ -31,9 +31,6 @@
       <mousebind button="Left" action="Drag"><action name="Move" /></mousebind>
       <mousebind button="Left" action="DoubleClick"><action name="ToggleMaximize" /></mousebind>
     </context>
-    <context name="Frame">
-      <mousebind button="Left" action="Drag"><action name="Resize" /></mousebind>
-    </context>
     <context name="Maximize">
       <mousebind button="Left" action="Click"><action name="ToggleMaximize" /></mousebind>
     </context>
