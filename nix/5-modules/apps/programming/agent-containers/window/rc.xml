@@ -4,6 +4,10 @@
   <theme>
     <cornerRadius>0</cornerRadius>
   </theme>
+  <focus>
+    <followMouse>yes</followMouse>
+    <raiseOnFocus>yes</raiseOnFocus>
+  </focus>
   <keyboard>
     <keybind key="XF86Launch9">
       <action name="None" />

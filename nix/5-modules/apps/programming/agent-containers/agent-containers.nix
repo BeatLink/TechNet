@@ -622,6 +622,7 @@ in
         ]
         ++ lib.concatLists (lib.mapAttrsToList menu_entries containers);
 
+        # agent-window-<name>.service runs under systemd --user (no logind seat), so subject.local and subject.active are false.
         security.polkit.extraConfig = ''
             polkit.addRule(function(action, subject) {
                 if (action.id == "org.freedesktop.systemd1.manage-units" &&
@@ -629,8 +630,7 @@ in
                         builtins.toJSON (map (name: "container@${name}.service") names)
                     }.indexOf(action.lookup("unit")) >= 0 &&
                     ["start", "stop"].indexOf(action.lookup("verb")) >= 0 &&
-                    subject.user == "beatlink" &&
-                    subject.local && subject.active) {
+                    subject.user == "beatlink") {
                     return polkit.Result.YES;
                 }
             });
