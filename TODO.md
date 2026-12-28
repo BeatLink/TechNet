@@ -17,18 +17,10 @@ the `vigil-self` monitor id and the Home Assistant automation and webhook ids, w
 
 - [ ] Point the X-Tasks desktop and Android apps' sync server at `tasks.heimdall.technet`; `x-tasks.heimdall.technet` no longer resolves
 
-## Get Odin's Ragnarok repository through a data check
-
-- [ ] Run X-Backups' data check of `odin-ragnarok` to the end, and confirm it passes
-
-Its extract check passed on 2026-12-04, but no data check has passed since 2026-11-23, so the target shows critical.
-The one on 2026-12-11 was refused (`Permission denied (publickey)`), and the retry on 2026-12-16 ran 5.5 hours and
-died at 98.5% when Odin's Wi-Fi dropped at 10:12. The next scheduled one is 2027-01-11 at 13:00.
-
 ## Confirm the November fixes held
 
 - [ ] Confirm X-Nix's nightly build on Heimdall finishes, now that Odin no longer builds
-- [ ] Confirm Tow-Boot no longer starts netconsole after Ragnarok's next reboot
+- [ ] Confirm Tow-Boot no longer starts netconsole after the Rock64's next boot; it was Ragnarok when this was written
 
 On 2026-11-13 Odin's agent peaked at 3.1 GB of its 11.7 GB cap with no OOM, but it logged nothing to show a build ran.
 
@@ -50,16 +42,6 @@ published to Home Assistant over MQTT.
 - [ ] Turn on "Use where this computer is" in the app's Settings and confirm it finds a place
 
 Until then the app's weather uses a place chosen by name, which already works.
-
-## Flash the Ragnarok socket with its .technet name
-
-- [ ] Once `socket-ragnarok` is back online, flash it from Heimdall with Device Builder's own ESPHome
-  CLI (`esphome run socket-ragnarok.yaml --device socket-ragnarok.technet`, as the `esphome` user)
-- [ ] Confirm X-Monitor's "Ragnarok Socket" monitor and the "IoT Sensors" group it belongs to show online
-
-It is the only device not flashed since `.lan` was folded into `.technet`. Home Assistant and X-Monitor
-already reach it as `socket-ragnarok.technet` over WireGuard (`10.100.100.18`), so the flash only
-updates the name the firmware reports. Until it is online, X-Monitor's "IoT Sensors" group stays failed.
 
 ## Move Claude Code's folder out of the home root
 
