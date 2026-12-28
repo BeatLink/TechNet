@@ -872,11 +872,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798461376,
-        "narHash": "sha256-Qgoq8EARy+qmzpAiZPMPc4qoyZUEKt7Op3DRABF3Avc=",
+        "lastModified": 1798470439,
+        "narHash": "sha256-pnr27V/Bfsks6Xs6JvLGn8DxbRldLRIowPVxU3x3D80=",
         "owner": "BeatLink",
         "repo": "linux-sidebar",
-        "rev": "eaf4fac3a24909dddae43e308924a225cc9811b5",
+        "rev": "01edb3a51daebc645aab07fb69892b597b464b02",
         "type": "github"
       },
       "original": {
