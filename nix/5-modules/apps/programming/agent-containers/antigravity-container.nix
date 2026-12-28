@@ -26,7 +26,8 @@ in
 
                 packages = [ pkgs.antigravity-ide ];
                 beforeStart = "${pkgs.python3}/bin/python3 -I ${../mcp-removal/remove_mcp_servers.py} ~/.gemini/config/mcp_config.json || true";
-                command = "antigravity-ide --wait --password-store=basic";
+                # --verbose waits for the Electron main process to exit; --wait uses a per-window marker file that deletes on Open Folder and powers off the container.
+                command = "antigravity-ide --verbose --password-store=basic";
             };
         }
 
