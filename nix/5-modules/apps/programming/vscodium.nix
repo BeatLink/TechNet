@@ -336,7 +336,28 @@ in
                     repo = "BeatLink/vscode-llm-manager";
                 };
                 enabledPlugins."vscode-llm-manager@vscode-llm-manager" = true;
+
+                # Claude Code loads no MCP server from any source; the conversation pane's own tool is named in case the list is applied to it.
+                allowManagedMcpServersOnly = true;
+                allowedMcpServers = [ { serverName = "vscode-llm-manager"; } ];
+                # For a session that was open when its servers were removed; "mcp__*" would block the pane, and "mcp__trilium" Trilium's own chat.
+                permissions.deny = map (server: "mcp__${server}") [
+                    "X-Tasks"
+                    "foxmcp"
+                    "mediawiki"
+                    "npm"
+                    "x-backups"
+                    "x-books"
+                    "x-budget"
+                    "x-dev"
+                    "x-fitness"
+                    "x-games"
+                    "x-movies"
+                    "x-nix"
+                ];
             };
+
+            technet.apps.programming.mcpRemoval.files = [ "/home/beatlink/.claude/.claude.json" ];
 
             home-manager.users.beatlink =
                 { config, pkgs, ... }:

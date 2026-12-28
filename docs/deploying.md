@@ -28,8 +28,9 @@ no `nixos-rebuild`, `nixtool` or `switch-to-configuration` from a shell.
 
 ## Driving X-Nix from a session
 
-A Claude Code session reaches X-Nix through the `x-nix` MCP server ([odin](odin.md#claude-code)). Its token is an
-admin token, so a switch, rollback or reboot asked for there happens for real.
+These steps use the tools of X-Nix's `x-nix` MCP server. No agent on Odin has it
+([odin](odin.md#mcp-servers)), so a session there asks the owner to do them in X-Nix. The server takes an admin
+token, so a switch, rollback or reboot asked for through it happens for real.
 
 - The flake is `technet-config`; the deployments are `heimdall`, `odin`, `ragnarok` and `thor`.
 - `run_deployment_action` takes `dry-activate`, `switch` or `boot` and answers with a job id at once. Follow it

@@ -13,11 +13,7 @@ in
     options.technet.apps.programming.antigravity.enable = lib.mkEnableOption "Antigravity IDE";
 
     config = lib.mkIf cfg.enable {
-        technet.mcp.clients.antigravity = {
-            mount = "/home/beatlink/.gemini";
-            configPath = "/home/beatlink/.gemini/config/mcp_config.json";
-            stripType = true;
-        };
+        technet.apps.programming.mcpRemoval.files = [ "/home/beatlink/.gemini/config/mcp_config.json" ];
 
         # The extension's downloaded ~/.gemini/bin/agy needs a real loader; replace with the nixpkgs antigravity-cli patch once nixpkgs#589441 lands
         programs.nix-ld.enable = true;

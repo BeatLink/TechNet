@@ -1,4 +1,4 @@
-# Dev profile: coding editors, AI agents, MCP servers, toolchains, and commit signing
+# Dev profile: coding editors, AI agents, toolchains, and commit signing
 
 { config, lib, ... }:
 {
@@ -6,8 +6,6 @@
 
     config = lib.mkIf config.technet.profiles.dev.enable {
         technet = {
-            mcp.enable = lib.mkDefault true;
-
             apps = {
                 programming = {
                     antigravity.enable = lib.mkDefault true;
