@@ -623,13 +623,13 @@ in
         ++ lib.concatLists (lib.mapAttrsToList menu_entries containers);
 
         # agent-window-<name>.service runs under systemd --user (no logind seat), so subject.local and subject.active are false.
+        # systemctl start --wait also calls RefUnit (verb is not start/stop), so authorize the two container units without filtering verb.
         security.polkit.extraConfig = ''
             polkit.addRule(function(action, subject) {
                 if (action.id == "org.freedesktop.systemd1.manage-units" &&
                     ${
                         builtins.toJSON (map (name: "container@${name}.service") names)
                     }.indexOf(action.lookup("unit")) >= 0 &&
-                    ["start", "stop"].indexOf(action.lookup("verb")) >= 0 &&
                     subject.user == "beatlink") {
                     return polkit.Result.YES;
                 }
