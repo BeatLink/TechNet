@@ -8,6 +8,11 @@
     <followMouse>yes</followMouse>
     <raiseOnFocus>yes</raiseOnFocus>
   </focus>
+  <windowRules>
+    <windowRule identifier="*">
+      <action name="Maximize" />
+    </windowRule>
+  </windowRules>
   <keyboard>
     <keybind key="XF86Launch9">
       <action name="None" />
