@@ -19,10 +19,8 @@ let
 
     editor = pkgs.vscode-with-extensions.override {
         vscode = pkgs.vscodium;
-        vscodeExtensions = [
+        vscodeExtensions = config.technet.apps.programming.vscodium.extensions ++ [
             pkgs.nix-vscode-extensions.open-vsx.anthropic.claude-code
-            pkgs.nix-vscode-extensions.open-vsx.jnoortheen.nix-ide
-            inputs.halon.packages.${system}.halon-vscode-theme
             inputs.vscode-llm-manager.packages.${system}.vscode-extension
         ];
     };
