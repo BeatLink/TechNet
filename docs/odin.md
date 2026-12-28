@@ -73,27 +73,36 @@ desktop.
 ## Packet Tracer
 
 [`tools/desktop-tools.nix`](../nix/5-modules/apps/tools/desktop-tools.nix)
-installs `cisco-packet-tracer_9` from nixpkgs, but Cisco only serves the
-installer behind a NetAcad login, so nixpkgs cannot fetch it and the build stops
-with `Unfortunately, we cannot download file ...` until the `.deb` is in the
-store. Once, before the first deploy and again after any version bump:
+installs `cisco-packet-tracer_9` from nixpkgs, pinned to 9.2.0 through the
+package's `version` argument. Cisco only serves the installer behind a NetAcad
+login, so nixpkgs cannot fetch it and the build stops with `Unfortunately, we
+cannot download file ...` until that version's `.deb` is in Heimdall's store.
+The pin keeps a nixpkgs update from asking for an installer that is not there.
+
+The installer is added once per pinned version:
 
 1. Sign in at <https://www.netacad.com/resources/lab-downloads> and download
-   `CiscoPacketTracer_901_Ubuntu_64bit.deb` (the name and hash the package
-   expects are in its nixpkgs `package.nix`).
-2. Keep it on Heimdall, in `/Storage/Services/Attic/build_artifacts/`, beside the
-   cache, since X-Nix builds Odin's closure there and that build fails when this
-   one path cannot be fetched. Odin no longer builds, so it needs no copy.
-3. Add it to Heimdall's store and root it there, then deploy as usual:
+   `CiscoPacketTracer_920_Ubuntu_64bit.deb` (the name and hash the package
+   expects for each version are in its nixpkgs `package.nix`).
+2. Keep it on Odin, in `/Storage/Apps/Tools/PacketTracer/`, and copy it to
+   Heimdall, in `/Storage/Services/Attic/build_artifacts/`, beside the cache.
+   X-Nix builds Odin's closure on Heimdall, and that build fails when this one
+   path cannot be fetched.
+3. Add it to Heimdall's store and root it there under a name of its own, so that
+   the installers of other versions stay rooted, then deploy as usual:
 
 ```sh
 ssh heimdall
-P=$(sudo nix-store --add-fixed sha256 /Storage/Services/Attic/build_artifacts/CiscoPacketTracer_901_Ubuntu_64bit.deb)
-sudo nix-store --add-root /nix/var/nix/gcroots/packet-tracer-deb --indirect --realise "$P"
+P=$(sudo nix-store --add-fixed sha256 /Storage/Services/Attic/build_artifacts/CiscoPacketTracer_920_Ubuntu_64bit.deb)
+sudo nix-store --add-root /nix/var/nix/gcroots/packet-tracer-deb-920 --indirect --realise "$P"
 ```
 
+To raise the version, do these steps with the new `.deb` first, then change
+`version` in `desktop-tools.nix`. The new version must be one that the locked
+nixpkgs lists in `package.nix`.
+
 `build_artifacts` sits under Attic's `.nobackup` marker, so it is not backed up:
-losing it means downloading the `.deb` again. The command is `packettracer9`;
+losing it means copying the `.deb` from Odin again. The command is `packettracer9`;
 the AppImage forces `xcb`, so it runs under Xwayland on Wayland sessions.
 
 The root is what makes it survive, since nothing in the built system refers to
