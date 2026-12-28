@@ -5,10 +5,12 @@
 | Device   | Lenovo ThinkCentre M710q Tiny, the same model as [Heimdall](heimdall.md)            |
 | Platform | `x86_64-linux`                                                                      |
 | Modules  | [`nix/1-hosts/Ragnarok`](../nix/1-hosts/Ragnarok) |
-| Address  | `ragnarok.technet`, `10.100.100.6` over WireGuard, `192.168.0.7` on the LAN         |
+| Address  | `ragnarok.technet`, `10.100.100.6` over WireGuard, `192.168.0.7` on the home LAN    |
 
 Ragnarok is the machine whose job is to hold backups. It is a WireGuard client,
-dialling in to Heimdall. It receives borg backups from Heimdall and Odin.
+dialling in to Heimdall. It receives borg backups from Heimdall and Odin. Since
+2026-12-25 it has run at another house as the off-site copy, on that house's
+network, where the router gives it its address.
 
 It ran on a Pine64 [Rock64](rock64.md) until 2026-11-21, when an Acer laptop, which
 had been Heimdall, took the role over. The backup drive moved across as it
@@ -252,7 +254,7 @@ appears, and three things can answer it:
 
 - **The console.** Plymouth shows the prompt on the attached screen.
 - **The initrd sshd.** `ssh ragnarok-boot` reaches it over WireGuard at
-  `10.100.100.6`, or on the LAN at `192.168.0.7`; logging in runs the password
+  `10.100.100.6`, or on the home LAN at `192.168.0.7`; logging in runs the password
   agent first and drops to bash once nothing is pending.
 - **Tang.** nixpkgs' `boot.initrd.clevisLuksAskpass` runs clevis' own
   askpass loop, which watches the prompts and answers them from the header
@@ -265,8 +267,12 @@ Typing the passphrase once is enough: systemd-cryptsetup caches an entered
 passphrase in the kernel keyring, and the other container's prompt re-checks
 the keyring the moment the first is answered.
 
-Odin's tang only serves while it has been switched on from Odin's panel applet,
-so Ragnarok **will not unlock on its own** unless that is on, or someone types.
+Tang on Odin is how Ragnarok is meant to unlock, and it answers only while Odin
+is on and its desktop session is unlocked ([Odin](odin.md#tang-server)). That is
+deliberate: a machine that decrypts itself with nobody present gives up what the
+encryption is for. After a restart Ragnarok waits at the prompt until the owner
+is at Odin, or types the passphrase. Do not add an unattended unlock.
+
 The WireGuard recovery loop from the shared module restarts networkd from 45s
 into the initrd if the tunnel is not carrying traffic, so a tunnel that came up
 before DNS did is not a dead end. A backup drive that missed the initrd stays
@@ -276,16 +282,6 @@ locked until someone unlocks it.
 keys and is also how a fresh container gets its first binding; it needs tang
 reachable. `clevis luks list -d <device>` shows the binding, and
 `journalctl -b -u clevis-luks-askpass` shows what askpass did during the boot.
-
-## Planned move
-
-Ragnarok is to move to another house as the off-site backup. The move waits on
-the backup drive: the repositories have to be repaired and checked clean first,
-and the checksum errors that continue after the 2026-11-22 scrub have to be
-explained.
-There it has to unlock unattended, which today depends on Odin's tang being
-switched on and reachable over WireGuard; until that changes, a reboot there
-waits on the console or on someone answering over `ssh ragnarok-boot`.
 
 ## Reinstalling
 
