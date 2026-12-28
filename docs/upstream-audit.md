@@ -44,6 +44,7 @@ linuxmint/cinnamon#14231). The stock tray applets are no longer deleted; dconf k
 | [`frigate.nix`](../nix/5-modules/services/frigate.nix) | Skips grain's `test_execution_summary_with_logging` | nixpkgs skips `…_with_no_logging`, a different test |
 | [`hddtemp.nix`](../nix/5-modules/hardware/hddtemp.nix) | Turns off `enableStrictShellChecks` for hddtemp | The nixpkgs module still writes one `echo >> $file` per entry and still enables the check |
 | [`nemo.nix`](../nix/5-modules/apps/system/nemo/nemo.nix) | Forces `GDK_BACKEND=x11` on nemo-preview | clutter-gtk is X11-only; no nixpkgs change |
+| [`nemo.nix`](../nix/5-modules/apps/system/nemo/nemo.nix) | Puts a `gtkSupport = true` build of gst-plugins-good on the plugin path of `nemo-with-extensions`, so the preview pane plays video and audio | nixpkgs `08188e72` still defaults `gtkSupport` to false, and its nemo package adds only GStreamer's core and base plugins |
 | [`modem.nix`](../nix/4-platforms/devices/pinephone/modem.nix) | Fetches QFirehose from the Wayback Machine first | mobile-nixos at the locked revision still points at `universe2.us`, which did not answer within 15s |
 | [`sms.nix`](../nix/5-modules/apps/mobile/sms.nix), [`matrix.nix`](../nix/5-modules/services/matrix.nix) | Permit `olm-3.2.16` | nixpkgs still lists `knownVulnerabilities` for olm |
 | [`atuin.nix`](../nix/5-modules/apps/shell/atuin.nix), `nixpkgs-atuin` in [`flake.nix`](../flake.nix) | Holds aarch64 hosts on an older atuin | Deliberate until the aarch64 hosts can take the newer history schema |
