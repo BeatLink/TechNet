@@ -3009,11 +3009,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798373992,
-        "narHash": "sha256-OZaizqGocArKIrmgL0eSw+PwyRAQjUi1sxoKTTsvsns=",
+        "lastModified": 1798473723,
+        "narHash": "sha256-Q2i5oNB3UCBRhg5ggVicVY9aXCb4jWj/zknZRlcHpfI=",
         "owner": "x-tech-laboratories",
         "repo": "X-Stream",
-        "rev": "e1ad5f0f7624ccbefb5203d03367f2fc5c6915da",
+        "rev": "a73099b5ca589c2cb08cb0b7fd74932238aa2644",
         "type": "github"
       },
       "original": {
