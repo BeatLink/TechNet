@@ -57,7 +57,8 @@ let
         };
         packetTracer = {
             desc = "Cisco Packet Tracer 9";
-            pkg = pkgs.cisco-packet-tracer_9;
+            # Every Odin build fails unless this version's installer is in Heimdall's store, so add it there before raising this (docs/odin.md)
+            pkg = pkgs.cisco-packet-tracer_9.override { version = "9.2.0"; };
             persistPath = "/Storage/Apps/Tools/PacketTracer";
             dirs = [ "pt" ];
         };
