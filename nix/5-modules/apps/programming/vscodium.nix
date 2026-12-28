@@ -36,6 +36,12 @@ in
             description = "Editor settings shared by every VSCodium instance in the TechNet, written as a profile's userSettings.";
         };
 
+        extensions = lib.mkOption {
+            type = lib.types.listOf lib.types.package;
+            default = [ ];
+            description = "Base VSCodium extensions shared between the host editor and agent containers.";
+        };
+
         claudeManagedSettings = lib.mkOption {
             type = (pkgs.formats.json { }).type;
             default = { };
@@ -269,6 +275,45 @@ in
                 })
             ];
 
+            technet.apps.programming.vscodium.extensions =
+                with pkgs.nix-vscode-extensions.open-vsx;
+                [
+                    hediet.vscode-drawio
+                    ms-python.python
+                    ms-python.black-formatter
+                    detachhead.basedpyright
+                    brainytech.pycacheclear
+                    signageos.signageos-vscode-sops
+                    editorconfig.editorconfig
+                    usernamehw.errorlens
+                    tobermory.es6-string-html
+                    dbaeumer.vscode-eslint
+                    lokalise.i18n-ally
+                    ms-vscode.live-server
+                    jnoortheen.nix-ide
+                    prince781.vala
+                    tyriar.sort-lines
+                    hex-ci.stylelint-plus
+                    gruntfuggly.todo-tree
+                    redhat.vscode-yaml
+                    yzhang.markdown-all-in-one
+                    cweijan.vscode-office
+                    ms-playwright.playwright
+                    tomoki1207.pdf
+                    vivaxy.vscode-conventional-commits
+                    jackiotyu.git-worktree-manager
+                ]
+                ++ (with pkgs.nix-vscode-extensions.vscode-marketplace; [
+                    github.copilot
+                    github.copilot-chat
+                    fnando.linter
+                    colinkiama.linter-vala
+                    emeraldwalk.runonsave
+                ])
+                ++ [
+                    inputs.halon.packages.${pkgs.stdenv.hostPlatform.system}.halon-vscode-theme
+                ];
+
             home-manager.users.beatlink =
                 { pkgs, ... }:
                 {
@@ -279,43 +324,7 @@ in
                             enableExtensionUpdateCheck = true;
                             inherit (cfg) userSettings;
                             extensions =
-                                with pkgs.nix-vscode-extensions.open-vsx;
-                                [
-                                    hediet.vscode-drawio
-                                    ms-python.python
-                                    ms-python.black-formatter
-                                    detachhead.basedpyright
-                                    brainytech.pycacheclear
-                                    signageos.signageos-vscode-sops
-                                    editorconfig.editorconfig
-                                    usernamehw.errorlens
-                                    tobermory.es6-string-html
-                                    dbaeumer.vscode-eslint
-                                    lokalise.i18n-ally
-                                    ms-vscode.live-server
-                                    jnoortheen.nix-ide
-                                    prince781.vala
-                                    tyriar.sort-lines
-                                    hex-ci.stylelint-plus
-                                    gruntfuggly.todo-tree
-                                    redhat.vscode-yaml
-                                    yzhang.markdown-all-in-one
-                                    cweijan.vscode-office
-                                    ms-playwright.playwright
-                                    tomoki1207.pdf
-                                    vivaxy.vscode-conventional-commits
-                                    jackiotyu.git-worktree-manager
-                                ]
-                                ++ (with pkgs.nix-vscode-extensions.vscode-marketplace; [
-                                    github.copilot
-                                    github.copilot-chat
-                                    fnando.linter
-                                    colinkiama.linter-vala
-                                    emeraldwalk.runonsave
-                                ])
-                                ++ [
-                                    inputs.halon.packages.${pkgs.stdenv.hostPlatform.system}.halon-vscode-theme
-                                ]
+                                cfg.extensions
                                 ++ lib.optionals cfg.claudeCode.enable [
                                     pkgs.nix-vscode-extensions.open-vsx.anthropic.claude-code
                                     # Draws the vscode-llm-manager Claude Code plugin's pane as a view in the right-hand sidebar.
