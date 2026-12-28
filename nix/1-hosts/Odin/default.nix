@@ -38,6 +38,11 @@
         hostNames = [ "localhost" ];
     };
 
+    sops.secrets.agent_github_app_private_key = {
+        sopsFile = "${config.technet.security.sops.path}/agent-github-app.yaml";
+        key = "github_app_private_key";
+    };
+
     nix = {
         distributedBuilds = false;
         # Three jobs of four threads fill the twelve threads once, rather than twelve jobs each spawning a compiler per thread.
@@ -97,10 +102,29 @@
         apps = {
             comms.xChat.enable = true;
             core.codex.localModels.enable = true;
-            programming.agentContainers = {
-                claude.enable = true;
-                antigravity.enable = true;
-            };
+            programming.agentContainers =
+                let
+                    agentGithubApp = {
+                        enable = true;
+                        appId = 6434616;
+                        privateKeyFile = config.sops.secrets.agent_github_app_private_key.path;
+                        defaultOwner = "beatlink";
+                        installations = {
+                            beatlink = 198584521;
+                            x-tech-laboratories = 198585327;
+                        };
+                    };
+                in
+                {
+                    claude = {
+                        enable = true;
+                        githubApp = agentGithubApp;
+                    };
+                    antigravity = {
+                        enable = true;
+                        githubApp = agentGithubApp;
+                    };
+                };
             nemo.computer = [ "file:///Storage/Backups Backups" ];
             system.nixtool = {
                 enable = true;
