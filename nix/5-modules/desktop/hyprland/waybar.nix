@@ -63,9 +63,6 @@ let
                                         "battery"
                                     ];
 
-                                    # Replaces the weather@mockturtl applet. The coordinates and the OpenMeteo provider are
-                                    # taken from that applet's settings, and the units are left to the locale as the applet
-                                    # had them set to automatic.
                                     "custom/weather" = {
                                         exec = "${pkgs.hypr-weather}/bin/hypr-weather";
                                         interval = 900;

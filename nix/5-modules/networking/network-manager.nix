@@ -25,6 +25,7 @@
                 sops.secrets = {
                     technet_wifi_password.sopsFile = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
                     family_home_wifi_password.sopsFile = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
+                    family_home_wifi_ssid.sopsFile = "${config.technet.security.sops.commonPath}/family-wifi.yaml";
                     thor_wifi_password.sopsFile = "${config.technet.security.sops.commonPath}/networkmanager.yaml";
                 };
 
@@ -33,6 +34,7 @@
                     content = ''
                         TECHNET_WIFI_PASSWORD=${config.sops.placeholder.technet_wifi_password}
                         FAMILY_HOME_WIFI_PASSWORD=${config.sops.placeholder.family_home_wifi_password}
+                        FAMILY_HOME_WIFI_SSID=${config.sops.placeholder.family_home_wifi_ssid}
                         THOR_WIFI_PASSWORD=${config.sops.placeholder.thor_wifi_password}
                     '';
                 };
@@ -83,7 +85,7 @@
                             type = "wifi";
                             autoconnect-priority = "100";
                         };
-                        wifi.ssid = "Family Wi-Fi";
+                        wifi.ssid = "$FAMILY_HOME_WIFI_SSID";
                         wifi-security = {
                             key-mgmt = "wpa-psk";
                             psk = "$FAMILY_HOME_WIFI_PASSWORD";

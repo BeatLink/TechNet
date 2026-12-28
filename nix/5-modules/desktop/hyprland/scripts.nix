@@ -19,6 +19,17 @@ let
 
             { ... }:
             {
+                sops.secrets = {
+                    home_latitude = {
+                        sopsFile = "${config.technet.security.sops.commonPath}/location.yaml";
+                        owner = "beatlink";
+                    };
+                    home_longitude = {
+                        sopsFile = "${config.technet.security.sops.commonPath}/location.yaml";
+                        owner = "beatlink";
+                    };
+                };
+
                 nixpkgs.overlays = [
                     (final: prev: {
                         # Succeeds when the machine is running off a wall socket rather than the battery.
@@ -36,29 +47,28 @@ let
                             '';
                         };
 
-                        # Replaces the weather@mockturtl applet in the Cinnamon panel. That applet was configured to use the
-                        # OpenMeteo provider at 0.0000,0.0000 with automatic units, so the same provider and coordinates
-                        # are used here. OpenMeteo needs no API key, which is why the applet defaulted to it.
-                        #
-                        # Waybar expects a JSON object on stdout with text, tooltip and class fields.
+                        # Prints the current weather from OpenMeteo as the JSON object Waybar expects.
                         hypr-weather = final.writeShellApplication {
                             name = "hypr-weather";
                             runtimeInputs = with final; [
+                                coreutils
                                 curl
                                 jq
                             ];
                             text = ''
-                                latitude=0.0000
-                                longitude=0.0000
+                                weather_unavailable() {
+                                    jq -nc '{text: "", tooltip: "Weather unavailable", class: "offline"}'
+                                    exit 0
+                                }
+
+                                latitude=$(cat ${config.sops.secrets.home_latitude.path} 2>/dev/null) || weather_unavailable
+                                longitude=$(cat ${config.sops.secrets.home_longitude.path} 2>/dev/null) || weather_unavailable
 
                                 response=$(
                                     curl -fsS --max-time 15 \
                                         "https://api.open-meteo.com/v1/forecast?latitude=$latitude&longitude=$longitude&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&temperature_unit=celsius&timezone=auto" \
                                         2>/dev/null
-                                ) || {
-                                    jq -nc '{text: "", tooltip: "Weather unavailable", class: "offline"}'
-                                    exit 0
-                                }
+                                ) || weather_unavailable
 
                                 # WMO weather interpretation codes, as used by OpenMeteo. Grouped rather than enumerated so
                                 # that unlisted codes still fall through to a sensible description.

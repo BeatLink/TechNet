@@ -35,6 +35,7 @@ in
                 sops.secrets = {
                     technet_wifi_password.sopsFile = commonSecrets;
                     family_home_wifi_password.sopsFile = commonSecrets;
+                    family_home_wifi_ssid.sopsFile = "${config.technet.security.sops.commonPath}/family-wifi.yaml";
                 };
 
                 sops.templates."wpa_supplicant-secrets.conf" = {
@@ -48,18 +49,34 @@ in
                     owner = "wpa_supplicant";
                 };
 
+                # Whole network blocks, WPA3 and its WPA2 fallback, since secretsFile can hold passwords but not a network's name
+                sops.templates."wpa_supplicant-family-wifi.conf" = {
+                    content = ''
+                        network={
+                          ssid="${config.sops.placeholder.family_home_wifi_ssid}"
+                          key_mgmt=WPA-PSK WPA-EAP SAE FT-PSK FT-EAP FT-SAE
+                          psk=ext:family_home_wifi_password
+                          priority=101
+                        }
+                        network={
+                          ssid="${config.sops.placeholder.family_home_wifi_ssid}"
+                          key_mgmt=WPA-PSK WPA-EAP FT-PSK FT-EAP
+                          psk=ext:family_home_wifi_password
+                          priority=100
+                        }
+                    '';
+                    owner = "wpa_supplicant";
+                };
+
                 networking.wireless = {
                     enable = true;
                     userControlled = true;
                     secretsFile = config.sops.templates."wpa_supplicant-secrets.conf".path;
+                    extraConfigFiles = [ config.sops.templates."wpa_supplicant-family-wifi.conf".path ];
                     networks = {
                         "TechNet Wi-Fi" = {
                             pskRaw = "ext:technet_wifi_password";
                             hidden = true;
-                            priority = 100;
-                        };
-                        "Family Wi-Fi" = {
-                            pskRaw = "ext:family_home_wifi_password";
                             priority = 100;
                         };
                     };

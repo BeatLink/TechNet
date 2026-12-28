@@ -247,7 +247,6 @@ orientation-lock=true
 
 [settings-daemon/plugins/color]
 night-light-enabled=false
-night-light-last-coordinates=(0.000000000000000, 0.000000000000000)
 night-light-schedule-from=21.0
 night-light-schedule-mode='manual'
 night-light-schedule-to=6

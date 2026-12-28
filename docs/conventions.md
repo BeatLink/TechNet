@@ -119,6 +119,10 @@ banners off 150 columns, so check them afterwards.
 - `sops updatekeys` keeps a file's data key, and git history keeps every removed recipient's copy of it. After removing
   a recipient, run `sops rotate -i <file>` too, then change the secrets themselves: rotating protects only values
   written afterwards.
+- The weather location is read from `secrets/0-common/location.yaml`, and the `Family Wi-Fi` profile's SSID from
+  `secrets/0-common/family-wifi.yaml`. NetworkManager takes the SSID by `$VAR` substitution. wpa_supplicant's
+  `secretsFile` holds passwords only, so a network whose SSID is a secret goes in a sops template loaded through
+  `networking.wireless.extraConfigFiles` ([`wifi.nix`](../nix/5-modules/networking/wifi.nix)).
 - `boot.initrd.secrets` values must be string paths; a path literal is copied into the store at eval. They stay out
   of the store only while `boot.loader.supportsInitrdSecrets` is true; otherwise NixOS bakes them into the initrd
   store path. That is why the WireGuard peer endpoint is a sops-rendered `.netdev.d` drop-in
@@ -140,6 +144,8 @@ so the next X-Nix update commit on top is what Odin takes.
 - An app with a `.dconf` export beside its module gets its keys from that file: the `dconf-load-*` user units from
   [`dconf.nix`](../nix/5-modules/desktop/dconf.nix) run after Home Manager and win. Edit the export, and use
   `dconf.settings` only where no export covers the path.
+- A `dconf_ignore` entry in `dconf-settings.json` keeps a key out of the export, such as a value the
+  desktop caches by itself.
 - `dconf load` only writes, so a key removed from an export stays live on every host that loaded it. Reset it by
   hand after the switch (the outgoing loader fires once more during activation), one key at a time.
 - A `programs.dconf.profiles.user.databases` change reaches a running session only when it restarts; a fresh

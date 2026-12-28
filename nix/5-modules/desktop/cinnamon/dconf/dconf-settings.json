@@ -6,6 +6,7 @@
         "/org/x/apps/"
     ],
     "dconf_ignore": [
+        "/org/cinnamon/settings-daemon/plugins/color/night-light-last-coordinates",
         "/org/gtk/settings/file-chooser/window-position",
         "/org/gtk/settings/file-chooser/window-size"
     ]
