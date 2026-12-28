@@ -75,7 +75,8 @@ in
                     # A copy, since an extension that cannot write the settings leaves an unsaved tab and an error in every new window
                     install -m 0644 ${editor_settings} ~/.config/VSCodium/User/settings.json
                 '';
-                command = "codium --wait --password-store=basic";
+                # --verbose waits for the Electron main process to exit; --wait uses a per-window marker file that deletes on Open Folder and powers off the container.
+                command = "codium --verbose --password-store=basic";
                 system.environment.etc."claude-code/managed-settings.json" = {
                     text = builtins.toJSON managed_settings;
                     # A symlink makes Claude Code watch /nix/store and balloon to gigabytes on every store change (anthropics/claude-code#98701).
