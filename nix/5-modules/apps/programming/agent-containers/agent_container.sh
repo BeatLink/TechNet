@@ -42,7 +42,7 @@ name_window() {
         if [[ -n "$window" ]]; then
             xprop -id "$window" -f WM_CLASS 8s -set WM_CLASS "agent-$name"
             wmctrl -i -r "$window" -T "$name (container)"
-            wmctrl -i -r "$window" -e 0,-1,-1,1500,900
+            wmctrl -i -r "$window" -b add,maximized_vert,maximized_horz
             return
         fi
         sleep 0.1
