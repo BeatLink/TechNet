@@ -16,6 +16,15 @@ let
             gappsWrapperArgs+=(--set GDK_BACKEND x11)
         '';
     });
+
+    # The preview pane plays video and audio only when GStreamer has gtksink, which the default build of the good plugins leaves out
+    gst-plugins-good = pkgs.gst_all_1.gst-plugins-good.override { gtkSupport = true; };
+
+    nemo-with-extensions = pkgs.nemo-with-extensions.overrideAttrs (old: {
+        buildCommand = old.buildCommand + ''
+            wrapProgram $out/bin/nemo --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${gst-plugins-good}/lib/gstreamer-1.0
+        '';
+    });
 in
 {
     options.technet.apps.system.nemo = {
