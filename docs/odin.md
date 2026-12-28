@@ -182,6 +182,141 @@ session, stays in `session-N.scope`. The VS Code extension's
 `claudeProcessWrapper` gives each Claude session its own scope in
 `agents.slice`, capped by [`memory-guard.nix`](../nix/5-modules/system/memory-guard.nix).
 
+## Agent containers
+
+Claude Code and Antigravity each have a NixOS container
+([`agent-containers`](../nix/5-modules/apps/programming/agent-containers)),
+`claude` and `antigravity`, shown in a window of its own. Each reaches the
+internet, its own home and the listed project folders, and nothing else of Odin.
+The two run beside the programs installed on Odin itself.
+
+### Daily use
+
+Everything is in the desktop's menu, under Development:
+
+| Menu entry | What it does |
+| --- | --- |
+| Claude Code (container), Antigravity (container) | Opens the window and starts the container |
+| ...: stop the container | Stops both |
+| ...: send my clipboard in | Puts the desktop's copied text on the container's clipboard |
+| ...: take its clipboard out | Puts the container's copied text on the desktop's clipboard |
+
+The same is `agent-container start|stop|paste-in|copy-out claude|antigravity` in
+a terminal, which can be bound to a key. Closing the window or the application
+stops the container too. If a window closes at once, read
+`journalctl -u container@claude`.
+
+A container keeps only its home, in `/Storage/Apps/Programming/ClaudeContainer`
+and `/Storage/Apps/Programming/AntigravityContainer`. Everything else in it is
+made anew at each start. A switch leaves a running container as it is; the new
+configuration applies at its next start.
+
+### Signing in
+
+There is no browser inside. A link that a program opens is put on the
+container's clipboard, with a message saying so.
+
+1. Start the sign-in in the container's window.
+2. Choose "take its clipboard out" and paste the link into the desktop's browser.
+3. If the page shows a code, copy it, choose "send my clipboard in" and paste it
+   in the container.
+4. If the browser ends on a `http://localhost:...` address that does not load,
+   the program is waiting for that address inside the container. Copy the address
+   from the browser, send it in, and run `curl '<address>'` in the editor's
+   terminal in the container.
+
+### Folders
+
+`projects.json` in the module's folder lists the folders both containers may
+write to; add one there, or set
+`technet.apps.programming.agentContainers.<name>.projects` for one container. A
+folder keeps its path and the files their owner. One that does not exist is
+skipped, and so is one with a link in the place of `.git` or its settings; the
+journal of `container@<name>` says which.
+
+- `.git/config` and `.git/hooks` are read-only, so `git remote add`, `git config`
+  and `git push -u` fail inside. Run them on Odin.
+- Files and folders named `.env`, `password.hash` or `dev-data` show up empty
+  (`hiddenNames`). They are looked for when the container starts, so one made
+  later is visible until the next start.
+- Claude's rule files (`CLAUDE.md`, `settings.json`, `agents`, `scripts`, `packs`,
+  `sections`, `skills`, `commands`) are read-only in `~/.claude`. After a change
+  to `CLAUDE.md` or `settings.json` on Odin, start the container again: a program
+  that saves by replacing the file leaves the container with the old one.
+
+### GitHub and signing
+
+Neither container has a key or a token. Commits work and are unsigned; public
+repositories can be fetched, and nothing can be pushed. To change that, make a
+key and a token for the container alone and set `signingKeyFile` and
+`githubTokenFile` to their paths under `/run/secrets`. Never point them at the
+key or token that Odin uses.
+
+### What the containers do not protect against
+
+- **Project folders.** An agent can write anything into them, and Odin later runs
+  or follows what is there: a `Makefile`, `package.json` scripts, a flake,
+  `.vscode` tasks, `.envrc`, `.claude` hooks. Read the changes before running
+  anything in a project on Odin.
+- **git on Odin.** Closing `.git/config` and `.git/hooks` stops the direct way. An
+  agent can still make another repository inside a project, or a
+  `.git/commondir` file that sends git to other settings, and git runs commands
+  from those. VSCodium on Odin runs git in every folder it has open. A new
+  worktree or submodule is the same risk.
+- **What is readable.** The whole Nix store and every file in the project folders,
+  the encrypted `secrets/` of this repository included. The internet is open, so
+  whatever can be read can be sent away.
+- **The clipboard you carry over.** Text taken out was chosen by the container. Do
+  not paste it into a terminal unread.
+- **The window.** The compositor is a program on Odin that listens to the
+  container. A flaw in it, or in the kernel's user namespaces, is a way out.
+- **Addresses on the internet.** Services that the home connection publishes are
+  reached like any other public address.
+
+### How it is closed
+
+- **Users.** Container root is an unused user number on Odin (`userRangeStart`).
+  In the shared folders only the owner's account is mapped, by mounts that
+  [`prepare_container.py`](../nix/5-modules/apps/programming/agent-containers/prepare_container.py)
+  makes. It opens every path without following a link, since an agent can plant one
+  that leads to a file of Odin's. systemd-nspawn's own `owneridmap` cannot replace them: it uses the user
+  number for the group as well, so files would get group 1000 and not 999. Its
+  `idmap` would let container root write files as root.
+- **Nix.** The container module shares the Nix daemon's socket and writable
+  profile and garbage collector folders. The unit covers `/nix/var/nix` with an
+  empty folder of its own, so there are no builds inside, and a setuid file made
+  there never reaches Odin.
+- **Compositor.** labwc runs as the user, built without Xwayland, with no programs
+  on its path. Its key, mouse and menu lists must stay non-empty: labwc fills an
+  empty one with defaults that run a terminal on Odin.
+- **Network.** The `agent-containers-*` chains drop everything a container sends to
+  Odin, to private addresses and over IPv6. `agent-containers-firewall.service`
+  sets them, apart from Odin's own firewall, and takes them away when it stops,
+  unless a container is running. A container does not start without them. Containers need Odin to forward
+  packets, so the same chain drops every new connection that would pass through
+  Odin from elsewhere; libvirt's `virbr*` networks are left to libvirt.
+- **Menu.** A polkit rule lets the user start and stop these two units and nothing
+  else.
+
+### Checking a container
+
+With the container running:
+
+```bash
+sudo python3 -I nix/5-modules/apps/programming/agent-containers/check_container.py claude
+```
+
+It tries what should be open and what should be closed, and ends with the number
+of failures. It prints no contents.
+
+### Taking the agents off Odin
+
+`technet.apps.programming.agentContainers.<name>.removeFromHost`, off by default,
+removes the same agent from Odin itself: Claude Code from VSCodium and the path,
+or Antigravity. Set it once the container is signed in and known to work. Odin's
+`~/.claude` stays where it is, since the container reads the rule files from it.
+Trilium's Claude Agent chat uses the `claude` command, so it stops working.
+
 ## MCP servers
 
 Claude Code and Antigravity get no MCP servers. The `mcp-removal` unit

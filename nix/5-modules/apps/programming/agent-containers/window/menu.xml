@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- A missing menu loads labwc's own, whose Terminal entry runs on the host. -->
+<openbox_menu>
+  <menu id="root-menu" label="">
+    <item label="Nothing here"><action name="None" /></item>
+  </menu>
+  <menu id="client-menu" label="">
+    <item label="Maximize"><action name="ToggleMaximize" /></item>
+    <item label="Close"><action name="Close" /></item>
+  </menu>
+</openbox_menu>
