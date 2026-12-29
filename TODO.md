@@ -43,14 +43,6 @@ published to Home Assistant over MQTT.
 
 Until then the app's weather uses a place chosen by name, which already works.
 
-## Move Claude Code's folder out of the home root
-
-- [ ] Point `CLAUDE_CONFIG_DIR` and `CLAUDE_CODE_TMPDIR` at `~/.config/claude` and persist that path instead of `.claude`
-  ([`vscodium.nix`](nix/3-laptop/4-apps/programming/vscodium.nix))
-- [ ] Move `/Storage/Apps/Programming/VsCodium/home/beatlink/.claude` to `.config/claude` under the same root before deploying
-- [ ] Update every path that names `~/.claude`: the global `CLAUDE.md`, its memory links, hooks and scripts in `settings.json`
-- [ ] Do the move with no Claude session running, since every open session writes into the old folder
-
 ## Replace nix-ld for Antigravity's backend
 
 - [ ] Drop `programs.nix-ld.enable` from [`antigravity.nix`](nix/5-modules/apps/programming/antigravity.nix) once

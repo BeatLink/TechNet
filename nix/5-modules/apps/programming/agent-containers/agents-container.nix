@@ -14,7 +14,7 @@
 let
     cfg = config.technet.apps.programming.agentContainers.agents;
     home = config.users.users.beatlink.home;
-    rules_folder = "/Storage/Apps/Programming/VsCodium/home/beatlink/.claude";
+    rules_folder = "/Storage/Files/13-Tech/TechNet/claude-rules";
     system = pkgs.stdenv.hostPlatform.system;
 
     editor = pkgs.vscode-with-extensions.override {
