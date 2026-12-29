@@ -307,6 +307,28 @@ def make_root(root, range_start):
 # Start ##############################################################################################################################################
 
 
+def extra_projects(settings):
+    """Reads optional temporary project paths from the owner's runtime shares file."""
+    path = settings.get("extraProjectsFile")
+    if not path:
+        return []
+    try:
+        fd = open_path(path)
+    except (OSError, Refused):
+        return []
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != settings["owner"]["uid"]:
+            warn(f"skipped extra shares file (not owned by owner): {path}")
+            return []
+        with os.fdopen(fd, "r", encoding="utf-8") as fh:
+            fd = -1
+            return [line.strip() for line in fh if line.strip() and line.strip().startswith("/")]
+    finally:
+        if fd >= 0:
+            os.close(fd)
+
+
 def prepare(settings, work_folder=WORK_FOLDER):
     """Makes every mount and returns the systemd-nspawn arguments."""
     (work_folder / "empty_folder").mkdir(mode=0o555)
@@ -314,8 +336,11 @@ def prepare(settings, work_folder=WORK_FOLDER):
     mounts = Mounts(settings, work_folder)
     share_window(mounts)
     share_home(mounts)
-    for project in settings["projects"]:
-        share_project(mounts, project)
+    seen = set()
+    for project in [*settings["projects"], *extra_projects(settings)]:
+        if project not in seen:
+            seen.add(project)
+            share_project(mounts, project)
     # The container's own configuration sets both.
     mounts.flags += ["--timezone=off", "--resolv-conf=off"]
     for name, path in settings["credentials"].items():

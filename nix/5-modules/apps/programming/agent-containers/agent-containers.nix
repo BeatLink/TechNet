@@ -52,6 +52,7 @@ let
         runtimeInputs = [
             pkgs.coreutils
             pkgs.gawk
+            pkgs.gnugrep
             pkgs.libnotify
             pkgs.systemd
             pkgs.wl-clipboard
@@ -201,6 +202,7 @@ let
             readOnlyInHome = container.readOnlyInHome;
             windowFolder = window_folder name;
             windowTarget = window_target;
+            extraProjectsFile = "${window_folder name}.shares";
             credentials =
                 lib.optionalAttrs (container.signingKeyFile != null) { signing_key = container.signingKeyFile; }
                 // lib.optionalAttrs (container.githubTokenFile != null) {
