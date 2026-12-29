@@ -135,11 +135,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798560571,
-        "narHash": "sha256-Ltyl3vIXPEpFJSIz50QYQIpFCUeGil4eixZ5zryljyg=",
+        "lastModified": 1798565309,
+        "narHash": "sha256-2RRiX5/6kjL9lBmoAafVT+sckMcBSG91CZKdC/XEAKQ=",
         "owner": "new-usemame",
         "repo": "Calibre-Web-NextGen",
-        "rev": "89b2a38b8b15595fb602c700d5d89c1dd54d8333",
+        "rev": "d697966124f7c71e0e7230d820dd99f7a17963ae",
         "type": "github"
       },
       "original": {
@@ -2832,11 +2832,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798552545,
-        "narHash": "sha256-aQjv+lhxY64Nl42Wo0YogNbTLawzOzpDswDq0V0NNEw=",
+        "lastModified": 1798557260,
+        "narHash": "sha256-OnAOgcF0jlIY1DC1JIJIirckLjWY94/OqNZQ1FAqjXg=",
         "owner": "x-tech-laboratories",
         "repo": "X-Fitness",
-        "rev": "b2042ebf19ba8d96a2285d9fb7e8e558946d981f",
+        "rev": "46c32beb6e119d137bbe2449bd546780a627e13d",
         "type": "github"
       },
       "original": {
