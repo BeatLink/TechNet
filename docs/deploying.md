@@ -97,6 +97,7 @@ job reads the flake's `checks` output to fill the matrix, so a new host joins wi
   to `x-nix/flake-update`, opens a pull request as the `x-nix-technet` GitHub App, and sets it to squash-merge once
   CI passes (`merge_pull_request = "squash"`).
 
+- A job stops after 30 minutes, and a hung one is re-run with "Re-run failed jobs".
 - Freya (armv7l) is evaluated on an x86_64 runner, since Heimdall cross-builds it from x86_64.
 - Thor is evaluated on an arm64 runner, because [`gnss.nix`](../nix/4-platforms/devices/pinephone/gnss.nix) reads a file out
   of an aarch64 source at evaluation time.
