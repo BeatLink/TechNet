@@ -104,6 +104,7 @@
             core.codex.localModels.enable = true;
             programming.agentContainers.agents = {
                 enable = true;
+                removeFromHost = true;
                 githubApp = {
                     enable = true;
                     appId = 6434616;
