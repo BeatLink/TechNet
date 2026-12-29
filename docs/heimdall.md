@@ -160,11 +160,12 @@ it without a token. That vhost is only reachable over the WireGuard mesh, so
 this is the same trust boundary the rest of the network already has, and it
 keeps every client's substituter config to a URL and a key with no netrc.
 
-Pushing still needs a token. The mirror service has a long-lived one in
-`secrets/2-server/attic.yaml`:
+Pushing still needs a token. Heimdall's push token (used by X-Nix and the
+mirror services) lives as `attic_push_token` in
+`secrets/2-server/attic-push.yaml`:
 
 ```sh
-atticd-atticadm make-token --sub heimdall-mirror --validity '10y' \
+atticd-atticadm make-token --sub heimdall --validity '10y' \
     --push 'technet' --pull 'technet'
 ```
 
