@@ -427,10 +427,10 @@ in
                             ".local/share/codium"
                             ".vscode-oss"
                             ".vscode-oss-shared"
-                            ".claude"
                             # the vscode-llm-manager plugin's trash of deleted conversations
                             ".local/share/vscode-llm-manager"
-                        ];
+                        ]
+                        ++ lib.optional cfg.claudeCode.enable ".claude";
                     };
                 };
         })
