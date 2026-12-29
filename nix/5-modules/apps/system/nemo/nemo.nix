@@ -20,7 +20,13 @@ let
     # The preview pane plays video and audio only when GStreamer has gtksink, which the default build of the good plugins leaves out
     gst-plugins-good = pkgs.gst_all_1.gst-plugins-good.override { gtkSupport = true; };
 
-    nemo-with-extensions = pkgs.nemo-with-extensions.overrideAttrs (old: {
+    show-preview-pane = pkgs.writeTextDir "share/nemo-python/extensions/show_preview_pane.py" (
+        builtins.readFile ./show_preview_pane.py
+    );
+
+    nemo-with-preview-pane = pkgs.nemo-with-extensions.override { extensions = [ show-preview-pane ]; };
+
+    nemo-with-extensions = nemo-with-preview-pane.overrideAttrs (old: {
         buildCommand = old.buildCommand + ''
             wrapProgram $out/bin/nemo --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${gst-plugins-good}/lib/gstreamer-1.0
         '';
