@@ -1,6 +1,6 @@
-# Mobile X-* WebView Apps ############################################################################################################################
+# Mobile X-* WPE-Node Apps ###########################################################################################################################
 #
-# X-Books, X-Budget, X-Fitness, X-Games, X-Movies, and X-Tasks webview builds for mobile devices (WebKit via X-WebView).
+# X-Books, X-Budget, X-Fitness, X-Games, X-Movies, and X-Tasks WPE-Node builds for mobile devices (WebKit via WPE-Node).
 #
 
 {
@@ -16,38 +16,38 @@ let
 
     apps = {
         xBooks = {
-            desc = "X-Books mobile webview app";
-            pkg = inputs.x-books.packages.${sys}.webview;
+            desc = "X-Books mobile WPE-Node app";
+            pkg = inputs.x-books.packages.${sys}.wpe-node;
             persist = "/Storage/Apps/Core/X-Books";
             slug = "x-books";
         };
         xBudget = {
-            desc = "X-Budget mobile webview app";
-            pkg = inputs.x-budget.packages.${sys}.webview;
+            desc = "X-Budget mobile WPE-Node app";
+            pkg = inputs.x-budget.packages.${sys}.wpe-node;
             persist = "/Storage/Apps/Core/X-Budget";
             slug = "x-budget";
         };
         xFitness = {
-            desc = "X-Fitness mobile webview app";
-            pkg = inputs.x-fitness.packages.${sys}.webview;
+            desc = "X-Fitness mobile WPE-Node app";
+            pkg = inputs.x-fitness.packages.${sys}.wpe-node;
             persist = "/Storage/Apps/Core/X-Fitness";
             slug = "x-fitness";
         };
         xGames = {
-            desc = "X-Games mobile webview app";
-            pkg = inputs.x-games.packages.${sys}.webview;
+            desc = "X-Games mobile WPE-Node app";
+            pkg = inputs.x-games.packages.${sys}.wpe-node;
             persist = "/Storage/Apps/Core/X-Games";
             slug = "x-games";
         };
         xMovies = {
-            desc = "X-Movies mobile webview app";
-            pkg = inputs.x-movies.packages.${sys}.webview;
+            desc = "X-Movies mobile WPE-Node app";
+            pkg = inputs.x-movies.packages.${sys}.wpe-node;
             persist = "/Storage/Apps/Core/X-Movies";
             slug = "x-movies";
         };
         xTasks = {
-            desc = "X-Tasks mobile webview app";
-            pkg = inputs.x-tasks.packages.${sys}.webview;
+            desc = "X-Tasks mobile WPE-Node app";
+            pkg = inputs.x-tasks.packages.${sys}.wpe-node;
             persist = "/Storage/Apps/Core/X-Tasks";
             slug = "x-tasks";
         };
