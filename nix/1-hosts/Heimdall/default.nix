@@ -143,6 +143,7 @@
                 enable = true;
                 zfsDataset = "data-pool-Heimdall/storage/attic";
                 pinephoneKernelMirror.enable = true;
+                packetTracerMirror.enable = true;
             };
             authelia = {
                 enable = true;
