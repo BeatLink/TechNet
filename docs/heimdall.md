@@ -507,6 +507,18 @@ newest release, which only succeeds if that release holds the exact same paths.
 The timer keeps a fixed random delay, so a switch's reload cannot fire it
 mid-switch.
 
+## X-Monitor names kept from Vigil
+
+These are left named Vigil on purpose:
+
+- Trilium's ETAPI token named Vigil, because renaming it needs a hand-made
+  change in the running service.
+- The `.vigil-canary` files, whose archived copies the restore checks compare.
+- The `vigil-self` monitor id and the Home Assistant automation id, which key
+  existing history.
+- The Home Assistant webhook id, which is only a secret path, so renaming it
+  gains nothing.
+
 ## Troubleshooting
 
 Home Assistant, ESPHome and Frigate have their own page:

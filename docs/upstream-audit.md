@@ -79,7 +79,7 @@ are candidates to send upstream; once merged and packaged, each patch drops.
 | [`webkit.nix`](../nix/5-modules/mobile/webkit.nix) | Accelerated compositing off on Thor | The Mali-400 has no GL context GTK4 can use; permanent on that GPU |
 | [`vlc.nix`](../nix/5-modules/apps/fun/vlc.nix) | `--avcodec-hw=none` | The session renders on the GPU VA-API decodes on |
 | [`rock64.nix`](../nix/4-platforms/boards/rock64.nix) | Device-tree overlays for the watchdog and USB | Board hardware; permanent |
-| [`keyboard.nix`](../nix/4-platforms/devices/pinephone/keyboard.nix) | No PinePhone keyboard module declared | mobile-nixos enabling `CONFIG_KEYBOARD_PINEPHONE` (see TODO.md) |
+| [`keyboard.nix`](../nix/4-platforms/devices/pinephone/keyboard.nix) | No PinePhone keyboard module declared | mobile-nixos enabling `CONFIG_KEYBOARD_PINEPHONE` |
 
 ## Packages built in this flake
 
