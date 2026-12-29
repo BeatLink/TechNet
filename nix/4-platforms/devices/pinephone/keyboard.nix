@@ -16,7 +16,7 @@ let
             #
             { pkgs, ... }:
             {
-                # Empty on purpose: the driver is `# CONFIG_KEYBOARD_PINEPHONE is not set` in mobile-nixos, so declaring it here only fails modprobe -- see TODO.md.
+                # Empty on purpose: the driver is `# CONFIG_KEYBOARD_PINEPHONE is not set` in mobile-nixos, so declaring it here only fails modprobe.
                 boot.kernelModules = [ ];
 
                 hardware.i2c.enable = true;
