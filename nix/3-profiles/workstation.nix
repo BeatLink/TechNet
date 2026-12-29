@@ -91,7 +91,7 @@
                     blueman.enable = lib.mkDefault true;
                     context.enable = lib.mkDefault true;
                     dconfEditor.enable = lib.mkDefault true;
-                    missionCenter.enable = lib.mkDefault false; # Does not build in nixpkgs cdaea04; back on once the pin has NixOS/nixpkgs#607267
+                    missionCenter.enable = lib.mkDefault true;
                     nemo = {
                         enable = lib.mkDefault true;
                         trilium.enable = lib.mkDefault true;

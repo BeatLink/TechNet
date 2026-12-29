@@ -1,9 +1,5 @@
 # To Do
 
-## Turn Mission Center back on
-
-- [ ] Set `missionCenter.enable` back to `true` in `nix/3-profiles/workstation.nix` once `nixos-unstable` has [nixpkgs#607267](https://github.com/NixOS/nixpkgs/pull/607267), which fixes its build with cargo 1.100
-
 ## Finish the move from Vigil to X-Monitor
 
 - [ ] Update browser bookmarks from `vigil.heimdall.technet` and `x-monitor.heimdall.technet` to `monitor.heimdall.technet`; links in notifications sent before the switch stop working
