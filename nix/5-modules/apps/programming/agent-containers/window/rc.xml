@@ -6,7 +6,7 @@
   </theme>
   <focus>
     <followMouse>yes</followMouse>
-    <raiseOnFocus>yes</raiseOnFocus>
+    <raiseOnFocus>no</raiseOnFocus>
   </focus>
   <windowSwitcher>
     <osd show="yes" preview="yes" outlines="yes" />
