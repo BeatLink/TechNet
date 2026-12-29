@@ -62,6 +62,8 @@ in
         };
 
         pinephoneKernelMirror.enable = lib.mkEnableOption "daily mirroring of the PinePhone kernel release asset into Attic";
+
+        packetTracerMirror.enable = lib.mkEnableOption "daily pushing of the hand-downloaded Packet Tracer installers into Attic";
     };
 
     config = lib.mkIf cfg.enable (
@@ -283,6 +285,65 @@ in
 
                 # A missed run has to catch up: the paths change whenever the flake input moves, and the phone cannot be rebuilt until they are mirrored.
                 systemd.timers.pinephone-kernel-mirror.timerConfig = {
+                    Persistent = true;
+                    RandomizedDelaySec = "1h";
+                    # Without it every switch re-rolls the delay and can fire the mirror mid-switch, which fails the switch.
+                    FixedRandomDelay = true;
+                };
+            })
+
+            # Packet Tracer Mirror ###################################################################################################################
+            # Adds every Packet Tracer installer in build_artifacts to the store, roots it there and keeps it in Attic (docs/odin.md).
+            (lib.mkIf cfg.packetTracerMirror.enable {
+                systemd.services.packet-tracer-mirror = {
+                    description = "Mirror the Packet Tracer installers into the Attic binary cache";
+                    after = [
+                        "network-online.target"
+                        "atticd.service"
+                    ];
+                    wants = [ "network-online.target" ];
+                    unitConfig.RequiresMountsFor = [ "/Storage/Services/Attic" ];
+                    startAt = "daily";
+                    path = with pkgs; [
+                        attic-client
+                        curl
+                        nix
+                    ];
+                    environment.XDG_CONFIG_HOME = config.technet.system.nix.attic.push.configDir;
+                    serviceConfig.Type = "oneshot";
+                    script = ''
+                        shopt -s nullglob
+                        installers=(/Storage/Services/Attic/build_artifacts/CiscoPacketTracer_*.deb)
+
+                        if [ ''${#installers[@]} = 0 ]; then
+                            echo "no Packet Tracer installer in build_artifacts, nothing to push"
+                            exit 0
+                        fi
+
+                        store_paths=()
+                        for installer in "''${installers[@]}"; do
+                            version=''${installer##*/CiscoPacketTracer_}
+                            version=''${version%%_*}
+                            store_path=$(nix-store --add-fixed sha256 "$installer")
+                            nix-store --add-root "/nix/var/nix/gcroots/packet-tracer-deb-$version" --indirect --realise "$store_path"
+                            store_paths+=("$store_path")
+                        done
+
+                        attic push technet "''${store_paths[@]}"
+
+                        # Load-bearing: a push does not count as a use, and Attic drops a path that goes unused for its retention period.
+                        cache_url=https://${cfg.domain}/technet
+                        for store_path in "''${store_paths[@]}"; do
+                            store_name=''${store_path##*/}
+                            narinfo=$(curl -fsS "$cache_url/''${store_name%%-*}.narinfo")
+                            url_line=$(grep "^URL: " <<< "$narinfo")
+                            curl -fsS --head -o /dev/null "$cache_url/''${url_line#URL: }"
+                            echo "refreshed $store_name in the cache"
+                        done
+                    '';
+                };
+
+                systemd.timers.packet-tracer-mirror.timerConfig = {
                     Persistent = true;
                     RandomizedDelaySec = "1h";
                     # Without it every switch re-rolls the delay and can fire the mirror mid-switch, which fails the switch.

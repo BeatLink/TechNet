@@ -194,7 +194,7 @@
                             {
                                 nixpkgs.overlays = lib.mkAfter [
                                     (_final: prev: {
-                                        # Packet Tracer's installer is added to the store by hand (docs/odin.md), so a runner cannot build it
+                                        # Packet Tracer's installer is downloaded by hand (docs/odin.md), so a runner cannot build it
                                         cisco-packet-tracer_9 = lib.makeOverridable (_arguments: prev.emptyDirectory) { };
                                     })
                                 ];

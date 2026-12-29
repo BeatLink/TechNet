@@ -88,14 +88,17 @@ The installer is added once per pinned version:
    Heimdall, in `/Storage/Services/Attic/build_artifacts/`, beside the cache.
    X-Nix builds Odin's closure on Heimdall, and that build fails when this one
    path cannot be fetched.
-3. Add it to Heimdall's store and root it there under a name of its own, so that
-   the installers of other versions stay rooted, then deploy as usual:
+3. Start the mirror service on Heimdall, or wait for its daily run, then deploy
+   as usual:
 
 ```sh
-ssh heimdall
-P=$(sudo nix-store --add-fixed sha256 /Storage/Services/Attic/build_artifacts/CiscoPacketTracer_920_Ubuntu_64bit.deb)
-sudo nix-store --add-root /nix/var/nix/gcroots/packet-tracer-deb-920 --indirect --realise "$P"
+ssh heimdall sudo systemctl start packet-tracer-mirror
 ```
+
+`packet-tracer-mirror` ([`attic.nix`](../nix/5-modules/services/attic.nix)) takes
+every `CiscoPacketTracer_*.deb` in `build_artifacts`, adds it to Heimdall's store,
+roots it there under a name of its own per version, pushes it to the Attic cache
+and requests it from there.
 
 To raise the version, do these steps with the new `.deb` first, then change
 `version` in `desktop-tools.nix`. The new version must be one that the locked
@@ -105,11 +108,11 @@ nixpkgs lists in `package.nix`.
 losing it means copying the `.deb` from Odin again. The command is `packettracer9`;
 the AppImage forces `xcb`, so it runs under Xwayland on Wayland sessions.
 
-The root is what makes it survive, since nothing in the built system refers to
-it. The deb and the package's closure are also in the Attic cache, so a host
-that has never had the file substitutes them instead. The cache drops a path no
-host has fetched for 30 days, so push them again with `attic push technet
-<path>` if that happens or after a version bump.
+The root is what makes the `.deb` survive in Heimdall's store, since nothing in
+the built system refers to it. Another build host substitutes the `.deb` from the
+Attic cache. The cache drops a path that goes unused for 30 days, and a push does
+not count as a use while the request after it does, so the cache keeps the `.deb`
+as long as the service runs and the file stays in `build_artifacts`.
 
 ## Tang server
 
