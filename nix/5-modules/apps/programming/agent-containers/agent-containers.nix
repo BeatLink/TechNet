@@ -203,6 +203,7 @@ let
             windowFolder = window_folder name;
             windowTarget = window_target;
             extraProjectsFile = "${window_folder name}.shares";
+            inherit (container) privateProjectsFile;
             credentials =
                 lib.optionalAttrs (container.signingKeyFile != null) { signing_key = container.signingKeyFile; }
                 // lib.optionalAttrs (container.githubTokenFile != null) {
@@ -259,7 +260,11 @@ let
             ];
         };
         unitConfig.RequiresMountsFor = map (path: ''"${path}"'') (
-            [ container.persistenceRoot ] ++ container.projects
+            [
+                container.persistenceRoot
+                container.privateProjectsFile
+            ]
+            ++ container.projects
         );
     };
 
@@ -596,6 +601,13 @@ in
                             description = "Folders the container may write to, at the same paths. One that does not exist is skipped.";
                         };
 
+                        privateProjectsFile = lib.mkOption {
+                            type = lib.types.strMatching "/.+";
+                            default = "/Storage/Files/13-Tech/TechNet/agent-containers/${name}.folders";
+                            defaultText = lib.literalMD "`/Storage/Files/13-Tech/TechNet/agent-containers/<name>.folders`";
+                            description = "File on this host that lists further projects, one path per line, whose names stay out of this repository. It may be missing.";
+                        };
+
                         hiddenNames = lib.mkOption {
                             type = lib.types.listOf lib.types.str;
                             default = [
@@ -720,6 +732,13 @@ in
                 {
                     assertion = lib.mod container.userRangeStart 65536 == 0;
                     message = "Container ${name}: userRangeStart is not a multiple of 65536.";
+                }
+                {
+                    assertion =
+                        !lib.any (folder: lib.hasPrefix "${folder}/" container.privateProjectsFile) (
+                            lib.concatMap (other: [ other.persistenceRoot ] ++ other.projects) (lib.attrValues containers)
+                        );
+                    message = "Container ${name}: privateProjectsFile is in a folder that a container may write to.";
                 }
             ]) containers
         );

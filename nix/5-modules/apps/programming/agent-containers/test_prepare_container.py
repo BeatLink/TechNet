@@ -10,6 +10,7 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import prepare_container as preparation
 
@@ -254,6 +255,114 @@ class Preparation(unittest.TestCase):
         (self.folder / "window").symlink_to(self.folder / "host/keys")
         with self.assertRaises(preparation.Refused):
             self.prepare()
+
+
+class ProjectLists(unittest.TestCase):
+    """Runs without root: the mounts are left out, and only which folders reach share_project is checked."""
+
+    def setUp(self):
+        self.folder = Path(os.path.realpath(tempfile.mkdtemp()))
+        self.addCleanup(shutil.rmtree, self.folder)
+        self.private_file = self.folder / "lists/agents.folders"
+        self.private_file.parent.mkdir()
+        self.temporary_file = self.folder / "agents.shares"
+        self.settings = {
+            "owner": {"uid": os.getuid(), "gid": os.getgid()},
+            "projects": ["/example/public"],
+            "privateProjectsFile": str(self.private_file),
+            "extraProjectsFile": str(self.temporary_file),
+            "credentials": {},
+        }
+
+    def shared(self):
+        """Prepares the container without mounts, and returns the folders it shares and the warnings."""
+        warnings = io.StringIO()
+        left_out = dict.fromkeys(("Mounts", "share_window", "share_home", "share_project"), mock.DEFAULT)
+        with (
+            tempfile.TemporaryDirectory() as work_folder,
+            mock.patch.multiple(preparation, **left_out) as replaced,
+            contextlib.redirect_stderr(warnings),
+        ):
+            replaced["Mounts"].return_value.flags = []
+            preparation.prepare(self.settings, Path(work_folder))
+        return [call.args[1] for call in replaced["share_project"].call_args_list], warnings.getvalue()
+
+    def test_folders_of_the_private_file_are_shared(self):
+        self.private_file.write_text("# a note\n/example/private\n\n  /example/with space  \nrelative\n", encoding="utf-8")
+        self.assertEqual(self.shared(), (["/example/public", "/example/private", "/example/with space"], ""))
+
+    def test_a_folder_in_several_lists_is_shared_once(self):
+        self.private_file.write_text("/example/public/\n/example/private\n//example/private\n", encoding="utf-8")
+        self.temporary_file.write_text("/example/private\n/example/public\n/example/temporary\n", encoding="utf-8")
+        self.assertEqual(self.shared(), (["/example/public", "/example/private", "/example/temporary"], ""))
+
+    def test_missing_files_are_fine(self):
+        self.private_file.parent.rmdir()
+        self.assertEqual(self.shared(), (["/example/public"], ""))
+
+    def test_a_link_for_the_private_file_is_refused(self):
+        (self.folder / "planted").write_text("/example/private\n", encoding="utf-8")
+        self.private_file.symlink_to(self.folder / "planted")
+        shared, warnings = self.shared()
+        self.assertEqual(shared, ["/example/public"])
+        self.assertIn("symbolic link", warnings)
+
+    def test_a_private_file_of_another_account_is_refused(self):
+        self.private_file.write_text("/example/private\n", encoding="utf-8")
+        self.settings["owner"]["uid"] += 1
+        shared, warnings = self.shared()
+        self.assertEqual(shared, ["/example/public"])
+        self.assertIn("not the owner's", warnings)
+
+    def test_a_folder_in_the_place_of_the_private_file_is_refused(self):
+        self.private_file.mkdir()
+        shared, warnings = self.shared()
+        self.assertEqual(shared, ["/example/public"])
+        self.assertIn("not an ordinary file", warnings)
+
+    def test_folders_that_hold_the_private_file_are_left_out(self):
+        self.settings["projects"].append(str(self.folder))
+        self.private_file.write_text(f"{self.private_file.parent}\n/\n/example/private\n", encoding="utf-8")
+        shared, warnings = self.shared()
+        self.assertEqual(shared, ["/example/public", "/example/private"])
+        self.assertEqual(warnings.count("it holds a list"), 3)
+
+    def test_folders_that_hold_the_temporary_file_are_left_out(self):
+        self.temporary_file = self.folder / "window/agents.shares"
+        self.temporary_file.parent.mkdir()
+        self.settings["extraProjectsFile"] = str(self.temporary_file)
+        self.temporary_file.write_text(f"{self.temporary_file.parent}\n/example/temporary\n", encoding="utf-8")
+        shared, warnings = self.shared()
+        self.assertEqual(shared, ["/example/public", "/example/temporary"])
+        self.assertEqual(warnings.count("it holds a list"), 1)
+
+    def test_a_list_that_is_not_utf_8_is_skipped(self):
+        for list_file in (self.private_file, self.temporary_file):
+            with self.subTest(list_file=list_file.name):
+                list_file.write_bytes(b"/example/private\n/example/\xff\n")
+                shared, warnings = self.shared()
+                self.assertEqual(shared, ["/example/public"])
+                self.assertIn(f"skipped, {list_file}: ", warnings)
+                list_file.unlink()
+
+    def test_names_that_systemd_nspawn_misreads_are_left_out(self):
+        self.private_file.write_text("/example/a:b\n/example/a\\b\n/example/private\n", encoding="utf-8")
+        shared, warnings = self.shared()
+        self.assertEqual(shared, ["/example/public", "/example/private"])
+        self.assertEqual(warnings.count("skipped"), 2)
+
+    def test_names_with_a_nul_are_left_out(self):
+        for list_file in (self.private_file, self.temporary_file):
+            with self.subTest(list_file=list_file.name):
+                list_file.write_text("/example/a\0b\n/example/private\n", encoding="utf-8")
+                shared, warnings = self.shared()
+                self.assertEqual(shared, ["/example/public", "/example/private"])
+                self.assertEqual(warnings, "skipped, a colon, a backslash or a NUL in its name: /example/a\\x00b\n")
+                list_file.unlink()
+
+    def test_warnings_spell_out_control_characters(self):
+        self.private_file.write_text("/example/é:\x1b[2J\u2028end\n", encoding="utf-8")
+        self.assertTrue(self.shared()[1].endswith("/example/é:\\x1b[2J\\u2028end\n"))
 
 
 class Compositor(unittest.TestCase):

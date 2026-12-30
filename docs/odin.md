@@ -247,6 +247,28 @@ journal of `container@<name>` says which.
   to `CLAUDE.md` or `settings.json` on Odin, start the container again: a program
   that saves by replacing the file leaves the container with the old one.
 
+This repository is public, so a folder whose name should not be published goes in
+the container's private list instead, a file on Odin outside this repository:
+`/Storage/Files/13-Tech/TechNet/agent-containers/<name>.folders`
+(`privateProjectsFile`). It holds one absolute path per line and is read when the
+container starts, so a change applies at the next start, without a switch. Lines
+that do not start with `/` are ignored, and the file may be missing. It must be an
+ordinary file of the owner's, or it is skipped.
+
+```bash
+mkdir -p /Storage/Files/13-Tech/TechNet/agent-containers
+echo "/Storage/Files/Example" >> /Storage/Files/13-Tech/TechNet/agent-containers/agents.folders
+```
+
+- A name with a colon or a backslash is skipped, since systemd-nspawn misreads it.
+- A folder that holds this list, or the list of temporary shares, is never shared,
+  since an agent could then give itself more folders.
+- List only folders of your own files, never a system folder or `~/.claude` with
+  the rule files. Nothing refuses them: an agent could write to them, or the
+  container could fail to start.
+- Only the listed folder's own `.git/config` and `.git/hooks` are closed. Those of
+  a repository deeper inside it stay writable.
+
 ### GitHub and signing
 
 Neither container has a key or a token. Commits work and are unsigned; public
