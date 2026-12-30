@@ -1,6 +1,6 @@
 # Session Apps #######################################################################################################################################
 #
-# Runs long-lived desktop apps as user services started with the display, and points their menu entries at the service instead of the binary.
+# Runs long-lived desktop apps as user services started with the display, and points their menu entries, and commands where a package is given, at it.
 # A service app behaves like any other app: it is not restarted when it exits or crashes, and its launcher starts it again.
 #
 {
@@ -12,8 +12,33 @@
 let
     cfg = config.technet.desktop.apps;
 
-    # Starts the app's service if it is down, then hands the launch to the running copy.
     launcher =
+        name: app: if app.connectRaises then raisingLauncher name app else handOffLauncher name app;
+
+    # Wraps launch.sh, which never starts a second copy, with the app's own values.
+    raisingLauncher =
+        name: app:
+        pkgs.writeShellScript "${name}-launch" ''
+            PATH=${
+                lib.makeBinPath [
+                    pkgs.coreutils
+                    pkgs.libnotify
+                    pkgs.socat
+                    pkgs.systemd
+                ]
+            }:$PATH
+            unit=${lib.escapeShellArg "${name}.service"}
+            description=${lib.escapeShellArg app.description}
+            command=${lib.escapeShellArg app.command}
+            socket="${app.socket}"
+            print_options=(${lib.escapeShellArgs app.printOptions})
+            running_options=(${lib.escapeShellArgs app.runningOptions})
+            separate_options=(${lib.escapeShellArgs app.separateOptions})
+            source ${./session-apps/launch.sh}
+        '';
+
+    # Starts the app's service if it is down, then hands the launch to the running copy.
+    handOffLauncher =
         name: app:
         pkgs.writeShellScript "${name}-launch" ''
             unit=${lib.escapeShellArg "${name}.service"}
@@ -38,6 +63,18 @@ let
             fi
             exec ${lib.escapeShellArg app.command} "$@"
         '';
+
+    # Links everything the package installs, with the app's command replaced by its launcher.
+    launchedPackage =
+        name: app:
+        pkgs.symlinkJoin {
+            name = "${name}-launched";
+            paths = map (output: app.package.${output}) (app.package.meta.outputsToInstall or [ "out" ]);
+            postBuild = ''
+                rm $out/bin/${baseNameOf app.command}
+                ln -s ${launcher name app} $out/bin/${baseNameOf app.command}
+            '';
+        };
 
     # Copies the package's desktop entry with every Exec of the app's binary pointed at its launcher.
     desktopEntry =
@@ -91,6 +128,31 @@ in
                         default = null;
                         description = "Socket the running copy takes hand-offs on, expanded by the shell; without one a launch that starts the service drops its arguments.";
                     };
+                    connectRaises = lib.mkOption {
+                        type = lib.types.bool;
+                        default = false;
+                        description = "Whether connecting to the socket raises the running copy; its launcher then never starts a second one.";
+                    };
+                    package = lib.mkOption {
+                        type = lib.types.nullOr lib.types.package;
+                        default = null;
+                        description = "Package installed for the user with the app's command replaced by the launcher.";
+                    };
+                    printOptions = lib.mkOption {
+                        type = lib.types.listOf lib.types.str;
+                        default = [ ];
+                        description = "Options that only print and exit, passed straight to the binary; read with connectRaises.";
+                    };
+                    runningOptions = lib.mkOption {
+                        type = lib.types.listOf lib.types.str;
+                        default = [ ];
+                        description = "Options that act on a running copy only, so the service is not started for them; read with connectRaises.";
+                    };
+                    separateOptions = lib.mkOption {
+                        type = lib.types.listOf lib.types.str;
+                        default = [ ];
+                        description = "Options that ask for a separate copy, which the launcher refuses; read with connectRaises.";
+                    };
                 };
             }
         );
@@ -108,6 +170,10 @@ in
                 Service.ExecStart = lib.escapeShellArgs ([ app.command ] ++ app.args);
                 Install.WantedBy = lib.optional app.autostart "display.target";
             }) cfg;
+
+            home.packages = lib.mapAttrsToList launchedPackage (
+                lib.filterAttrs (_: app: app.package != null) cfg
+            );
 
             xdg.dataFile = lib.mapAttrs' (
                 name: app:
