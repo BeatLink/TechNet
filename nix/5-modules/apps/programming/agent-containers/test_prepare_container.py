@@ -336,6 +336,13 @@ class ProjectLists(unittest.TestCase):
         self.assertEqual(shared, ["/example/public", "/example/temporary"])
         self.assertEqual(warnings.count("it holds a list"), 1)
 
+    def test_folders_that_hold_the_installations_file_are_left_out(self):
+        self.settings["privateInstallationsFile"] = "/example/tokens/agents.installations"
+        self.private_file.write_text("/example/tokens\n/example/private\n", encoding="utf-8")
+        shared, warnings = self.shared()
+        self.assertEqual(shared, ["/example/public", "/example/private"])
+        self.assertEqual(warnings.count("it holds a list"), 1)
+
     def test_a_list_that_is_not_utf_8_is_skipped(self):
         for list_file in (self.private_file, self.temporary_file):
             with self.subTest(list_file=list_file.name):

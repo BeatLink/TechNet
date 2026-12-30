@@ -283,8 +283,9 @@ echo "/Storage/Files/Example" >> /Storage/Files/13-Tech/TechNet/agent-containers
 ```
 
 - A name with a colon or a backslash is skipped, since systemd-nspawn misreads it.
-- A folder that holds this list, or the list of temporary shares, is never shared,
-  since an agent could then give itself more folders.
+- A folder that holds this list, the list of temporary shares or the private list of
+  [GitHub accounts](#github-and-signing) is never shared, since an agent could then
+  give itself more folders or tokens.
 - List only folders of your own files, never a system folder or `~/.claude` with
   the rule files. Nothing refuses them: an agent could write to them, or the
   container could fail to start.
@@ -293,11 +294,53 @@ echo "/Storage/Files/Example" >> /Storage/Files/13-Tech/TechNet/agent-containers
 
 ### GitHub and signing
 
-Neither container has a key or a token. Commits work and are unsigned; public
-repositories can be fetched, and nothing can be pushed. To change that, make a
-key and a token for the container alone and set `signingKeyFile` and
-`githubTokenFile` to their paths under `/run/secrets`. Never point them at the
-key or token that Odin uses.
+The `agents` container gets GitHub tokens from a GitHub App
+(`technet.apps.programming.agentContainers.agents.githubApp`). On Odin,
+`agent-github-tokens-agents.service` runs
+[`mint_github_tokens.py`](../nix/5-modules/apps/programming/agent-containers/mint_github_tokens.py)
+every 30 minutes and before the container starts. It makes one token per listed
+account, each valid for an hour, as
+`/run/agent-github-tokens/<account in lower case>` in the container. `git` and `gh`
+use the one of the repository's owner. The app's key stays on Odin.
+
+`githubApp.installations` lists the accounts. One whose name or installation
+number should not be published goes in the container's private list instead, a file
+on Odin outside this repository:
+`/Storage/Files/13-Tech/TechNet/agent-containers/<name>.installations`
+(`privateInstallationsFile`). To add one:
+
+1. Install the GitHub App on the organisation, for the repositories the agents may
+   use.
+2. In the organisation's settings on GitHub, open GitHub Apps and choose Configure
+   beside the app. The number at the end of the page's address is the installation
+   number: `https://github.com/organizations/example-org/settings/installations/12345678`.
+3. Add a line with the name and the number, and renew the tokens:
+
+```bash
+mkdir -p /Storage/Files/13-Tech/TechNet/agent-containers
+echo "example-org 12345678" >> /Storage/Files/13-Tech/TechNet/agent-containers/agents.installations
+sudo systemctl start agent-github-tokens-agents
+```
+
+The token is there at once, in a running container too, without a switch. To
+remove an account, delete its line and start the service again, which deletes its
+token file. A token that an agent has already read works until its hour is over;
+uninstall the app from the organisation to end its access as well.
+
+- Empty lines and lines that start with `#` are ignored, and the file may be
+  missing. It must be an ordinary file of the owner's, or it is skipped.
+- A line that is malformed, or names an account that is already listed, is skipped,
+  and one that GitHub refuses gets no token. The other tokens are renewed all the
+  same. The service then ends as failed, and `journalctl -u agent-github-tokens-agents`
+  gives the line's number, not its text.
+- A token that could not be renewed stays until 55 minutes after it was made, five
+  before GitHub ends it.
+
+A container without `githubApp` has no token: public repositories can be fetched,
+and nothing can be pushed. `githubTokenFile` gives it one from a path under
+`/run/secrets`. Commits are unsigned unless `signingKeyFile` names a key there.
+Make both for the container alone, and never point them at the key or token that
+Odin uses.
 
 ### What the containers do not protect against
 

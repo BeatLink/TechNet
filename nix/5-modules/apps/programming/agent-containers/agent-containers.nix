@@ -47,6 +47,14 @@ let
         exec ${pkgs.python3}/bin/python3 -I ${./prepare_container.py} "$@"
     '';
 
+    token_programs = lib.fileset.toSource {
+        root = ./.;
+        fileset = lib.fileset.unions [
+            ./mint_github_tokens.py
+            ./prepare_container.py
+        ];
+    };
+
     agent_container = pkgs.writeShellApplication {
         name = "agent-container";
         runtimeInputs = [
@@ -195,24 +203,26 @@ let
         pkgs.writers.writeJSON "agent-container-${name}.json" (
             {
                 owner = owner_ids;
-            inherit (container) userRangeStart projects hiddenNames;
-            root = "/var/lib/nixos-containers/${name}";
-            home = owner.home;
-            homeSource = "${container.persistenceRoot}${owner.home}";
-            readOnlyInHome = container.readOnlyInHome;
-            windowFolder = window_folder name;
-            windowTarget = window_target;
-            extraProjectsFile = "${window_folder name}.shares";
-            inherit (container) privateProjectsFile;
-            credentials =
-                lib.optionalAttrs (container.signingKeyFile != null) { signing_key = container.signingKeyFile; }
-                // lib.optionalAttrs (container.githubTokenFile != null) {
-                    github_token = container.githubTokenFile;
-                };
-        }
-        // lib.optionalAttrs container.githubApp.enable {
-            githubTokenDir = github_tokens_dir name;
-        });
+                inherit (container) userRangeStart projects hiddenNames;
+                root = "/var/lib/nixos-containers/${name}";
+                home = owner.home;
+                homeSource = "${container.persistenceRoot}${owner.home}";
+                readOnlyInHome = container.readOnlyInHome;
+                windowFolder = window_folder name;
+                windowTarget = window_target;
+                extraProjectsFile = "${window_folder name}.shares";
+                inherit (container) privateProjectsFile;
+                credentials =
+                    lib.optionalAttrs (container.signingKeyFile != null) { signing_key = container.signingKeyFile; }
+                    // lib.optionalAttrs (container.githubTokenFile != null) {
+                        github_token = container.githubTokenFile;
+                    };
+            }
+            // lib.optionalAttrs container.githubApp.enable {
+                githubTokenDir = github_tokens_dir name;
+                inherit (container.githubApp) privateInstallationsFile;
+            }
+        );
 
     container_unit = name: container: {
         path = [ pkgs.iptables ];
@@ -347,49 +357,26 @@ let
         else
             pkgs.gh;
 
-    github_token_service =
+    github_token_settings =
         name: container:
-        let
-            dir = github_tokens_dir name;
-        in
-        {
-            description = "Mint GitHub App installation tokens for the ${name} container";
-            after = [ "network-online.target" ];
-            wants = [ "network-online.target" ];
-            path = with pkgs; [
-                coreutils
-                curl
-                jq
-                openssl
-            ];
-            serviceConfig = {
-                Type = "oneshot";
-                LoadCredential = "key:${container.githubApp.privateKeyFile}";
-            };
-            script = ''
-                mkdir -p ${dir}
-                chmod 0755 ${dir}
-
-                b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
-                now=$(date +%s)
-                header=$(printf '{"alg":"RS256","typ":"JWT"}' | b64)
-                payload=$(printf '{"iat":%d,"exp":%d,"iss":"%d"}' $((now - 60)) $((now + 540)) ${toString container.githubApp.appId} | b64)
-                signature=$(printf '%s.%s' "$header" "$payload" | openssl dgst -sha256 -binary -sign "$CREDENTIALS_DIRECTORY/key" | b64)
-
-                ${lib.concatStringsSep "\n" (
-                    lib.mapAttrsToList (ownerName: instId: ''
-                        token=$(curl -fsS --retry 6 --retry-all-errors --retry-max-time 90 -X POST \
-                            -H "Authorization: Bearer $header.$payload.$signature" \
-                            -H "Accept: application/vnd.github+json" \
-                            https://api.github.com/app/installations/${toString instId}/access_tokens | jq -er .token)
-                        tmp=$(mktemp ${dir}/.${lib.toLower ownerName}.XXXXXX)
-                        printf '%s\n' "$token" > "$tmp"
-                        chmod 0444 "$tmp"
-                        mv -f "$tmp" ${dir}/${lib.toLower ownerName}
-                    '') container.githubApp.installations
-                )}
-            '';
+        pkgs.writers.writeJSON "agent-github-tokens-${name}.json" {
+            owner = owner_ids;
+            folder = github_tokens_dir name;
+            inherit (container.githubApp) appId installations privateInstallationsFile;
         };
+
+    github_token_service = name: container: {
+        description = "Mint GitHub App installation tokens for the ${name} container";
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+        path = [ pkgs.openssl ];
+        unitConfig.WantsMountsFor = ''"${container.githubApp.privateInstallationsFile}"''; # The tokens of public entries do not need that mount
+        serviceConfig = {
+            Type = "oneshot";
+            LoadCredential = "key:${container.githubApp.privateKeyFile}";
+            ExecStart = "${pkgs.python3}/bin/python3 -s -E ${token_programs}/mint_github_tokens.py ${github_token_settings name container}";
+        };
+    };
 
     inside =
         container:
@@ -671,6 +658,12 @@ in
                                 default = { };
                                 description = "Map of GitHub owner/org name to GitHub App installation ID.";
                             };
+                            privateInstallationsFile = lib.mkOption {
+                                type = lib.types.strMatching "/.+";
+                                default = "/Storage/Files/13-Tech/TechNet/agent-containers/${name}.installations";
+                                defaultText = lib.literalMD "`/Storage/Files/13-Tech/TechNet/agent-containers/<name>.installations`";
+                                description = "File on this host that lists further installations, one `owner number` per line, which stay out of this repository. It may be missing.";
+                            };
                         };
 
                         memoryHigh = lib.mkOption {
@@ -740,6 +733,13 @@ in
                         );
                     message = "Container ${name}: privateProjectsFile is in a folder that a container may write to.";
                 }
+                {
+                    assertion =
+                        !lib.any (folder: lib.hasPrefix "${folder}/" container.githubApp.privateInstallationsFile) (
+                            lib.concatMap (other: [ other.persistenceRoot ] ++ other.projects) (lib.attrValues containers)
+                        );
+                    message = "Container ${name}: githubApp.privateInstallationsFile is in a folder that a container may write to.";
+                }
             ]) containers
         );
 
@@ -763,7 +763,8 @@ in
                 name: container: lib.nameValuePair "container@${name}" (container_unit name container)
             ) containers
             // lib.mapAttrs' (
-                name: container: lib.nameValuePair "agent-github-tokens-${name}" (github_token_service name container)
+                name: container:
+                lib.nameValuePair "agent-github-tokens-${name}" (github_token_service name container)
             ) (lib.filterAttrs (_: c: c.githubApp.enable) containers)
             // {
                 # A unit of its own, since the host's firewall is only reloaded when this module goes, which would leave the rules behind
