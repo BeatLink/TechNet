@@ -2701,11 +2701,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798646250,
-        "narHash": "sha256-s/y0kAs35NurcudBt0znV9AU71T5PeAwV+AYp+1Ef94=",
+        "lastModified": 1798669148,
+        "narHash": "sha256-EvSFoPhohgXF4x7jSw9cdiKZcbtv2xEcHUf9FA6FJ6c=",
         "owner": "x-tech-laboratories",
         "repo": "X-Backups",
-        "rev": "5de12e24b14ed691f7902e8b16c28165f7423cc8",
+        "rev": "26669a326d609375d75bb1b8a8ba2fde4717ee34",
         "type": "github"
       },
       "original": {
