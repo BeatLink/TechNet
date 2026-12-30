@@ -156,6 +156,28 @@ renewing.
 `SSH_PASSWORD` is not stored. It is whatever the target's live installer was
 given that boot, so `install-nixos` prompts for it.
 
+## KeePassXC
+
+One copy runs, as `keepassxc.service`
+([`keepassxc.nix`](../nix/5-modules/apps/core/keepassxc.nix)). The menu entry,
+opening a database file and the `keepassxc` command share one launcher from
+[`session-apps.nix`](../nix/5-modules/desktop/session-apps.nix). It starts the
+service if it is down, waits up to 10 seconds for `/tmp/keepassxc-beatlink.socket`
+and raises the window by connecting to it. If nothing answers, it shows a message
+and stops.
+
+A second copy cannot get the bus name `org.freedesktop.secrets`, and KeePassXC then
+turns its secret service off in the `keepassxc.ini` that both copies share. Its own
+check for a running copy does not prevent this: it starts a full copy when the lock
+is held and the socket does not answer.
+
+- The service sets `Enabled=true` under `[FdoSecrets]` before each start, so turning
+  the secret service off in the settings lasts until the next start.
+- The age cleanup of `/tmp` skips the lock and the socket.
+- `--config` and `--localconfig` are refused.
+- `--lock` never starts the service.
+- `--keyfile`, `--pw-stdin` and `--minimized` have no effect on a running copy.
+
 ## SSH keys
 
 Odin has no private key on disk. [`keepassxc.nix`](../nix/5-modules/apps/core/keepassxc.nix)

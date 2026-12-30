@@ -21,9 +21,30 @@ in
             description = "KeePassXC password manager";
             command = "${pkgs.keepassxc}/bin/keepassxc";
             desktopFile = "${pkgs.keepassxc}/share/applications/org.keepassxc.KeePassXC.desktop";
-            # Load-bearing: KeePassXC's own check for a running copy gives up after 200ms and a second copy fights it for the secrets bus name.
+            package = pkgs.keepassxc;
             socket = "\${TMPDIR:-/tmp}/keepassxc-$USER.socket";
+            # Load-bearing: a second copy fails to get the secrets bus name and then turns the secret service off in the settings both share.
+            connectRaises = true;
+            printOptions = [
+                "-h"
+                "--help"
+                "--help-all"
+                "-v"
+                "--version"
+                "--debug-info"
+            ];
+            runningOptions = [ "--lock" ];
+            separateOptions = [
+                "--config"
+                "--localconfig"
+            ];
         };
+
+        # Load-bearing: without its socket KeePassXC looks closed, so the next launch starts a second copy.
+        systemd.tmpfiles.rules = [
+            "x /tmp/keepassxc-beatlink.lock"
+            "x /tmp/keepassxc-beatlink.socket"
+        ];
 
         services.gnome.gnome-keyring.enable = lib.mkForce false;
         security.pam.services.login.kwallet.enable = false;
@@ -31,18 +52,21 @@ in
         home-manager.users.beatlink = {
             services.gnome-keyring.enable = lib.mkForce false;
 
-            home = {
-                packages = [ pkgs.keepassxc ];
-                persistence."/Storage/Apps/Core/KeePassXC".directories = [
-                    ".config/keepassxc"
-                    ".cache/keepassxc"
-                    ".mozilla/native-messaging-hosts"
-                ];
-            };
+            home.persistence."/Storage/Apps/Core/KeePassXC".directories = [
+                ".config/keepassxc"
+                # KeePassXC copies its old local settings from here once, when the file in .local/state is missing.
+                ".cache/keepassxc"
+                ".local/state/keepassxc"
+                ".mozilla/native-messaging-hosts"
+            ];
 
-            systemd.user.services.keepassxc.Unit = {
-                Wants = [ "gcr-ssh-agent.socket" ];
-                After = [ "gcr-ssh-agent.socket" ];
+            systemd.user.services.keepassxc = {
+                Unit = {
+                    Wants = [ "gcr-ssh-agent.socket" ];
+                    After = [ "gcr-ssh-agent.socket" ];
+                };
+                # The leading dash lets KeePassXC start when the settings cannot be changed.
+                Service.ExecStartPre = "-${pkgs.python3}/bin/python3 -I ${./keepassxc/enable_secret_service.py} %h/.config/keepassxc/keepassxc.ini";
             };
         };
     };
