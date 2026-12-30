@@ -43,6 +43,8 @@
         enable = true;
         device = "glass";
         user = "beatlink";
+        # X-Pad's x-de package is the same for every processor, so the Glass takes the aarch64 build that X-Pad's cache holds.
+        apps = [ "${inputs.x-pad.packages.aarch64-linux.x-de}/bin/x-pad-desktop" ];
     };
 
     # glass-showcase stays installed but no longer starts at boot; `systemctl start glass-showcase` takes the display back from X-DE
@@ -52,12 +54,22 @@
     };
 
     systemd.services.x-de = {
-        # WPE's libgbm (a newer Mesa) loads its backend from gbm/dri_gbm.so, which the Glass's SGX Mesa doesn't ship; the SGX Mesa's own libgbm
-        # loads the SGX driver
-        environment.LD_LIBRARY_PATH = "/run/opengl-driver/lib";
+        environment = {
+            # WPE's libgbm (a newer Mesa) loads its backend from gbm/dri_gbm.so, which the Glass's SGX Mesa doesn't ship; the SGX Mesa's own libgbm
+            # loads the SGX driver
+            LD_LIBRARY_PATH = "/run/opengl-driver/lib";
+            NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt"; # The system bundle, which carries the TechNet root CA
+        };
         # WPE's page flips fail while the display is powered off, so the session starts with it on (as root: the session runs as the user)
         serviceConfig.ExecStartPre = [ "+${pkgs.runtimeShell} -c 'echo 0 > /sys/class/graphics/fb0/blank'" ];
     };
+
+    # Kept through the wipe of /home at every boot
+    home-manager.users.beatlink.home.persistence."/persistent".directories = [
+        ".config/x-de" # The shell's settings
+        ".config/x-pad" # The copy of the pad and the keys it is linked with
+        ".local/share/x-pad" # WebKit's storage for X-Pad
+    ];
 
     # X-DE's shell (WebKit) needs fontconfig and Noto Sans; only that family of Noto, plus colour emoji (X-DE's module would add all of Noto)
     fonts = {
@@ -78,7 +90,12 @@
         };
         profiles.minimal.enable = true;
 
-        security.sops.directory = "7-freya";
+        security = {
+            sops.directory = "7-freya";
+            certs.enable = true;
+        };
+
+        filesystems.swap.type = "zram";
 
         networking = {
             wireguard.networkd.enable = true;

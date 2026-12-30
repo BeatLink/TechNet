@@ -38,11 +38,29 @@ PSK (a sops template appended to the initrd, so unencrypted on `/boot`), `filesy
 ## Display: X-DE
 
 X-DE's session (`services.x-de`, device `glass`) owns the display on tty1: WPE-Node draws straight to it through WPE's
-DRM backend, one fullscreen app at a time. Heimdall substitutes `x-de-armv7l` and WPE-Node's armv7l WebKit from their
-release caches (`xDeCache`, `wpeNodeCache`). glass-showcase is still installed but not started;
+DRM backend, one fullscreen app at a time. Heimdall substitutes `x-de-armv7l`, WPE-Node's armv7l WebKit and X-Pad from
+their release caches (`xDeCache`, `wpeNodeCache`, `xAppsCache`), and Freya fetches the finished system from Heimdall's
+Attic cache. glass-showcase is still installed but not started;
 `systemctl start glass-showcase` takes the display back. The session uses the SGX Mesa's libgbm (`LD_LIBRARY_PATH`), whose
 dma-buf import and fences come from the Glass flake, and starts with the display unblanked: WPE's page flips fail while it is
 powered off. glass-display still blanks it when idle or taken off; backlight-only blanking while X-DE holds the display is open.
+
+### Apps
+
+X-DE's shell is a slideshow with a slide for each app in `services.x-de.apps`: a tap opens the app, and the camera button
+returns to the slideshow. The session's user is in the `input` group, which may read that button.
+
+The one app is X-Pad, from its flake's `x-de` package, which is the same for every processor. It keeps its own copy of
+the pad in `~/.config/x-pad`, persisted under `/persistent`, and syncs it with Heimdall's X-Pad over X-App's own encrypted
+connection between devices (TCP 27831), not over HTTPS: directly on the home network, or through WireGuard. WebKit's
+storage for X-Pad and X-DE's own settings are persisted the same way.
+
+Syncing starts only once the two are linked by hand, with a code accepted on both. Freya's firewall opens neither TCP
+27831 nor UDP 5353 (discovery), so Freya finds no devices by itself: Heimdall's X-Pad invites it at its WireGuard
+address, 10.100.100.7.
+
+Freya trusts the TechNet root CA (`technet.security.certs`), as the agents and the Attic cache reach Heimdall over HTTPS.
+Node reads no system certificates, so X-DE's session names the system's bundle in `NODE_EXTRA_CA_CERTS`.
 
 ## Install (stage A -> B)
 

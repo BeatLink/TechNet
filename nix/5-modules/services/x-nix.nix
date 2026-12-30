@@ -376,7 +376,9 @@ in
                     ];
                 }
                 // safety;
-                deployments.freya = remote "Freya" [ "arm" ];
+                deployments.freya = remote "Freya" [ "arm" ] // {
+                    auto_switch = false; # A switch changes the kernel the Glass boots, and nothing falls back to the old one by itself
+                };
                 deployments.odin = remote "Odin" [ "desktop" ] // {
                     build_priority = 40;
                 };

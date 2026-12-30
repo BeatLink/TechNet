@@ -5,7 +5,8 @@ no `nixos-rebuild`, `nixtool` or `switch-to-configuration` from a shell.
 
 ## How a change reaches the hosts
 
-- Every deployment has `auto_switch` on. Once `origin/main` moves, X-Nix builds the closure in the TechNet cache
+- Every deployment has `auto_switch` on, except Freya's: X-Nix builds and caches Freya, and switches it only when a
+  person asks it to. For the others, once `origin/main` moves, X-Nix builds the closure in the TechNet cache
   and switches the host, usually within minutes. Landing on `main` is therefore deploying, and a generation
   deployed from a branch would be replaced by `main` within the hour.
 - The cache builds on Heimdall only (`caches.technet.host`); Odin never builds. A Thor build that takes four
@@ -32,7 +33,9 @@ These steps use the tools of X-Nix's `x-nix` MCP server. No agent on Odin has it
 ([odin](odin.md#mcp-servers)), so a session there asks the owner to do them in X-Nix. The server takes an admin
 token, so a switch, rollback or reboot asked for through it happens for real.
 
-- The flake is `technet-config`; the deployments are `heimdall`, `odin`, `ragnarok` and `thor`.
+- The flake is `technet-config`; the deployments are `freya`, `heimdall`, `odin`, `ragnarok` and `thor`.
+- `freya` is switched only on request. A fleet run that a person starts over every host, or over `@arm`, includes it,
+  whatever its `auto_switch` says; leave it out of the run to hold it back.
 - `run_deployment_action` takes `dry-activate`, `switch` or `boot` and answers with a job id at once. Follow it
   with `get_job`. Check the deployment's `running_job` first and never start a second action on it: with
   `auto_switch` on, a drift switch may already be running, and a second action ends the one waiting.
