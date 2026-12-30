@@ -2811,11 +2811,11 @@
         "wpe-node": "wpe-node_6"
       },
       "locked": {
-        "lastModified": 1798592970,
-        "narHash": "sha256-RZkiw58buOEAoMcNI0IGADITFq7LXgDs+l9OQzFisGQ=",
+        "lastModified": 1798599780,
+        "narHash": "sha256-VWnpGNC0yp2wCFSi4v6bL4LWlxR9t9BK5ErocQOkfA0=",
         "owner": "x-tech-laboratories",
         "repo": "X-DE",
-        "rev": "fb81d398a881653cff18598bcf69addaa3879ab5",
+        "rev": "0731d8856db4b502d49e793e90eb06616203a8f3",
         "type": "github"
       },
       "original": {
