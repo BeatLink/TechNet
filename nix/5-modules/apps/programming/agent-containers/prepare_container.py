@@ -27,8 +27,9 @@ class Refused(Exception):
 
 
 def warn(text):
-    """Writes one line to the unit's journal."""
-    print(text, file=sys.stderr, flush=True)
+    """Writes one line to the unit's journal, with control characters spelled out, since a file name may hold any."""
+    printable = "".join(character if character.isprintable() else character.encode("unicode_escape", "surrogatepass").decode() for character in text)
+    print(printable, file=sys.stderr, flush=True)
 
 
 # Paths ##############################################################################################################################################
@@ -307,26 +308,49 @@ def make_root(root, range_start):
 # Start ##############################################################################################################################################
 
 
-def extra_projects(settings):
-    """Reads optional temporary project paths from the owner's runtime shares file."""
-    path = settings.get("extraProjectsFile")
+def listed_projects(settings, name):
+    """Reads the folders in a list file of the owner's, one per line, or nothing when there is no such file."""
+    path = settings.get(name)
     if not path:
         return []
     try:
-        fd = open_path(path)
-    except (OSError, Refused):
+        opened = open_path(path)
+    except FileNotFoundError:
+        return []
+    except (OSError, Refused) as error:
+        warn(f"skipped, {path}: {error}")
         return []
     try:
-        info = os.fstat(fd)
-        if not stat.S_ISREG(info.st_mode) or info.st_uid != settings["owner"]["uid"]:
-            warn(f"skipped extra shares file (not owned by owner): {path}")
-            return []
-        with os.fdopen(fd, "r", encoding="utf-8") as fh:
-            fd = -1
-            return [line.strip() for line in fh if line.strip() and line.strip().startswith("/")]
+        expect(opened, False, path)
+        if os.fstat(opened).st_uid != settings["owner"]["uid"]:
+            raise Refused("it is not the owner's")
+        # The descriptor only names the file, so reading needs a second one.
+        lines = Path(f"/proc/self/fd/{opened}").read_text(encoding="utf-8").split("\n")
+    except (OSError, Refused, UnicodeDecodeError) as error:
+        warn(f"skipped, {path}: {error}")
+        return []
     finally:
-        if fd >= 0:
-            os.close(fd)
+        os.close(opened)
+    return [line.strip() for line in lines if line.strip().startswith("/")]
+
+
+def projects_to_share(settings):
+    """Joins the three lists of folders without duplicates, and without any that would let the container write its own lists."""
+    list_names = ("privateProjectsFile", "extraProjectsFile")
+    list_files = [settings[name] for name in list_names if settings.get(name)]
+    listed = [line for name in list_names for line in listed_projects(settings, name)]
+    projects = dict.fromkeys(settings["projects"])
+    for line in listed:
+        # systemd-nspawn takes a colon or a backslash in a path for something else, and no path can hold a NUL.
+        if any(character in line for character in ":\\\0"):
+            warn(f"skipped, a colon, a backslash or a NUL in its name: {line}")
+        else:
+            projects[str(Path("/", line.lstrip("/")))] = None
+    for project in list(projects):
+        if any(Path(list_file).is_relative_to(project) for list_file in list_files):
+            warn(f"skipped, it holds a list of the container's folders: {project}")
+            del projects[project]
+    return list(projects)
 
 
 def prepare(settings, work_folder=WORK_FOLDER):
@@ -336,11 +360,8 @@ def prepare(settings, work_folder=WORK_FOLDER):
     mounts = Mounts(settings, work_folder)
     share_window(mounts)
     share_home(mounts)
-    seen = set()
-    for project in [*settings["projects"], *extra_projects(settings)]:
-        if project not in seen:
-            seen.add(project)
-            share_project(mounts, project)
+    for project in projects_to_share(settings):
+        share_project(mounts, project)
     # The container's own configuration sets both.
     mounts.flags += ["--timezone=off", "--resolv-conf=off"]
     for name, path in settings["credentials"].items():
