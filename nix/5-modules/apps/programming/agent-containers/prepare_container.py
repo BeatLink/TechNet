@@ -78,6 +78,19 @@ def exists_inside(folder, name):
     return True
 
 
+def lines_of_owner(path, uid):
+    """Reads the lines of an ordinary file that belongs to an account, without following a link to it."""
+    opened = open_path(path)
+    try:
+        expect(opened, False, path)
+        if os.fstat(opened).st_uid != uid:
+            raise Refused("it is not the owner's")
+        # The descriptor only names the file, so reading needs a second one.
+        return Path(f"/proc/self/fd/{opened}").read_text(encoding="utf-8").split("\n")
+    finally:
+        os.close(opened)
+
+
 # Mounts #############################################################################################################################################
 
 
@@ -314,30 +327,19 @@ def listed_projects(settings, name):
     if not path:
         return []
     try:
-        opened = open_path(path)
+        lines = lines_of_owner(path, settings["owner"]["uid"])
     except FileNotFoundError:
         return []
-    except (OSError, Refused) as error:
-        warn(f"skipped, {path}: {error}")
-        return []
-    try:
-        expect(opened, False, path)
-        if os.fstat(opened).st_uid != settings["owner"]["uid"]:
-            raise Refused("it is not the owner's")
-        # The descriptor only names the file, so reading needs a second one.
-        lines = Path(f"/proc/self/fd/{opened}").read_text(encoding="utf-8").split("\n")
     except (OSError, Refused, UnicodeDecodeError) as error:
         warn(f"skipped, {path}: {error}")
         return []
-    finally:
-        os.close(opened)
     return [line.strip() for line in lines if line.strip().startswith("/")]
 
 
 def projects_to_share(settings):
     """Joins the three lists of folders without duplicates, and without any that would let the container write its own lists."""
     list_names = ("privateProjectsFile", "extraProjectsFile")
-    list_files = [settings[name] for name in list_names if settings.get(name)]
+    list_files = [settings[name] for name in (*list_names, "privateInstallationsFile") if settings.get(name)]
     listed = [line for name in list_names for line in listed_projects(settings, name)]
     projects = dict.fromkeys(settings["projects"])
     for line in listed:
@@ -348,7 +350,7 @@ def projects_to_share(settings):
             projects[str(Path("/", line.lstrip("/")))] = None
     for project in list(projects):
         if any(Path(list_file).is_relative_to(project) for list_file in list_files):
-            warn(f"skipped, it holds a list of the container's folders: {project}")
+            warn(f"skipped, it holds a list of the container's folders or tokens: {project}")
             del projects[project]
     return list(projects)
 
