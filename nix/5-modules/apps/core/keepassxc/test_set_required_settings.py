@@ -1,4 +1,4 @@
-"""Tests the settings script on files made for the run: python3 -B test_enable_secret_service.py"""
+"""Tests the settings script on files made for the run: python3 -B test_set_required_settings.py"""
 
 import os
 import subprocess
@@ -7,15 +7,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import enable_secret_service
+import set_required_settings
 
-SCRIPT = Path(enable_secret_service.__file__)
+SCRIPT = Path(set_required_settings.__file__)
 SECRET = b"made-up-key"
-BEFORE = b"[General]\nConfigVersion=2\n\n[Browser]\nEnabled=false\nKey=" + SECRET + b"\n\n"
+BEFORE = b"[General]\nConfigVersion=2\nSingleInstance=true\n\n[Browser]\nEnabled=false\nKey=" + SECRET + b"\n\n"
 AFTER = b"\n[SSHAgent]\nEnabled=false\nOdd line \xff\\x1\n"
+BOTH_ON = b"[General]\nSingleInstance=true\n[FdoSecrets]\nEnabled=true\n"
 
 
-class EnableSecretServiceTest(unittest.TestCase):
+class SetRequiredSettingsTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory(prefix="keepassxc-settings-")
         self.addCleanup(folder.cleanup)
@@ -42,6 +43,12 @@ class EnableSecretServiceTest(unittest.TestCase):
                 section = b"[FdoSecrets]\nConfirmAccessItem=true\nEnabled=%s\nOther=1\n"
                 self.assert_change(BEFORE + section % value + AFTER, BEFORE + section % b"true" + AFTER)
 
+    def test_single_instance(self):
+        secrets = b"[FdoSecrets]\nEnabled=true\n"
+        for value in [b"false", b"0"]:
+            with self.subTest(value):
+                self.assert_change(BEFORE.replace(b"Instance=true", b"Instance=" + value) + secrets, BEFORE + secrets)
+
     def test_missing_key(self):
         self.assert_change(BEFORE + b"[FdoSecrets]\nOther=1\n" + AFTER, BEFORE + b"[FdoSecrets]\nEnabled=true\nOther=1\n" + AFTER)
 
@@ -49,12 +56,16 @@ class EnableSecretServiceTest(unittest.TestCase):
         self.assert_change(BEFORE + AFTER, BEFORE + AFTER + b"[FdoSecrets]\nEnabled=true\n")
 
     def test_last_line_without_an_ending(self):
-        self.assert_change(b"[FdoSecrets]\nEnabled=false", b"[FdoSecrets]\nEnabled=true")
-        self.assert_change(b"[FdoSecrets]", b"[FdoSecrets]\nEnabled=true\n")
-        self.assert_change(b"[General]\nOther=1", b"[General]\nOther=1\n[FdoSecrets]\nEnabled=true\n")
+        general = b"[General]\nSingleInstance=true\n"
+        self.assert_change(general + b"[FdoSecrets]\nEnabled=false", general + b"[FdoSecrets]\nEnabled=true")
+        self.assert_change(general + b"[FdoSecrets]", general + b"[FdoSecrets]\nEnabled=true\n")
+        self.assert_change(b"[General]\nSingleInstance=false", BOTH_ON)
+        self.assert_change(b"[FdoSecrets]\nEnabled=true", b"[FdoSecrets]\nEnabled=true\n[General]\nSingleInstance=true\n")
 
     def test_windows_line_endings(self):
-        self.assert_change(b"[FdoSecrets]\r\nEnabled=false\r\nOther=1\r\n", b"[FdoSecrets]\r\nEnabled=true\r\nOther=1\r\n")
+        self.assert_change(
+            b"[FdoSecrets]\r\nEnabled=false\r\nOther=1\r\n", b"[FdoSecrets]\r\nEnabled=true\r\nOther=1\r\n[General]\r\nSingleInstance=true\r\n"
+        )
 
     def test_already_on_is_not_written(self):
         self.file.write_bytes(BEFORE + b"[FdoSecrets]\nEnabled=true\n" + AFTER)
@@ -66,16 +77,16 @@ class EnableSecretServiceTest(unittest.TestCase):
     # Files ------------------------------------------------------------------------------------------------------------------------------------------
 
     def test_missing_or_empty_file(self):
-        self.assert_change(b"", b"[FdoSecrets]\nEnabled=true\n")
+        self.assert_change(b"", BOTH_ON)
         self.file.unlink()
         self.assertEqual(self.run_script().returncode, 0)
-        self.assertEqual(self.file.read_bytes(), b"[FdoSecrets]\nEnabled=true\n")
+        self.assertEqual(self.file.read_bytes(), BOTH_ON)
         self.assertEqual(self.file.stat().st_mode & 0o777, 0o600)
 
     def test_missing_folder(self):
         self.file = self.file.parent / "keepassxc" / "keepassxc.ini"
         self.assertEqual(self.run_script().returncode, 0)
-        self.assertEqual(self.file.read_bytes(), b"[FdoSecrets]\nEnabled=true\n")
+        self.assertEqual(self.file.read_bytes(), BOTH_ON)
 
     def test_folder_that_cannot_be_written(self):
         self.file.write_bytes(BEFORE)

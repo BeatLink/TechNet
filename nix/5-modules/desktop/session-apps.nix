@@ -31,6 +31,9 @@ let
             description=${lib.escapeShellArg app.description}
             command=${lib.escapeShellArg app.command}
             socket="${app.socket}"
+            environment=(${
+                lib.escapeShellArgs (lib.mapAttrsToList (name: value: "${name}=${value}") app.launcherEnvironment)
+            })
             print_options=(${lib.escapeShellArgs app.printOptions})
             running_options=(${lib.escapeShellArgs app.runningOptions})
             separate_options=(${lib.escapeShellArgs app.separateOptions})
@@ -132,6 +135,11 @@ in
                         type = lib.types.bool;
                         default = false;
                         description = "Whether connecting to the socket raises the running copy; its launcher then never starts a second one.";
+                    };
+                    launcherEnvironment = lib.mkOption {
+                        type = lib.types.attrsOf lib.types.str;
+                        default = { };
+                        description = "Variables the launcher and the binary it hands off to run with, whatever the caller has set; read with connectRaises.";
                     };
                     package = lib.mkOption {
                         type = lib.types.nullOr lib.types.package;

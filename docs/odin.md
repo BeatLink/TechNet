@@ -169,10 +169,17 @@ and stops.
 A second copy cannot get the bus name `org.freedesktop.secrets`, and KeePassXC then
 turns its secret service off in the `keepassxc.ini` that both copies share. Its own
 check for a running copy does not prevent this: it starts a full copy when the lock
-is held and the socket does not answer.
+is held and the socket does not answer, or when `SingleInstance` is off in the
+settings it reads.
 
-- The service sets `Enabled=true` under `[FdoSecrets]` before each start, so turning
-  the secret service off in the settings lasts until the next start.
+- The service sets `Enabled=true` under `[FdoSecrets]` and `SingleInstance=true`
+  under `[General]` before each start, so turning either off in the settings lasts
+  until the next start.
+- The launcher hands files over with a read-only settings file of its own
+  (`KPXC_CONFIG`), so turning `SingleInstance` off while KeePassXC runs does not
+  start a second copy either.
+- The service and the launcher both set `TMPDIR=/tmp`, so the command finds the
+  running copy from a shell with another `TMPDIR`.
 - The age cleanup of `/tmp` skips the lock and the socket.
 - `--config` and `--localconfig` are refused.
 - `--lock` never starts the service.

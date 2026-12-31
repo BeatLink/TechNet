@@ -11,6 +11,16 @@
 }:
 let
     cfg = config.technet.apps.core.keepassxc;
+
+    # Holds KeePassXC's lock and socket, so the service and the launcher must agree on it.
+    temporaryFolder = "/tmp";
+
+    # Load-bearing: without the version KeePassXC migrates these settings as if they were from an old release.
+    handOffSettings = pkgs.writeText "keepassxc-hand-off.ini" ''
+        [General]
+        ConfigVersion=2
+        SingleInstance=true
+    '';
 in
 {
     options.technet.apps.core.keepassxc.enable =
@@ -22,9 +32,15 @@ in
             command = "${pkgs.keepassxc}/bin/keepassxc";
             desktopFile = "${pkgs.keepassxc}/share/applications/org.keepassxc.KeePassXC.desktop";
             package = pkgs.keepassxc;
-            socket = "\${TMPDIR:-/tmp}/keepassxc-$USER.socket";
+            socket = "${temporaryFolder}/keepassxc-$USER.socket";
             # Load-bearing: a second copy fails to get the secrets bus name and then turns the secret service off in the settings both share.
             connectRaises = true;
+            launcherEnvironment = {
+                TMPDIR = temporaryFolder;
+                # Load-bearing: the user's own settings may have the single instance off, and the binary then starts a second copy.
+                KPXC_CONFIG = "${handOffSettings}";
+                KPXC_CONFIG_LOCAL = "${handOffSettings}";
+            };
             printOptions = [
                 "-h"
                 "--help"
@@ -65,8 +81,11 @@ in
                     Wants = [ "gcr-ssh-agent.socket" ];
                     After = [ "gcr-ssh-agent.socket" ];
                 };
-                # The leading dash lets KeePassXC start when the settings cannot be changed.
-                Service.ExecStartPre = "-${pkgs.python3}/bin/python3 -I ${./keepassxc/enable_secret_service.py} %h/.config/keepassxc/keepassxc.ini";
+                Service = {
+                    Environment = "TMPDIR=${temporaryFolder}";
+                    # The leading dash lets KeePassXC start when the settings cannot be changed.
+                    ExecStartPre = "-${pkgs.python3}/bin/python3 -I ${./keepassxc/set_required_settings.py} %h/.config/keepassxc/keepassxc.ini";
+                };
             };
         };
     };

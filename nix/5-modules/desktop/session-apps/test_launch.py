@@ -29,12 +29,14 @@ printf '%s\\n' "$@" >>"$TEST_FOLDER/notifications.log"
 """
 APP = """#!{bash}
 printf '%s\\n' run "$@" >>"$TEST_FOLDER/app.log"
+printf '%s\\n' "$TMPDIR" "$APP_SETTINGS" >>"$TEST_FOLDER/environment.log"
 """
 WRAPPER = """#!{bash}
 unit=app.service
 description="Example app"
 command="$TEST_FOLDER/real/app"
 socket="$TEST_FOLDER/app.socket"
+environment=("TMPDIR=$TEST_FOLDER" "APP_SETTINGS=/fixed settings.ini")
 print_options=(--help --version)
 running_options=(--lock)
 separate_options=(--config)
@@ -90,9 +92,9 @@ class LaunchTest(unittest.TestCase):
 
         self.addCleanup(stop)
 
-    def launch(self, *arguments):
-        """Runs the app's command by name, the way a terminal does."""
-        environment = {**os.environ, "PATH": f"{self.folder}/bin:{os.environ['PATH']}", "TEST_FOLDER": str(self.folder)}
+    def launch(self, *arguments, **variables):
+        """Runs the app's command by name, the way a terminal does, with the variables set in its shell."""
+        environment = {**os.environ, **variables, "PATH": f"{self.folder}/bin:{os.environ['PATH']}", "TEST_FOLDER": str(self.folder)}
         return subprocess.run(
             ["app", *arguments], executable=self.folder / "bin/app", env=environment, cwd=self.folder, capture_output=True, text=True, timeout=30
         )
@@ -152,6 +154,15 @@ class LaunchTest(unittest.TestCase):
     def test_file_when_never_answering(self):
         self.set_active()
         self.assert_failed_without_a_copy(self.launch("/example.kdbx"), "does not answer")
+
+    # Environment ------------------------------------------------------------------------------------------------------------------------------------
+
+    def test_variables_of_the_caller_do_not_reach_the_binary(self):
+        self.set_active()
+        self.listen()
+        self.assertEqual(self.launch("/example.kdbx", TMPDIR="/elsewhere", APP_SETTINGS="/other.ini").returncode, 0)
+        self.assertEqual(self.launch("--help", TMPDIR="/elsewhere").returncode, 0)
+        self.assertEqual(self.log("environment"), [str(self.folder), "/fixed settings.ini"] * 2)
 
     # Options ----------------------------------------------------------------------------------------------------------------------------------------
 
