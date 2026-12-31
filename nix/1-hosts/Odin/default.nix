@@ -102,19 +102,22 @@
         apps = {
             comms.xChat.enable = true;
             core.codex.localModels.enable = true;
-            programming.agentContainers.agents = {
-                enable = true;
-                removeFromHost = true;
-                githubApp = {
+            programming = {
+                agentContainers.agents = {
                     enable = true;
-                    appId = 6434616;
-                    privateKeyFile = config.sops.secrets.agent_github_app_private_key.path;
-                    defaultOwner = "beatlink";
-                    installations = {
-                        beatlink = 198584521;
-                        x-tech-laboratories = 198585327;
+                    removeFromHost = true;
+                    githubApp = {
+                        enable = true;
+                        appId = 6434616;
+                        privateKeyFile = config.sops.secrets.agent_github_app_private_key.path;
+                        defaultOwner = "beatlink";
+                        installations = {
+                            beatlink = 198584521;
+                            x-tech-laboratories = 198585327;
+                        };
                     };
                 };
+                qwenCode.enable = true;
             };
             nemo.computer = [ "file:///Storage/Backups Backups" ];
             system.nixtool = {
