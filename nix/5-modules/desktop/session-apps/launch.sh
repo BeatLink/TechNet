@@ -1,5 +1,5 @@
 # Raises an app's running copy through its socket, starting its service when it is down, and never starts a second copy.
-# The wrapper in session-apps.nix sets unit, description, command, socket, print_options, running_options and separate_options.
+# The wrapper in session-apps.nix sets unit, description, command, socket, environment, print_options, running_options and separate_options.
 
 # Says on the terminal and the desktop why the launch failed, and ends it.
 fail() {
@@ -17,6 +17,12 @@ is_among() {
     done
     return 1
 }
+
+# Environment ########################################################################################################################################
+
+for variable in "${environment[@]}"; do
+    export "$variable"
+done
 
 # Options ############################################################################################################################################
 

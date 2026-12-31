@@ -1,4 +1,4 @@
-"""Turns on the secret service in KeePassXC's settings, leaving every other byte as it is: enable_secret_service.py <keepassxc.ini>
+"""Turns on KeePassXC's secret service and single instance, leaving every other byte as it is: set_required_settings.py <keepassxc.ini>
 
 Prints outcomes, never a line of the file, since it may hold keys. Run it only while KeePassXC is down.
 """
@@ -9,16 +9,16 @@ import sys
 import tempfile
 from pathlib import Path
 
-SECTION = b"[FdoSecrets]"
-SETTING = b"Enabled=true"
-ENABLED_LINE = re.compile(rb"\s*Enabled\s*=(.*)", re.DOTALL)
+REQUIRED_SETTINGS = [(b"[General]", b"SingleInstance"), (b"[FdoSecrets]", b"Enabled")]
 
 
 # Settings ###########################################################################################################################################
 
 
-def enable(content):
-    """Returns the settings with the secret service on."""
+def turn_on(content, section, name):
+    """Returns the settings with the named one of the section on."""
+    setting = name + b"=true"
+    setting_line = re.compile(rb"\s*%s\s*=(.*)" % re.escape(name), re.DOTALL)
     lines = content.splitlines(keepends=True)
     line_ending = b"\r\n" if lines and lines[0].endswith(b"\r\n") else b"\n"
     result = []
@@ -26,20 +26,20 @@ def enable(content):
     in_section = is_set = False
     for line in lines:
         if line.lstrip().startswith(b"["):
-            in_section = line.strip() == SECTION
+            in_section = line.strip() == section
             if in_section:
                 after_header = len(result) + 1
-        elif in_section and (setting := ENABLED_LINE.fullmatch(line)):
+        elif in_section and (match := setting_line.fullmatch(line)):
             is_set = True
-            if setting[1].strip() != b"true":
-                line = SETTING + line[len(line.rstrip(b"\r\n")) :]
+            if match[1].strip() != b"true":
+                line = setting + line[len(line.rstrip(b"\r\n")) :]
         result.append(line)
     if is_set:
         return b"".join(result)
-    addition = [SETTING + line_ending]
+    addition = [setting + line_ending]
     if after_header is None:
         after_header = len(result)
-        addition.insert(0, SECTION + line_ending)
+        addition.insert(0, section + line_ending)
     if after_header and not result[after_header - 1].endswith(b"\n"):
         addition.insert(0, line_ending)
     result[after_header:after_header] = addition
@@ -72,14 +72,16 @@ def main():
         except FileNotFoundError:
             path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             content, mode = b"", 0o600
-        enabled = enable(content)
-        if enabled == content:
-            print("The secret service is already on.")
+        changed = content
+        for section, name in REQUIRED_SETTINGS:
+            changed = turn_on(changed, section, name)
+        if changed == content:
+            print("The secret service and the single instance are already on.")
             return
-        replace(path, enabled, mode)
+        replace(path, changed, mode)
     except OSError as error:
         sys.exit(f"The settings are left as they are: {error.strerror}")
-    print("The secret service was off or not set, and is turned on.")
+    print("The secret service or the single instance was off or not set, and both are on.")
 
 
 if __name__ == "__main__":
