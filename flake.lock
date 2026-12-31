@@ -2890,11 +2890,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798646253,
-        "narHash": "sha256-PIEUex4trK6ehpkeuXHtjZJVTDCZqgWEaLkJOK1VXuA=",
+        "lastModified": 1798737354,
+        "narHash": "sha256-m52AigU3B3VhkUIWcJEv4n7QJh0jwjPGxhTrF8i/cKY=",
         "owner": "x-tech-laboratories",
         "repo": "X-Games",
-        "rev": "40caba4ff327db9e78f9ac83e9f7a25d16b28ef0",
+        "rev": "35899396135d07c085c8e948025e47f551993c22",
         "type": "github"
       },
       "original": {
