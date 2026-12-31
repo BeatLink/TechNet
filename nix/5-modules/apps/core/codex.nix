@@ -353,6 +353,22 @@ in
                     };
                     Install.WantedBy = [ "default.target" ];
                 };
+
+                technet.apps.programming.qwenCode.systemDefaults = {
+                    "$version" = 4;
+                    modelProviders.openai = [
+                        {
+                            id = "qwen4-35b-a3b";
+                            name = "Qwen4-35B-A3B UD-IQ3_XXS (Local)";
+                            baseUrl = "http://127.0.0.1:${toString chat_port}/v1";
+                            envKey = "LOCAL_LLAMA_SWAP_API_KEY";
+                            generationConfig.contextWindowSize = 32768;
+                        }
+                    ];
+                    security.auth.selectedType = "openai";
+                    model.name = "qwen4-35b-a3b";
+                    env.LOCAL_LLAMA_SWAP_API_KEY = "not-needed";
+                };
             })
         ]
     );
