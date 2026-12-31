@@ -2867,11 +2867,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798646238,
-        "narHash": "sha256-P8zVPyBray6R84p9KpHg+Kp585CV1Z7YBtCugF/Erok=",
+        "lastModified": 1798730226,
+        "narHash": "sha256-hPtnnb5G6ierIw9g/UGVL5fbT26UErzfNxrBBwkxLgc=",
         "owner": "x-tech-laboratories",
         "repo": "X-Fitness",
-        "rev": "115d1fb2e069d232c0a3da00a531efaa62c1c6e8",
+        "rev": "f7e92d96cc835007335972933185b3369bdf20a2",
         "type": "github"
       },
       "original": {
