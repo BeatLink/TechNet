@@ -3002,11 +3002,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798730212,
-        "narHash": "sha256-bhkr0SgBdKI769S2/QYl40iQKnBqNQjw8rNDVIxkK4g=",
+        "lastModified": 1798825382,
+        "narHash": "sha256-ELosbPE6QXSwo3XaJRgx/cBoJ9lssCzo/VRlCJCLkzI=",
         "owner": "x-tech-laboratories",
         "repo": "X-Pad",
-        "rev": "2ef3d46c46e3bd1f5399e2e28d544c91a94396c7",
+        "rev": "10243ac5e4babd827d26efc9b9b87837f7b6cc6c",
         "type": "github"
       },
       "original": {
