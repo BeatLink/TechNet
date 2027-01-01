@@ -2958,11 +2958,11 @@
       },
       "locked": {
         "dir": "nix",
-        "lastModified": 1798661340,
-        "narHash": "sha256-QQJpatmGHPL8QHTPbGMJbcvFTQXn0VLwjfXelisXTHA=",
+        "lastModified": 1798779327,
+        "narHash": "sha256-z76aKQs7gO5RXD1lNxKXFemkLcvpVeKzRpuwSCF2pV0=",
         "owner": "x-tech-laboratories",
         "repo": "X-Music",
-        "rev": "7af2eb9f3bc3a1dcb62dbf0aba06612f34184dac",
+        "rev": "839c8070ea88c2448b35b3dcf85cbf81255e474a",
         "type": "github"
       },
       "original": {
