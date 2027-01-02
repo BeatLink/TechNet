@@ -1,6 +1,6 @@
 """Claude Code hooks against bloat and unlanded work: reads one hook call as JSON on stdin and prints Claude Code's JSON answer, or nothing.
 
-After an edit it warns of a file too big; before a write it asks about a new workflow file; at a stop it blocks once for a change too big, for
+After an edit it warns of a file too big; after many tool calls on one message it tells the session to stop and think; before a write it asks about a new workflow file; at a stop it blocks once for a change too big, for
 tests that outweigh the code, and for work not landed. An error is always silent, so that a broken check never holds up a session.
 """
 
@@ -20,12 +20,14 @@ CHANGE_LINES = 400  # Lines a session changes, source and tests together
 CHANGE_FILES = 15  # Files a session changes
 TEST_FLOOR = 50  # Changed test lines below which the tests are not weighed against the code
 FILE_WARNING_STEP = 100  # Lines a file grows by before it is warned of again
+THINK_EVERY = 40  # Tool calls since the owner's last message before the session is told to stop and think
 GIT_TIMEOUT_IN_SECONDS = 5
 
 GENERATED_NAMES = ("package-lock.json", "*.lock", "*.min.js", "*.svg", "*.snap")
 GENERATED_FOLDERS = {"node_modules", "dist"}
 TEST_FOLDERS = {"test", "tests", "__tests__"}
 TEST_NAMES = ("*.test.*", "*.spec.*", "*_test.*", "test_*")
+EDIT_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 WORKFLOW_PATH = re.compile(r"(^|/)\.github/workflows/")
 
 # The owner's reply format has a "## Status" section of DONE, PARTIAL or BLOCKED
@@ -57,7 +59,7 @@ def with_state(session, check, *, create):
         return None
     with os.fdopen(os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600), "r+", encoding="utf-8") as file:
         fcntl.flock(file, fcntl.LOCK_EX)
-        state = {"source": 0, "test": 0, "files": [], "repositories": [], "edited_since_stop": False, "warned": {}, "fired": {}}
+        state = {"source": 0, "test": 0, "files": [], "repositories": [], "edited_since_stop": False, "warned": {}, "fired": {}, "calls": 0}
         try:
             state.update(json.load(file))
         except ValueError:
@@ -137,7 +139,7 @@ def changed_lines(call):
 
 
 def after_edit(call):
-    """Counts the edit, and warns when it leaves a file too big."""
+    """Counts the edit, and returns a warning when it leaves a file too big."""
     # Managed hooks also run after some failed calls, whose response is the error as text
     if isinstance(call.get("tool_response"), str):
         return None
@@ -161,17 +163,43 @@ def after_edit(call):
         if lines <= line_count(git(top, "show", f"HEAD:{relative}") or ""):
             return None
         state["warned"][str(path)] = lines
-        return {
-            "hookSpecificOutput": {
-                "hookEventName": "PostToolUse",
-                "additionalContext": (
-                    f"`{path}` is now {lines} lines, over the {FILE_LINES}-line limit, and longer than at its last commit. "
-                    "Split it or trim it; if it must stay this size, say why in one line in your reply."
-                ),
-            }
-        }
+        return (
+            f"`{path}` is now {lines} lines, over the {FILE_LINES}-line limit, and longer than at its last commit. "
+            "Split it or trim it; if it must stay this size, say why in one line in your reply."
+        )
 
     return with_state(call["session_id"], check, create=True)
+
+
+# After any tool ####################################################################################################################################
+
+
+def stop_and_think(call):
+    """Counts the tool calls since the owner's last message, and says so at every full count."""
+
+    def check(state):
+        state["calls"] += 1
+        if state["calls"] % THINK_EVERY:
+            return None
+        return (
+            f"Stop and think: {state['calls']} tool calls since the owner's last message. State the task in one line, and the check "
+            "that shows it is done. Are you looping, digressing, or doing work the task does not need? If so, drop it and take the "
+            "shortest path to that check. If you are stuck, stop and say what blocks you."
+        )
+
+    return with_state(call["session_id"], check, create=True)
+
+
+def after_tool(call):
+    """Gives the session every warning that this tool call brings."""
+    warnings = [after_edit(call) if call["tool_name"] in EDIT_TOOLS else None, stop_and_think(call)]
+    text = "\n".join(filter(None, warnings))
+    return {"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": text}} if text else None
+
+
+def at_prompt(call):
+    """Starts the count of tool calls again, since the owner has spoken."""
+    with_state(call["session_id"], lambda state: state.update(calls=0), create=False)
 
 
 # Before a write #####################################################################################################################################
@@ -261,7 +289,7 @@ def at_stop(call):
 def main():
     try:
         call = json.load(sys.stdin)
-        answer = {"PostToolUse": after_edit, "PreToolUse": before_write, "Stop": at_stop}[call["hook_event_name"]](call)
+        answer = {"PostToolUse": after_tool, "UserPromptSubmit": at_prompt, "PreToolUse": before_write, "Stop": at_stop}[call["hook_event_name"]](call)
         if answer:
             print(json.dumps(answer))
     except Exception:  # pylint: disable=broad-exception-caught

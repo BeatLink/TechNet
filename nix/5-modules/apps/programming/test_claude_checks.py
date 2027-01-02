@@ -100,6 +100,13 @@ class ClaudeChecks(unittest.TestCase):
         path.touch()
         self.assertIsNone(self.hook("PreToolUse", **call))
 
+    def test_stop_and_think_comes_at_every_full_count_since_the_last_prompt(self):
+        answers = [self.hook("PostToolUse", tool_name="Bash", tool_input={"command": "true"}) for _ in range(40)]
+        self.assertEqual(answers[:39], [None] * 39)
+        self.assertIn("Stop and think: 40 tool calls", answers[39]["hookSpecificOutput"]["additionalContext"])
+        self.assertIsNone(self.hook("UserPromptSubmit", prompt="carry on"))
+        self.assertIsNone(self.hook("PostToolUse", tool_name="Bash", tool_input={"command": "true"}))
+
     def test_malformed_input_is_silent(self):
         for text in ("", "not JSON", "[]", '{"hook_event_name": "Stop", "session_id": "../escape"}'):
             self.assertIsNone(self.run_script(text))
