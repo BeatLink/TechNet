@@ -49,9 +49,11 @@
             url = "github:Zocker1999NET/home-manager-xdg-autostart";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        # On the pinned revision and not on nixpkgs: nixos-unstable at 11059ad pairs libzen 0.4.42 with libmediainfo 26.10, which does not compile
+        # against it. Back to "nixpkgs" once nixos-unstable carries libmediainfo 26.12 (NixOS/nixpkgs 93d5c6ff2)
         gmusicbrowser = {
             url = "github:BeatLink/gmusicbrowser-nix-flake";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs.nixpkgs.follows = "nixpkgs-phosh";
         };
         halon = {
             url = "github:x-tech-laboratories/X-Themes";

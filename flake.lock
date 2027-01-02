@@ -710,7 +710,7 @@
     "gmusicbrowser": {
       "inputs": {
         "nixpkgs": [
-          "nixpkgs"
+          "nixpkgs-phosh"
         ]
       },
       "locked": {
