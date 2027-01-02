@@ -47,6 +47,12 @@ in
             default = { };
             description = "Claude Code's managed settings, written to /etc/claude-code/managed-settings.json. Any module may add to them.";
         };
+
+        claudeChecks = lib.mkOption {
+            type = (pkgs.formats.json { }).type;
+            internal = true;
+            description = "The checks that every Claude Code in the TechNet runs, as the part of its managed settings that the host and the containers share.";
+        };
     };
 
     config = lib.mkMerge [
@@ -343,6 +349,67 @@ in
                 mode = "0444";
             };
         })
+
+        # Claude Code Checks -------------------------------------------------------------------------------------------------------------------------
+        {
+            technet.apps.programming.vscodium.claudeChecks =
+                let
+                    # The limits are the constants at the top of the script
+                    run_checks = {
+                        type = "command";
+                        command = "${pkgs.python3}/bin/python3 -I ${./claude_checks.py}";
+                        timeout = 10;
+                    };
+                in
+                {
+                    hooks = {
+                        # Counts what the session changes, warns when a file is too big, and says stop and think after many tool calls
+                        PostToolUse = [ { hooks = [ run_checks ]; } ];
+                        # Starts the count of tool calls again
+                        UserPromptSubmit = [ { hooks = [ run_checks ]; } ];
+                        # Asks before a new CI workflow file
+                        PreToolUse = [
+                            {
+                                matcher = "Write|Edit";
+                                hooks = [ run_checks ];
+                            }
+                        ];
+                        # Blocks a stop once for a change too big, for tests that outweigh the code, and for work not landed
+                        Stop = [ { hooks = [ run_checks ]; } ];
+                    };
+
+                    permissions = {
+                        # Asks before an issue is filed
+                        ask = [
+                            "Bash(gh issue create)"
+                            "Bash(gh issue create *)"
+                        ];
+                        # Refuses plain force pushes, Claude Code started by Claude Code, and processes picked by their command line
+                        deny = [
+                            "Bash(git push --force)"
+                            "Bash(git push --force *)"
+                            "Bash(git push * --force)"
+                            "Bash(git push * --force *)"
+                            "Bash(git push -f)"
+                            "Bash(git push -f *)"
+                            "Bash(git push * -f)"
+                            "Bash(git push * -f *)"
+                            "Bash(claude -p *)"
+                            "Bash(claude --print *)"
+                            "Bash(claude * -p *)"
+                            "Bash(claude * --print *)"
+                            "Bash(pkill -f *)"
+                            "Bash(pkill * -f *)"
+                            "Bash(pgrep -f *)"
+                            "Bash(pgrep * -f *)"
+                        ];
+                    };
+                };
+
+            technet.apps.programming.vscodium.claudeManagedSettings = lib.mkIf (
+                cfg.enable && cfg.workstation.enable && cfg.claudeCode.enable
+            ) cfg.claudeChecks;
+        }
 
         # Workstation Toolchains & Claude Code -------------------------------------------------------------------------------------------------------
         (lib.mkIf (cfg.enable && cfg.workstation.enable) {
