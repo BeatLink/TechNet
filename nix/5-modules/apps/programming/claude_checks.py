@@ -231,7 +231,8 @@ def not_landed(state, reply):
         problems = []
         if git(top, "status", "--porcelain"):
             problems.append("uncommitted changes")
-        if int(git(top, "rev-list", "--count", "HEAD", "--not", "--remotes") or 0) > 0:
+        # A repository without a remote has nowhere to push to
+        if git(top, "remote") and int(git(top, "rev-list", "--count", "HEAD", "--not", "--remotes") or 0) > 0:
             problems.append("unpushed commits")
         if problems:
             unlanded.append(f"{top} ({' and '.join(problems)})")
