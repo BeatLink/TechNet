@@ -363,18 +363,21 @@ in
                 in
                 {
                     hooks = {
-                        # Counts what the session changes, warns when a file is too big, and says stop and think after many tool calls
+                        # Counts what the session changes, warns of a file too big and of the first edit in another repository, and says stop and think after
+                        # many tool calls
                         PostToolUse = [ { hooks = [ run_checks ]; } ];
                         # Starts the count of tool calls again
                         UserPromptSubmit = [ { hooks = [ run_checks ]; } ];
-                        # Asks before a new CI workflow file
+                        # Refuses private words, edits in a shared main checkout, secrets on the terminal, Nix builds without a dry run and waiting by sleep;
+                        # asks before a new CI workflow file and before work is thrown away; warns of background heavy jobs and full test suites
                         PreToolUse = [
                             {
-                                matcher = "Write|Edit";
+                                matcher = "Write|Edit|MultiEdit|NotebookEdit|Bash";
                                 hooks = [ run_checks ];
                             }
                         ];
-                        # Blocks a stop once for a change too big, for tests that outweigh the code, and for work not landed
+                        # Blocks a stop once for a change too big, tests that outweigh the code, work not landed, a reply without the owner's format or
+                        # evidence, and a worktree or branch left behind
                         Stop = [ { hooks = [ run_checks ]; } ];
                     };
 
