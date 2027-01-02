@@ -32,7 +32,7 @@ let
         ]
     );
 
-    managed_settings = {
+    managed_settings = config.technet.apps.programming.vscodium.claudeChecks // {
         extraKnownMarketplaces.vscode-llm-manager.source = {
             source = "github";
             repo = "BeatLink/vscode-llm-manager";
